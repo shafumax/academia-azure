@@ -13,6 +13,8 @@ Los recuentos proceden de la sección de habilidades medidas de las guías en in
 
 ## Cómo usar la matriz
 
+El inventario detallado conserva el orden de cada guía para contrastar su alcance. Cada identificador tiene un tema, un resultado de aprendizaje y una lectura oficial. La producción de clases, ilustraciones, prácticas y evaluaciones seguirá este inventario. [57 objetivos de AZ-900](teoria/AZ-900.md) · [82 objetivos de AZ-104](teoria/AZ-104.md)
+
 En cada fila, la clase ilustrada enseñará a tomar una decisión y la práctica permitirá observar sus consecuencias. El módulo incorporará una variante guiada, un reto sin asistencia y preguntas originales con explicaciones para todas las opciones. En diseño de arquitectura, la evidencia será el cumplimiento de restricciones y la explicación del alumno. En administración, el corrector observará estado, permisos o señales.
 
 ### AZ-900

@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-La fase inicial entrega investigación, arquitectura y propuesta. Esperar la aprobación explícita del MVP antes de crear la aplicación, incorporar dependencias del producto o desplegar servicios. Las recomendaciones de arquitectura se describen en [ARCHITECTURE.md](ARCHITECTURE.md).
+El MVP fue aprobado con la condición de completar el roadmap con fuentes oficiales. Las matrices de AZ-900 y AZ-104 ya relacionan las 139 viñetas de objetivos con teoría oficial. La implementación del módulo inicial está autorizada. Para comprobar cambios, ejecutar `npm test`, `npm run build` y el recorrido afectado en Docker. [Arquitectura](ARCHITECTURE.md)
 
 El alcance activo abarca exclusivamente AZ-900 y AZ-104. Dedicar la investigación, la autoría, los simuladores y las evaluaciones de esta etapa a objetivos de estas dos rutas. La investigación de las demás certificaciones queda archivada hasta que el responsable decida retomarla.
 

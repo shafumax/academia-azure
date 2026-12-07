@@ -1,0 +1,110 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  initialCloud,
+  apply,
+  grade,
+  resourceScope,
+  support,
+  finance,
+  team,
+  subscription,
+} from "../packages/simulation.ts";
+import { parse } from "../packages/commands.ts";
+import { emptyProfile } from "../packages/model.ts";
+import { change, expire } from "../apps/api/learning.ts";
+test("portal, CLI y PowerShell observan el mismo recurso", () => {
+  const c = initialCloud("alta");
+  apply(
+    c,
+    "admin",
+    parse("New-AzResourceGroup -Location eastus -Name rg-demo", "ps"),
+  );
+  const a = apply(c, "admin", parse("az group show --name rg-demo", "cli"));
+  assert.deepEqual(
+    JSON.parse(a),
+    JSON.parse(apply(c, "admin", { kind: "read", target: "rg-demo" })),
+  );
+  assert.throws(() =>
+    apply(c, "ana", {
+      kind: "create-resource",
+      name: "otro",
+      location: "eastus",
+    }),
+  );
+});
+test("alta guiada, acceso mínimo y ámbito excesivo", () => {
+  const c = initialCloud("alta");
+  assert.ok(!grade(c, "alta").every((x) => x.ok));
+  apply(c, "admin", { kind: "create-group", name: team });
+  apply(c, "admin", { kind: "member", name: team, member: "ana" });
+  assert.ok(grade(c, "alta").every((x) => x.ok));
+  const d = initialCloud("delegacion");
+  apply(d, "admin", {
+    kind: "assign",
+    name: team,
+    role: "Reader",
+    scope: subscription,
+  });
+  assert.ok(!grade(d, "delegacion").every((x) => x.ok));
+  apply(d, "admin", {
+    kind: "revoke",
+    name: team,
+    role: "Reader",
+    scope: subscription,
+  });
+  apply(d, "admin", {
+    kind: "assign",
+    name: team,
+    role: "Contributor",
+    scope: resourceScope(support),
+  });
+  assert.ok(!grade(d, "delegacion").every((x) => x.ok));
+  apply(d, "admin", {
+    kind: "revoke",
+    name: team,
+    role: "Contributor",
+    scope: resourceScope(support),
+  });
+  apply(d, "admin", {
+    kind: "assign",
+    name: team,
+    role: "Reader",
+    scope: resourceScope(support),
+  });
+  assert.ok(grade(d, "delegacion").every((x) => x.ok));
+});
+test("incidente exige diagnóstico y comprobación posterior", () => {
+  const c = initialCloud("incidente");
+  assert.match(
+    apply(c, "ana", { kind: "read", target: support }),
+    /AuthorizationFailed/,
+  );
+  apply(c, "admin", {
+    kind: "revoke",
+    name: team,
+    role: "Reader",
+    scope: resourceScope(finance),
+  });
+  apply(c, "admin", {
+    kind: "assign",
+    name: team,
+    role: "Reader",
+    scope: resourceScope(support),
+  });
+  assert.ok(!grade(c, "incidente").every((x) => x.ok));
+  for (const target of [support, finance])
+    apply(c, "ana", { kind: "read", target });
+  assert.ok(grade(c, "incidente").every((x) => x.ok));
+});
+test("el vencimiento evalúa el intento aunque se cierre el navegador", () => {
+  const p = emptyProfile();
+  change(p, { type: "exam", value: "AZ-900", mode: "ensayo" }, 1000);
+  const e = p.exams[0];
+  assert.equal(e.ids.length, 4);
+  change(p, { type: "answer", id: e.id, value: e.ids[0], index: 0 }, 2000);
+  assert.equal(expire(p, 1001), false);
+  assert.equal(expire(p, 301000), true);
+  assert.equal(e.finished, true);
+  assert.equal(e.results.length, 4);
+});

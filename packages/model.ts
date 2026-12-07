@@ -1,0 +1,109 @@
+import type { Actor, Check, Cloud, Scenario } from "./simulation.ts";
+import type { Shell } from "./commands.ts";
+export type Track = "AZ-900" | "AZ-104";
+export type Lesson = {
+  id: string;
+  track: Track;
+  title: string;
+  question: string;
+  objective: string;
+  figure: string;
+  minutes: number;
+  summary: string;
+  context: string;
+  theory: string;
+  example: string;
+  source: string;
+};
+export type Lab = {
+  id: Scenario;
+  kind: string;
+  title: string;
+  minutes: number;
+  brief: string;
+  steps: string[];
+  objective: string;
+};
+export type Question = {
+  id: string;
+  lesson: string;
+  prompt: string;
+  options: string[];
+};
+export type Catalog = {
+  cases: {
+    id: string;
+    lesson: string;
+    kind: string;
+    brief: string;
+    options: string[];
+  }[];
+  version: number;
+  lessons: Lesson[];
+  labs: Lab[];
+  questions: Question[];
+};
+export type Transcript = { shell: Shell; command: string; output: string };
+export type Attempt = {
+  contentVersion: number;
+  id: string;
+  scenario: Scenario;
+  cloud: Cloud;
+  actor: Actor;
+  shell: Shell;
+  history: Transcript[];
+  checks: Check[];
+  hints: number;
+  done: boolean;
+  started: number;
+};
+export type Exam = {
+  contentVersion: number;
+  id: string;
+  track: Track;
+  mode: "modulo" | "ensayo";
+  ids: string[];
+  answers: Record<string, number>;
+  deadline: number | null;
+  finished: boolean;
+  results: { id: string; correct: number; feedback: string[]; hit: boolean }[];
+};
+export type Profile = {
+  decisions?: Record<string, { index: number; ok: boolean; why: string }>;
+  read: string[];
+  lastLesson: string | null;
+  attempts: Attempt[];
+  exams: Exam[];
+  theme: "light" | "dark";
+  version: number;
+};
+export const emptyProfile = (): Profile => ({
+  read: [],
+  lastLesson: null,
+  attempts: [],
+  exams: [],
+  theme: "light",
+  version: 0,
+});
+export type Action = {
+  type:
+    | "theme"
+    | "decision"
+    | "open"
+    | "read"
+    | "lab"
+    | "exam"
+    | "answer"
+    | "submit"
+    | "actor"
+    | "shell"
+    | "command"
+    | "operation"
+    | "hint"
+    | "grade";
+  id?: string;
+  value?: string;
+  index?: number;
+  mode?: string;
+  op?: import("./simulation.ts").Operation;
+};

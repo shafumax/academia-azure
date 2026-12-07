@@ -1,0 +1,553 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  LayoutDashboard,
+  Route,
+  FlaskConical,
+  ClipboardCheck,
+  ChartNoAxesColumnIncreasing,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Clock3,
+  Layers3,
+  ChevronRight,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  Compass,
+  CheckCircle2,
+  GraduationCap,
+} from "lucide-react";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
+import "./style.css";
+import type { Action, Catalog, Profile, Track } from "../../packages/model";
+import { go, percent } from "./ui";
+import { Topology, Mark, Figure } from "./Art";
+import { LabView } from "./Lab";
+import { Theory } from "./Theory";
+import { Assessments, ExamView, Progress } from "./Study";
+const nav = [
+  ["aula", "Mi aula", LayoutDashboard],
+  ["rutas", "Rutas de aprendizaje", Route],
+  ["labs", "Laboratorios", FlaskConical],
+  ["evaluaciones", "Evaluaciones", ClipboardCheck],
+  ["progreso", "Mi progreso", ChartNoAxesColumnIncreasing],
+] as const;
+const tracks = ["AZ-900", "AZ-104"] as const;
+const titles = {
+  "AZ-900": "Fundamentos de Azure",
+  "AZ-104": "Administración de Azure",
+};
+function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null),
+    [p, setP] = useState<Profile | null>(null),
+    [error, setError] = useState(""),
+    [retry, setRetry] = useState(0),
+    [page, setPage] = useState(location.hash.slice(1) || "aula"),
+    [menu, setMenu] = useState(false),
+    [busy, setBusy] = useState(false);
+  const current = useRef<Profile | null>(null),
+    pendingWrites = useRef(Promise.resolve()),
+    pendingCount = useRef(0);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    document.querySelector<HTMLButtonElement>(".sidebar nav button")?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenu(false);
+        menuButton.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
+  function update(profile: Profile) {
+    current.current = profile;
+    setP(profile);
+    document.documentElement.dataset.theme = profile.theme;
+  }
+  useEffect(() => {
+    fetch("/api/profile")
+      .then(async (r) => {
+        if (!r.ok) throw Error();
+        const x = await r.json();
+        setCatalog(x.catalog);
+        update(x.profile);
+        setError("");
+      })
+      .catch(() =>
+        setError(
+          "No se pudo abrir el aula local. Comprobá que los servicios estén disponibles.",
+        ),
+      );
+  }, [retry]);
+  useEffect(() => {
+    const fn = () => {
+      setPage(location.hash.slice(1) || "aula");
+      setMenu(false);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", fn);
+    return () => window.removeEventListener("hashchange", fn);
+  }, []);
+  function send(action: Action) {
+    pendingCount.current++;
+    setBusy(true);
+    const result = pendingWrites.current.then(() => save(action));
+    pendingWrites.current = result.then(() => {}, () => {});
+    return result.finally(() => {
+      if (--pendingCount.current === 0) setBusy(false);
+    });
+  }
+  async function save(action: Action) {
+    if (!current.current) return;
+    setError("");
+    const body = JSON.stringify({
+      action,
+      version: current.current.version,
+      request: crypto.randomUUID(),
+    });
+    try {
+      let r: Response;
+      try {
+        r = await fetch("/api/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+        });
+      } catch {
+        r = await fetch("/api/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+        });
+      }
+      const data = await r.json();
+      if (data.profile) update(data.profile);
+      if (!r.ok) throw Error(data.error || "No se pudo guardar el cambio.");
+      return data.profile as Profile;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de conexión.");
+    }
+  }
+  const [section, id] = page.split("/");
+  useEffect(() => {
+    if (
+      section === "clase" &&
+      id &&
+      p &&
+      p.lastLesson !== id &&
+      catalog?.lessons.some((l) => l.id === id)
+    )
+      void send({ type: "open", id });
+  }, [page, !!p]);
+  if (!catalog || !p)
+    return (
+      <main className="loading">
+        <h1>Academia Azure</h1>
+        <p>{error || "Abriendo tu aula…"}</p>
+        {error && (
+          <button onClick={() => setRetry((x) => x + 1)}>Reintentar</button>
+        )}
+      </main>
+    );
+  const c = catalog,
+    prof = p,
+    lesson = c.lessons.find((l) => l.id === id),
+    track = tracks.find((t) => t === id),
+    lab = c.labs.find((l) => l.id === id),
+    attempt = prof.attempts.findLast((t) => t.scenario === id),
+    exam = prof.exams.find((e) => e.id === id);
+  const next =
+    c.lessons.find(
+      (l) => l.id === prof.lastLesson && !prof.read.includes(l.id),
+    ) ??
+    c.lessons.find((l) => !prof.read.includes(l.id)) ??
+    c.lessons[0];
+  const active =
+    section === "ruta" || section === "clase"
+      ? "rutas"
+      : section === "lab"
+        ? "labs"
+        : section === "intento"
+          ? "evaluaciones"
+          : section;
+  const openLab = async (labId: string) => {
+    if (
+      prof.attempts.some((a) => a.scenario === labId) ||
+      (await send({ type: "lab", value: labId }))
+    )
+      go("lab/" + labId);
+  };
+  const startNext = () =>
+    prof.read.length === c.lessons.length ? go("labs") : go("clase/" + next.id);
+  function courseCards() {
+    return (
+      <div className="course-grid">
+        {tracks.map((code, i) => {
+          const list = c.lessons.filter((l) => l.track === code),
+            completed = list.filter((l) => prof.read.includes(l.id)).length;
+          return (
+            <button
+              className={"course course-" + i}
+              key={code}
+              onClick={() => go("ruta/" + code)}
+            >
+              <div className="course-top">
+                <span className="course-icon">
+                  {i ? <Layers3 /> : <Compass />}
+                </span>
+                <span className="course-code">{code}</span>
+                <ArrowUpRight className="end" size={18} />
+              </div>
+              <h3>{titles[code]}</h3>
+              <p>
+                {i
+                  ? "Identidades, permisos y operación de recursos."
+                  : "Conceptos de nube y arquitectura de recursos."}
+              </p>
+              <div className="course-meta">
+                <span>
+                  <BookOpen size={14} />2 clases en el MVP
+                </span>
+                <b>{percent(completed, list.length)} %</b>
+              </div>
+              <div className="bar">
+                <i style={{ width: percent(completed, list.length) + "%" }} />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+  function labList() {
+    return (
+      <div className="lab-list">
+        {c.labs.map((l) => (
+          <button className="lab-row" key={l.id} onClick={() => openLab(l.id)}>
+            <span className="lab-icon">
+              <FlaskConical size={19} />
+            </span>
+            <span className="row-title">
+              <strong>{l.title}</strong>
+              <small>AZ-104 · {l.kind}</small>
+            </span>
+            <span className="duration">
+              <Clock3 size={14} /> {l.minutes} min
+            </span>
+            <ChevronRight size={17} />
+          </button>
+        ))}
+      </div>
+    );
+  }
+  const side = (
+    <>
+      <div className="brand">
+        <Mark />
+        <div>
+          Academia <b>Azure</b>
+        </div>
+      </div>
+      <div className="side-caption">APRENDIZAJE</div>
+      <nav>
+        {nav.map(([k, label, Icon]) => (
+          <button
+            key={k}
+            className={k === active ? "active" : ""}
+            aria-current={k === active ? "page" : undefined}
+            onClick={() => {
+              go(k);
+              setMenu(false);
+            }}
+          >
+            <Icon size={19} />
+            {label}
+          </button>
+        ))}
+      </nav>
+      <div className="side-footer">
+        <span className="avatar">E</span>
+        <span>
+          <b>Estudiante</b>
+          <small>Perfil local</small>
+        </span>
+      </div>
+    </>
+  );
+  let content: React.ReactNode;
+  if (section === "aula")
+    content = (
+      <>
+        <div className="welcome">
+          <div>
+            <div className="kicker">ESPACIO DE APRENDIZAJE</div>
+            <h1>Mi aula</h1>
+          </div>
+          <span className="local">
+            <span /> Entorno local
+          </span>
+        </div>
+        <section className="hero">
+          <div className="hero-copy">
+            <div className="hero-kicker">
+              <span />
+              {prof.read.length === c.lessons.length
+                ? "PRÁCTICA GUIADA"
+                : prof.lastLesson
+                  ? "CONTINUAR APRENDIENDO"
+                  : "COMENZÁ TU RECORRIDO"}
+            </div>
+            <h2>
+              {prof.read.length === c.lessons.length
+                ? "Llevá la teoría al laboratorio."
+                : !prof.lastLesson
+                  ? "Tu primer paso en Azure."
+                  : next.title}
+            </h2>
+            <p>
+              {prof.read.length === c.lessons.length
+                ? "Aplicá lo aprendido en un entorno de administración local."
+                : !prof.lastLesson
+                  ? "Comprendé la nube y aprendé a administrar sus recursos, una práctica a la vez."
+                  : next.summary}
+            </p>
+            <button onClick={startNext}>
+              {prof.read.length === c.lessons.length
+                ? "Abrir laboratorios"
+                : prof.lastLesson
+                  ? "Continuar clase"
+                  : "Empezar primera clase"}{" "}
+              <ArrowRight size={17} />
+            </button>
+          </div>
+          <Topology />
+        </section>
+        <div className="section-head">
+          <h2>Mis rutas de aprendizaje</h2>
+          <button className="link" onClick={() => go("rutas")}>
+            Ver rutas <ArrowRight size={15} />
+          </button>
+        </div>
+        {courseCards()}
+        <div className="section-head">
+          <h2>Laboratorios</h2>
+          <button className="link" onClick={() => go("labs")}>
+            Ver todos <ArrowRight size={15} />
+          </button>
+        </div>
+        {labList()}
+      </>
+    );
+  else if (section === "rutas")
+    content = (
+      <>
+        <div className="kicker">Formación en español</div>
+        <h1>Rutas de aprendizaje</h1>
+        <p className="lead">
+          Empezá por los fundamentos o entrá directamente en administración.
+        </p>
+        {courseCards()}
+      </>
+    );
+  else if (section === "ruta" && track)
+    content = (
+      <>
+        <div className="kicker">{track} · Ruta de aprendizaje</div>
+        <h1>{titles[track]}</h1>
+        <p className="lead">Clases disponibles del módulo inicial.</p>
+        <div className="panel">
+          {c.lessons
+            .filter((l) => l.track === track)
+            .map((l) => (
+              <button
+                key={l.id}
+                className="lesson-row"
+                onClick={() => go("clase/" + l.id)}
+              >
+                {prof.read.includes(l.id) ? <CheckCircle2 /> : <BookOpen />}
+                <span>
+                  <b>{l.title}</b>
+                  <small>{l.summary}</small>
+                </span>
+                <Clock3 size={15} />
+                {l.minutes} min <ChevronRight size={16} />
+              </button>
+            ))}
+        </div>
+        <div className="actions">
+          <button onClick={() => go("evaluaciones")}>Evaluar el módulo</button>
+        </div>
+        <Theory key={track} track={track} />
+      </>
+    );
+  else if (section === "clase" && lesson) {
+    const following = c.lessons[c.lessons.indexOf(lesson) + 1];
+    content = (
+      <article className="lesson">
+        <div className="kicker">
+          {lesson.track} · Clase teórica · {lesson.minutes} min
+        </div>
+        <h1>{lesson.title}</h1>
+        <p className="lead">{lesson.summary}</p>
+        <div className="panel reading">
+          <h2>{lesson.question}</h2>
+          <p>{lesson.context}</p>
+          <p>{lesson.theory}</p>
+          <Figure name={lesson.figure} />
+          <h3>Aplicalo al caso</h3>
+          <p>{lesson.example}</p>
+          <a href={lesson.source} target="_blank" rel="noreferrer">
+            Lectura oficial en Microsoft Learn ↗
+          </a>
+        </div>
+        {c.cases
+          .filter((task) => task.lesson === lesson.id)
+          .map((task) => {
+            const result = prof.decisions?.[task.id];
+            return (
+              <section className="panel decision" key={task.id}>
+                <h2>{task.kind}</h2>
+                <p>{task.brief}</p>
+                <div className="actions">
+                  {task.options.map((label, i) => (
+                    <button
+                      key={label}
+                      aria-pressed={result?.index === i}
+                      onClick={() =>
+                        send({ type: "decision", id: task.id, index: i })
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {result && (
+                  <p aria-live="polite">
+                    <b>
+                      {result.ok
+                        ? "Decisión correcta. "
+                        : "Revisá la decisión. "}
+                    </b>
+                    {result.why}
+                  </p>
+                )}
+              </section>
+            );
+          })}
+        <div className="actions">
+          <button
+            className="primary"
+            onClick={async () => {
+              if (await send({ type: "read", id: lesson.id }))
+                following ? go("clase/" + following.id) : go("labs");
+            }}
+          >
+            {prof.read.includes(lesson.id)
+              ? "Continuar"
+              : "Completar y continuar"}{" "}
+            <ArrowRight size={16} />
+          </button>
+          <button onClick={() => go("evaluaciones")}>Ir a evaluación</button>
+        </div>
+      </article>
+    );
+  } else if (section === "labs")
+    content = (
+      <>
+        <div className="kicker">AZ-104 · Simulador local</div>
+        <h1>Laboratorios</h1>
+        <p className="lead">
+          Usá el portal, Azure CLI y PowerShell sobre los mismos recursos.
+        </p>
+        {labList()}
+      </>
+    );
+  else if (section === "lab" && lab && attempt)
+    content = <LabView key={attempt.id} lab={lab} t={attempt} send={send} />;
+  else if (section === "evaluaciones")
+    content = <Assessments p={prof} send={send} />;
+  else if (section === "intento" && exam)
+    content = <ExamView exam={exam} catalog={c} send={send} />;
+  else if (section === "progreso") content = <Progress p={prof} c={c} />;
+  else
+    content = (
+      <div className="panel">
+        <h2>Página no disponible</h2>
+        <button onClick={() => go("aula")}>Volver a mi aula</button>
+      </div>
+    );
+  return (
+    <div className="app">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Saltar al contenido
+      </a>
+      {menu && (
+        <button
+          aria-label="Cerrar menú"
+          className="scrim"
+          onClick={() => {
+            setMenu(false);
+            menuButton.current?.focus();
+          }}
+        />
+      )}
+      <aside className={"sidebar " + (menu ? "visible" : "")}>{side}</aside>
+      <div className="workspace">
+        <header>
+          <button
+            className="mobile-toggle"
+            ref={menuButton}
+            aria-label="Menú de navegación"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <span className="crumb">
+            <GraduationCap size={18} /> Academia <ChevronRight size={13} />{" "}
+            <b>{nav.find((n) => n[0] === active)?.[1] || "Aula"}</b>
+          </span>
+          <button
+            className="theme"
+            aria-label={
+              prof.theme === "light"
+                ? "Activar tema oscuro"
+                : "Activar tema claro"
+            }
+            title="Cambiar tema"
+            onClick={() =>
+              send({
+                type: "theme",
+                value: prof.theme === "light" ? "dark" : "light",
+              })
+            }
+          >
+            {prof.theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+          </button>
+        </header>
+        <main id="main" tabIndex={-1} aria-busy={busy}>
+          {error && (
+            <div role="alert" className="error">
+              {error}
+            </div>
+          )}
+          {content}
+        </main>
+      </div>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

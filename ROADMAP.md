@@ -1,10 +1,12 @@
 # Roadmap de Academia Azure
 
-## Decisión pendiente
+## Alcance aprobado
 
-Aprobar el MVP descrito en [README.md](README.md). Se propone comenzar con fundamentos, identidad y control de acceso porque un único incidente permite validar aprendizaje desde cero, coherencia entre interfaces, corrección automática y persistencia. Estos hitos están ordenados por dependencia. Las cantidades son objetivos de producto propuestos.
+El responsable aprobó el MVP con la condición de disponer de un roadmap completo con fuentes oficiales. La matriz identifica cada viñeta de ambas guías, su teoría y el resultado esperado. La implementación empieza por fundamentos, identidad y control de acceso. El MVP cubre una selección inicial de clases. [AZ-900 · 57 objetivos](docs/teoria/AZ-900.md) · [AZ-104 · 82 objetivos](docs/teoria/AZ-104.md)
 
 ## Hitos y criterios de salida
+
+La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas de fundamentos y los tres laboratorios de administración. Se comprobó en Chrome que el alumno puede detectar un permiso excesivo, resolver el incidente y reanudar una evaluación. El reinicio de los servicios conservó la práctica, las respuestas y el plazo original. El siguiente bloque de autoría aborda almacenamiento en AZ-104 y amplía los fundamentos de AZ-900.
 
 | Hito | Entrega | Cómo se acepta |
 |---|---|---|
@@ -22,7 +24,7 @@ Aprobar el MVP descrito en [README.md](README.md). Se propone comenzar con funda
 
 **AZ-104** mantiene el primer hito de cobertura integral de administración.
 
-El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Antes de publicar, cada objetivo individual recibirá un identificador, referencias, lección, actividad, evaluación y fecha de revisión. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Cada objetivo ya tiene un identificador, un resultado esperado y una lectura oficial en la matriz fechada. Conforme se publiquen los módulos se vincularán también la clase, la práctica y la evaluación que lo cubren. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
 
 | Dominio y peso oficial | Contenidos que habrá que cubrir | Ejemplo de evidencia práctica |
 |---|---|---|

@@ -1,0 +1,28 @@
+name: academia-azure
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: academia
+      POSTGRES_USER: academia
+      POSTGRES_PASSWORD: local-academia
+    volumes:
+      - progreso:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U academia"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  aula:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ACADEMIA_PORT:-8094}:8080"
+    environment:
+      DATABASE_URL: postgres://academia:local-academia@db:5432/academia
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  progreso:

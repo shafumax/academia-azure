@@ -1,0 +1,70 @@
+[
+  {
+    "id": "modelo-guiado",
+    "lesson": "nube",
+    "kind": "Práctica guiada",
+    "brief": "Un catálogo necesita publicar código propio. El equipo quiere delegar el mantenimiento del sistema operativo. Elegí cómo alojarlo.",
+    "options": [
+      "VM administrada por el equipo",
+      "Plataforma de aplicaciones administrada",
+      "Correo como servicio"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La VM deja el sistema invitado al equipo.",
+      "La plataforma administrada ejecuta el código y mantiene el entorno.",
+      "Un servicio de correo terminado no hospeda el catálogo."
+    ]
+  },
+  {
+    "id": "modelo-reto",
+    "lesson": "nube",
+    "kind": "Reto autónomo",
+    "brief": "Una aplicación heredada exige instalar un controlador dentro del sistema operativo. Elegí un modelo que permita ese cambio.",
+    "options": [
+      "SaaS",
+      "PaaS",
+      "IaaS"
+    ],
+    "answer": 2,
+    "feedback": [
+      "El consumidor de SaaS no administra el sistema.",
+      "La plataforma administra el sistema y restringe este cambio.",
+      "Una VM de IaaS permite gestionar el sistema invitado."
+    ]
+  },
+  {
+    "id": "ambito-guiado",
+    "lesson": "jerarquia",
+    "kind": "Práctica guiada",
+    "brief": "Soporte y Finanzas comparten suscripción. Marcá el ámbito que incluye las máquinas de ambos equipos.",
+    "options": [
+      "rg-soporte",
+      "Suscripción",
+      "VM de Finanzas"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Este grupo contiene una sola rama del diagrama.",
+      "La suscripción abarca los dos grupos.",
+      "Esta selección llega a un solo recurso."
+    ]
+  },
+  {
+    "id": "ambito-reto",
+    "lesson": "jerarquia",
+    "kind": "Reto autónomo",
+    "brief": "Se crea un tercer equipo. Necesita administrar en conjunto sus recursos sin extender el cambio a Soporte ni Finanzas. Elegí el contenedor de trabajo.",
+    "options": [
+      "Un grupo de recursos propio",
+      "El grupo de administración superior",
+      "Toda la suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El grupo propio delimita el conjunto solicitado.",
+      "Ese ámbito abarca las suscripciones descendientes.",
+      "La suscripción también contiene los otros dos equipos."
+    ]
+  }
+]

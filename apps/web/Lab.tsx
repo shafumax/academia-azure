@@ -1,0 +1,401 @@
+import React, { useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  FlaskConical,
+  Terminal,
+  Monitor,
+  Lightbulb,
+  RotateCcw,
+} from "lucide-react";
+import type { Attempt, Lab as LabInfo } from "../../packages/model";
+import { resourceScope, subscription, team } from "../../packages/simulation";
+import type { Operation } from "../../packages/simulation";
+import { examples } from "../../packages/commands";
+import type { Send } from "./ui";
+export function LabView({
+  lab,
+  t,
+  send,
+}: {
+  lab: LabInfo;
+  t: Attempt;
+  send: Send;
+}) {
+  const [tab, setTab] = useState("portal"),
+    [panel, setPanel] = useState("Directorio"),
+    [name, setName] = useState(""),
+    [who, setWho] = useState("ana"),
+    [group, setGroup] = useState(team),
+    [scope, setScope] = useState(resourceScope("rg-soporte")),
+    [role, setRole] = useState("Reader"),
+    [target, setTarget] = useState("rg-soporte"),
+    [cmd, setCmd] = useState(""),
+    [region, setRegion] = useState("eastus");
+  const [showHelp, setHelp] = useState(false);
+  const act = (
+    type: "actor" | "hint" | "grade" | "shell" | "command",
+    value?: string,
+  ) => send({ type, id: t.id, value });
+  const op = (op: Operation) => send({ type: "operation", id: t.id, op });
+  const groups = Object.keys(t.cloud.groups),
+    selected = groups.includes(group) ? group : groups[0],
+    names = Object.keys(t.cloud.resources);
+  const last = t.history.at(-1);
+  return (
+    <>
+      <div className="kicker">
+        <FlaskConical size={16} /> Laboratorio · {lab.kind}
+      </div>
+      <h1>{lab.title}</h1>
+      <p className="lead">{lab.brief}</p>
+      <div className="lab-layout">
+        <section className="panel lab-work">
+          <div className="panel-top">
+            <b>Entorno local</b>
+            <label>
+              Identidad activa{" "}
+              <select
+                value={t.actor}
+                disabled={t.done}
+                onChange={(e) => act("actor", e.target.value)}
+              >
+                <option value="admin">Administrador</option>
+                <option value="ana">Ana</option>
+                <option value="luis">Luis</option>
+              </select>
+            </label>
+          </div>
+          <div className="tabs">
+            {["portal", "cli", "ps"].map((k) => (
+              <button
+                key={k}
+                aria-pressed={tab === k}
+                onClick={async () => {
+                  if (k !== "portal" && !t.done && !(await act("shell", k)))
+                    return;
+                  setTab(k);
+                  setHelp(false);
+                }}
+              >
+                {k === "portal" ? (
+                  <Monitor size={16} />
+                ) : (
+                  <Terminal size={16} />
+                )}{" "}
+                {k === "portal"
+                  ? "Portal"
+                  : k === "cli"
+                    ? "Azure CLI"
+                    : "PowerShell"}
+              </button>
+            ))}
+          </div>
+          {tab === "portal" ? (
+            <div className="work-body">
+              <label>
+                Vista del portal
+                <select
+                  value={panel}
+                  onChange={(e) => setPanel(e.target.value)}
+                >
+                  {["Directorio", "Control de acceso", "Recursos"].map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              </label>
+              {panel === "Directorio" ? (
+                <>
+                  <h3>Grupos de seguridad</h3>
+                  {groups.map((g) => (
+                    <div className="data-row" key={g}>
+                      <b>{g}</b>
+                      <span>
+                        {t.cloud.groups[g].join(", ") || "Sin miembros"}
+                      </span>
+                    </div>
+                  ))}
+                  <fieldset disabled={t.done || t.actor !== "admin"}>
+                    <label>
+                      Nuevo grupo
+                      <input
+                        value={name}
+                        placeholder="Equipo-Soporte"
+                        onChange={(e) => setName(e.target.value)}
+                      />
+                    </label>
+                    <button onClick={() => op({ kind: "create-group", name })}>
+                      Crear grupo
+                    </button>
+                    <label>
+                      Grupo
+                      <select
+                        value={selected}
+                        onChange={(e) => setGroup(e.target.value)}
+                      >
+                        {groups.map((g) => (
+                          <option key={g}>{g}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Miembro
+                      <select
+                        value={who}
+                        onChange={(e) => setWho(e.target.value)}
+                      >
+                        <option value="ana">Ana</option>
+                        <option value="luis">Luis</option>
+                      </select>
+                    </label>
+                    <button
+                      onClick={() =>
+                        op({ kind: "member", name: selected, member: who })
+                      }
+                    >
+                      Agregar miembro
+                    </button>
+                  </fieldset>
+                </>
+              ) : panel === "Control de acceso" ? (
+                <>
+                  <h3>Asignaciones de rol</h3>
+                  {t.actor === "admin" ? (
+                    <>
+                      {t.cloud.grants.map((g, i) => (
+                        <div key={i} className="data-row">
+                          <span>
+                            <b>{g.group}</b>
+                            <small>
+                              {g.role} · {g.scope.split("/").at(-1)}
+                            </small>
+                          </span>
+                          <button
+                            disabled={t.done}
+                            onClick={() =>
+                              op({
+                                kind: "revoke",
+                                name: g.group,
+                                role: g.role,
+                                scope: g.scope,
+                              })
+                            }
+                          >
+                            Retirar
+                          </button>
+                        </div>
+                      ))}
+                      <fieldset disabled={t.done}>
+                        <label>
+                          Grupo
+                          <select
+                            value={selected}
+                            onChange={(e) => setGroup(e.target.value)}
+                          >
+                            {groups.map((g) => (
+                              <option key={g}>{g}</option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Rol
+                          <select
+                            value={role}
+                            onChange={(e) => setRole(e.target.value)}
+                          >
+                            <option>Reader</option>
+                            <option>Contributor</option>
+                          </select>
+                        </label>
+                        <label>
+                          Ámbito
+                          <select
+                            value={scope}
+                            onChange={(e) => setScope(e.target.value)}
+                          >
+                            <option value={subscription}>
+                              Suscripción completa
+                            </option>
+                            {names.map((n) => (
+                              <option value={resourceScope(n)} key={n}>
+                                {n}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <button
+                          onClick={() =>
+                            op({ kind: "assign", name: selected, role, scope })
+                          }
+                        >
+                          Asignar rol
+                        </button>
+                      </fieldset>
+                    </>
+                  ) : (
+                    <p>
+                      Elegí Administrador para gestionar permisos en el
+                      laboratorio.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <h3>Grupos de recursos</h3>
+                  <p>
+                    Elegí un grupo para probar una operación con la identidad
+                    activa.
+                  </p>
+                  <label>
+                    Recurso
+                    <select
+                      value={target}
+                      onChange={(e) => setTarget(e.target.value)}
+                    >
+                      {names.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <div className="actions">
+                    <button
+                      disabled={t.done}
+                      onClick={() => op({ kind: "read", target })}
+                    >
+                      Consultar recurso
+                    </button>
+                    <button
+                      disabled={t.done}
+                      onClick={() => op({ kind: "probe", target, write: true })}
+                    >
+                      Probar escritura
+                    </button>
+                  </div>
+                  <fieldset disabled={t.actor !== "admin" || t.done}>
+                    <label>
+                      Nombre del grupo nuevo
+                      <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="rg-demo"
+                      />
+                    </label>
+                    <label>
+                      Región
+                      <select
+                        value={region}
+                        onChange={(e) => setRegion(e.target.value)}
+                      >
+                        <option>eastus</option>
+                        <option>westeurope</option>
+                      </select>
+                    </label>
+                    <button
+                      onClick={() =>
+                        op({ kind: "create-resource", name, location: region })
+                      }
+                    >
+                      Crear grupo de recursos
+                    </button>
+                  </fieldset>
+                </>
+              )}
+              {last && (
+                <pre className="output" aria-live="polite">
+                  {last.output}
+                </pre>
+              )}
+            </div>
+          ) : (
+            <section className="terminal">
+              <p>
+                {tab === "cli" ? "Azure CLI" : "Azure PowerShell"} · intérprete
+                local
+              </p>
+              <p>
+                Usá <b>ayuda</b> para ver el subconjunto disponible. Los
+                identificadores del ejercicio son locales.
+              </p>
+              <button onClick={() => setHelp(!showHelp)}>
+                Comandos disponibles
+              </button>
+              {showHelp && (
+                <pre>{examples(tab === "ps" ? "ps" : "cli").join("\n")}</pre>
+              )}
+              {t.history.slice(-12).map((h, i) => (
+                <pre key={i}>{"› " + h.command + "\n" + h.output}</pre>
+              ))}
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (cmd.trim() && (await act("command", cmd))) setCmd("");
+                }}
+              >
+                <label>
+                  Comando
+                  <input
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={cmd}
+                    onChange={(e) => setCmd(e.target.value)}
+                    placeholder={
+                      tab === "cli" ? "az group list" : "Get-AzResourceGroup"
+                    }
+                    disabled={t.done}
+                  />
+                </label>
+                <button disabled={t.done || !cmd.trim()}>
+                  Ejecutar <ArrowRight size={15} />
+                </button>
+              </form>
+            </section>
+          )}
+        </section>
+        <aside className="panel lab-guide">
+          <h3>Tu encargo</h3>
+          <p>{lab.brief}</p>
+          {(lab.kind === "Guiado"
+            ? lab.steps
+            : lab.steps.slice(0, t.hints)
+          ).map((s, i) => (
+            <p className="step" key={s}>
+              <b>{i + 1}</b>
+              {s}
+            </p>
+          ))}
+          {lab.kind !== "Guiado" && (
+            <button
+              disabled={t.done || t.hints === 3}
+              onClick={() => act("hint")}
+            >
+              <Lightbulb size={15} /> Ver pista ({t.hints}/3)
+            </button>
+          )}
+          <hr />
+          <button
+            className="primary"
+            disabled={t.done}
+            onClick={() => act("grade")}
+          >
+            {t.done ? "Laboratorio resuelto" : "Evaluar mi trabajo"}
+          </button>
+          <div aria-live="polite">
+            {t.checks.map((c) => (
+              <p className="check" key={c.label}>
+                {c.ok ? <CheckCircle2 /> : <Circle />}
+                {c.label} · {c.ok ? "Cumplido" : "Pendiente"}
+              </p>
+            ))}
+          </div>
+          <button
+            onClick={() => send({ type: "lab", value: lab.id, mode: "nuevo" })}
+          >
+            <RotateCcw size={14} /> Nuevo intento
+          </button>
+          <small>Los intentos anteriores se conservan en tu progreso.</small>
+        </aside>
+      </div>
+    </>
+  );
+}

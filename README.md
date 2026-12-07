@@ -2,9 +2,27 @@
 
 Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (AZ-900) y administración (AZ-104). La academia propone un entorno local donde podés cambiar un permiso, comprobar a quién afecta y explicar por qué. Los laboratorios están pensados para funcionar sin suscripción de Azure.
 
-**Estado del proyecto:** diseño del MVP en revisión. Hoy podés resolver el caso de muestra, consultar la investigación y revisar la ruta prevista.
+El MVP incluye cuatro clases ilustradas, prácticas de decisión, tres laboratorios de administración, pruebas por ruta y seguimiento local. El temario planificado se puede consultar dentro del aula y en las matrices con lecturas oficiales. [AZ-900 · 57 objetivos](docs/teoria/AZ-900.md) · [AZ-104 · 82 objetivos](docs/teoria/AZ-104.md)
 
-[Explorar el MVP](#propuesta-de-mvp) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
+[Probar el aula](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
+
+![Pantalla inicial del aula local con las rutas AZ-900 y AZ-104 y el acceso a los laboratorios](docs/imagenes/aula-inicial.png)
+
+## Qué experiencia necesitás
+
+Para empezar **AZ-900** alcanza con saber usar un navegador. La primera clase introduce la nube y los modelos de servicio desde cero. Para pasar a **AZ-104**, ayuda poder explicar qué son una suscripción, un grupo de recursos y una identidad. La ruta de administración usa esos conceptos en sus primeros laboratorios. Para preparar el examen completo, Microsoft también espera familiaridad con sistemas operativos, redes, servidores y virtualización, además de experiencia con sus herramientas de administración. [Perfil oficial de AZ-104](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-104)
+
+## Arranque local
+
+Desde la carpeta del repositorio, en Ubuntu sobre WSL2 con Docker Engine y Compose, o en PowerShell con Docker Desktop en ejecución:
+
+```sh
+docker compose up --build
+```
+
+Cuando los servicios estén listos, abrí [Academia Azure local](http://localhost:8094) en el navegador. Para detenerlos usá Ctrl+C. El volumen de PostgreSQL conserva el progreso. Usá el mismo navegador y dirección para recuperar tu perfil. El primer arranque descarga las dependencias, imágenes de contenedor y fuentes. Las lecturas externas de Microsoft Learn requieren conexión.
+
+Para validar el proyecto con Node.js 24 instalado, ejecutá `npm ci`, `npm test` y `npm run build`. En la terminal simulada, `ayuda` muestra las operaciones implementadas y ejemplos con identificadores locales. El portal y los dos intérpretes comparten el mismo estado por intento.
 
 ## Una clase de muestra
 
@@ -17,7 +35,7 @@ Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (
 
 Ana puede consultar la configuración de la VM de **Soporte**. El rol Lector asignado al equipo se hereda desde el grupo de recursos hasta la máquina virtual. **Finanzas** está en otra rama de la suscripción y queda fuera de esa asignación.
 
-Si la misma asignación se trasladara a la suscripción, alcanzaría los dos grupos. En el laboratorio previsto, el estudiante tendrá que detectar ese exceso, corregir el ámbito y comprobar el resultado con la identidad de Ana.
+Si la misma asignación se trasladara a la suscripción, alcanzaría los dos grupos. En el reto de delegación podés probar ese permiso excesivo y ver qué criterio de mínimo privilegio falla. En el incidente podés cambiar a la identidad de Ana para verificar el acceso antes y después de la reparación.
 
 </details>
 
@@ -30,7 +48,7 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 | Reto autónomo | Resuelve una variante con datos distintos y comprueba que la solución conserva las restricciones del caso. |
 | Evaluación | Responde preguntas originales, revisa la explicación de cada opción y retoma la clase correspondiente a los errores. |
 
-## Propuesta de MVP
+## Alcance del MVP
 
 | Entrega | Alcance inicial |
 |---|---|

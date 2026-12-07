@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "nube",
+      "track": "AZ-900",
+      "title": "Fundamentos de la nube",
+      "question": "¿Quién administra cada capa?",
+      "objective": "900.01.02",
+      "figure": "cloud",
+      "minutes": 6,
+      "summary": "Computación en la nube y responsabilidad compartida.",
+      "context": "La empresa quiere alojar un catálogo. Podría gestionar servidores, desplegar su código en una plataforma administrada o contratar el catálogo como aplicación. La decisión cambia quién instala actualizaciones y quién recupera el servicio.",
+      "theory": "En IaaS, Microsoft mantiene la infraestructura física y el hipervisor. El cliente configura el sistema operativo invitado, la aplicación y los accesos. En PaaS, el proveedor también administra el sistema y el entorno de ejecución. En SaaS, entrega la aplicación terminada.",
+      "example": "Si tu equipo necesita instalar un componente en el sistema operativo, una máquina virtual ofrece ese control. Para publicar código sin administrar el sistema invitado, evaluá una plataforma administrada. En los tres modelos tu organización conserva responsabilidades sobre datos, identidades y acceso.",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/"
+    },
+    {
+      "id": "jerarquia",
+      "track": "AZ-900",
+      "title": "La jerarquía de Azure",
+      "question": "¿Dónde vive cada recurso?",
+      "objective": "900.04.07",
+      "figure": "tree",
+      "minutes": 7,
+      "summary": "Suscripciones, grupos y recursos en un mismo mapa.",
+      "context": "Una suscripción contiene dos grupos de recursos: Soporte y Finanzas. Cada equipo mantiene una máquina virtual. El grupo reúne recursos relacionados y permite aplicar operaciones o controles a ese conjunto.",
+      "theory": "Los grupos de administración organizan suscripciones. Una suscripción contiene grupos de recursos, y un recurso pertenece a un grupo de recursos a la vez. El grupo es una agrupación lógica y puede contener recursos de distintas regiones.",
+      "example": "Seguí el camino de la máquina de Finanzas hasta su suscripción. Una asignación de rol a nivel de suscripción puede alcanzar ambos grupos. Una asignación sobre Soporte alcanza los recursos que se encuentran bajo ese ámbito.",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "id": "identidades",
+      "track": "AZ-104",
+      "title": "Identidades y grupos",
+      "question": "¿Con qué identidad operás?",
+      "objective": "104.01.01",
+      "figure": "identity",
+      "minutes": 8,
+      "summary": "Inquilinos, usuarios y grupos de seguridad en Microsoft Entra ID.",
+      "context": "Ana y Luis trabajan en soporte. Entra ID es el directorio donde la organización mantiene sus identidades. Un grupo de seguridad permite administrar los permisos de un equipo mediante una sola asignación.",
+      "theory": "Una identidad se autentica para demostrar quién es. El control de acceso evalúa después qué acciones puede realizar. Al dar de alta a una persona en un grupo, los permisos que reciba dependerán de lo que tenga asignado ese grupo.",
+      "example": "En el laboratorio vas a crear el grupo de seguridad Equipo-Soporte y agregar a Ana. Comprobá el miembro por su identificador ana. Luis pertenece a otro equipo y debe quedar fuera. El ejercicio usa identificadores locales legibles en lugar de GUID reales.",
+      "source": "https://learn.microsoft.com/es-es/training/modules/create-configure-manage-identities/"
+    },
+    {
+      "id": "rbac",
+      "track": "AZ-104",
+      "title": "Permisos por ámbito",
+      "question": "¿Hasta dónde llega el rol Lector?",
+      "objective": "104.02.02",
+      "figure": "scope",
+      "minutes": 9,
+      "summary": "Roles, herencia y acceso efectivo a los recursos.",
+      "context": "Una asignación de Azure RBAC une una entidad de seguridad, una definición de rol y un ámbito. Si asignás Reader al grupo de Ana en rg-soporte, sus miembros pueden consultar la configuración de los recursos de ese grupo.",
+      "theory": "En este caso trabajamos con el plano de administración. Reader permite leer configuración. Contributor también permite modificar recursos. La lectura de los datos de una aplicación o de los blobs de una cuenta puede requerir otros permisos.",
+      "example": "Una asignación en la suscripción llega también a rg-finanzas. Dos asignaciones pueden acumular permisos. Para reparar un exceso hay que retirar la asignación amplia y comprobar el acceso desde Ana en ambos ámbitos, incluido un intento de escritura.",
+      "source": "https://learn.microsoft.com/es-es/training/modules/secure-azure-resources-with-rbac/"
+    }
+  ],
+  "labs": [
+    {
+      "id": "alta",
+      "kind": "Guiado",
+      "title": "Dar de alta al equipo",
+      "minutes": 10,
+      "brief": "Creá el grupo de seguridad Equipo-Soporte y agregá únicamente a Ana. Verificá la membresía antes de evaluar.",
+      "steps": [
+        "En Directorio, creá Equipo-Soporte.",
+        "Agregá a Ana al grupo. Luis debe permanecer fuera.",
+        "Comprobá los miembros con el portal o la consola."
+      ],
+      "objective": "104.01.01"
+    },
+    {
+      "id": "delegacion",
+      "kind": "Autónomo",
+      "title": "Delegar la lectura de recursos",
+      "minutes": 12,
+      "brief": "El grupo Equipo-Soporte ya existe. Ana debe leer los recursos de rg-soporte sin modificarlos. Finanzas debe seguir protegido. Conservá los accesos del otro equipo.",
+      "steps": [
+        "Revisá los integrantes y las asignaciones.",
+        "Elegí el rol y el ámbito mínimos.",
+        "Probá el resultado con Ana en los dos grupos."
+      ],
+      "objective": "104.02.02"
+    },
+    {
+      "id": "incidente",
+      "kind": "Incidente",
+      "title": "Investigar un acceso denegado",
+      "minutes": 15,
+      "brief": "Ana ve Finanzas pero recibe acceso denegado en Soporte. Investigá con su identidad, corregí el ámbito equivocado y volvé a probar ambas consultas. Soporte solo requiere lectura.",
+      "steps": [
+        "Probá la lectura en Soporte como Ana antes de cambiar permisos.",
+        "Localizá y corregí la asignación en el ámbito equivocado.",
+        "Repetí las lecturas en ambos grupos como Ana."
+      ],
+      "objective": "104.02.03"
+    }
+  ],
+  "questions": [
+    {
+      "id": "n1",
+      "lesson": "nube",
+      "prompt": "En una VM de IaaS, ¿quién actualiza el sistema operativo invitado?",
+      "options": [
+        "El equipo que administra la VM",
+        "El fabricante del centro de datos",
+        "El usuario que visita la aplicación"
+      ],
+      "answer": 0,
+      "feedback": [
+        "El cliente mantiene el sistema invitado.",
+        "El proveedor mantiene la infraestructura física.",
+        "Consumir la aplicación no concede administración del sistema."
+      ]
+    },
+    {
+      "id": "n2",
+      "lesson": "nube",
+      "prompt": "Querés desplegar código sin administrar el sistema operativo. ¿Qué modelo describe esa necesidad?",
+      "options": [
+        "IaaS",
+        "PaaS",
+        "Un SaaS terminado"
+      ],
+      "answer": 1,
+      "feedback": [
+        "IaaS deja el sistema invitado a cargo del cliente.",
+        "PaaS ofrece un entorno de ejecución administrado para tu código.",
+        "En SaaS se consume una aplicación que entrega el proveedor."
+      ]
+    },
+    {
+      "id": "n3",
+      "lesson": "jerarquia",
+      "prompt": "¿Dónde se pueden agrupar varias suscripciones para aplicar gobierno común?",
+      "options": [
+        "En una máquina virtual",
+        "En un grupo de recursos",
+        "En un grupo de administración"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Una VM es un recurso.",
+        "Un grupo de recursos pertenece a una suscripción.",
+        "El grupo de administración permite organizar suscripciones."
+      ]
+    },
+    {
+      "id": "n4",
+      "lesson": "jerarquia",
+      "prompt": "¿Qué representa rg-finanzas en el diagrama de la clase?",
+      "options": [
+        "Una región",
+        "Un contenedor lógico de recursos",
+        "Un inquilino"
+      ],
+      "answer": 1,
+      "feedback": [
+        "La región determina ubicación geográfica.",
+        "Un grupo reúne recursos con necesidades de administración relacionadas.",
+        "El inquilino es el directorio de identidades."
+      ]
+    },
+    {
+      "id": "a1",
+      "lesson": "identidades",
+      "prompt": "Ana entra en un grupo nuevo sin asignaciones. ¿Qué cambia por esa alta?",
+      "options": [
+        "Pasa a ser propietaria de la suscripción",
+        "Se elimina su usuario individual",
+        "Queda registrada su pertenencia al grupo"
+      ],
+      "answer": 2,
+      "feedback": [
+        "La propiedad requiere una asignación de rol.",
+        "La pertenencia conserva la identidad individual.",
+        "Los permisos efectivos dependerán de las asignaciones que tenga el grupo."
+      ]
+    },
+    {
+      "id": "a2",
+      "lesson": "rbac",
+      "prompt": "¿Qué asignación permite al equipo consultar solo la configuración de Soporte?",
+      "options": [
+        "Reader en rg-soporte",
+        "Contributor en rg-soporte",
+        "Reader en la suscripción"
+      ],
+      "answer": 0,
+      "feedback": [
+        "El rol y el ámbito coinciden con la tarea.",
+        "Contributor permite además modificar recursos.",
+        "La suscripción incluye también Finanzas."
+      ]
+    },
+    {
+      "id": "a3",
+      "lesson": "identidades",
+      "prompt": "¿Qué comprueba la autenticación de Ana?",
+      "options": [
+        "Que tiene permisos de escritura",
+        "Que es quien dice ser",
+        "Que la VM está operativa"
+      ],
+      "answer": 1,
+      "feedback": [
+        "La autorización comprueba las acciones permitidas.",
+        "La autenticación verifica la identidad.",
+        "La salud del recurso se verifica por separado."
+      ]
+    },
+    {
+      "id": "a4",
+      "lesson": "rbac",
+      "prompt": "El equipo tiene Reader en la suscripción. Agregás Reader en Soporte. ¿Qué pasa con Finanzas?",
+      "options": [
+        "Queda protegido automáticamente",
+        "Ana obtiene escritura",
+        "La lectura heredada sigue vigente"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Una asignación más específica no anula la amplia.",
+        "Ninguna asignación de este caso concede escritura.",
+        "Para retirar lectura de Finanzas hay que corregir la asignación amplia."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Qué incorporaremos de los cinco repositorios
 
-Revisión del 7 de diciembre de 2026. Se comparó el commit auditado de cada proyecto con el HEAD remoto. Cuatro siguen en la misma revisión. MicrosoftLearning publicó una revisión nueva que modifica nueve guías de laboratorio. Este documento actualiza las decisiones de la [auditoría de arquitectura](../ARCHITECTURE.md). Los materiales seleccionados están en evaluación editorial y la aplicación sigue en fase de propuesta.
+Revisión del 7 de diciembre de 2026. Se comparó el commit auditado de cada proyecto con el HEAD remoto. Cuatro siguen en la misma revisión. MicrosoftLearning publicó una revisión nueva que modifica nueve guías de laboratorio. Este documento actualiza las decisiones de la [auditoría de arquitectura](../ARCHITECTURE.md). El inventario orienta la autoría de las clases y los laboratorios. La primera entrega funcional y su alcance se describen en el [README](../README.md).
 
 ## Inventario de reutilización
 
