@@ -1,0 +1,51 @@
+# Roadmap de Academia Azure
+
+## Decisión pendiente
+
+Aprobar el MVP descrito en [README.md](README.md). Se propone comenzar con fundamentos, identidad y control de acceso porque un único incidente permite validar aprendizaje desde cero, coherencia entre interfaces, corrección automática y persistencia. Estos hitos están ordenados por dependencia. Las cantidades son objetivos de producto propuestos.
+
+## Hitos y criterios de salida
+
+| Hito | Entrega | Cómo se acepta |
+|---|---|---|
+| 0 · Investigación y propuesta | Auditoría reproducible, decisión de reutilización y alcance inicial | El responsable aprueba el recorrido, el subconjunto de servicios y los criterios de éxito. |
+| 1 · Primera tarea completa | Desde una lección, abrir el laboratorio, crear un grupo de recursos por portal, consultarlo por CLI y PowerShell y recibir evaluación | Las tres interfaces muestran el mismo identificador. Reintentar la solicitud conserva un único recurso. El reinicio de los servicios conserva el intento. |
+| 2 · MVP de AZ-900 y AZ-104 | Dos lecciones de fundamentos y dos de administración, tres laboratorios, dos temas, perfil, prueba de módulo y miniensayo cronometrado | Un principiante completa el caso guiado y resuelve una variante autónoma. La rúbrica detecta permisos excesivos, muestra qué ámbito revisar y conserva la evidencia para el plan de estudio. |
+| 3 · Administración de recursos | Almacenamiento, cómputo y redes. Prototipo acotado de Azurite para Blob. Ejemplos de plantillas ARM y Bicep con operaciones explícitamente soportadas | Cada flujo soportado dispone de solución, error reproducible y prueba de equivalencia entre las interfaces aplicables. Un caso de red exige comprobar la conectividad después de corregir la causa. |
+| 4 · Operación e incidentes | Monitorización, alertas, copias, recuperación y práctica integrada entre dominios | El estudiante usa señales de diagnóstico, aplica una corrección y verifica el servicio o los datos restaurados. Se comprueban las restricciones de acceso y los efectos secundarios del caso. |
+| 5 · Primera ruta completa AZ-104 | Mapa del temario por objetivo, evaluación por módulo, banco editorial original, simulacros integrales y plan de estudio | Cobertura revisada objetivo por objetivo contra la guía vigente. Los escenarios transversales exigen solución autónoma. Cada pregunta enlaza con su habilidad y fuente. Se prueban temporizador, reanudación y explicaciones. |
+| 6 · Ruta completa AZ-900 | Completar las once familias de fundamentos, con prácticas de decisión, teoría ilustrada y simulacro propio | Cada objetivo de los tres dominios se aprende, se practica y se evalúa. El informe acredita los resultados de AZ-900 por separado. |
+
+## Cobertura de las dos rutas activas
+
+**AZ-900** abre el recorrido del alumno con conceptos de nube, arquitectura y servicios, y administración y gobernanza. Cada familia ya tiene una práctica propuesta en el [plan curricular](docs/PLAN-CURRICULAR.md). La autoría de fundamentos comienza en el MVP y puede avanzar junto con los laboratorios de AZ-104.
+
+**AZ-104** mantiene el primer hito de cobertura integral de administración.
+
+El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Antes de publicar, cada objetivo individual recibirá un identificador, referencias, lección, actividad, evaluación y fecha de revisión. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+
+| Dominio y peso oficial | Contenidos que habrá que cubrir | Ejemplo de evidencia práctica |
+|---|---|---|
+| Identidades y gobernanza · 20–25 % | Usuarios y grupos de Entra, acceso a recursos, suscripciones y gobernanza | Delegar lectura al grupo correcto en el menor ámbito suficiente y comprobar la herencia. |
+| Almacenamiento · 15–20 % | Acceso, cuentas, Azure Files y Blob Storage | Recuperar un blob y justificar la configuración que permitió restaurarlo. |
+| Cómputo · 20–25 % | ARM y Bicep, máquinas virtuales, contenedores y App Service | Interpretar una plantilla, desplegar un cambio y comprobar el estado del servicio. |
+| Redes virtuales · 15–20 % | Redes y subredes, acceso seguro, resolución de nombres y balanceo | Localizar una regla de red que impide el acceso previsto y demostrar que sigue bloqueado el tráfico ajeno al caso. |
+| Supervisión y mantenimiento · 10–15 % | Monitorización, copia de seguridad y recuperación | Interpretar una alerta, elegir un punto de recuperación y comprobar el resultado. |
+
+El miniensayo del MVP se identificará por su cobertura parcial. El simulacro integral seleccionará preguntas originales por dominio dentro de los rangos oficiales, conservará la selección al reanudar y explicará la respuesta al finalizar. El informe separará conocimiento evaluado y desempeño práctico.
+
+## Criterio de cobertura por módulo
+
+Para publicar un módulo, cada objetivo y subobjetivo de su alcance deberá tener una fila en la matriz editorial que enlace la fuente oficial fechada, la sección de teoría ilustrada, una tarea práctica y una evaluación con explicación. Una misma actividad podrá cubrir varios subobjetivos si permite observar cada resultado por separado. Para un objetivo conceptual, la práctica puede consistir en interpretar un diagrama, elegir una configuración y justificar la decisión.
+
+Antes de publicar cualquiera de las dos rutas completas, se cotejará su matriz con la guía oficial vigente de ese examen. El criterio de salida es **100 % de los objetivos y subobjetivos publicados vinculados y revisados**, además de una revisión inversa del banco para encontrar preguntas que exijan conocimientos todavía sin enseñar. Se registrarán los temas relacionados que surjan de la documentación oficial, junto con límites, excepciones y casos de decisión. Microsoft indica que sus objetivos ilustran las habilidades medidas y que el examen puede incluir temas relacionados. Ante una actualización se identificará qué clases, imágenes, prácticas y preguntas requieren revisión. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+
+## Prueba de aceptación del MVP
+
+1. Un estudiante nuevo abre la academia en español y completa las cuatro clases teóricas ilustradas sin configurar una cuenta de Azure. Antes de operar, usa el diagrama de ámbitos para predecir el acceso de un usuario a dos recursos. Después contrasta la predicción con el resultado de la clase práctica.
+2. En el caso guiado crea un grupo de seguridad y revisa sus miembros en el portal de Entra simulado. Consulta el grupo de recursos en CLI y PowerShell. Identidades de directorio y roles sobre recursos conservan ámbitos distintos.
+3. En el reto independiente asigna lectura al grupo en el ámbito solicitado. El corrector acepta el portal o la terminal admitida y verifica acceso efectivo mediante un miembro del grupo. Una asignación de Contributor o una asignación a nivel de suscripción falla los controles de mínimo privilegio.
+4. En el incidente identifica por qué un usuario recibe acceso denegado, repara la configuración y prueba el acceso con la identidad afectada. El informe muestra la evidencia del antes y el después. Las pistas usadas quedan registradas.
+5. Comprueba que resolver la pregunta conceptual de AZ-900 registra evidencia de fundamentos y que la tarea de delegación registra evidencia de AZ-104. Interrumpe la práctica y un miniensayo, reinicia Compose y retoma el estado persistido. Otro intento conserva su propio escenario. El informe distingue aciertos, errores y habilidades pendientes y justifica la próxima actividad.
+6. Repite el recorrido crítico con teclado y en una pantalla móvil, cambia de tema y recupera el foco al cerrar el panel del recurso. Se verifica la instalación desde Windows y WSL2.
+7. Revisa en ambos temas la lección, el laboratorio y la devolución a 360 y 1280 píxeles de ancho. Puede leer los rótulos o ampliar el diagrama, identificar al usuario activo y encontrar la siguiente acción. Para la presentación en GitHub se seleccionarán capturas de este mismo recorrido tomadas de la versión entregada e identificadas con su versión.

@@ -1,0 +1,58 @@
+# Academia Azure
+
+Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (AZ-900) y administración (AZ-104). La academia propone un entorno local donde podés cambiar un permiso, comprobar a quién afecta y explicar por qué. Los laboratorios están pensados para funcionar sin suscripción de Azure.
+
+**Estado del proyecto:** diseño del MVP en revisión. Hoy podés resolver el caso de muestra, consultar la investigación y revisar la ruta prevista.
+
+[Explorar el MVP](#propuesta-de-mvp) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
+
+## Una clase de muestra
+
+**¿Qué máquinas virtuales puede consultar Ana?** Ana pertenece al equipo de Soporte. La única asignación que le da acceso a recursos es el rol Lector que ves en el diagrama. Seguí las ramas desde la suscripción y decidí qué ocurrirá cuando intente abrir cada máquina virtual en el portal.
+
+![La suscripción contiene dos grupos de recursos. El equipo de Ana tiene el rol Lector en Soporte, donde está la VM de Soporte. La VM de Finanzas está en el otro grupo.](docs/imagenes/alcance-rol-lector.png)
+
+<details>
+<summary><strong>Ver la solución razonada</strong></summary>
+
+Ana puede consultar la configuración de la VM de **Soporte**. El rol Lector asignado al equipo se hereda desde el grupo de recursos hasta la máquina virtual. **Finanzas** está en otra rama de la suscripción y queda fuera de esa asignación.
+
+Si la misma asignación se trasladara a la suscripción, alcanzaría los dos grupos. En el laboratorio previsto, el estudiante tendrá que detectar ese exceso, corregir el ámbito y comprobar el resultado con la identidad de Ana.
+
+</details>
+
+## Cómo se estudia cada módulo
+
+| Momento | Qué hace el estudiante |
+|---|---|
+| Clase teórica ilustrada | Interpreta un diagrama, una secuencia visual o una captura anotada en español y predice el resultado de una decisión. Cada clase incluye una figura explicativa. |
+| Práctica guiada | Ejecuta la tarea en el entorno simulado y observa sus efectos desde el portal, Azure CLI o PowerShell. |
+| Reto autónomo | Resuelve una variante con datos distintos y comprueba que la solución conserva las restricciones del caso. |
+| Evaluación | Responde preguntas originales, revisa la explicación de cada opción y retoma la clase correspondiente a los errores. |
+
+## Propuesta de MVP
+
+| Entrega | Alcance inicial |
+|---|---|
+| Ruta en español | Dos clases ilustradas de AZ-900 sobre fundamentos y jerarquía, y dos de AZ-104 sobre Entra ID y RBAC, conectadas con las clases prácticas del módulo. Cada concepto evaluado tiene explicación, ejemplo y fuente. |
+| Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
+| Tres laboratorios | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
+| Evaluación | Pruebas de módulo y práctica cronometrada con preguntas originales identificadas por ruta. Cada simulacro integral llegará al cubrir los dominios de su examen: tres en AZ-900 y cinco en AZ-104. |
+| Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |
+| Experiencia | Tema claro y oscuro, uso por teclado, lectura en móvil y terminal accesible. Entorno local con Docker Compose, datos en volumen y acceso desde el navegador de Windows. |
+
+**Criterio para aprobar la primera entrega funcional.** Una persona que empieza desde cero puede completar la introducción, asignar acceso desde un cliente, comprobarlo desde otro, resolver una variante sin pistas y recuperar su progreso tras reiniciar los contenedores. La corrección debe detectar un permiso excesivo aunque haya desaparecido el error de acceso.
+
+## Herramientas de trabajo
+
+Microsoft Learn MCP sirve para consultar documentación oficial durante la autoría. Las skills `microsoft-docs` y `microsoft-code-reference` apoyan la revisión de conceptos y ejemplos. Git permite inspeccionar las fuentes en revisiones reproducibles. En el equipo de desarrollo se verificó Docker Engine y Compose en Ubuntu sobre WSL2. El diseño de ejecución de la academia es independiente de estas conexiones editoriales y de cualquier suscripción de Azure.
+
+## Documentos de decisión
+
+- [Qué materiales de los cinco repositorios adaptaremos y qué contenidos corregiremos](docs/REUTILIZACION.md)
+- [Plan teórico-práctico de AZ-900 y AZ-104, por dominio de examen](docs/PLAN-CURRICULAR.md)
+- [Arquitectura, auditoría de los proyectos y reutilización](ARCHITECTURE.md)
+- [Roadmap, cobertura de AZ-900 y AZ-104 y criterios de entrega](ROADMAP.md)
+- [Instrucciones para trabajar en el proyecto](AGENTS.md)
+
+Si esta muestra te sirvió y querés volver para seguir el desarrollo, podés guardar el proyecto con **Star** en GitHub.
