@@ -24,7 +24,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import type { Action, Catalog, Profile, Track } from "../../packages/model";
-import { go, percent } from "./ui";
+import { go, percent, requestId } from "./ui";
 import { Topology, Mark, Figure } from "./Art";
 import { LabView } from "./Lab";
 import { Theory } from "./Theory";
@@ -109,7 +109,7 @@ function App() {
     const body = JSON.stringify({
       action,
       version: current.current.version,
-      request: crypto.randomUUID(),
+      request: requestId(),
     });
     try {
       let r: Response;

@@ -24,6 +24,10 @@ Cuando los servicios estén listos, abrí [Academia Azure local](http://localhos
 
 Para validar el proyecto con Node.js 24 instalado, ejecutá `npm ci`, `npm test` y `npm run build`. En la terminal simulada, `ayuda` muestra las operaciones implementadas y ejemplos con identificadores locales. El portal y los dos intérpretes comparten el mismo estado por intento.
 
+### Probar desde un celular en el mismo Wi-Fi
+
+Con el aula en ejecución y Node.js 24 instalado en Windows, abrí PowerShell en el repositorio y ejecutá `node scripts/compartir-wifi.mjs`. Abrí en el celular la dirección que imprime. El proceso comparte el aula con los equipos de la subred Wi-Fi seleccionada. Si el adaptador tiene otro nombre, pasalo como argumento. Podés detener el acceso móvil con Ctrl+C. Cada navegador guarda su propio perfil.
+
 ## Una clase de muestra
 
 **¿Qué máquinas virtuales puede consultar Ana?** Ana pertenece al equipo de Soporte. La única asignación que le da acceso a recursos es el rol Lector que ves en el diagrama. Seguí las ramas desde la suscripción y decidí qué ocurrirá cuando intente abrir cada máquina virtual en el portal.
