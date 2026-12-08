@@ -2,6 +2,15 @@ import { randomUUID, randomInt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { apply, grade, initialCloud } from "../../packages/simulation.ts";
 import { parse, examples } from "../../packages/commands.ts";
+import {
+  units,
+  questions,
+  practice,
+  finalPools,
+  workshops,
+  multiple,
+  type BankItem,
+} from "./fundamentals.ts";
 import type {
   Action,
   Attempt,
@@ -20,29 +29,42 @@ const content = JSON.parse(
 ) as Catalog & {
   questions: (Question & { answer: number; feedback: string[] })[];
 };
-const bank = content.questions as (Question & {
+const legacyBank = content.questions as (Question & {
   answer: number;
   feedback: string[];
 })[];
-const decisions = JSON.parse(
+const bank: BankItem[] = [...legacyBank, ...questions, ...multiple];
+const legacyDecisions = JSON.parse(
   readFileSync(
     new URL("../../content/es/decisiones.json", import.meta.url),
     "utf8",
   ),
 ) as (Catalog["cases"][number] & { answer: number; feedback: string[] })[];
+const decisions = [...legacyDecisions, ...practice];
 export const catalog: Catalog = {
   ...content,
+  lessons: [
+    ...content.lessons.filter((l) => l.track === "AZ-900"),
+    ...units,
+    ...content.lessons.filter((l) => l.track === "AZ-104"),
+  ],
   cases: decisions.map(({ answer, feedback, ...rest }) => rest),
-  questions: bank.map(({ answer, feedback, ...q }) => q),
+  questions: bank.map(({ answer, feedback, correctOptions, ...q }) => q),
 };
 export function finish(exam: Exam) {
   exam.results = exam.ids.map((id) => {
     const q = bank.find((x) => x.id === id)!;
+    const given = exam.answers[id];
     return {
       id,
       correct: q.answer,
+      correctOptions: q.correctOptions,
       feedback: q.feedback,
-      hit: exam.answers[id] === q.answer,
+      hit: q.correctOptions
+        ? Array.isArray(given) &&
+          given.length === q.correctOptions.length &&
+          q.correctOptions.every((i) => given.includes(i))
+        : given === q.answer,
     };
   });
   exam.finished = true;
@@ -65,6 +87,30 @@ function shuffle<T>(items: T[]) {
 }
 export function change(p: Profile, a: Action, now = Date.now()) {
   const v = a.value ?? "";
+  if (a.type === "workshop") {
+    const w = workshops.find((x) => x.lesson === a.id);
+    const values = a.values;
+    if (
+      !w ||
+      !Array.isArray(values) ||
+      values.length !== w.fields.length ||
+      !w.fields.every(
+        (field, i) =>
+          Number.isInteger(values[i]) &&
+          values[i] >= 0 &&
+          values[i] < field.options.length,
+      )
+    )
+      throw Error("Completá cada decisión del taller.");
+    p.workshops ??= {};
+    p.workshops[w.lesson] = {
+      values,
+      guided: a.guided === true,
+      checks: w.fields.map((field, i) => values[i] === field.answer),
+      feedback: w.fields.map((field) => field.reason),
+    };
+    return;
+  }
   if (a.type === "decision") {
     const task = decisions.find((d) => d.id === a.id);
     const i = a.index;
@@ -120,27 +166,61 @@ export function change(p: Profile, a: Action, now = Date.now()) {
   if (a.type === "exam") {
     if (
       !["AZ-900", "AZ-104"].includes(v) ||
-      !["ensayo", "modulo"].includes(a.mode ?? "")
+      !["ensayo", "modulo", "unidad", "integral"].includes(a.mode ?? "") ||
+      ((a.mode === "unidad" || a.mode === "integral") && v !== "AZ-900") ||
+      (a.mode === "unidad" && !units.some((l) => l.id === a.id))
     )
       throw Error("Elegí una evaluación válida.");
-    if (p.exams.some((e) => e.track === v && e.mode === a.mode && !e.finished))
+    const lesson = a.mode === "unidad" ? a.id : undefined;
+    if (
+      p.exams.some(
+        (e) =>
+          e.track === v &&
+          e.mode === a.mode &&
+          e.lesson === lesson &&
+          !e.finished,
+      )
+    )
       return;
-    let ids = shuffle(
-      bank
-        .filter(
-          (q) => catalog.lessons.find((l) => l.id === q.lesson)?.track === v,
-        )
-        .map((q) => q.id),
-    );
-    if (a.mode === "modulo") ids = ids.slice(0, 3);
+    let ids: string[];
+    if (a.mode === "integral") {
+      const counts = [11, 16, 13];
+      ids = shuffle(
+        finalPools.flatMap((pool, i) => [
+          ...shuffle([...pool.single]).slice(0, counts[i] - 2),
+          ...shuffle([...pool.multiple]).slice(0, 2),
+        ]),
+      );
+    } else if (a.mode === "unidad") {
+      ids = shuffle(
+        questions
+          .filter((q) => q.lesson === lesson && q.id.startsWith("quiz-"))
+          .map((q) => q.id),
+      );
+    } else {
+      ids = shuffle(
+        legacyBank
+          .filter(
+            (q) => catalog.lessons.find((l) => l.id === q.lesson)?.track === v,
+          )
+          .map((q) => q.id),
+      );
+      if (a.mode === "modulo") ids = ids.slice(0, 3);
+    }
     p.exams.push({
       contentVersion: catalog.version,
       id: randomUUID(),
       track: v as Track,
       mode: a.mode as Exam["mode"],
+      lesson,
       ids,
       answers: {},
-      deadline: a.mode === "ensayo" ? now + 5 * 60_000 : null,
+      deadline:
+        a.mode === "integral"
+          ? now + 45 * 60_000
+          : a.mode === "ensayo"
+            ? now + 5 * 60_000
+            : null,
       finished: false,
       results: [],
     });
@@ -163,7 +243,17 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       a.index! >= q.options.length
     )
       throw Error("Respuesta inválida.");
-    e.answers[v] = a.index!;
+    if (q.pick) {
+      if (typeof a.selected !== "boolean") throw Error("Indicá la selección.");
+      const previous = e.answers[v];
+      const chosen = new Set(Array.isArray(previous) ? previous : []);
+      if (a.selected) chosen.add(a.index!);
+      else chosen.delete(a.index!);
+      if (chosen.size > q.pick)
+        throw Error("Desmarcá una opción antes de elegir otra.");
+      if (chosen.size) e.answers[v] = [...chosen].sort((x, y) => x - y);
+      else delete e.answers[v];
+    } else e.answers[v] = a.index!;
     return;
   }
   const t = p.attempts.find((x) => x.id === a.id);

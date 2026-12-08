@@ -1,0 +1,187 @@
+{
+  "id": "az900-03",
+  "title": "Elegir el modelo de servicio",
+  "summary": "Repartí el mantenimiento entre tu equipo y Microsoft antes de elegir un producto.",
+  "prereq": "Reconocer cliente, proveedor y sistema operativo.",
+  "domain": 1,
+  "diagram": {
+    "title": "Quién mantiene cada capa",
+    "rows": [
+      [
+        "IaaS",
+        "Cliente mantiene SO invitado y aplicación",
+        "Máximo control del invitado"
+      ],
+      [
+        "PaaS",
+        "Cliente publica código y configura acceso",
+        "Plataforma administrada"
+      ],
+      [
+        "SaaS",
+        "Cliente gestiona cuentas y datos",
+        "Aplicación lista para usar"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una clínica mantiene un programa antiguo con un controlador propio, desarrolla una API nueva y necesita correo corporativo. ¿Cómo asignarías los modelos en ese orden?",
+    "options": [
+      "IaaS, PaaS y SaaS",
+      "PaaS, SaaS e IaaS",
+      "SaaS en los tres casos"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El controlador requiere control del SO, la API necesita una plataforma y el correo se consume terminado.",
+      "La primera opción limita el acceso al SO y las otras trasladan tareas innecesarias.",
+      "Una aplicación terminada no permite instalar el controlador ni desplegar una API arbitraria."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.03.01",
+      "title": "Infraestructura como servicio",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service",
+      "theory": "Infraestructura como servicio proporciona componentes como máquinas virtuales, discos y redes. Microsoft opera host, virtualización e instalación física. El cliente elige la imagen y mantiene el sistema operativo invitado, parches, aplicaciones y configuración de red. Es útil para migraciones con pocos cambios, versiones específicas o dependencias que exigen acceso administrativo al sistema.",
+      "task": "Un proveedor de software exige instalar un agente en el invitado. ¿Qué control pedirías?",
+      "solution": "Acceso administrativo a un SO compatible. Una VM IaaS lo permite y traslada al equipo la tarea de parcharla.",
+      "quiz": {
+        "prompt": "¿Quién debe planificar los parches del invitado en una VM IaaS administrada por el cliente?",
+        "options": [
+          "El usuario final del portal web",
+          "El equipo del cliente",
+          "El operador del edificio"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Consumir la web no implica administrar el SO.",
+          "Tiene el control del sistema operativo instalado.",
+          "Mantiene la instalación física."
+        ]
+      },
+      "exam": {
+        "prompt": "Un programa heredado exige una versión concreta del SO y acceso administrativo. ¿Qué alojamiento elegirías?",
+        "options": [
+          "Un buzón de Microsoft 365",
+          "Un runtime PaaS que impide modificar el SO",
+          "Azure Virtual Machines"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Entrega correo terminado.",
+          "No satisface la dependencia.",
+          "Permite controlar el invitado."
+        ]
+      }
+    },
+    {
+      "id": "900.03.02",
+      "title": "Plataforma como servicio",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service",
+      "theory": "Plataforma como servicio entrega un entorno administrado para desplegar una aplicación o usar un motor de datos. En Azure App Service el proveedor mantiene el sistema subyacente y el entorno de hospedaje. El equipo publica su código, protege secretos, configura el acceso y mantiene dependencias de su aplicación. Antes de elegir PaaS comprobá compatibilidad de runtime y restricciones de plataforma.",
+      "task": "Una aplicación web usa una biblioteca vulnerable incluida en su paquete. ¿A quién corresponde corregirla en App Service?",
+      "solution": "Al equipo que publica el paquete. La administración del host no actualiza automáticamente las bibliotecas de su aplicación.",
+      "quiz": {
+        "prompt": "Querés publicar una API propia sin administrar el sistema invitado. ¿Qué modelo encaja?",
+        "options": [
+          "SaaS de correo",
+          "Comprar hardware local",
+          "PaaS"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Ofrece una aplicación de otro proveedor.",
+          "Deja la infraestructura a cargo del cliente.",
+          "Se despliega código sobre una plataforma administrada."
+        ]
+      },
+      "exam": {
+        "prompt": "Una base SQL administrada requiere limitar el acceso a ciertas cuentas. ¿Quién define los permisos de los datos?",
+        "options": [
+          "Microsoft, porque aplica parches al motor de base de datos",
+          "La organización responsable de sus datos",
+          "Todo usuario autenticado en el mismo directorio"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Mantener el motor no incluye decidir quién debe acceder a los datos del cliente.",
+          "El proveedor opera la plataforma y el cliente decide el acceso.",
+          "La autenticación corporativa por sí sola no concede permisos de datos."
+        ]
+      }
+    },
+    {
+      "id": "900.03.03",
+      "title": "Software como servicio",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service",
+      "theory": "Software como servicio ofrece una aplicación terminada, normalmente por navegador o cliente. El proveedor opera la aplicación y la infraestructura. La organización asigna suscripciones o licencias, mantiene identidades, configura opciones permitidas y decide qué información comparte. Microsoft 365 es un ejemplo. Usar un navegador por sí solo no clasifica el servicio, ya que también se puede administrar una VM desde un portal web.",
+      "task": "Un empleado necesita correo y calendario mañana. Identificá lo que compra la empresa.",
+      "solution": "Compra acceso a las capacidades de una aplicación terminada y configura las cuentas, sin desarrollar un servidor de correo.",
+      "quiz": {
+        "prompt": "¿Qué tarea es típica del cliente de un SaaS?",
+        "options": [
+          "Compilar el hipervisor del proveedor",
+          "Instalar el motor de la aplicación en cada host",
+          "Configurar quién puede compartir documentos"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Es infraestructura operada por el proveedor.",
+          "La aplicación se entrega operada.",
+          "La política de acceso pertenece a la organización."
+        ]
+      },
+      "exam": {
+        "prompt": "Un equipo quiere usar una herramienta de colaboración terminada y solo configurar usuarios. ¿Qué modelo ofrece esa experiencia?",
+        "options": [
+          "IaaS con una imagen de servidor preconfigurada",
+          "PaaS con un runtime web compatible",
+          "SaaS"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Aunque se facilite el arranque, el cliente todavía opera el servidor y la aplicación.",
+          "El equipo aún debe entregar y mantener su aplicación.",
+          "El servicio ya incluye la aplicación."
+        ]
+      }
+    },
+    {
+      "id": "900.03.04",
+      "title": "Casos de uso de los tres modelos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/",
+      "theory": "Para seleccionar un modelo, empezá por la tarea que el negocio necesita controlar. Elegí IaaS si necesita intervenir en el invitado. Evaluá PaaS para ejecutar código propio sobre un entorno compatible. Preferí SaaS si la funcionalidad ya existe y las opciones de configuración alcanzan. Una empresa puede combinar los tres modelos y conservar una estrategia común para identidades y gobierno.",
+      "task": "Una consultora quiere reemplazar un CRM propio mientras conserva un proceso personalizado escrito por su equipo.",
+      "solution": "Puede contratar un CRM SaaS y alojar el proceso en PaaS. Debe revisar cómo intercambian datos y con qué identidad.",
+      "quiz": {
+        "prompt": "El negocio desea sustituir su aplicación de nómina por un producto listo para configurar. ¿Qué opción reduce más su mantenimiento de software?",
+        "options": [
+          "Programar nómina nueva sobre PaaS",
+          "Contratar una solución SaaS de nómina",
+          "Instalar el programa en una VM"
+        ],
+        "answer": 1,
+        "feedback": [
+          "El cliente debe construir y mantener la aplicación.",
+          "El proveedor entrega y opera el producto.",
+          "El equipo sigue operando el software."
+        ]
+      },
+      "exam": {
+        "prompt": "¿Cuál de estas decisiones favorece IaaS sobre una plataforma web administrada?",
+        "options": [
+          "Instalar un módulo de kernel propio",
+          "Elegir un nombre de dominio web",
+          "Mantener información de clientes"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Exige control del invitado.",
+          "Ambos alojamientos pueden admitirlo.",
+          "Los datos existen en los distintos modelos."
+        ]
+      }
+    }
+  ]
+}

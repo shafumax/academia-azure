@@ -53,8 +53,8 @@ export function Theory({ track }: { track: Track }) {
     <section className="panel theory">
       <h2>Temario y teoría oficial</h2>
       <p>
-        Consultá los {all.reduce((a, g) => a + g.topics.length, 0)} objetivos
-        planificados y sus lecturas en Microsoft Learn.
+        Consultá los {all.reduce((a, g) => a + g.topics.length, 0)} objetivos de
+        la ruta y sus lecturas en Microsoft Learn.
       </p>
       <label>
         Buscar objetivo
@@ -78,6 +78,11 @@ export function Theory({ track }: { track: Track }) {
               <small>{t.id}</small>
               <b>{t.name}</b>
               <p>{t.goal}</p>
+              {track === "AZ-900" && (
+                <a href={"#clase/az900-" + t.id.split(".")[1] + "/" + t.id}>
+                  Estudiar este objetivo
+                </a>
+              )}
               {t.sources.map((s) => (
                 <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
                   {s.label} ↗{" "}

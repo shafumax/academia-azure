@@ -2,7 +2,7 @@
 
 Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (AZ-900) y administración (AZ-104). La academia propone un entorno local donde podés cambiar un permiso, comprobar a quién afecta y explicar por qué. Los laboratorios están pensados para funcionar sin suscripción de Azure.
 
-El MVP incluye cuatro clases ilustradas, prácticas de decisión, tres laboratorios de administración, pruebas por ruta y seguimiento local. El temario planificado se puede consultar dentro del aula y en las matrices con lecturas oficiales. [AZ-900 · 57 objetivos](docs/teoria/AZ-900.md) · [AZ-104 · 82 objetivos](docs/teoria/AZ-104.md)
+AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos clases introductorias. Cada módulo incorpora casos resueltos, un taller autocorregido, un reto autónomo y una evaluación. AZ-104 ofrece su módulo inicial de identidades y permisos con tres laboratorios. [Ruta y lecturas de AZ-900](docs/teoria/AZ-900.md) · [Plan de AZ-104](docs/teoria/AZ-104.md)
 
 [Probar el aula](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
 
@@ -28,6 +28,12 @@ Para validar el proyecto con Node.js 24 instalado, ejecutá `npm ci`, `npm test`
 
 Con el aula en ejecución y Node.js 24 instalado en Windows, abrí PowerShell en el repositorio y ejecutá `node scripts/compartir-wifi.mjs`. Abrí en el celular la dirección que imprime. El proceso comparte el aula con los equipos de la subred Wi-Fi seleccionada. Si el adaptador tiene otro nombre, pasalo como argumento. Podés detener el acceso móvil con Ctrl+C. Cada navegador guarda su propio perfil.
 
+## Preparar AZ-900
+
+Abrí **Rutas de aprendizaje → Fundamentos de Azure**. Para cada módulo, estudiá el esquema, predecí el resultado de los casos y contrastá tu razonamiento. En el taller podés pedir orientación. El reto autónomo te plantea otra decisión. La evaluación de módulo comprueba cada objetivo e indica qué sección repasar.
+
+El simulacro toma 40 preguntas originales en 45 minutos de un banco independiente de 69. Incluye 11 de conceptos de nube, 16 de arquitectura y servicios y 13 de administración y gobernanza. Seis requieren seleccionar dos opciones. Podés salir y reanudar con el mismo plazo. La devolución muestra aciertos por dominio y explica todas las opciones. El porcentaje de práctica y la referencia interna del 80 % por dominio sirven para dirigir el repaso. Microsoft aplica su propia escala al examen. [Guía de AZ-900](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900) · [Evaluación de práctica y registro](https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/)
+
 ## Una clase de muestra
 
 **¿Qué máquinas virtuales puede consultar Ana?** Ana pertenece al equipo de Soporte. La única asignación que le da acceso a recursos es el rol Lector que ves en el diagrama. Seguí las ramas desde la suscripción y decidí qué ocurrirá cuando intente abrir cada máquina virtual en el portal.
@@ -52,14 +58,14 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 | Reto autónomo | Resuelve una variante con datos distintos y comprueba que la solución conserva las restricciones del caso. |
 | Evaluación | Responde preguntas originales, revisa la explicación de cada opción y retoma la clase correspondiente a los errores. |
 
-## Alcance del MVP
+## Primera entrega y evolución
 
 | Entrega | Alcance inicial |
 |---|---|
-| Ruta en español | Dos clases ilustradas de AZ-900 sobre fundamentos y jerarquía, y dos de AZ-104 sobre Entra ID y RBAC, conectadas con las clases prácticas del módulo. Cada concepto evaluado tiene explicación, ejemplo y fuente. |
+| Ruta en español | AZ-900 cuenta con sus once módulos y dos clases introductorias. AZ-104 comienza con dos clases sobre Entra ID y RBAC. |
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
 | Tres laboratorios | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
-| Evaluación | Pruebas de módulo y práctica cronometrada con preguntas originales identificadas por ruta. Cada simulacro integral llegará al cubrir los dominios de su examen: tres en AZ-900 y cinco en AZ-104. |
+| Evaluación | AZ-900 incluye pruebas por módulo y simulacro integral con resultados por dominio. AZ-104 ofrece dos modalidades de prueba del módulo inicial. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |
 | Experiencia | Tema claro y oscuro, uso por teclado, lectura en móvil y terminal accesible. Entorno local con Docker Compose, datos en volumen y acceso desde el navegador de Windows. |
 

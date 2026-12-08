@@ -1,0 +1,259 @@
+{
+  "id": "az900-05",
+  "title": "Elegir cómputo y conectar redes",
+  "summary": "Diseñá el alojamiento y los caminos de red de una aplicación con oficinas remotas.",
+  "prereq": "Ubicar recursos en grupos y regiones.",
+  "domain": 2,
+  "diagram": {
+    "title": "Camino de una petición interna",
+    "rows": [
+      [
+        "Sucursal",
+        "VPN cifrada o ExpressRoute",
+        "Entrada a la red"
+      ],
+      [
+        "Red virtual",
+        "Subred y enrutamiento",
+        "Aislamiento lógico"
+      ],
+      [
+        "Servicio PaaS",
+        "Private Endpoint y DNS adecuado",
+        "Dirección IP privada"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una sucursal llega a la VNet por VPN. El nombre de una cuenta aún resuelve a su dirección pública y se exige acceso privado. ¿Qué diseño completa el recorrido?",
+    "options": [
+      "Añadir solo una segunda VM",
+      "Usar solo una zona DNS pública",
+      "Private Endpoint y resolución DNS privada correcta"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No modifica el destino ni la resolución del servicio.",
+      "Resolver un nombre público no crea un extremo privado.",
+      "El nombre dirige al cliente a una IP privada alcanzable desde la sucursal."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.05.01",
+      "title": "Contenedor, máquina virtual y función",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/",
+      "theory": "Una VM virtualiza una máquina completa con SO invitado. Un contenedor empaqueta aplicación y dependencias y comparte el kernel del host. Una función ejecuta código ante eventos sobre un entorno administrado. Elegí según requisitos del SO, portabilidad, duración y escalado. Un contenedor necesita un entorno de ejecución y una función requiere desencadenador y permisos.",
+      "task": "Una biblioteca funciona en un contenedor Linux pero exige un proceso que atiende tráfico continuamente. ¿Qué verificarías?",
+      "solution": "Comprobaría la compatibilidad del kernel y elegiría un servicio de contenedores apropiado para el proceso. Una ejecución de función por evento atiende otro patrón.",
+      "quiz": {
+        "prompt": "¿Qué opción empaqueta dependencias y comparte el kernel del host?",
+        "options": [
+          "Grupo de recursos",
+          "Contenedor",
+          "VM con SO invitado"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Agrupa recursos de administración.",
+          "Aísla procesos sobre un kernel compatible.",
+          "Ejecuta su propio sistema operativo."
+        ]
+      },
+      "exam": {
+        "prompt": "Una integración corta debe responder a un temporizador sin mantener un proceso propio. ¿Qué servicio evaluarías?",
+        "options": [
+          "Azure Functions",
+          "Un conjunto de disponibilidad",
+          "Un contenedor ejecutado permanentemente sin programador configurado"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Un desencadenador puede invocar la función programada.",
+          "Distribuye VM entre dominios de fallo y actualización; no invoca código por horario.",
+          "Por sí solo no aporta el disparador ni evita mantener el proceso."
+        ]
+      }
+    },
+    {
+      "id": "900.05.02",
+      "title": "Opciones de máquinas virtuales",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/2-virtual-machines",
+      "theory": "Una VM individual permite control específico. Virtual Machine Scale Sets administra conjuntos de VM similares con reglas de escalado. Los conjuntos de disponibilidad distribuyen VM entre dominios de fallo y actualización para reducir interrupciones correlacionadas dentro del datacenter. No equivalen a zonas. Azure Virtual Desktop ofrece escritorios o aplicaciones Windows remotos, con recursos de sesión que también necesitan administración.",
+      "task": "Una fábrica quiere escritorios Windows desde terminales ligeros y un área web que escale con los pedidos.",
+      "solution": "Asignaría los escritorios a Azure Virtual Desktop y consideraría un conjunto de escalado para una capa web basada en VM equivalentes.",
+      "quiz": {
+        "prompt": "¿Qué facilita aumentar automáticamente el número de VM equivalentes según demanda?",
+        "options": [
+          "Un conjunto de disponibilidad por sí solo",
+          "Azure DNS",
+          "Virtual Machine Scale Sets"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Distribuye dominios de fallo y actualización.",
+          "Resuelve nombres.",
+          "Administra instancias de una configuración común."
+        ]
+      },
+      "exam": {
+        "prompt": "Una empresa quiere entregar aplicaciones Windows remotas a sus empleados. ¿Qué servicio corresponde?",
+        "options": [
+          "Azure Virtual Desktop",
+          "Un conjunto de escalado de VM sin servicio de escritorio",
+          "Un conjunto de disponibilidad"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Publica escritorios y aplicaciones remotos.",
+          "Facilita operar instancias equivalentes, pero no entrega por sí solo una experiencia administrada de escritorio remoto.",
+          "Protege frente a ciertos fallos y actualizaciones, sin publicar aplicaciones a usuarios."
+        ]
+      }
+    },
+    {
+      "id": "900.05.03",
+      "title": "Dependencias de una VM",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/2-virtual-machines",
+      "theory": "Una VM necesita tamaño para CPU y memoria, imagen y disco de SO, además de una interfaz de red conectada a una subred de una VNet. Los discos de datos son opcionales según la carga. La NIC recibe una IP privada. Una IP pública no es indispensable para una VM interna. Considerá acceso administrativo, reglas de red, disponibilidad y coste de sus dependencias.",
+      "task": "La base solo recibe tráfico de otra subred interna. ¿Necesitás asignarle IP pública para crearla?",
+      "solution": "No. Puede usar su NIC y dirección privada. Aun así debe existir una ruta permitida y un mecanismo autorizado de administración.",
+      "quiz": {
+        "prompt": "¿Qué conecta una VM a una subred de Azure?",
+        "options": [
+          "Una interfaz de red",
+          "Una reserva de coste",
+          "Un disco de datos"
+        ],
+        "answer": 0,
+        "feedback": [
+          "La NIC pertenece a la conectividad de la instancia.",
+          "Modifica la modalidad comercial.",
+          "Añade almacenamiento."
+        ]
+      },
+      "exam": {
+        "prompt": "Necesitás más memoria para una VM, conservando datos persistentes. ¿Qué propiedad compararías primero?",
+        "options": [
+          "El tamaño de la VM",
+          "El nivel de rendimiento del disco de datos",
+          "La cantidad de instancias de la capa web"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Define combinaciones de CPU y memoria.",
+          "Influye en el rendimiento de almacenamiento, no en la RAM del invitado.",
+          "Reparte carga, pero no aumenta la memoria de esa VM."
+        ]
+      }
+    },
+    {
+      "id": "900.05.04",
+      "title": "Alojamiento de aplicaciones",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options",
+      "theory": "App Service aloja aplicaciones web y API con runtime administrado. Una imagen de contenedor permite distribuir un runtime propio compatible y puede ejecutarse en Container Apps, Container Instances u otros servicios. AKS ofrece orquestación Kubernetes para necesidades complejas. Una VM entrega control del invitado y mayor mantenimiento. Decidí quién actualizará el host, la imagen y la aplicación.",
+      "task": "Un equipo ya publica una imagen y quiere ejecutar réplicas sin operar un clúster Kubernetes.",
+      "solution": "Evaluaría Azure Container Apps. Si el requisito fuera una web convencional en un runtime soportado también compararía App Service.",
+      "quiz": {
+        "prompt": "¿Qué opción aloja una aplicación web sobre un runtime administrado con despliegue de código?",
+        "options": [
+          "Azure App Service",
+          "Azure Files",
+          "Azure DNS"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Está diseñado para hospedar web y API.",
+          "Ofrece archivos compartidos.",
+          "Hospeda zonas DNS."
+        ]
+      },
+      "exam": {
+        "prompt": "Un equipo exige administrar despliegues mediante las API de Kubernetes. ¿Qué servicio se ajusta?",
+        "options": [
+          "Azure Container Instances",
+          "Azure Kubernetes Service",
+          "App Service para contenedores"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Ejecuta contenedores sin ofrecer al equipo una API de clúster Kubernetes administrado.",
+          "Ofrece un clúster Kubernetes administrado.",
+          "Aloja aplicaciones en contenedores, pero no es un clúster Kubernetes del cliente."
+        ]
+      }
+    },
+    {
+      "id": "900.05.05",
+      "title": "Conectar redes",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-networking-services/",
+      "theory": "Una VNet es una red privada lógica con rangos IP. Las subredes dividen su espacio. El emparejamiento conecta dos VNet con rangos compatibles por la red de Microsoft y no es transitivo de forma predeterminada. Azure DNS aloja zonas y resuelve nombres mediante sus registros. VPN Gateway ofrece túneles cifrados por Internet. ExpressRoute conecta mediante un proveedor con un circuito privado; la privacidad del camino y el cifrado son requisitos distintos.",
+      "task": "Para enlazar una sucursal con Azure, compará VPN y ExpressRoute. ¿Cuál usa Internet y cuál requiere un proveedor de conectividad?",
+      "solution": "VPN de sitio a sitio usa un túnel por Internet. ExpressRoute proporciona conectividad privada mediante un proveedor. Revisaría redundancia, ancho de banda y cifrado requeridos.",
+      "quiz": {
+        "prompt": "¿Qué opción utiliza un circuito privado de un proveedor para llegar a Azure?",
+        "options": [
+          "Azure DNS",
+          "ExpressRoute",
+          "VPN de sitio a sitio por Internet"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Resuelve nombres, no crea un circuito.",
+          "Ofrece conectividad privada dedicada.",
+          "Cifra tráfico que atraviesa Internet."
+        ]
+      },
+      "exam": {
+        "prompt": "Las VNet A y B están emparejadas y B y C también. ¿Qué podés asumir sobre A y C?",
+        "options": [
+          "Hace falta diseñar una ruta entre ellas",
+          "Sí, ambos enlaces forman un emparejamiento transitivo por defecto",
+          "Sí, basta con que no se solapen los rangos IP"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Los emparejamientos no son transitivos por defecto.",
+          "Cada emparejamiento conecta las dos redes configuradas.",
+          "El direccionamiento compatible es un requisito de diseño, no crea la ruta."
+        ]
+      }
+    },
+    {
+      "id": "900.05.06",
+      "title": "Endpoints públicos y privados",
+      "source": "https://learn.microsoft.com/es-es/azure/private-link/private-endpoint-overview",
+      "theory": "Un extremo público se alcanza mediante un punto de entrada con direccionamiento público, sujeto a controles de red y autorización. Un Private Endpoint crea una interfaz con IP privada en la VNet para un recurso compatible mediante Private Link. DNS debe resolver el nombre al destino previsto. Crear el extremo privado no deshabilita necesariamente el público. Un service endpoint de subred conserva el extremo público del servicio.",
+      "task": "Un cliente resuelve el nombre a una IP privada pero recibe acceso denegado. ¿Qué otra condición comprobarías?",
+      "solution": "Además de ruta y DNS, la identidad necesita permisos de datos y la configuración del servicio debe admitir la solicitud.",
+      "quiz": {
+        "prompt": "¿Qué crea una IP privada en la VNet para un servicio PaaS compatible?",
+        "options": [
+          "Añadir una etiqueta Private",
+          "Un registro DNS sin interfaz",
+          "Private Endpoint"
+        ],
+        "answer": 2,
+        "feedback": [
+          "No modifica el camino.",
+          "El nombre no crea conectividad.",
+          "Proporciona una interfaz privada vinculada al servicio."
+        ]
+      },
+      "exam": {
+        "prompt": "El servicio ya tiene un Private Endpoint. Para exigir acceso exclusivamente privado, ¿qué más revisarías?",
+        "options": [
+          "Solo la pertenencia de los usuarios al grupo correcto de Entra",
+          "Acceso público del servicio, DNS y rutas de los clientes",
+          "Solo que la VM cliente esté en una subred denominada Privada"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Revisa autorización, pero deja sin verificar cómo se alcanza el servicio.",
+          "Son configuraciones que también determinan el acceso.",
+          "El nombre de la subred no configura el endpoint público ni el DNS."
+        ]
+      }
+    }
+  ]
+}

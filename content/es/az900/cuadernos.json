@@ -1,0 +1,453 @@
+[
+  {
+    "lesson": "az900-01",
+    "terms": [
+      [
+        "Aprovisionar",
+        "Solicitar y preparar un recurso para usarlo. Crear una VM incluye elegir imagen y tamaño."
+      ],
+      [
+        "CapEx y OpEx",
+        "CapEx compromete capital en un activo. OpEx cubre gastos de operación como horas de un servicio contratado."
+      ],
+      [
+        "Hipervisor",
+        "Capa que permite ejecutar varias máquinas virtuales sobre un host físico."
+      ]
+    ],
+    "caption": "Cuatro noches de procesamiento",
+    "columns": [
+      "Dato del proyecto",
+      "Valor"
+    ],
+    "rows": [
+      [
+        "Instancias simultáneas",
+        "3"
+      ],
+      [
+        "Turnos",
+        "4 noches de 5 horas"
+      ],
+      [
+        "Precio ficticio por hora e instancia",
+        "2 unidades"
+      ],
+      [
+        "Disco conservado tras el turno",
+        "12 unidades por todo el período"
+      ]
+    ],
+    "prompt": "¿Qué partidas incluirías y cuánto estimarías si desasignás las instancias al terminar cada turno?",
+    "why": "Tres instancias por cuatro noches por cinco horas suman 60 horas de instancia. El cómputo cuesta 120 unidades. Con el disco, el total es 132. Dejar las VM asignadas entre turnos alteraría la estimación."
+  },
+  {
+    "lesson": "az900-02",
+    "terms": [
+      [
+        "SLA",
+        "Acuerdo de nivel de servicio. Define condiciones medibles, exclusiones y posibles créditos."
+      ],
+      [
+        "Latencia y rendimiento",
+        "La latencia mide cuánto tarda una operación. El rendimiento puede medirse como solicitudes procesadas por segundo."
+      ],
+      [
+        "RTO y RPO",
+        "El primero expresa el tiempo objetivo de recuperación. El segundo, la pérdida de datos admisible expresada en tiempo."
+      ]
+    ],
+    "caption": "Ensayo de recuperación",
+    "columns": [
+      "Evento",
+      "Hora"
+    ],
+    "rows": [
+      [
+        "Última copia utilizable",
+        "09:50"
+      ],
+      [
+        "Interrupción",
+        "10:00"
+      ],
+      [
+        "Servicio recuperado",
+        "10:25"
+      ]
+    ],
+    "prompt": "El negocio tolera 15 minutos de pérdida y 20 minutos de interrupción. ¿Qué objetivo se incumplió en el ensayo?",
+    "why": "Se perdieron hasta 10 minutos de cambios y el servicio tardó 25 minutos en recuperarse. Se cumplió el objetivo de pérdida de datos y se superó en 5 minutos el de recuperación. Aumentar la frecuencia de copias no resuelve por sí solo ese retraso."
+  },
+  {
+    "lesson": "az900-03",
+    "terms": [
+      [
+        "Sistema invitado",
+        "El sistema operativo dentro de una VM, distinto del host que ejecuta la virtualización."
+      ],
+      [
+        "Runtime",
+        "Entorno que ejecuta el código de una aplicación. Un servicio PaaS puede ofrecer versiones compatibles concretas."
+      ],
+      [
+        "Parche",
+        "Actualización para corregir fallos, a menudo de seguridad. La responsabilidad depende de la capa."
+      ]
+    ],
+    "caption": "Tres avisos de mantenimiento",
+    "columns": [
+      "Aviso",
+      "Servicio afectado"
+    ],
+    "rows": [
+      [
+        "Actualizar el sistema invitado",
+        "VM de contabilidad IaaS"
+      ],
+      [
+        "Actualizar una biblioteca incluida en el código",
+        "API propia en PaaS"
+      ],
+      [
+        "Retirar la cuenta de una persona",
+        "Correo empresarial SaaS"
+      ]
+    ],
+    "prompt": "¿Cuál de estas tareas puede delegar automáticamente el cliente al proveedor por el modelo contratado?",
+    "why": "Las tres siguen en manos del cliente en estos casos. En IaaS administra el invitado, en PaaS su código y en SaaS las identidades y permisos de su organización."
+  },
+  {
+    "lesson": "az900-04",
+    "terms": [
+      [
+        "Ámbito",
+        "Conjunto de recursos al que se aplica una asignación de rol o de política."
+      ],
+      [
+        "Herencia",
+        "Efecto de una asignación superior que alcanza a los recursos descendientes en esa rama."
+      ],
+      [
+        "Región soberana",
+        "Ubicación dentro de una nube separada con requisitos específicos de operación y elegibilidad."
+      ]
+    ],
+    "caption": "Dos mapas para la misma empresa",
+    "columns": [
+      "Recurso",
+      "Ámbito lógico",
+      "Ubicación de la carga"
+    ],
+    "rows": [
+      [
+        "vm-caja",
+        "Suscripción Tiendas / grupo Ventas",
+        "Región A, zona 1"
+      ],
+      [
+        "vm-web",
+        "Suscripción Tiendas / grupo Ventas",
+        "Región A, zona 2"
+      ],
+      [
+        "vm-nomina",
+        "Suscripción Central / grupo Personal",
+        "Región A, zona 1"
+      ]
+    ],
+    "prompt": "¿Qué VM alcanza un rol Lector en Ventas? ¿Cuáles comparten exposición a un fallo de la zona 1 de la región A?",
+    "why": "El rol alcanza vm-caja y vm-web. El fallo de zona afecta potencialmente a vm-caja y vm-nomina. Las fronteras administrativas y físicas agrupan conjuntos distintos."
+  },
+  {
+    "lesson": "az900-05",
+    "terms": [
+      [
+        "Dirección IP y subred",
+        "Una IP identifica una interfaz en la red. Una subred delimita un rango de direcciones dentro de la VNet."
+      ],
+      [
+        "DNS",
+        "Sistema que traduce nombres en registros, por ejemplo una dirección IP que el cliente puede intentar alcanzar."
+      ],
+      [
+        "NIC",
+        "Interfaz de red de una VM. Conecta la instancia a una subred."
+      ]
+    ],
+    "caption": "Una misma aplicación, dos resoluciones",
+    "columns": [
+      "Consulta del cliente",
+      "Resultado"
+    ],
+    "rows": [
+      [
+        "Desde una VM de la VNet autorizada",
+        "El nombre del almacenamiento resuelve a 10.2.1.7"
+      ],
+      [
+        "Desde una sucursal con VPN",
+        "El mismo nombre resuelve al extremo público"
+      ],
+      [
+        "Requisito",
+        "La sucursal debe utilizar el extremo privado"
+      ]
+    ],
+    "prompt": "¿Qué revisarías antes de cambiar el tamaño de la VM o volver a configurar los permisos de archivos?",
+    "why": "Compararía las resoluciones DNS desde ambas ubicaciones y cómo la sucursal resuelve la zona privada. Después comprobaría ruta, filtros y permisos al servicio. Cambiar el tamaño de la VM no dirige una petición al extremo privado."
+  },
+  {
+    "lesson": "az900-06",
+    "terms": [
+      [
+        "Objeto y bloque",
+        "Un objeto se lee mediante su nombre o URL. Un disco de bloques expone almacenamiento a nivel de dispositivo para una VM."
+      ],
+      [
+        "SMB y NFS",
+        "Protocolos para que un sistema use archivos compartidos por red. La opción depende de las capacidades de la cuenta."
+      ],
+      [
+        "Rehidratar",
+        "Volver a poner en un nivel en línea un blob que estaba archivado."
+      ]
+    ],
+    "caption": "Inventario antes de elegir almacenamiento",
+    "columns": [
+      "Contenido",
+      "Acceso requerido"
+    ],
+    "rows": [
+      [
+        "80 000 fotografías",
+        "Lectura por objeto desde la aplicación"
+      ],
+      [
+        "Documentos contables",
+        "Unidad de red compartida Windows"
+      ],
+      [
+        "Órdenes de facturación",
+        "Mensajes pendientes que un proceso consume"
+      ],
+      [
+        "SO del servidor",
+        "Dispositivo persistente de la VM"
+      ]
+    ],
+    "prompt": "Asigná un servicio a cada fila. Después explicá dónde elegirías un nivel de acceso según la frecuencia de lectura.",
+    "why": "Usaría blobs, Azure Files, Queue Storage y disco administrado, en ese orden. En las fotos compararía niveles de blob y el plazo de recuperación admitido. La frecuencia de lectura no convierte una cola en un almacén de fotografías."
+  },
+  {
+    "lesson": "az900-07",
+    "terms": [
+      [
+        "Autenticación",
+        "Prueba de identidad. Responde quién solicita acceso."
+      ],
+      [
+        "Autorización",
+        "Decisión sobre una acción concreta en un ámbito concreto."
+      ],
+      [
+        "Entidad de seguridad",
+        "Identidad a la que se puede conceder un rol, como un usuario, grupo o identidad administrada."
+      ]
+    ],
+    "caption": "Registro simplificado de una consulta",
+    "columns": [
+      "Control",
+      "Resultado"
+    ],
+    "rows": [
+      [
+        "Identidad de Ana y MFA",
+        "Verificados"
+      ],
+      [
+        "Rol de Ana",
+        "Lector de configuración en rg-ventas"
+      ],
+      [
+        "Operación A",
+        "Consultar configuración de la cuenta de almacenamiento de Ventas"
+      ],
+      [
+        "Operación B",
+        "Leer el contenido de un blob con Entra ID"
+      ]
+    ],
+    "prompt": "Suponiendo que no hay otros permisos ni claves, ¿cuál de las operaciones permite esa asignación?",
+    "why": "A está dentro del plano de administración y del ámbito concedido. B necesita un permiso del plano de datos, como el de un rol de lectura de datos de blobs. Repetir MFA no amplía la autorización."
+  },
+  {
+    "lesson": "az900-08",
+    "terms": [
+      [
+        "SKU",
+        "Variante comercial y técnica de un servicio, con prestaciones y tarifa concretas."
+      ],
+      [
+        "Medidor",
+        "Unidad que contabiliza consumo facturable, por ejemplo horas de cómputo o almacenamiento."
+      ],
+      [
+        "Presupuesto",
+        "Referencia para comparar consumo con un importe y configurar avisos."
+      ]
+    ],
+    "caption": "Análisis de un incremento mensual",
+    "columns": [
+      "Categoría",
+      "Mes 1",
+      "Mes 2"
+    ],
+    "rows": [
+      [
+        "Cómputo",
+        "90",
+        "90"
+      ],
+      [
+        "Discos",
+        "20",
+        "25"
+      ],
+      [
+        "Transferencia",
+        "5",
+        "40"
+      ]
+    ],
+    "prompt": "¿Qué categoría explica la mayor parte del incremento? ¿Qué hipótesis de la estimación revisarías?",
+    "why": "El total pasa de 115 a 155 unidades. De las 40 adicionales, 35 corresponden a transferencia. Revisaría volumen, origen y destino del tráfico y la tarifa aplicable antes de reducir capacidad de cómputo."
+  },
+  {
+    "lesson": "az900-09",
+    "terms": [
+      [
+        "Plano de administración",
+        "Operaciones sobre la configuración del recurso mediante ARM, como crear o quitar una cuenta."
+      ],
+      [
+        "Plano de datos",
+        "Operaciones con los contenidos de un servicio, como leer o eliminar un blob."
+      ],
+      [
+        "Linaje",
+        "Relación entre fuentes, transformaciones y destinos de los datos."
+      ]
+    ],
+    "caption": "Evaluación de solicitudes de cambio",
+    "columns": [
+      "Control existente",
+      "Solicitud"
+    ],
+    "rows": [
+      [
+        "Policy Deny fuera de Europa",
+        "Crear una VM en una región no permitida"
+      ],
+      [
+        "CanNotDelete sobre el grupo",
+        "Actualizar una etiqueta de un recurso del grupo"
+      ],
+      [
+        "CanNotDelete sobre la cuenta",
+        "Eliminar un blob mediante el plano de datos"
+      ]
+    ],
+    "prompt": "Si hay permisos suficientes y solo rigen estos controles, predecí las tres decisiones.",
+    "why": "La directiva rechaza la primera. CanNotDelete permite actualizar la etiqueta en la segunda. En la tercera, el bloqueo de administración no impide por sí solo la eliminación del contenido."
+  },
+  {
+    "lesson": "az900-10",
+    "terms": [
+      [
+        "API",
+        "Interfaz que permite solicitar operaciones mediante software y recibir resultados estructurados."
+      ],
+      [
+        "Declarativo",
+        "Describe qué recursos y propiedades deben existir. El motor resuelve las operaciones para llegar al estado."
+      ],
+      [
+        "Parámetro",
+        "Valor de entrada que permite usar una misma definición para distintas configuraciones."
+      ]
+    ],
+    "caption": "Revisión de dos despliegues",
+    "columns": [
+      "Propiedad",
+      "Pruebas",
+      "Producción"
+    ],
+    "rows": [
+      [
+        "Tipo de recurso",
+        "Cuenta de almacenamiento",
+        "Cuenta de almacenamiento"
+      ],
+      [
+        "Ubicación",
+        "Región A",
+        "Región B"
+      ],
+      [
+        "Nombre",
+        "ventaspruebas01",
+        "ventasprod01"
+      ]
+    ],
+    "prompt": "¿Qué parte versionarías en común y qué valores recibirías como parámetros?",
+    "why": "Versionaría una definición del tipo de recurso y de las propiedades compartidas. Usaría parámetros para nombres y ubicaciones, comprobaría unicidad de nombres y revisaría el resultado previsto antes de aplicar en producción."
+  },
+  {
+    "lesson": "az900-11",
+    "terms": [
+      [
+        "Telemetría",
+        "Mediciones y eventos emitidos por un sistema para entender su comportamiento."
+      ],
+      [
+        "Dependencia",
+        "Servicio al que llama la aplicación, como una base de datos o una pasarela de pago."
+      ],
+      [
+        "KQL",
+        "Lenguaje de consulta usado por Log Analytics para filtrar, relacionar y resumir registros."
+      ]
+    ],
+    "caption": "Cinco minutos de telemetría",
+    "columns": [
+      "Señal",
+      "Línea base",
+      "Durante el incidente"
+    ],
+    "rows": [
+      [
+        "CPU del servidor",
+        "35 %",
+        "37 %"
+      ],
+      [
+        "Tiempo de pago",
+        "0,5 s",
+        "4,2 s"
+      ],
+      [
+        "Llamada a pasarela",
+        "0,3 s",
+        "4,0 s"
+      ],
+      [
+        "Service Health de la suscripción",
+        "Sin aviso",
+        "Sin aviso"
+      ]
+    ],
+    "prompt": "¿Qué hipótesis tiene más apoyo y con qué evidencia la contrastarías?",
+    "why": "La degradación coincide con la llamada a la pasarela y la CPU apenas varía. Seguiría peticiones individuales y dependencias en Application Insights y correlacionaría registros. La ausencia de un aviso del proveedor no prueba por sí sola la causa."
+  }
+]

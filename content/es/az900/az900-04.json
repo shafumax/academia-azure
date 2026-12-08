@@ -1,0 +1,295 @@
+{
+  "id": "az900-04",
+  "title": "Ubicar y organizar una aplicación",
+  "summary": "Dibujá por separado dónde se ejecuta la carga y quién puede administrarla.",
+  "prereq": "Distinguir un servicio y un recurso aprovisionado.",
+  "domain": 2,
+  "diagram": {
+    "title": "Ámbitos lógicos de una organización",
+    "rows": [
+      [
+        "Grupo de administración",
+        "Suscripciones de producción",
+        "Política común"
+      ],
+      [
+        "Suscripción",
+        "Grupo de recursos de ventas",
+        "Facturación y acceso"
+      ],
+      [
+        "Grupo de recursos",
+        "VM, interfaz y disco",
+        "Ciclo de vida compartido"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una política debe cubrir tres suscripciones y una aplicación debe tolerar el fallo de una zona. ¿Qué decisiones corresponden respectivamente?",
+    "options": [
+      "Elegir una región emparejada y agregar etiquetas",
+      "Asignar la política al grupo de administración y distribuir la carga entre zonas",
+      "Crear tres grupos de recursos en una zona"
+    ],
+    "answer": 1,
+    "feedback": [
+      "El par no asigna la política ni replica por sí mismo la aplicación.",
+      "Una decisión gobierna ámbitos lógicos y la otra reparte el riesgo físico.",
+      "Agrupar recursos no proporciona aislamiento físico ni alcanza varias suscripciones."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.04.01",
+      "title": "Regiones, pares y regiones soberanas",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure",
+      "theory": "Una región es un área geográfica en la que Azure presta servicios desde uno o varios centros de datos conectados. Algunas regiones se emparejan con otra para estrategias regionales de ciertos servicios. Hay regiones sin par. Elegir una región emparejada no copia automáticamente todas las cargas. Las nubes soberanas, como Azure Government, atienden requisitos específicos de aislamiento, elegibilidad y jurisdicción. Comprobá disponibilidad del servicio, latencia y residencia.",
+      "task": "Una aplicación tiene copias solo en su región primaria. Su región tiene par. ¿Qué falta para recuperarla en otra región?",
+      "solution": "Seleccionar una estrategia de replicación o respaldo para cada servicio, desplegar las dependencias y probar la recuperación.",
+      "quiz": {
+        "prompt": "¿Qué dato conviene verificar antes de elegir una región por residencia y capacidad?",
+        "options": [
+          "Ubicación y disponibilidad regional del servicio",
+          "Que todo servicio se replique por existir un par",
+          "El nombre del grupo de recursos"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Ambas condicionan el diseño.",
+          "La replicación depende del producto y del diseño.",
+          "Es una agrupación lógica."
+        ]
+      },
+      "exam": {
+        "prompt": "Un contrato exige operar en una nube aislada para organismos elegibles. ¿Qué analizarías primero?",
+        "options": [
+          "Un entorno de Azure público en una región cercana sin verificar elegibilidad",
+          "Un endpoint privado en una región pública cualquiera",
+          "Una nube soberana con requisitos aplicables"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Cercanía y baja latencia no acreditan el requisito de aislamiento contractual.",
+          "Limita una ruta de red, pero no cambia el entorno soberano del servicio.",
+          "Ofrece un entorno separado con condiciones específicas."
+        ]
+      }
+    },
+    {
+      "id": "900.04.02",
+      "title": "Zonas de disponibilidad",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure",
+      "theory": "Una zona de disponibilidad reúne centros de datos físicamente separados de otras zonas de la misma región, con alimentación, refrigeración y redes independientes. En un servicio zonal se elige la zona de la instancia. Un servicio con redundancia de zona distribuye componentes según sus capacidades. Verificá soporte por región y servicio. La protección de zona tiene un alcance distinto de la recuperación ante pérdida regional.",
+      "task": "Dos instancias están en zonas distintas y el balanceo las usa. ¿Qué falla intentás aislar y qué amenaza queda?",
+      "solution": "Un fallo de una zona puede dejar la otra disponible. La pérdida de toda la región requiere un diseño adicional.",
+      "quiz": {
+        "prompt": "¿Dónde están las zonas que integran una configuración con redundancia de zona?",
+        "options": [
+          "En regiones soberanas diferentes",
+          "En una jerarquía de suscripciones",
+          "Dentro de la misma región"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Esto confunde zona con nube soberana.",
+          "Es una estructura de gobierno.",
+          "Aíslan ubicaciones físicas de esa región."
+        ]
+      },
+      "exam": {
+        "prompt": "Un servicio zonal tiene una única instancia en la zona 1. ¿Qué cambio ayuda ante la pérdida de esa zona?",
+        "options": [
+          "Añadir una segunda instancia dentro de la misma zona",
+          "Aumentar el tamaño de la instancia original",
+          "Desplegar una instancia en otra zona y dirigir tráfico sano"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Ambas pueden quedar afectadas por la pérdida de esa zona.",
+          "Añade capacidad en la ubicación que fallaría.",
+          "La distribución ofrece una alternativa accesible."
+        ]
+      }
+    },
+    {
+      "id": "900.04.03",
+      "title": "Centros de datos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure",
+      "theory": "Los centros de datos contienen el hardware que ejecuta cómputo, red y almacenamiento. Se diseñan con energía, conectividad y controles físicos. El cliente normalmente selecciona una región y, cuando corresponde, una zona. No elige el rack físico de una VM estándar. Un límite lógico de facturación tampoco describe qué edificio aloja un recurso.",
+      "task": "Ordená edificio, zona y región al razonar sobre un corte eléctrico local.",
+      "solution": "El centro de datos es la instalación física. Una zona comprende uno o más centros y la región puede ofrecer varias zonas.",
+      "quiz": {
+        "prompt": "¿Qué elemento alberga físicamente servidores y refrigeración?",
+        "options": [
+          "Suscripción",
+          "Grupo de administración",
+          "Centro de datos"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Agrupa facturación y administración.",
+          "Organiza suscripciones.",
+          "Es la instalación donde funciona el hardware."
+        ]
+      },
+      "exam": {
+        "prompt": "Se mueven dos recursos a grupos lógicos distintos. ¿Qué podés concluir sobre sus edificios físicos?",
+        "options": [
+          "La agrupación por sí sola no permite deducirlos",
+          "Siempre quedan en centros distintos",
+          "Quedan automáticamente en regiones distintas"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Los límites de administración y ubicación son independientes.",
+          "Un grupo no asigna edificios.",
+          "La región es otra decisión."
+        ]
+      }
+    },
+    {
+      "id": "900.04.04",
+      "title": "Recursos y grupos de recursos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure",
+      "theory": "Un recurso es una instancia administrada, como una VM o una cuenta de almacenamiento. El grupo de recursos reúne recursos con ciclo de vida común dentro de una suscripción. Cada recurso de este tipo pertenece a un único grupo a la vez. El grupo tiene ubicación para sus metadatos y puede contener recursos de distintas regiones. Eliminar el grupo elimina los recursos contenidos, sujeto a permisos, bloqueos y dependencias.",
+      "task": "Pruebas dura una semana y producción debe continuar. ¿Cómo agruparías sus recursos?",
+      "solution": "Separaría los grupos por ciclo de vida para retirar pruebas sin borrar por error los recursos de producción.",
+      "quiz": {
+        "prompt": "¿Qué criterio favorece poner recursos en el mismo grupo?",
+        "options": [
+          "Compartir obligatoriamente el mismo edificio",
+          "Pertenecer a suscripciones distintas simultáneamente",
+          "Compartir ciclo de vida"
+        ],
+        "answer": 2,
+        "feedback": [
+          "El grupo es lógico.",
+          "Un grupo pertenece a una suscripción.",
+          "Facilita administrar y retirar el conjunto."
+        ]
+      },
+      "exam": {
+        "prompt": "El grupo de recursos tiene metadatos en Europa y contiene una VM desplegada en otra región. ¿Qué determina dónde se ejecuta la VM?",
+        "options": [
+          "La región elegida para la VM",
+          "La ubicación donde se almacenan los metadatos del grupo",
+          "La ubicación de otra VM del mismo grupo"
+        ],
+        "answer": 0,
+        "feedback": [
+          "La ubicación del grupo conserva sus propios metadatos.",
+          "Esa ubicación describe el grupo, no fija la de cada recurso.",
+          "Los miembros del grupo se pueden desplegar en regiones distintas."
+        ]
+      }
+    },
+    {
+      "id": "900.04.05",
+      "title": "Suscripciones",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure",
+      "theory": "La suscripción es una unidad de administración, uso, cuotas y facturación. Está asociada a un directorio de Microsoft Entra en cada momento. Una organización puede separar producción y desarrollo en suscripciones del mismo directorio y administrar accesos por ámbito. Un usuario puede tener distintos permisos sobre cada una. Varias suscripciones pueden compartir acuerdos de facturación.",
+      "task": "Desarrollo agotó una cuota regional. ¿Significa que producción comparte necesariamente esa misma cuota?",
+      "solution": "Revisá el servicio, región y suscripción afectados. Muchas cuotas se aplican por suscripción y región.",
+      "quiz": {
+        "prompt": "¿Qué ámbito elegirías para separar cuotas y administración de desarrollo respecto de producción?",
+        "options": [
+          "Suscripciones diferentes",
+          "Colores de etiquetas",
+          "Zonas horarias diferentes"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Ofrecen fronteras administrativas y de consumo.",
+          "No crean cuotas.",
+          "No separan ámbitos de administración."
+        ]
+      },
+      "exam": {
+        "prompt": "Una persona ve una suscripción pero carece de acceso a otra del mismo directorio. ¿Es coherente?",
+        "options": [
+          "Solo si las suscripciones pertenecen a inquilinos separados",
+          "Sí, sus roles pueden estar asignados solo a la primera",
+          "No, un inicio de sesión único concede lectura en todas las suscripciones"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Un mismo inquilino puede asociarse a varias suscripciones con asignaciones distintas.",
+          "El directorio común no concede acceso a todas las suscripciones.",
+          "SSO autentica al usuario y no asigna permisos de recursos."
+        ]
+      }
+    },
+    {
+      "id": "900.04.06",
+      "title": "Grupos de administración",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure",
+      "theory": "Los grupos de administración colocan varias suscripciones bajo una jerarquía común dentro del directorio. Una asignación de Azure Policy o un rol a un grupo puede heredarse hacia sus descendientes. Una suscripción tiene un solo padre en esa jerarquía. Un grupo de administración puede incluir otros grupos. Diseñá los niveles por necesidades estables de gobierno.",
+      "task": "Hay seis suscripciones de la división minorista y se incorporará una séptima. ¿Dónde ubicarías la regla común?",
+      "solution": "En el grupo de administración de la división. Al incorporar la nueva suscripción a esa rama, le alcanza la asignación.",
+      "quiz": {
+        "prompt": "¿Cómo aplicarías una misma política a una rama con muchas suscripciones?",
+        "options": [
+          "Crear una VNet por suscripción",
+          "Asignarla al grupo de administración padre",
+          "Asignarla a un disco de cada región"
+        ],
+        "answer": 1,
+        "feedback": [
+          "El aislamiento de red no asigna políticas.",
+          "Las suscripciones descendientes quedan en el ámbito.",
+          "Un disco no gobierna sus suscripciones."
+        ]
+      },
+      "exam": {
+        "prompt": "Se quiere una jerarquía corporativa por encima de los entornos de desarrollo y producción. ¿Qué contenedor admite suscripciones como hijos?",
+        "options": [
+          "Grupo de administración",
+          "Grupo de recursos",
+          "Red virtual compartida"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Está diseñado para organizarlas.",
+          "Pertenece a una suscripción y agrupa sus recursos.",
+          "Puede conectar cargas, pero no crea una jerarquía de gobierno sobre suscripciones."
+        ]
+      }
+    },
+    {
+      "id": "900.04.07",
+      "title": "Jerarquía completa",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure",
+      "theory": "Seguí el camino grupo de administración → suscripción → grupo de recursos → recurso. Una asignación en un ancestro puede alcanzar sus descendientes. El acceso adicional depende de otras asignaciones y restricciones. Al evaluar una rama hermana, localizá el ancestro donde se concedió el rol. La jerarquía lógica y el mapa de regiones responden preguntas distintas.",
+      "task": "Ana recibe Lector en un grupo con una VM y un disco. ¿Qué pasa con otra VM en un grupo hermano?",
+      "solution": "Puede leer los recursos del primer grupo. Esa asignación por sí sola deja fuera la VM del grupo hermano.",
+      "quiz": {
+        "prompt": "Un rol heredado solo desde el grupo A afecta a…",
+        "options": [
+          "Los recursos de A",
+          "Todos los grupos hermanos",
+          "Todas las suscripciones del directorio"
+        ],
+        "answer": 0,
+        "feedback": [
+          "El ámbito se propaga hacia sus descendientes.",
+          "No heredan desde A.",
+          "El permiso no se propaga hacia arriba."
+        ]
+      },
+      "exam": {
+        "prompt": "Para auditar todas las VM de una suscripción con un rol de lectura, ¿qué ámbito las incluye aunque estén en grupos distintos?",
+        "options": [
+          "Un solo grupo arbitrario",
+          "Una VM de muestra",
+          "La suscripción"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Deja fuera los otros grupos.",
+          "El rol no se extiende a sus hermanas.",
+          "Es ancestro de los grupos de recursos."
+        ]
+      }
+    }
+  ]
+}

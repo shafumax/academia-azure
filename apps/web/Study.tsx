@@ -9,6 +9,7 @@ import {
 import type { Catalog, Profile, Exam, Track } from "../../packages/model";
 import { go, percent } from "./ui";
 import type { Send } from "./ui";
+import { domainScores, examTitle, startFundamentals } from "./Fundamentos";
 export function ExamView({
   exam,
   catalog,
@@ -18,8 +19,24 @@ export function ExamView({
   catalog: Catalog;
   send: Send;
 }) {
+  const complete = (id: string) => {
+    const given = exam.answers[id],
+      q = catalog.questions.find((q) => q.id === id);
+    return Array.isArray(given)
+      ? given.length === q?.pick
+      : given !== undefined;
+  };
+  const answered = exam.ids.filter(complete).length;
   const [now, setTime] = useState(Date.now()),
     [confirm, setConfirm] = useState(false);
+  const [cursor, setCursor] = useState(() =>
+    Math.max(
+      0,
+      exam.ids.findIndex((id) => !complete(id)),
+    ),
+  );
+  const paged = exam.mode === "integral" && !exam.finished;
+  const visible = paged ? [exam.ids[cursor]] : exam.ids;
   useEffect(() => {
     if (!exam.deadline || exam.finished) return;
     const timer = setInterval(() => setTime(Date.now()), 1000);
@@ -40,20 +57,16 @@ export function ExamView({
         <ClipboardCheck size={16} />
         {exam.track} · Evaluación
       </div>
-      <h1>
-        {exam.finished
-          ? "Resultados del intento"
-          : exam.mode === "ensayo"
-            ? "Miniensayo cronometrado"
-            : "Prueba de módulo"}
-      </h1>
+      <h1>{exam.finished ? "Resultados del intento" : examTitle(exam)}</h1>
       <p className="lead">
         {exam.finished
           ? total +
             " de " +
             exam.ids.length +
             " respuestas correctas. Revisá cada explicación y retomá la clase asociada."
-          : "Cobertura del módulo inicial. Tus respuestas se guardan al seleccionarlas."}
+          : (exam.lesson
+              ? catalog.lessons.find((l) => l.id === exam.lesson)?.title + " · "
+              : "") + "Tus respuestas se guardan al seleccionarlas."}
       </p>
       <div className="exam-meta">
         {exam.finished ? <CheckCircle2 /> : <Clock3 />}
@@ -65,38 +78,90 @@ export function ExamView({
               ":" +
               String(seconds % 60).padStart(2, "0")
             : "A tu ritmo"}{" "}
-        · {Object.keys(exam.answers).length} de {exam.ids.length} respondidas
+        · {answered} de {exam.ids.length} respondidas
       </div>
-      {exam.ids.map((id, i) => {
+      {exam.finished && exam.mode === "integral" && (
+        <section className="panel">
+          <h2>Resultado por dominio</h2>
+          {domainScores(exam, catalog).map((s) => (
+            <p key={s.title}>
+              <b>{s.title}</b> · {s.hits}/{s.count} aciertos ·{" "}
+              {percent(s.hits, s.count)} %
+            </p>
+          ))}
+          <p>
+            Usá los errores para elegir qué objetivos repasar. Este porcentaje
+            es una medida de práctica de la academia.
+          </p>
+        </section>
+      )}
+      {paged && (
+        <label className="exam-jump">
+          Ir a la pregunta
+          <select
+            value={cursor}
+            onChange={(e) => setCursor(Number(e.target.value))}
+          >
+            {exam.ids.map((id, i) => (
+              <option key={id} value={i}>
+                {i + 1} · {complete(id) ? "Respondida" : "Pendiente"}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {visible.map((id, i) => {
         const q = catalog.questions.find((x) => x.id === id)!;
         const result = exam.results.find((r) => r.id === id);
+        const given = exam.answers[id];
+        const selected = (j: number) =>
+          Array.isArray(given) ? given.includes(j) : given === j;
         return (
           <section className="panel exam-item" key={id}>
             <small>
-              Pregunta {i + 1} de {exam.ids.length}
+              Pregunta {(paged ? cursor : i) + 1} de {exam.ids.length}
             </small>
             <h3>{q.prompt}</h3>
+            {q.pick && (
+              <p>
+                Seleccioná {q.pick} opciones. En esta práctica se acredita el
+                conjunto completo.
+              </p>
+            )}
             {q.options.map((option, j) => (
               <label
                 key={option}
-                className={
-                  "option " + (exam.answers[id] === j ? "selected" : "")
-                }
+                className={"option " + (selected(j) ? "selected" : "")}
               >
                 <input
-                  type="radio"
+                  type={q.pick ? "checkbox" : "radio"}
                   name={id}
-                  checked={exam.answers[id] === j}
-                  disabled={exam.finished}
-                  onChange={() =>
-                    send({ type: "answer", id: exam.id, value: id, index: j })
+                  checked={selected(j)}
+                  disabled={
+                    exam.finished ||
+                    (!!q.pick &&
+                      Array.isArray(given) &&
+                      given.length >= q.pick &&
+                      !selected(j))
+                  }
+                  onChange={(event) =>
+                    send({
+                      type: "answer",
+                      id: exam.id,
+                      value: id,
+                      index: j,
+                      selected: event.target.checked,
+                    })
                   }
                 />
                 <span>
                   {option}
                   {result && (
                     <small>
-                      {j === result.correct ? "Correcta · " : ""}
+                      {(result.correctOptions?.includes(j) ??
+                      j === result.correct)
+                        ? "Correcta · "
+                        : ""}
                       {result.feedback[j]}
                     </small>
                   )}
@@ -104,7 +169,15 @@ export function ExamView({
               </label>
             ))}
             {result && (
-              <button onClick={() => go("clase/" + q.lesson)}>
+              <button
+                onClick={() =>
+                  go(
+                    "clase/" +
+                      q.lesson +
+                      (q.objective ? "/" + q.objective : ""),
+                  )
+                }
+              >
                 <BookOpen size={15} /> Revisar la clase
               </button>
             )}
@@ -113,10 +186,26 @@ export function ExamView({
       })}
       {!exam.finished ? (
         <div className="actions">
+          {paged && (
+            <>
+              <button
+                disabled={cursor === 0}
+                onClick={() => setCursor(cursor - 1)}
+              >
+                Anterior
+              </button>
+              <button
+                disabled={cursor === exam.ids.length - 1}
+                onClick={() => setCursor(cursor + 1)}
+              >
+                Siguiente pregunta
+              </button>
+            </>
+          )}
           <button
             className="primary"
             onClick={() =>
-              Object.keys(exam.answers).length < exam.ids.length && !confirm
+              answered < exam.ids.length && !confirm
                 ? setConfirm(true)
                 : send({ type: "submit", id: exam.id })
             }
@@ -146,7 +235,8 @@ export function recommendation(p: Profile, c: Catalog) {
     };
   }
   const active = p.attempts.findLast(
-    (a) => !a.done && a === p.attempts.findLast((t) => t.scenario === a.scenario),
+    (a) =>
+      !a.done && a === p.attempts.findLast((t) => t.scenario === a.scenario),
   );
   if (active)
     return {
@@ -188,7 +278,9 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
           [p.read.length + "/" + c.lessons.length, "Clases completadas"],
           [
             new Set(p.attempts.filter((a) => a.done).map((a) => a.scenario))
-              .size + "/" + c.labs.length,
+              .size +
+              "/" +
+              c.labs.length,
             "Laboratorios resueltos",
           ],
           [p.exams.filter((e) => e.finished).length, "Evaluaciones entregadas"],
@@ -236,7 +328,10 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
                   {hits} aciertos en {results.length} respuestas
                 </small>
                 {decisions.length > 0 && (
-                  <small>{solved.length} de {decisions.length} decisiones prácticas resueltas</small>
+                  <small>
+                    {solved.length} de {decisions.length} decisiones prácticas
+                    resueltas
+                  </small>
                 )}
               </span>
             </div>
@@ -264,7 +359,15 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
     </>
   );
 }
-export function Assessments({ p, send }: { p: Profile; send: Send }) {
+export function Assessments({
+  p,
+  send,
+  catalog,
+}: {
+  p: Profile;
+  send: Send;
+  catalog: Catalog;
+}) {
   const start = async (track: Track, mode: string) => {
     const state = await send({ type: "exam", value: track, mode });
     const e = state?.exams.findLast(
@@ -277,25 +380,51 @@ export function Assessments({ p, send }: { p: Profile; send: Send }) {
       <div className="kicker">Evaluación del aprendizaje</div>
       <h1>Evaluaciones</h1>
       <p className="lead">
-        Practicá con preguntas originales sobre las clases del módulo inicial.
+        Evaluá cada módulo de fundamentos, ensayá los tres dominios de AZ-900 o
+        repasá el módulo inicial de AZ-104.
       </p>
       <div className="course-grid">
         {(["AZ-900", "AZ-104"] as const).map((t) => (
           <section className="panel" key={t}>
             <div className="tag">{t}</div>
             <h2>{t === "AZ-900" ? "Fundamentos" : "Administración"}</h2>
-            <p>
-              La prueba de módulo incluye tres preguntas. El miniensayo incluye
-              cuatro y dura cinco minutos.
-            </p>
-            <div className="actions">
-              <button onClick={() => start(t, "modulo")}>
-                Prueba de módulo
-              </button>
-              <button className="primary" onClick={() => start(t, "ensayo")}>
-                Miniensayo
-              </button>
-            </div>
+            {t === "AZ-900" ? (
+              <>
+                <p>
+                  Simulacro integral de 40 preguntas en 45 minutos. Cada módulo
+                  tiene además una evaluación por objetivos.
+                </p>
+                <div className="actions">
+                  <button onClick={() => go("ruta/AZ-900")}>
+                    Elegir módulo
+                  </button>
+                  <button
+                    className="primary"
+                    onClick={() => startFundamentals(send)}
+                  >
+                    Abrir simulacro integral
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>
+                  La prueba de módulo incluye tres preguntas. El miniensayo
+                  incluye cuatro y dura cinco minutos.
+                </p>
+                <div className="actions">
+                  <button onClick={() => start(t, "modulo")}>
+                    Prueba de módulo
+                  </button>
+                  <button
+                    className="primary"
+                    onClick={() => start(t, "ensayo")}
+                  >
+                    Miniensayo
+                  </button>
+                </div>
+              </>
+            )}
           </section>
         ))}
       </div>
@@ -309,8 +438,11 @@ export function Assessments({ p, send }: { p: Profile; send: Send }) {
               <div className="data-row" key={e.id}>
                 <span>
                   <b>
-                    {e.track} ·{" "}
-                    {e.mode === "modulo" ? "Prueba de módulo" : "Miniensayo"}
+                    {e.track} · {examTitle(e)}
+                    {e.lesson
+                      ? " · " +
+                        catalog.lessons.find((l) => l.id === e.lesson)?.title
+                      : ""}
                   </b>
                   <small>{e.finished ? "Entregado" : "En curso"}</small>
                 </span>

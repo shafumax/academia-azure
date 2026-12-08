@@ -6,7 +6,7 @@ El responsable aprobó el MVP con la condición de disponer de un roadmap comple
 
 ## Hitos y criterios de salida
 
-La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas de fundamentos y los tres laboratorios de administración. Se comprobó en Chrome que el alumno puede detectar un permiso excesivo, resolver el incidente y reanudar una evaluación. El reinicio de los servicios conservó la práctica, las respuestas y el plazo original. El siguiente bloque de autoría aborda almacenamiento en AZ-104 y amplía los fundamentos de AZ-900.
+La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas de fundamentos y los tres laboratorios de administración. Se comprobó en Chrome que el alumno puede detectar un permiso excesivo, resolver el incidente y reanudar una evaluación. El reinicio de los servicios conservó la práctica, las respuestas y el plazo original. La entrega posterior priorizó AZ-900 a pedido del responsable y publicó los once módulos con sus evaluaciones. El siguiente bloque pendiente de administración es almacenamiento en AZ-104.
 
 | Hito | Entrega | Cómo se acepta |
 |---|---|---|
@@ -15,14 +15,14 @@ La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas d
 | 2 · MVP de AZ-900 y AZ-104 | Dos lecciones de fundamentos y dos de administración, tres laboratorios, dos temas, perfil, prueba de módulo y miniensayo cronometrado | Un principiante completa el caso guiado y resuelve una variante autónoma. La rúbrica detecta permisos excesivos, muestra qué ámbito revisar y conserva la evidencia para el plan de estudio. |
 | 3 · Administración de recursos | Almacenamiento, cómputo y redes. Prototipo acotado de Azurite para Blob. Ejemplos de plantillas ARM y Bicep con operaciones explícitamente soportadas | Cada flujo soportado dispone de solución, error reproducible y prueba de equivalencia entre las interfaces aplicables. Un caso de red exige comprobar la conectividad después de corregir la causa. |
 | 4 · Operación e incidentes | Monitorización, alertas, copias, recuperación y práctica integrada entre dominios | El estudiante usa señales de diagnóstico, aplica una corrección y verifica el servicio o los datos restaurados. Se comprueban las restricciones de acceso y los efectos secundarios del caso. |
-| 5 · Primera ruta completa AZ-104 | Mapa del temario por objetivo, evaluación por módulo, banco editorial original, simulacros integrales y plan de estudio | Cobertura revisada objetivo por objetivo contra la guía vigente. Los escenarios transversales exigen solución autónoma. Cada pregunta enlaza con su habilidad y fuente. Se prueban temporizador, reanudación y explicaciones. |
-| 6 · Ruta completa AZ-900 | Completar las once familias de fundamentos, con prácticas de decisión, teoría ilustrada y simulacro propio | Cada objetivo de los tres dominios se aprende, se practica y se evalúa. El informe acredita los resultados de AZ-900 por separado. |
+| 5 · Ruta completa AZ-104 | Mapa del temario por objetivo, evaluación por módulo, banco editorial original, simulacros integrales y plan de estudio | Cobertura revisada objetivo por objetivo contra la guía vigente. Los escenarios transversales exigen solución autónoma. Cada pregunta enlaza con su habilidad y fuente. Se prueban temporizador, reanudación y explicaciones. |
+| 6 · Ruta completa AZ-900 · entregada | Completar las once familias de fundamentos, con prácticas de decisión, teoría ilustrada y simulacro propio | Cada objetivo de los tres dominios se aprende, se practica y se evalúa. El informe acredita los resultados de AZ-900 por separado. |
 
 ## Cobertura de las dos rutas activas
 
-**AZ-900** abre el recorrido del alumno con conceptos de nube, arquitectura y servicios, y administración y gobernanza. Cada familia ya tiene una práctica propuesta en el [plan curricular](docs/PLAN-CURRICULAR.md). La autoría de fundamentos comienza en el MVP y puede avanzar junto con los laboratorios de AZ-104.
+**AZ-900** abre el recorrido del alumno con conceptos de nube, arquitectura y servicios, y administración y gobernanza. Cada familia ya tiene una práctica propuesta en el [plan curricular](docs/PLAN-CURRICULAR.md). La matriz de AZ-900 enlaza con cada sección del curso publicado.
 
-**AZ-104** mantiene el primer hito de cobertura integral de administración.
+**AZ-104** continúa con el módulo inicial de administración disponible. **AZ-900** ya ofrece los tres dominios, 57 casos por objetivo, once talleres y retos, 57 preguntas de evaluación de módulo y un banco independiente de 69 para simulacros.
 
 El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Cada objetivo ya tiene un identificador, un resultado esperado y una lectura oficial en la matriz fechada. Conforme se publiquen los módulos se vincularán también la clase, la práctica y la evaluación que lo cubren. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
 

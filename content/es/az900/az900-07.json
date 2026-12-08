@@ -1,0 +1,331 @@
+{
+  "id": "az900-07",
+  "title": "Identidades, permisos y protección",
+  "summary": "Decidí quién entra, qué puede hacer y cómo se comprueba la seguridad de la carga.",
+  "prereq": "Reconocer suscripciones, grupos y recursos.",
+  "domain": 2,
+  "diagram": {
+    "title": "Tres decisiones sobre una solicitud",
+    "rows": [
+      [
+        "Autenticación",
+        "Entra verifica la identidad",
+        "¿Quién solicita acceso?"
+      ],
+      [
+        "Acceso condicional",
+        "Evalúa señales y exige controles",
+        "¿En qué condiciones entra?"
+      ],
+      [
+        "Autorización",
+        "RBAC comprueba rol y ámbito",
+        "¿Qué acción puede realizar?"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una colaboradora externa necesita consultar recursos de un proyecto durante una auditoría desde una red desconocida. ¿Qué diseño cumple el requisito?",
+    "options": [
+      "Invitación externa, control de acceso condicional y rol Lector en el proyecto",
+      "Cuenta compartida de propietario",
+      "Solo un bloqueo de eliminación"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Combina identidad, condiciones de entrada y autorización limitada.",
+      "Pierde trazabilidad y otorga permisos excesivos.",
+      "Protege un recurso, pero no autentica ni concede lectura."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.07.01",
+      "title": "Servicios de directorio",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/2-directory-services",
+      "theory": "Microsoft Entra ID es un directorio e identidad en la nube que autentica usuarios y aplicaciones. Un inquilino delimita una instancia del directorio. Microsoft Entra Domain Services proporciona capacidades de dominio administrado como unión a dominio, LDAP, Kerberos y directivas de grupo para aplicaciones heredadas. Una suscripción organiza recursos Azure y se asocia a un directorio. Disponer de una identidad no otorga automáticamente acceso a los recursos.",
+      "task": "Una aplicación exige autenticación Kerberos y unión de máquinas a un dominio sin mantener controladores propios.",
+      "solution": "Evaluaría Microsoft Entra Domain Services. Para el inicio de sesión moderno de una aplicación web usaría Entra ID.",
+      "quiz": {
+        "prompt": "¿Qué servicio proporciona LDAP y unión a dominio administrada para una aplicación heredada?",
+        "options": [
+          "Microsoft Entra Domain Services",
+          "Azure Policy",
+          "Azure Advisor"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Expone servicios de dominio compatibles.",
+          "Evalúa recursos de Azure.",
+          "Sugiere mejoras."
+        ]
+      },
+      "exam": {
+        "prompt": "Un equipo desarrolla una aplicación con inicio de sesión corporativo moderno y necesita su directorio de usuarios. ¿Qué servicio corresponde?",
+        "options": [
+          "Microsoft Entra ID",
+          "Microsoft Entra Domain Services como requisito previo obligatorio",
+          "Azure RBAC como directorio de usuarios"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Proporciona identidad y autenticación de aplicaciones.",
+          "Una aplicación moderna puede autenticarse con Entra ID sin implementar un dominio administrado.",
+          "Autoriza acciones sobre recursos usando identidades existentes."
+        ]
+      }
+    },
+    {
+      "id": "900.07.02",
+      "title": "Autenticación",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/3-authentication-methods",
+      "theory": "Autenticar significa comprobar identidad. Con SSO, una sesión permite acceder a aplicaciones integradas sin volver a introducir credenciales en cada una. MFA combina factores independientes, como algo que se sabe, se tiene o se es. Dos contraseñas siguen siendo el mismo tipo de factor. Las opciones sin contraseña, como passkeys o Windows Hello para empresas, evitan presentar una contraseña reutilizable.",
+      "task": "Se pide una contraseña y luego otra pregunta secreta. ¿Es una prueba sólida de dos factores independientes?",
+      "solution": "Ambas pruebas descansan en conocimiento. Añadir una llave de seguridad o un factor de posesión apropiado introduce otra categoría.",
+      "quiz": {
+        "prompt": "¿Qué beneficio reconoce un empleado al pasar a otra aplicación integrada sin volver a iniciar sesión?",
+        "options": [
+          "RBAC",
+          "SSO",
+          "Escalado automático"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Regula acciones autorizadas.",
+          "Reutiliza la sesión de autenticación.",
+          "Ajusta capacidad."
+        ]
+      },
+      "exam": {
+        "prompt": "Una política exige usar un factor distinto de la contraseña. ¿Qué alternativa aporta posesión?",
+        "options": [
+          "El nombre del usuario",
+          "Una llave de seguridad registrada",
+          "Otra contraseña más larga"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Identifica una cuenta pero no prueba posesión.",
+          "Se requiere el dispositivo físico.",
+          "Sigue siendo conocimiento."
+        ]
+      }
+    },
+    {
+      "id": "900.07.03",
+      "title": "Identidades externas",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/4-external-identities",
+      "theory": "Microsoft Entra External ID admite colaboración con usuarios de otras organizaciones y escenarios de identidad de clientes. En colaboración B2B un invitado puede identificarse con sus propias credenciales y recibir acceso explícito a recursos del anfitrión. Para aplicaciones orientadas al consumidor se gestionan registro e inicio de sesión de clientes. Una invitación no concede por sí sola permisos sobre toda una suscripción.",
+      "task": "Una consultora debe colaborar seis semanas sin recibir una contraseña compartida interna.",
+      "solution": "Invitaría su identidad y limitaría el acceso al proyecto. Al finalizar revisaría y retiraría la asignación y el acceso de colaboración.",
+      "quiz": {
+        "prompt": "Un proveedor usa su propia cuenta corporativa para colaborar con tu organización. ¿Qué patrón encaja?",
+        "options": [
+          "Colaboración B2B",
+          "Crear una cuenta compartida para todos",
+          "Una réplica regional"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Permite integrar al invitado con permisos definidos.",
+          "Reduce atribución y control individual.",
+          "No gestiona identidades."
+        ]
+      },
+      "exam": {
+        "prompt": "Una tienda necesita registro e inicio de sesión de sus compradores en una aplicación. ¿Qué capacidad analizarías?",
+        "options": [
+          "Un rol Lector de suscripción para cada comprador",
+          "Un conjunto de disponibilidad",
+          "Identidad de clientes en Microsoft Entra External ID"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Daría acceso innecesario al plano de administración.",
+          "Trata continuidad de VM.",
+          "Atiende experiencias de usuarios externos de aplicaciones."
+        ]
+      }
+    },
+    {
+      "id": "900.07.04",
+      "title": "Acceso condicional",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/5-conditional-access",
+      "theory": "El acceso condicional combina señales como usuario o grupo, aplicación, ubicación, dispositivo o riesgo con decisiones como bloquear acceso o exigir MFA o un dispositivo conforme. Se evalúa dentro del proceso de acceso después de la autenticación inicial. Su disponibilidad depende del licenciamiento. Cumplir el control de entrada aún deja la autorización de las operaciones al servicio correspondiente.",
+      "task": "Un empleado puede entrar desde un dispositivo administrado y debe usar MFA desde otra ubicación. ¿Qué definirías?",
+      "solution": "Una política con alcance, condiciones de ubicación o dispositivo y controles de concesión. Probaría su impacto antes de aplicarla ampliamente.",
+      "quiz": {
+        "prompt": "¿Qué función usa ubicación y estado del dispositivo para exigir MFA?",
+        "options": [
+          "Acceso condicional",
+          "Azure Files",
+          "Una etiqueta de región"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Evalúa señales para aplicar controles de entrada.",
+          "Ofrece almacenamiento compartido.",
+          "Metadato sin decisión de autenticación."
+        ]
+      },
+      "exam": {
+        "prompt": "Un usuario supera el requisito de MFA y sigue sin poder crear una VM. ¿Qué revisarías?",
+        "options": [
+          "La existencia de SSO entre aplicaciones",
+          "Autorización RBAC en el ámbito de destino",
+          "Exigir un factor adicional distinto"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Simplifica el inicio de sesión, sin conceder acciones de creación.",
+          "Autenticarse no concede permiso para crear recursos.",
+          "Aumentar la seguridad de entrada no amplía los permisos de administración."
+        ]
+      }
+    },
+    {
+      "id": "900.07.05",
+      "title": "Autorización con Azure RBAC",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/6-role-based-access-control",
+      "theory": "Azure RBAC responde quién puede realizar qué acciones en qué ámbito. Una asignación vincula una entidad de seguridad con una definición de rol y un ámbito. Lector consulta configuración, Colaborador puede administrar recursos pero normalmente no asignar roles, y Propietario también administra acceso. Leer la configuración de una cuenta de almacenamiento no equivale a poder leer todos sus blobs. Los roles de directorio y de recursos atienden ámbitos distintos.",
+      "task": "Ana necesita ver una VM en Soporte y nada en Finanzas. ¿Qué tres elementos describen la asignación?",
+      "solution": "Identidad de Ana o de su grupo, rol Lector y ámbito en la VM o en Soporte según la necesidad. La asignación se hereda hacia abajo.",
+      "quiz": {
+        "prompt": "¿Qué describe una asignación RBAC completa?",
+        "options": [
+          "Entidad de seguridad, rol y ámbito",
+          "IP, puerto y protocolo",
+          "Región, zona y rack"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Define el sujeto, las acciones y dónde se aplican.",
+          "Son propiedades de red.",
+          "Describen ubicación."
+        ]
+      },
+      "exam": {
+        "prompt": "Un auditor solo lee configuración de las VM del grupo Ventas. ¿Cuál es el menor ámbito suficiente de estas alternativas?",
+        "options": [
+          "Colaborador en todos los grupos",
+          "Lector sobre el grupo Ventas",
+          "Propietario en la suscripción"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Añade escritura y acceso innecesario.",
+          "Incluye sus VM sin extenderse a otras ramas.",
+          "Amplía ámbito y permisos."
+        ]
+      }
+    },
+    {
+      "id": "900.07.06",
+      "title": "Confianza cero",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model",
+      "theory": "El modelo de confianza cero exige verificar explícitamente, usar privilegios mínimos y asumir una brecha. Considerá identidad, dispositivo y contexto para cada acceso, restringí duración y alcance y segmentá recursos para contener el impacto. Estar en una red interna por sí solo no demuestra legitimidad. Registrar y supervisar ayuda a detectar comportamientos inesperados.",
+      "task": "Un portátil ya conectado a la oficina intenta acceder a una base sensible. ¿Qué evidencia adicional pedirías?",
+      "solution": "Verificaría identidad y estado del dispositivo, limitaría el permiso al dato necesario y registraría el acceso para investigar incidentes.",
+      "quiz": {
+        "prompt": "¿Qué práctica aplica el principio de asumir una brecha?",
+        "options": [
+          "Conceder privilegios permanentes a todos",
+          "Segmentar recursos y limitar el impacto del compromiso",
+          "Confiar en toda la LAN"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Amplía el impacto.",
+          "Reduce la propagación y facilita detección.",
+          "La ubicación no prueba legitimidad."
+        ]
+      },
+      "exam": {
+        "prompt": "Un técnico necesita privilegios durante veinte minutos para una tarea concreta. ¿Qué principio respalda limitar duración y ámbito?",
+        "options": [
+          "Defensa en profundidad como único criterio",
+          "Privilegio mínimo",
+          "Alta disponibilidad"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Distribuir defensas por capas no define cuánto privilegio necesita temporalmente ese técnico.",
+          "Otorga solo lo requerido para la tarea.",
+          "Se refiere a continuidad del servicio frente a fallos."
+        ]
+      }
+    },
+    {
+      "id": "900.07.07",
+      "title": "Defensa en profundidad",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/8-describe-defense-depth",
+      "theory": "La defensa en profundidad distribuye barreras entre seguridad física, identidad y acceso, perímetro, red, cómputo, aplicación y datos. Cada capa limita un riesgo distinto. Una barrera que falla deja controles posteriores para reducir el impacto. Por ejemplo, una solicitud que llega a la aplicación todavía debe superar autorización y controles de acceso a los datos.",
+      "task": "Una regla de red permite solicitudes al sitio. ¿Qué seguiría protegiendo los datos de cada usuario?",
+      "solution": "La autenticación y autorización dentro de la aplicación, permisos mínimos de la base, cifrado y supervisión forman capas adicionales.",
+      "quiz": {
+        "prompt": "¿Qué diseño representa defensa en profundidad?",
+        "options": [
+          "Aumentar la RAM del servidor",
+          "Combinar segmentación, autenticación, controles de aplicación y cifrado",
+          "Usar una sola contraseña muy larga como único control"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Mejora capacidad.",
+          "Las capas protegen puntos distintos.",
+          "Concentra la protección en una barrera."
+        ]
+      },
+      "exam": {
+        "prompt": "Una regla de perímetro se configura mal. ¿Por qué importa mantener controles de identidad y datos?",
+        "options": [
+          "Porque duplican la facturación",
+          "Pueden limitar el impacto si falla la primera barrera",
+          "Porque sustituyen cualquier revisión de red"
+        ],
+        "answer": 1,
+        "feedback": [
+          "El objetivo es reducir el riesgo.",
+          "Las capas tienen funciones complementarias.",
+          "También debe corregirse la configuración."
+        ]
+      }
+    },
+    {
+      "id": "900.07.08",
+      "title": "Defender for Cloud",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud",
+      "theory": "Microsoft Defender for Cloud ayuda a evaluar la postura de seguridad y recomienda corregir configuraciones. Los planes de protección de cargas añaden capacidades de detección y alertas para servicios admitidos. Revisá alcance, coste y estado de los planes. La recomendación sirve para decidir una corrección; el equipo debe revisar su contexto y verificar el resultado.",
+      "task": "El equipo quiere priorizar recursos expuestos y observar la mejora tras corregirlos.",
+      "solution": "Revisaría recomendaciones, evaluaciones de postura y recursos afectados en Defender for Cloud. Distinguiría esas deficiencias de una alerta de actividad sospechosa.",
+      "quiz": {
+        "prompt": "¿Qué herramienta usarías para evaluar la postura de seguridad de cargas en la nube?",
+        "options": [
+          "Azure DNS",
+          "Defender for Cloud",
+          "Calculadora de precios"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Gestiona nombres.",
+          "Proporciona evaluaciones y recomendaciones de seguridad.",
+          "Estima costes."
+        ]
+      },
+      "exam": {
+        "prompt": "Un administrador busca detecciones de amenazas en un servicio compatible. ¿Qué debe comprobar en Defender for Cloud?",
+        "options": [
+          "Únicamente que el inventario incluya el recurso",
+          "El plan de protección de cargas habilitado y su alcance",
+          "Un presupuesto para el servicio sin habilitar protección"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Que se vea el recurso no acredita que el plan requerido esté activo.",
+          "Las capacidades dependen del servicio y plan.",
+          "Controlar gasto no activa detecciones."
+        ]
+      }
+    }
+  ]
+}

@@ -28,6 +28,12 @@ import { go, percent, requestId } from "./ui";
 import { Topology, Mark, Figure } from "./Art";
 import { LabView } from "./Lab";
 import { Theory } from "./Theory";
+import {
+  FundamentalsRoute,
+  UnitReading,
+  UnitWorkshop,
+  startFundamentals,
+} from "./Fundamentos";
 import { Assessments, ExamView, Progress } from "./Study";
 const nav = [
   ["aula", "Mi aula", LayoutDashboard],
@@ -98,7 +104,10 @@ function App() {
     pendingCount.current++;
     setBusy(true);
     const result = pendingWrites.current.then(() => save(action));
-    pendingWrites.current = result.then(() => {}, () => {});
+    pendingWrites.current = result.then(
+      () => {},
+      () => {},
+    );
     return result.finally(() => {
       if (--pendingCount.current === 0) setBusy(false);
     });
@@ -134,7 +143,7 @@ function App() {
       setError(err instanceof Error ? err.message : "Error de conexión.");
     }
   }
-  const [section, id] = page.split("/");
+  const [section, id, objective] = page.split("/");
   useEffect(() => {
     if (
       section === "clase" &&
@@ -212,7 +221,10 @@ function App() {
               </p>
               <div className="course-meta">
                 <span>
-                  <BookOpen size={14} />2 clases en el MVP
+                  <BookOpen size={14} />
+                  {code === "AZ-900"
+                    ? "11 módulos y 2 clases introductorias"
+                    : list.length + " clases"}
                 </span>
                 <b>{percent(completed, list.length)} %</b>
               </div>
@@ -360,34 +372,43 @@ function App() {
       <>
         <div className="kicker">{track} · Ruta de aprendizaje</div>
         <h1>{titles[track]}</h1>
-        <p className="lead">Clases disponibles del módulo inicial.</p>
-        <div className="panel">
-          {c.lessons
-            .filter((l) => l.track === track)
-            .map((l) => (
-              <button
-                key={l.id}
-                className="lesson-row"
-                onClick={() => go("clase/" + l.id)}
-              >
-                {prof.read.includes(l.id) ? <CheckCircle2 /> : <BookOpen />}
-                <span>
-                  <b>{l.title}</b>
-                  <small>{l.summary}</small>
-                </span>
-                <Clock3 size={15} />
-                {l.minutes} min <ChevronRight size={16} />
+        {track === "AZ-900" ? (
+          <FundamentalsRoute c={c} p={prof} send={send} />
+        ) : (
+          <>
+            <p className="lead">Clases disponibles del módulo inicial.</p>
+            <div className="panel">
+              {c.lessons
+                .filter((l) => l.track === track)
+                .map((l) => (
+                  <button
+                    key={l.id}
+                    className="lesson-row"
+                    onClick={() => go("clase/" + l.id)}
+                  >
+                    {prof.read.includes(l.id) ? <CheckCircle2 /> : <BookOpen />}
+                    <span>
+                      <b>{l.title}</b>
+                      <small>{l.summary}</small>
+                    </span>
+                    <Clock3 size={15} />
+                    {l.minutes} min <ChevronRight size={16} />
+                  </button>
+                ))}
+            </div>
+            <div className="actions">
+              <button onClick={() => go("evaluaciones")}>
+                Evaluar el módulo
               </button>
-            ))}
-        </div>
-        <div className="actions">
-          <button onClick={() => go("evaluaciones")}>Evaluar el módulo</button>
-        </div>
+            </div>
+          </>
+        )}
         <Theory key={track} track={track} />
       </>
     );
   else if (section === "clase" && lesson) {
-    const following = c.lessons[c.lessons.indexOf(lesson) + 1];
+    const siblings = c.lessons.filter((l) => l.track === lesson.track);
+    const following = siblings[siblings.indexOf(lesson) + 1];
     content = (
       <article className="lesson">
         <div className="kicker">
@@ -395,17 +416,24 @@ function App() {
         </div>
         <h1>{lesson.title}</h1>
         <p className="lead">{lesson.summary}</p>
-        <div className="panel reading">
-          <h2>{lesson.question}</h2>
-          <p>{lesson.context}</p>
-          <p>{lesson.theory}</p>
-          <Figure name={lesson.figure} />
-          <h3>Aplicalo al caso</h3>
-          <p>{lesson.example}</p>
-          <a href={lesson.source} target="_blank" rel="noreferrer">
-            Lectura oficial en Microsoft Learn ↗
-          </a>
-        </div>
+        {lesson.unit ? (
+          <>
+            <UnitReading unit={lesson.unit} target={objective} />
+            <UnitWorkshop key={lesson.id} l={lesson} p={prof} send={send} />
+          </>
+        ) : (
+          <div className="panel reading">
+            <h2>{lesson.question}</h2>
+            <p>{lesson.context}</p>
+            <p>{lesson.theory}</p>
+            <Figure name={lesson.figure} />
+            <h3>Aplicalo al caso</h3>
+            <p>{lesson.example}</p>
+            <a href={lesson.source} target="_blank" rel="noreferrer">
+              Lectura oficial en Microsoft Learn ↗
+            </a>
+          </div>
+        )}
         {c.cases
           .filter((task) => task.lesson === lesson.id)
           .map((task) => {
@@ -445,7 +473,9 @@ function App() {
             className="primary"
             onClick={async () => {
               if (await send({ type: "read", id: lesson.id }))
-                following ? go("clase/" + following.id) : go("labs");
+                following
+                  ? go("clase/" + following.id)
+                  : go(lesson.unit ? "ruta/AZ-900" : "labs");
             }}
           >
             {prof.read.includes(lesson.id)
@@ -453,7 +483,15 @@ function App() {
               : "Completar y continuar"}{" "}
             <ArrowRight size={16} />
           </button>
-          <button onClick={() => go("evaluaciones")}>Ir a evaluación</button>
+          <button
+            onClick={() =>
+              lesson.unit
+                ? startFundamentals(send, lesson.id)
+                : go("evaluaciones")
+            }
+          >
+            {lesson.unit ? "Evaluar este módulo" : "Ir a evaluación"}
+          </button>
         </div>
       </article>
     );
@@ -471,9 +509,9 @@ function App() {
   else if (section === "lab" && lab && attempt)
     content = <LabView key={attempt.id} lab={lab} t={attempt} send={send} />;
   else if (section === "evaluaciones")
-    content = <Assessments p={prof} send={send} />;
+    content = <Assessments p={prof} send={send} catalog={c} />;
   else if (section === "intento" && exam)
-    content = <ExamView exam={exam} catalog={c} send={send} />;
+    content = <ExamView key={exam.id} exam={exam} catalog={c} send={send} />;
   else if (section === "progreso") content = <Progress p={prof} c={c} />;
   else
     content = (

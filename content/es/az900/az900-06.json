@@ -1,0 +1,259 @@
+{
+  "id": "az900-06",
+  "title": "Guardar, replicar y trasladar datos",
+  "summary": "Elegí un formato, una tolerancia a fallos y un método de traslado para cada dato.",
+  "prereq": "Entender regiones, zonas y endpoints.",
+  "domain": 2,
+  "diagram": {
+    "title": "Qué debe sobrevivir una copia",
+    "rows": [
+      [
+        "LRS",
+        "Varias copias en una ubicación primaria",
+        "Fallos de hardware"
+      ],
+      [
+        "ZRS",
+        "Copias síncronas entre zonas primarias",
+        "Fallo de una zona"
+      ],
+      [
+        "GZRS",
+        "Zonas primarias y réplica regional asíncrona",
+        "Fallo regional con posible desfase"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una editorial conserva documentos compartidos con Windows Server y debe enviar un archivo histórico enorme por un enlace muy lento. ¿Cómo separarías las tareas?",
+    "options": [
+      "Azure File Sync para el trabajo diario y Data Box para el histórico",
+      "Queue Storage para ambas tareas",
+      "Pasar todo a Archive y sincronizar desde allí"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La sincronización y el envío físico resuelven necesidades distintas.",
+      "Una cola transporta mensajes, no un sistema de archivos compartido.",
+      "Archive requiere rehidratación y no proporciona carpetas SMB."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.06.01",
+      "title": "Servicios de almacenamiento",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/4-describe-azure-storage-services",
+      "theory": "Blob Storage conserva objetos como fotos, vídeos o copias. Azure Files ofrece recursos compartidos accesibles por protocolos de archivos compatibles, como SMB o NFS según configuración. Queue Storage desacopla productores y consumidores con mensajes. Table Storage guarda entidades NoSQL por claves. Los discos administrados ofrecen almacenamiento de bloques a las VM. Elegí por el modo de acceso, no solo por el tamaño.",
+      "task": "Separá las fotos de una tienda, los mensajes pendientes de miniatura y el directorio compartido de su oficina.",
+      "solution": "Guardaría fotos en blobs, órdenes de trabajo en colas y archivos compartidos en Azure Files. Los mensajes pueden llevar referencias a los objetos.",
+      "quiz": {
+        "prompt": "Un programa heredado exige montar una ruta compartida mediante SMB. ¿Qué servicio probarías?",
+        "options": [
+          "Azure Files",
+          "Azure Queue Storage",
+          "Table Storage"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Ofrece archivos compartidos SMB.",
+          "Está pensado para mensajes.",
+          "Guarda entidades NoSQL."
+        ]
+      },
+      "exam": {
+        "prompt": "Dos procesos producen y consumen tareas a ritmos distintos. ¿Dónde pondrías los mensajes pendientes?",
+        "options": [
+          "Zona DNS",
+          "Queue Storage",
+          "Disco del sistema de una VM cualquiera"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Almacena registros de nombres.",
+          "Desacopla el envío y el procesamiento.",
+          "No ofrece por sí solo el patrón de cola."
+        ]
+      }
+    },
+    {
+      "id": "900.06.02",
+      "title": "Niveles de acceso",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/access-tiers-overview",
+      "theory": "Para blobs de bloques compatibles, Hot, Cool y Cold permiten acceso en línea. Los niveles más fríos reducen el coste de capacidad pero pueden incrementar lectura, operaciones y cargos por retirada temprana. Archive mantiene los datos fuera de línea y exige rehidratación antes de leerlos, que puede tardar horas. Verificá compatibilidad de cuenta y redundancia, frecuencia de lectura y tiempo máximo de recuperación.",
+      "task": "Un vídeo se consulta dos veces al año, pero el cliente exige acceso inmediato. ¿Por qué descartarías Archive?",
+      "solution": "El plazo de rehidratación incumple la exigencia. Compararía Cold y Cool, incluido el coste de lectura.",
+      "quiz": {
+        "prompt": "¿Cuál de estos niveles necesita rehidratación para leer un blob archivado?",
+        "options": [
+          "Hot",
+          "Archive",
+          "Cold"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Está pensado para acceso frecuente.",
+          "El contenido está fuera de línea.",
+          "Es un nivel de acceso en línea."
+        ]
+      },
+      "exam": {
+        "prompt": "Un dataset se lee a diario y se borra pronto. ¿Qué aspecto puede volver caro un nivel frío?",
+        "options": [
+          "Rehidratación obligatoria de todos los niveles, incluido Cool",
+          "Únicamente el precio mensual por GB",
+          "Operaciones, lectura y cargos por eliminación temprana"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Cool y Cold son en línea. La rehidratación corresponde a Archive.",
+          "Con lecturas diarias y borrado próximo importan otros componentes del coste.",
+          "El precio por GB almacenado es solo una parte del coste."
+        ]
+      }
+    },
+    {
+      "id": "900.06.03",
+      "title": "Redundancia",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/3-redundancy",
+      "theory": "LRS replica en una ubicación de la región primaria. ZRS replica de forma síncrona entre zonas de la primaria. GRS replica localmente y además de forma asíncrona a una región secundaria. GZRS combina zonas en la primaria con réplica regional. Las variantes RA permiten leer la réplica secundaria disponible antes de una conmutación. La replicación asíncrona admite desfase y no sustituye una copia histórica frente al borrado.",
+      "task": "Una aplicación necesita acceso de lectura a la secundaria sin esperar a la conmutación. ¿Qué buscarías en la opción?",
+      "solution": "La variante con acceso de lectura, como RA-GRS o RA-GZRS, y un cliente capaz de usar su endpoint secundario. La lectura podría no incluir escrituras recientes.",
+      "quiz": {
+        "prompt": "¿Qué opción combina replicación síncrona entre zonas primarias y asíncrona hacia otra región?",
+        "options": [
+          "LRS",
+          "ZRS",
+          "GZRS"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Mantiene las copias en una ubicación.",
+          "Distribuye por zonas en la primaria.",
+          "Combina ambos ámbitos de fallo."
+        ]
+      },
+      "exam": {
+        "prompt": "¿Por qué una copia georredundante puede carecer de la última escritura tras un fallo regional?",
+        "options": [
+          "La réplica a la secundaria es asíncrona",
+          "Porque la primaria carece de redundancia local",
+          "Porque habilitar lectura de secundaria detiene la réplica"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Hay un intervalo hasta propagar el cambio.",
+          "La copia local y la geográfica atienden riesgos distintos.",
+          "El acceso de lectura y el retraso asíncrono son propiedades diferentes."
+        ]
+      }
+    },
+    {
+      "id": "900.06.04",
+      "title": "Tipos de cuenta y almacenamiento",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/2-accounts",
+      "theory": "La cuenta de almacenamiento define un espacio de nombres, región, redundancia y opciones de rendimiento. Una cuenta estándar de uso general v2 admite varios servicios, como blobs, archivos, tablas y colas. Las cuentas premium especializadas ofrecen baja latencia o prestaciones específicas para tipos concretos, como blobs de bloques o archivos. Dentro del servicio Blob, un contenedor organiza blobs. Un recurso compartido de Files es otro objeto.",
+      "task": "Un equipo propone una cuenta premium cualquiera para obtener simultáneamente los cuatro servicios. ¿Qué verificarías?",
+      "solution": "Verificaría la matriz del tipo de cuenta. El término premium no garantiza que admita todos los servicios de una cuenta de uso general.",
+      "quiz": {
+        "prompt": "¿Dónde se organiza una colección de blobs dentro de una cuenta?",
+        "options": [
+          "En un contenedor de blobs",
+          "En una suscripción por archivo",
+          "En un conjunto de escalado"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Es la agrupación del servicio Blob.",
+          "La suscripción es un ámbito de gestión.",
+          "Administra VM."
+        ]
+      },
+      "exam": {
+        "prompt": "Un prototipo combina colas, tablas y blobs estándar. ¿Qué tipo de cuenta considerarías primero?",
+        "options": [
+          "Uso general v2 estándar",
+          "Una cuenta premium especializada en archivos",
+          "Una cuenta premium de blobs de bloques"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Atiende múltiples servicios de almacenamiento.",
+          "Se orienta a Azure Files, no a combinar esos tres servicios.",
+          "Optimiza un tipo de almacenamiento concreto y no proporciona la combinación pedida."
+        ]
+      }
+    },
+    {
+      "id": "900.06.05",
+      "title": "Traslado de archivos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options",
+      "theory": "AzCopy transfiere datos desde la línea de comandos y es apropiado para scripts. Azure Storage Explorer ofrece una interfaz gráfica para navegar, cargar y descargar. Azure File Sync sincroniza archivos entre uno o más Windows Server y un recurso compartido de Azure Files. El almacenamiento en niveles puede dejar en el servidor local los archivos más usados. La elección de herramienta no concede permisos por sí sola.",
+      "task": "Un operador carga una carpeta una sola vez y otra oficina quiere disponer de los mismos archivos cada día.",
+      "solution": "Para la carga manual usaría Storage Explorer o AzCopy. Para mantener un servidor Windows sincronizado con Azure Files evaluaría Azure File Sync.",
+      "quiz": {
+        "prompt": "¿Qué herramienta elegirías para programar una copia de blobs desde un script?",
+        "options": [
+          "AzCopy",
+          "Azure Advisor",
+          "Azure File Sync como navegador de blobs"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Está orientada a transferencias por comandos.",
+          "Emite recomendaciones.",
+          "Sincroniza con recursos compartidos de Azure Files."
+        ]
+      },
+      "exam": {
+        "prompt": "¿Qué opción mantiene un Windows Server local sincronizado con un recurso compartido de Azure?",
+        "options": [
+          "Storage Explorer por sí solo",
+          "Data Box",
+          "Azure File Sync"
+        ],
+        "answer": 2,
+        "feedback": [
+          "La interfaz de exploración no establece sincronización continua.",
+          "Realiza transferencias físicas por lotes.",
+          "Integra endpoints de servidor con Azure Files."
+        ]
+      }
+    },
+    {
+      "id": "900.06.06",
+      "title": "Migración a Azure",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/6-identify-azure-data-migration-options",
+      "theory": "Azure Migrate ayuda a descubrir servidores, analizar dependencias, evaluar idoneidad y tamaños y organizar migraciones a Azure. Azure Data Box transfiere grandes volúmenes usando un dispositivo físico que se carga y envía para su ingestión. Elegí según si hay que evaluar cargas o mover bytes, conectividad, volumen y plazo. El envío físico requiere disponibilidad del servicio y logística en la ubicación elegida.",
+      "task": "Una sede remota tiene 80 TB y poca subida. Otra tiene VM que habrá que redimensionar.",
+      "solution": "Estudiaría un dispositivo Data Box para el conjunto de datos y Azure Migrate para descubrir y dimensionar las VM. Una estimación de red y logística decide la alternativa física.",
+      "quiz": {
+        "prompt": "¿Qué usarías para inventariar servidores y estimar destinos antes de migrarlos?",
+        "options": [
+          "Azure DNS",
+          "Azure Migrate",
+          "Un nivel Archive"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Administra nombres.",
+          "Apoya descubrimiento, evaluación y migración.",
+          "Clasifica blobs para almacenamiento."
+        ]
+      },
+      "exam": {
+        "prompt": "El plazo del proyecto es menor que el tiempo estimado de subida del archivo por Internet. ¿Qué alternativa evaluarías?",
+        "options": [
+          "Elegir Archive antes de subir los datos",
+          "Envío físico con Azure Data Box",
+          "Usar Storage Explorer sobre el mismo enlace sin variar el volumen"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Cambia el nivel de almacenamiento de destino, no el tiempo de subida inicial.",
+          "Evita depender de toda la transferencia por el enlace.",
+          "Cambiar de cliente no elimina el límite físico de ancho de banda."
+        ]
+      }
+    }
+  ]
+}

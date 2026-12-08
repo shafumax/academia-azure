@@ -1,0 +1,420 @@
+[
+  {
+    "lesson": "az900-01",
+    "title": "Planificar una campaña temporal",
+    "brief": "Se requiere capacidad inmediata y deben conservarse los informes cuando termine la campaña. Ajustá la compra, el cierre del cómputo y los datos.",
+    "hint": "Seguí cada medidor después del cierre.",
+    "fields": [
+      {
+        "label": "Compra",
+        "options": [
+          "Pago por uso",
+          "Compromiso a largo plazo",
+          "Comprar servidores físicos"
+        ],
+        "answer": 0,
+        "reason": "Permite atender la carga breve sin compromiso prolongado."
+      },
+      {
+        "label": "Cierre",
+        "options": [
+          "Mantener VM asignadas",
+          "Desasignar VM",
+          "Aumentar tamaño"
+        ],
+        "answer": 1,
+        "reason": "La desasignación libera el cómputo."
+      },
+      {
+        "label": "Informes",
+        "options": [
+          "Borrar todo",
+          "Ignorar los discos",
+          "Conservar datos y presupuestar almacenamiento"
+        ],
+        "answer": 2,
+        "reason": "Preservar datos tiene un coste que continúa después del cómputo."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-02",
+    "title": "Sostener una venta durante un fallo",
+    "brief": "La tienda debe resistir el fallo de una zona, crecer durante un pico y recuperar datos borrados por error.",
+    "hint": "Separá el riesgo de ubicación, los picos de demanda y la necesidad de recuperar datos históricos.",
+    "fields": [
+      {
+        "label": "Ubicación",
+        "options": [
+          "Una VM grande",
+          "Distribuir instancias entre zonas",
+          "Dos VM en una única zona"
+        ],
+        "answer": 1,
+        "reason": "El reparto entre zonas reduce la exposición al mismo fallo físico."
+      },
+      {
+        "label": "Demanda",
+        "options": [
+          "Aumentar el número de instancias",
+          "Cambiar solo la etiqueta",
+          "Hacer una copia"
+        ],
+        "answer": 0,
+        "reason": "Más instancias permiten repartir solicitudes."
+      },
+      {
+        "label": "Datos borrados",
+        "options": [
+          "Repartir tráfico",
+          "Replicar solo el último estado",
+          "Restaurar copia histórica probada"
+        ],
+        "answer": 2,
+        "reason": "Una copia anterior permite recuperar el estado previo al borrado."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-03",
+    "title": "Asignar las tareas del equipo",
+    "brief": "Elegí el modelo adecuado para cada carga de una clínica. La primera requiere un controlador del sistema operativo, la segunda ejecuta código web propio y la tercera solo requiere buzones.",
+    "hint": "Identificá la capa más baja que necesita controlar el equipo.",
+    "fields": [
+      {
+        "label": "Programa con controlador",
+        "options": [
+          "SaaS",
+          "PaaS web",
+          "VM IaaS"
+        ],
+        "answer": 2,
+        "reason": "La VM admite control del invitado."
+      },
+      {
+        "label": "API web compatible",
+        "options": [
+          "PaaS web",
+          "Correo SaaS",
+          "Hosting de zonas DNS"
+        ],
+        "answer": 0,
+        "reason": "La plataforma ejecuta el código sin administrar el invitado."
+      },
+      {
+        "label": "Correo terminado",
+        "options": [
+          "VM con correo propio",
+          "SaaS de correo",
+          "Función por temporizador"
+        ],
+        "answer": 1,
+        "reason": "El proveedor opera la aplicación de correo."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-04",
+    "title": "Separar ubicación y gobierno",
+    "brief": "Dos suscripciones deben cumplir una misma política. Un entorno temporal se retira en bloque y la aplicación permanente debe tolerar un corte de zona.",
+    "hint": "Dibujá el árbol de administración y el mapa de ubicaciones por separado.",
+    "fields": [
+      {
+        "label": "Ámbito de política",
+        "options": [
+          "Grupo de recursos temporal",
+          "Zona física",
+          "Grupo de administración padre"
+        ],
+        "answer": 2,
+        "reason": "Las dos suscripciones heredan la asignación."
+      },
+      {
+        "label": "Entorno temporal",
+        "options": [
+          "Grupo de recursos propio",
+          "Una etiqueta en el directorio",
+          "Una región por fichero"
+        ],
+        "answer": 0,
+        "reason": "Los recursos temporales comparten ciclo de vida."
+      },
+      {
+        "label": "Aislamiento físico",
+        "options": [
+          "Una instancia grande",
+          "Instancias en distintas zonas con distribución de tráfico",
+          "Dos etiquetas"
+        ],
+        "answer": 1,
+        "reason": "Continúan disponibles instancias de otra zona."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-05",
+    "title": "Diseñar conectividad privada",
+    "brief": "La sede necesita un túnel cifrado por Internet, un servicio de archivos con IP privada y resolución del nombre por ese camino.",
+    "hint": "Separá transporte, destino y resolución del nombre.",
+    "fields": [
+      {
+        "label": "Conexión desde sede",
+        "options": [
+          "DNS público",
+          "VPN de sitio a sitio",
+          "Solo peering de dos VNet"
+        ],
+        "answer": 1,
+        "reason": "La VPN conecta la sede mediante el túnel requerido."
+      },
+      {
+        "label": "Destino del servicio",
+        "options": [
+          "Private Endpoint",
+          "Solo etiqueta privada",
+          "Portal de Azure"
+        ],
+        "answer": 0,
+        "reason": "El extremo proporciona una IP de la VNet para el servicio."
+      },
+      {
+        "label": "Resolución",
+        "options": [
+          "Forzar IP pública",
+          "Ignorar el DNS",
+          "Resolver al extremo privado desde la sede"
+        ],
+        "answer": 2,
+        "reason": "El nombre debe apuntar al destino privado alcanzable."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-06",
+    "title": "Clasificar un archivo audiovisual",
+    "brief": "Los vídeos recientes se leen constantemente. Los antiguos pueden esperar horas para recuperarse. Una cola dispara el trabajo de miniaturas.",
+    "hint": "Separá objetos, frecuencia de lectura y mensajes de procesamiento.",
+    "fields": [
+      {
+        "label": "Vídeos recientes",
+        "options": [
+          "Table Storage",
+          "Blob Hot",
+          "Queue Storage"
+        ],
+        "answer": 1,
+        "reason": "Los objetos de uso frecuente encajan en blobs Hot."
+      },
+      {
+        "label": "Histórico de largo plazo",
+        "options": [
+          "Blob Archive compatible",
+          "Disco del SO",
+          "Cola por vídeo"
+        ],
+        "answer": 0,
+        "reason": "El caso admite la espera de rehidratación."
+      },
+      {
+        "label": "Trabajo pendiente",
+        "options": [
+          "Azure Files como cola",
+          "Archive",
+          "Queue Storage"
+        ],
+        "answer": 2,
+        "reason": "Los mensajes desacoplan productores y consumidores."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-07",
+    "title": "Dar acceso a una auditora",
+    "brief": "Una consultora externa solo debe leer configuración en Ventas y usar autenticación reforzada. Conservá una identidad atribuible.",
+    "hint": "Separá quién es, cómo entra y qué puede hacer.",
+    "fields": [
+      {
+        "label": "Identidad",
+        "options": [
+          "Cuenta compartida",
+          "Invitada B2B",
+          "Administrador global para auditoría"
+        ],
+        "answer": 1,
+        "reason": "La identidad invitada conserva atribución individual."
+      },
+      {
+        "label": "Condición de entrada",
+        "options": [
+          "Requerir MFA con acceso condicional",
+          "Etiqueta Externo",
+          "Aumentar cuota"
+        ],
+        "answer": 0,
+        "reason": "El control de entrada exige el factor adicional."
+      },
+      {
+        "label": "Autorización",
+        "options": [
+          "Propietario de suscripción",
+          "Colaborador en Ventas",
+          "Lector en el grupo Ventas"
+        ],
+        "answer": 2,
+        "reason": "Permite lectura en la rama necesaria sin escritura."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-08",
+    "title": "Reconstruir una estimación",
+    "brief": "Usá una tarifa ficticia de 3 unidades por hora de instancia y 5 por disco en el período. Dos instancias funcionan 10 horas cada una con un disco cada una. Configurá la estimación y la respuesta al presupuesto.",
+    "hint": "Multiplicá cantidad por horas y tarifa. Después sumá los discos.",
+    "fields": [
+      {
+        "label": "Total de cómputo",
+        "options": [
+          "30 unidades",
+          "60 unidades",
+          "20 unidades"
+        ],
+        "answer": 1,
+        "reason": "2 × 10 × 3 = 60 unidades de cómputo."
+      },
+      {
+        "label": "Total con discos",
+        "options": [
+          "70 unidades",
+          "65 unidades",
+          "120 unidades"
+        ],
+        "answer": 0,
+        "reason": "60 + 2 × 5 = 70 unidades en total."
+      },
+      {
+        "label": "Alerta presupuestaria",
+        "options": [
+          "Apagar automáticamente toda la red",
+          "Precomprar una reserva",
+          "Notificar e investigar el gasto"
+        ],
+        "answer": 2,
+        "reason": "La alerta por sí sola no detiene los servicios."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-09",
+    "title": "Proteger un proyecto regulado",
+    "brief": "La empresa debe descubrir datos personales, bloquear nuevos recursos fuera de la región autorizada y seguir permitiendo cambios ordinarios en una cuenta protegida contra borrado.",
+    "hint": "Aplicá un control distinto a información, configuración y ciclo de vida.",
+    "fields": [
+      {
+        "label": "Datos personales",
+        "options": [
+          "Azure Advisor",
+          "Microsoft Purview",
+          "Cloud Shell"
+        ],
+        "answer": 1,
+        "reason": "El catálogo y la clasificación permiten identificar información sensible."
+      },
+      {
+        "label": "Regiones permitidas",
+        "options": [
+          "Policy con Deny",
+          "Solo Audit",
+          "Solo una etiqueta"
+        ],
+        "answer": 0,
+        "reason": "Deny puede rechazar creaciones no conformes."
+      },
+      {
+        "label": "Cuenta de almacenamiento",
+        "options": [
+          "Etiqueta Protegida",
+          "ReadOnly",
+          "CanNotDelete"
+        ],
+        "answer": 2,
+        "reason": "Impide eliminarla y permite seguir modificando configuración autorizada."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-10",
+    "title": "Preparar un despliegue híbrido",
+    "brief": "La fábrica conservará servidores locales, reutilizará una definición de infraestructura y cambiará la región entre dos entornos.",
+    "hint": "Distinguir ubicación de la ejecución, definición del estado y valores por entorno.",
+    "fields": [
+      {
+        "label": "Inventario en Azure",
+        "options": [
+          "Recrear las VM en Azure",
+          "Incorporar servidores compatibles con Arc",
+          "Enviar discos por mensajería"
+        ],
+        "answer": 1,
+        "reason": "Arc ofrece gestión de los servidores que siguen en planta."
+      },
+      {
+        "label": "Estado deseado",
+        "options": [
+          "Plantilla ARM o Bicep versionada",
+          "Captura del portal",
+          "Correo con instrucciones"
+        ],
+        "answer": 0,
+        "reason": "El archivo declarativo se puede revisar y desplegar."
+      },
+      {
+        "label": "Variación entre entornos",
+        "options": [
+          "Una contraseña distinta",
+          "Editar a mano cada recurso",
+          "Parámetro de ubicación"
+        ],
+        "answer": 2,
+        "reason": "El parámetro cambia la región manteniendo la definición."
+      }
+    ]
+  },
+  {
+    "lesson": "az900-11",
+    "title": "Investigar pagos lentos",
+    "brief": "El área de pagos informa un aumento de latencia. Buscá una incidencia de Azure que afecte a la suscripción, localizá la dependencia lenta y enviá una notificación si se repite.",
+    "hint": "Diferenciá la salud del proveedor de la telemetría de la aplicación.",
+    "fields": [
+      {
+        "label": "Proveedor",
+        "options": [
+          "Microsoft Purview",
+          "Service Health",
+          "Cost Analysis"
+        ],
+        "answer": 1,
+        "reason": "Los eventos personalizados ayudan a identificar impacto del proveedor."
+      },
+      {
+        "label": "Dependencia lenta",
+        "options": [
+          "Application Insights",
+          "Azure Policy",
+          "Etiquetas"
+        ],
+        "answer": 0,
+        "reason": "La instrumentación correlaciona solicitudes y dependencias."
+      },
+      {
+        "label": "Respuesta a una señal",
+        "options": [
+          "Reserva de cómputo",
+          "Bloqueo del recurso",
+          "Alerta con grupo de acciones"
+        ],
+        "answer": 2,
+        "reason": "La regla evalúa la señal y el grupo envía la notificación."
+      }
+    ]
+  }
+]

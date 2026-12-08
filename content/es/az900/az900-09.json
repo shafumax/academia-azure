@@ -1,0 +1,151 @@
+{
+  "id": "az900-09",
+  "title": "Gobernar recursos y datos",
+  "summary": "Separá el gobierno de la información, las reglas de configuración y la protección contra borrado.",
+  "prereq": "Conocer ámbitos y etiquetas.",
+  "domain": 3,
+  "diagram": {
+    "title": "Un requisito, un control verificable",
+    "rows": [
+      [
+        "¿Qué datos sensibles guardamos?",
+        "Microsoft Purview",
+        "Inventario y clasificación"
+      ],
+      [
+        "¿Se puede desplegar aquí?",
+        "Azure Policy",
+        "Evaluación de conformidad"
+      ],
+      [
+        "¿Se puede borrar este recurso?",
+        "Bloqueo CanNotDelete",
+        "Protección administrativa"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Se pide catalogar datos personales, impedir nuevos recursos fuera de Europa y proteger un grupo contra borrados accidentales. ¿Qué secuencia usarías?",
+    "options": [
+      "Asignar Lector a todos los operadores",
+      "Purview, Policy con efecto Deny y bloqueo CanNotDelete",
+      "Tres etiquetas con esos nombres"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No clasifica datos y puede impedir cambios legítimos que el caso requiere.",
+      "Atiende inventario de datos, regla de creación y protección de administración.",
+      "Describen intenciones sin descubrir datos ni imponer controles."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.09.01",
+      "title": "Microsoft Purview",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview",
+      "theory": "Microsoft Purview reúne capacidades de gobierno, seguridad y cumplimiento de datos. Según la solución y las fuentes conectadas, permite descubrir activos, clasificarlos, documentar su procedencia y entender el linaje desde origen hasta consumo. La clasificación facilita localizar información sensible. Un catálogo describe el patrimonio de datos; la posibilidad de leer los datos depende de los permisos aplicables.",
+      "task": "Cumplimiento necesita saber de qué origen procede una columna de un informe. ¿Qué relación buscarías?",
+      "solution": "Buscaría el linaje del activo en el catálogo, si la fuente y el proceso están integrados. Clasificar indica qué tipo de información contiene.",
+      "quiz": {
+        "prompt": "¿Qué servicio ayuda a descubrir y clasificar el patrimonio de datos?",
+        "options": [
+          "Microsoft Purview",
+          "Azure Load Balancer",
+          "Azure Resource Health"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Reúne capacidades de catálogo y gobierno de datos.",
+          "Reparte tráfico de red.",
+          "Describe el estado de recursos."
+        ]
+      },
+      "exam": {
+        "prompt": "Un equipo necesita rastrear qué fuente alimenta una tabla analítica. ¿Qué capacidad es más pertinente?",
+        "options": [
+          "Bloqueo ReadOnly",
+          "Presupuesto por suscripción",
+          "Linaje de datos"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Restringe cambios de administración.",
+          "Vigila gasto.",
+          "Describe relaciones entre origen, transformaciones y destino."
+        ]
+      }
+    },
+    {
+      "id": "900.09.02",
+      "title": "Azure Policy",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy",
+      "theory": "Azure Policy evalúa propiedades de recursos frente a reglas. Una definición describe la condición y el efecto. Una asignación aplica esa definición en un ámbito y una iniciativa agrupa varias definiciones. Audit informa incumplimiento; Deny puede impedir una operación no conforme. Los recursos existentes pueden quedar marcados como no conformes. Para determinados efectos, como Modify o DeployIfNotExists, la remediación requiere tareas y permisos apropiados.",
+      "task": "La empresa quiere medir primero y bloquear después el uso de regiones no permitidas.",
+      "solution": "Empezaría con auditoría, revisaría recursos afectados y exclusiones, y probaría la asignación con Deny para nuevas operaciones. No supondría que los recursos existentes se trasladan solos.",
+      "quiz": {
+        "prompt": "¿Qué efecto permite detectar incumplimientos sin impedir el despliegue?",
+        "options": [
+          "Audit",
+          "Deny",
+          "CanNotDelete"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Registra la no conformidad.",
+          "Puede rechazar la solicitud.",
+          "Es un nivel de bloqueo, no un efecto de Policy."
+        ]
+      },
+      "exam": {
+        "prompt": "Un Colaborador tiene permiso para crear una VM y la solicitud falla por región prohibida. ¿Qué explica mejor el resultado?",
+        "options": [
+          "Una asignación de Azure Policy con efecto Deny",
+          "El rol Colaborador debe superar automáticamente cualquier política",
+          "Un efecto Audit explica por sí solo el rechazo del despliegue por ubicación"
+        ],
+        "answer": 0,
+        "feedback": [
+          "El permiso del rol no exime del requisito de configuración.",
+          "Una identidad autorizada también está sujeta a las reglas aplicables.",
+          "Audit registra el incumplimiento; Deny puede impedir la operación."
+        ]
+      }
+    },
+    {
+      "id": "900.09.03",
+      "title": "Bloqueos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/4-describe-purpose-resource-locks",
+      "theory": "Los bloqueos de Azure protegen el plano de administración. CanNotDelete permite lecturas y modificaciones pero impide eliminar el recurso protegido. ReadOnly permite lecturas y restringe modificaciones, incluidas ciertas operaciones que internamente usan una solicitud de escritura. Se heredan desde ámbitos superiores. Un usuario con permisos suficientes puede retirar el bloqueo. No sustituyen controles del plano de datos, como proteger contenidos de blobs.",
+      "task": "Una cuenta está protegida contra borrado en ARM. ¿Impide eso que alguien borre un blob con permisos de datos?",
+      "solution": "El bloqueo protege la cuenta en el plano de administración. Para datos se necesitan controles de datos, como permisos, protección frente a eliminación o retención apropiada.",
+      "quiz": {
+        "prompt": "Necesitás poder modificar una VM pero evitar su borrado accidental. ¿Qué elegirías?",
+        "options": [
+          "Una etiqueta NoBorrar",
+          "CanNotDelete",
+          "ReadOnly"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Por sí sola no impide el borrado.",
+          "Conserva la posibilidad de modificar el recurso.",
+          "Restringe también modificaciones."
+        ]
+      },
+      "exam": {
+        "prompt": "Un grupo tiene un bloqueo heredado por una cuenta. ¿Qué acción puede seguir permitida según sus permisos de datos?",
+        "options": [
+          "Ignorar el bloqueo por ser Colaborador",
+          "Una operación sobre contenidos mediante el endpoint de datos",
+          "Eliminar la cuenta protegida sin retirar el bloqueo"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Un rol de recurso no anula el bloqueo.",
+          "El bloqueo de administración no cubre automáticamente el plano de datos.",
+          "La eliminación administrativa se bloquea."
+        ]
+      }
+    }
+  ]
+}

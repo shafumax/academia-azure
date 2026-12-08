@@ -1,0 +1,223 @@
+{
+  "id": "az900-10",
+  "title": "Administrar y desplegar de forma repetible",
+  "summary": "Pasá de una inspección puntual del portal a un despliegue declarativo revisable.",
+  "prereq": "Reconocer grupos de recursos y suscripciones.",
+  "domain": 3,
+  "diagram": {
+    "title": "Recorrido de un despliegue declarativo",
+    "rows": [
+      [
+        "Repositorio",
+        "Plantilla y parámetros",
+        "Revisar el cambio"
+      ],
+      [
+        "Azure Resource Manager",
+        "Validar permisos y dependencias",
+        "Aplicar al ámbito"
+      ],
+      [
+        "Proveedor del recurso",
+        "Crear o actualizar",
+        "Comprobar estado final"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una empresa mantiene servidores en otra nube y necesita gobernarlos desde Azure. Además quiere crear el mismo entorno Azure en pruebas y producción. ¿Qué combinación elegirías?",
+    "options": [
+      "Incorporar servidores compatibles con Azure Arc y desplegar plantillas con parámetros",
+      "Crear dos paneles favoritos del portal",
+      "Migrar todos los servidores obligatoriamente y copiar capturas"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Separa la administración híbrida de la repetición de infraestructura.",
+      "Facilitan navegación pero no incorporan servidores ni despliegan un entorno.",
+      "Incumple la permanencia externa y no produce un despliegue reproducible."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.10.01",
+      "title": "Portal de Azure",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure",
+      "theory": "El portal de Azure es una consola web para descubrir recursos, revisar configuración, crear servicios y consultar actividad. La vista depende de directorio, suscripción, filtros y permisos. Antes de modificar recursos verificá el contexto y el nombre completo. Un panel personal organiza vistas; modificarlo no cambia por sí mismo los recursos que muestra. Portal, CLI y plantillas utilizan interfaces de administración comunes para muchas tareas.",
+      "task": "Con el mismo usuario una VM aparece en un directorio pero no en otro. ¿Qué comprobarías antes de crear una nueva?",
+      "solution": "Directorio activo, filtro de suscripciones, grupo de recursos y permisos. También comprobaría el identificador completo para evitar operar sobre otra VM del mismo nombre.",
+      "quiz": {
+        "prompt": "¿Qué revisar primero si el portal muestra una lista de recursos inesperadamente vacía?",
+        "options": [
+          "Directorio, suscripciones seleccionadas y permisos",
+          "Crear todos los recursos otra vez",
+          "Cambiar el nivel de acceso de blobs"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Determinan el contexto visible.",
+          "Podrían existir en otro contexto.",
+          "No corrige filtros generales."
+        ]
+      },
+      "exam": {
+        "prompt": "Dos suscripciones tienen una VM con el mismo nombre. ¿Qué dato identifica de forma inequívoca el destino de un cambio?",
+        "options": [
+          "Solo el nombre corto",
+          "El título del panel personal",
+          "Identificador de recurso con suscripción y grupo"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Coincide en ambos casos.",
+          "Es una preferencia de visualización.",
+          "Incluye el ámbito exacto."
+        ]
+      }
+    },
+    {
+      "id": "900.10.02",
+      "title": "Cloud Shell, CLI y PowerShell",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure",
+      "theory": "Azure Cloud Shell ofrece una consola autenticada y administrada desde el navegador, con herramientas preinstaladas. Azure CLI usa comandos como az group list. Azure PowerShell usa cmdlets del módulo Az como Get-AzResourceGroup y produce objetos de PowerShell. Ambas herramientas pueden ejecutarse también en un equipo local configurado. Cloud Shell es el entorno de ejecución. Una consulta desde allí usa las credenciales y el contexto del usuario.",
+      "task": "Un compañero necesita listar grupos desde un navegador sin instalar herramientas.",
+      "solution": "Puede abrir Cloud Shell y usar Azure CLI o Azure PowerShell, comprobando antes la suscripción seleccionada. El simulador de la academia reproduce un subconjunto local.",
+      "quiz": {
+        "prompt": "¿Cuál de estas instrucciones corresponde a Azure PowerShell?",
+        "options": [
+          "Get-AzResourceGroup",
+          "az group list",
+          "SELECT * FROM grupos"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Es un cmdlet del módulo Az.",
+          "Pertenece a Azure CLI.",
+          "Es sintaxis de consulta SQL."
+        ]
+      },
+      "exam": {
+        "prompt": "¿Qué usarías en el navegador para ejecutar herramientas de administración preinstaladas?",
+        "options": [
+          "Azure Cloud Shell",
+          "La aplicación local de Azure CLI como único entorno posible",
+          "Una plantilla ARM abierta en un editor web"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Proporciona un entorno de consola administrado.",
+          "CLI puede instalarse localmente, pero el requisito pide la consola administrada en el navegador.",
+          "Es un documento de despliegue y no una consola con herramientas."
+        ]
+      }
+    },
+    {
+      "id": "900.10.03",
+      "title": "Azure Arc",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc",
+      "theory": "Azure Arc extiende capacidades de administración a servidores, clústeres Kubernetes y otros recursos compatibles fuera de Azure. La incorporación registra una representación del recurso y permite aplicar capacidades admitidas como inventario, supervisión y políticas. El recurso sigue donde está y hay requisitos de agente, conectividad y permisos. Para trasladar una carga se necesita una estrategia de migración separada.",
+      "task": "Un servidor sigue físicamente en una sucursal y aparece en el inventario de Azure. ¿Se ha trasladado su CPU?",
+      "solution": "No. Con Arc se administra una representación del servidor. La carga continúa ejecutándose en la sucursal.",
+      "quiz": {
+        "prompt": "¿Qué servicio incorpora servidores externos a la administración de Azure?",
+        "options": [
+          "Azure Arc",
+          "Azure Data Box",
+          "Azure Files"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Extiende el plano de administración a recursos compatibles.",
+          "Traslada datos físicamente.",
+          "Comparte archivos."
+        ]
+      },
+      "exam": {
+        "prompt": "Un servidor incorporado a Arc sigue necesitando energía en el centro de datos propio. ¿Por qué?",
+        "options": [
+          "La incorporación administra el recurso sin mover su ejecución",
+          "Arc ya trasladó el invitado y la facturación de su hardware a Azure",
+          "La representación en Azure es una réplica ejecutable del servidor"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Su hardware y ubicación siguen en origen.",
+          "La incorporación establece administración y no migra esa carga.",
+          "El recurso representado sigue dependiendo del equipo de origen."
+        ]
+      }
+    },
+    {
+      "id": "900.10.04",
+      "title": "Infraestructura como código",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates",
+      "theory": "Infraestructura como código describe infraestructura en archivos que pueden versionarse, revisarse y probarse. Con un enfoque declarativo se especifica el estado deseado, y el motor determina las operaciones admitidas para alcanzarlo. Los parámetros permiten reutilizar una definición en distintos entornos. Revisá cambios antes de aplicar y comprobá el resultado. Evitá escribir secretos en el repositorio o asumir que cualquier script es repetible sin efectos secundarios.",
+      "task": "Una revisión propone cambiar el tamaño de diez VM por separado desde el portal. ¿Qué ventaja ofrece una definición versionada?",
+      "solution": "Se puede revisar la modificación antes de aplicar, repetirla por entorno y reconstruir qué configuración se pretendía desplegar.",
+      "quiz": {
+        "prompt": "¿Cómo facilitar revisión y repetición de una infraestructura?",
+        "options": [
+          "Usar nombres diferentes cada vez sin registro",
+          "Versionar su definición y parametrizar valores por entorno",
+          "Guardar una captura del resultado"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Dificulta reproducibilidad.",
+          "Hace explícitos cambios y diferencias.",
+          "No permite desplegarlo directamente."
+        ]
+      },
+      "exam": {
+        "prompt": "¿Cuál es una declaración de estado deseado?",
+        "options": [
+          "Hacer clic en cuatro pantallas en este orden",
+          "Recordar manualmente lo creado",
+          "Debe existir esta cuenta con esta redundancia"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Describe pasos imperativos.",
+          "No deja una definición ejecutable.",
+          "Describe la configuración objetivo."
+        ]
+      }
+    },
+    {
+      "id": "900.10.05",
+      "title": "ARM y sus plantillas",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates",
+      "theory": "Azure Resource Manager (ARM) es la capa de administración que recibe solicitudes, aplica controles y coordina proveedores. Una plantilla ARM en JSON declara tipos de recurso, nombres, propiedades, parámetros y dependencias. Bicep ofrece una sintaxis declarativa que se transpila a plantillas ARM. Con los mismos identificadores y propiedades un despliegue declarativo busca converger al estado definido. Datos de la aplicación y control de infraestructura pueden usar endpoints diferentes.",
+      "task": "Una plantilla incluye una NIC y una VM que usa esa NIC. ¿Quién coordina el orden de la dependencia en el despliegue?",
+      "solution": "ARM coordina la dependencia declarada. Se deben verificar permisos, parámetros y disponibilidad regional antes de aplicar.",
+      "quiz": {
+        "prompt": "¿Qué relación hay entre Bicep y las plantillas ARM?",
+        "options": [
+          "Bicep reemplaza al directorio de identidad",
+          "Una plantilla ARM es una imagen de VM",
+          "Bicep se convierte en una plantilla ARM para el despliegue"
+        ],
+        "answer": 2,
+        "feedback": [
+          "No autentica usuarios.",
+          "Describe recursos y propiedades.",
+          "Ambos describen recursos declarativamente."
+        ]
+      },
+      "exam": {
+        "prompt": "Una plantilla será usada en dos regiones. ¿Dónde colocarías la diferencia de ubicación para reutilizarla?",
+        "options": [
+          "Duplicar la plantilla completa y recordar sincronizarla manualmente",
+          "Un nombre distinto de grupo sin variar la propiedad de ubicación del recurso",
+          "En un parámetro de la plantilla"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Permite mantener dos copias pero no reutiliza una misma definición parametrizada.",
+          "El nombre del grupo no sustituye esa propiedad.",
+          "Permite variar el valor manteniendo una definición."
+        ]
+      }
+    }
+  ]
+}

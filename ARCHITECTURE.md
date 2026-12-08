@@ -88,6 +88,8 @@ tests/acceptance/        Recorridos completos y equivalencia entre clientes
 
 ### Contenido y persistencia
 
+La versión 0.2.0 publica el curso AZ-900 en `content/es/az900/`. Cada identificador une una sección, un caso resuelto y dos preguntas diferentes. Los cuadernos de práctica y talleres referencian el módulo por identificador. El servidor conserva las claves de corrección y selecciona el simulacro por dominio. Cada intento guarda los identificadores y el vencimiento. Las preguntas de la primera versión conservan sus identificadores para corregir y revisar intentos antiguos. El perfil registra lectura, configuración del taller, uso de orientación, reto autónomo y resultados de evaluación por separado.
+
 El esquema de un módulo relacionará clases de teoría, figuras, prácticas guiadas, retos y evaluaciones mediante identificadores estables. Cada figura se distribuirá con el contenido local y tendrá rótulos en español, texto alternativo, procedencia y una referencia a la sección donde se interpreta. Cada pregunta apuntará a los objetivos y a las secciones precisas que enseñan su resolución.
 
 La validación editorial distinguirá enlaces válidos de cobertura real. El validador detectará objetivos sin clase, práctica o evaluación, módulos incompletos, referencias rotas y clases teóricas sin figura explicativa. En la revisión técnica se resolverá el ejercicio con lo enseñado, se cotejarán las excepciones con la fuente y se comprobará que la figura permita entender el razonamiento en escritorio y móvil.

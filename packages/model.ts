@@ -1,20 +1,55 @@
 import type { Actor, Check, Cloud, Scenario } from "./simulation.ts";
 import type { Shell } from "./commands.ts";
 export type Track = "AZ-900" | "AZ-104";
+export type UnitSection = {
+  id: string;
+  title: string;
+  source: string;
+  theory: string;
+  task: string;
+  solution: string;
+};
+export type Workshop = {
+  lesson: string;
+  title: string;
+  brief: string;
+  hint: string;
+  fields: { label: string; options: string[] }[];
+};
+export type Unit = {
+  notebook: {
+    terms: [string, string][];
+    caption: string;
+    columns: string[];
+    rows: string[][];
+    prompt: string;
+    why: string;
+  };
+  domain: number;
+  prereq: string;
+  diagram: { title: string; rows: string[][] };
+  sections: UnitSection[];
+  workshop: Workshop;
+};
 export type Lesson = {
   id: string;
   track: Track;
   title: string;
-  question: string;
   objective: string;
-  figure: string;
   minutes: number;
   summary: string;
-  context: string;
-  theory: string;
-  example: string;
   source: string;
-};
+} & (
+  | { unit: Unit }
+  | {
+      unit?: undefined;
+      question: string;
+      figure: string;
+      context: string;
+      theory: string;
+      example: string;
+    }
+);
 export type Lab = {
   id: Scenario;
   kind: string;
@@ -25,6 +60,8 @@ export type Lab = {
   objective: string;
 };
 export type Question = {
+  pick?: number;
+  objective?: string;
   id: string;
   lesson: string;
   prompt: string;
@@ -58,17 +95,28 @@ export type Attempt = {
   started: number;
 };
 export type Exam = {
+  lesson?: string;
   contentVersion: number;
   id: string;
   track: Track;
-  mode: "modulo" | "ensayo";
+  mode: "modulo" | "ensayo" | "unidad" | "integral";
   ids: string[];
-  answers: Record<string, number>;
+  answers: Record<string, number | number[]>;
   deadline: number | null;
   finished: boolean;
-  results: { id: string; correct: number; feedback: string[]; hit: boolean }[];
+  results: {
+    id: string;
+    correct: number;
+    correctOptions?: number[];
+    feedback: string[];
+    hit: boolean;
+  }[];
 };
 export type Profile = {
+  workshops?: Record<
+    string,
+    { values: number[]; checks: boolean[]; feedback: string[]; guided: boolean }
+  >;
   decisions?: Record<string, { index: number; ok: boolean; why: string }>;
   read: string[];
   lastLesson: string | null;
@@ -87,6 +135,7 @@ export const emptyProfile = (): Profile => ({
 });
 export type Action = {
   type:
+    | "workshop"
     | "theme"
     | "decision"
     | "open"
@@ -104,6 +153,9 @@ export type Action = {
   id?: string;
   value?: string;
   index?: number;
+  values?: number[];
+  guided?: boolean;
+  selected?: boolean;
   mode?: string;
   op?: import("./simulation.ts").Operation;
 };

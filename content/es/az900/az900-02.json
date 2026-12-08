@@ -1,0 +1,187 @@
+{
+  "id": "az900-02",
+  "title": "Diseñar para crecer y recuperarse",
+  "summary": "Elegí cómo operar una tienda que recibe picos y debe seguir abierta durante un fallo.",
+  "prereq": "Comprender el consumo bajo demanda.",
+  "domain": 1,
+  "diagram": {
+    "title": "Tres decisiones para una tienda en línea",
+    "rows": [
+      [
+        "Demanda creciente",
+        "Añadir capacidad",
+        "Escalabilidad"
+      ],
+      [
+        "Falla una instancia",
+        "Otra atiende solicitudes",
+        "Alta disponibilidad"
+      ],
+      [
+        "Se pierde información",
+        "Restaurar una copia probada",
+        "Recuperación"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Un sitio con dos instancias en una sola ubicación necesita resistir primero un fallo de ubicación y después aumentar su rendimiento. ¿Qué combinación probarías?",
+    "options": [
+      "Añadir solo una alerta de CPU",
+      "Distribuir instancias entre zonas y escalar según demanda",
+      "Hacer una sola VM más grande"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Detecta presión sin aportar redundancia ni capacidad.",
+      "Separa la tolerancia a fallos del ajuste de capacidad.",
+      "Aumenta capacidad pero concentra el fallo."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.02.01",
+      "title": "Disponibilidad y escalabilidad",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud",
+      "theory": "La alta disponibilidad mantiene un servicio accesible durante fallos mediante redundancia, distribución y conmutación. Un SLA expresa un compromiso bajo condiciones concretas. Escalar verticalmente cambia el tamaño de una instancia. Escalar horizontalmente cambia la cantidad. La elasticidad ajusta capacidad a la demanda en ambas direcciones. Dos instancias en el mismo punto de fallo pueden escalar rendimiento sin resistir su caída.",
+      "task": "La CPU sube cada viernes. ¿Qué harías para absorber la demanda y qué revisarías por separado para tolerar un corte de zona?",
+      "solution": "Aumentaría instancias y las reduciría al bajar la carga. Revisaría su distribución entre zonas y el enrutamiento a las instancias sanas.",
+      "quiz": {
+        "prompt": "Pasar de dos a seis instancias del mismo tamaño es un ejemplo de…",
+        "options": [
+          "Escalado horizontal",
+          "Escalado vertical",
+          "Copia de seguridad"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Cambia la cantidad de instancias.",
+          "Cambiaría memoria o CPU de una instancia.",
+          "Protege datos históricos."
+        ]
+      },
+      "exam": {
+        "prompt": "Una aplicación necesita más memoria en su única VM. ¿Qué cambio aumenta capacidad verticalmente?",
+        "options": [
+          "Añadir tres VM del mismo tamaño",
+          "Distribuir las mismas VM entre zonas",
+          "Elegir un tamaño con más RAM"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Aumenta capacidad horizontal y no la memoria de una única instancia.",
+          "Mejora el aislamiento de fallos sin añadir memoria al invitado.",
+          "Cambia las características de la instancia."
+        ]
+      }
+    },
+    {
+      "id": "900.02.02",
+      "title": "Fiabilidad y previsibilidad",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud",
+      "theory": "Fiabilidad es la capacidad de cumplir la función y recuperarse de fallos. Las copias, réplicas y pruebas de recuperación atienden riesgos diferentes. La previsibilidad de rendimiento se mejora con métricas, pruebas y escalado. La de costes se mejora con estimaciones y seguimiento del uso. Un diseño fiable necesita ensayar la recuperación y definir cuánto tiempo y cuántos datos puede perder el negocio.",
+      "task": "Se restaura una copia de hace cuatro horas en treinta minutos. ¿Qué dos consecuencias debe aceptar el negocio?",
+      "solution": "Puede perder los cambios posteriores a la copia y esperar mientras se recupera el servicio. Un respaldo existente requiere una restauración probada.",
+      "quiz": {
+        "prompt": "¿Cómo comprobar si una estrategia de recuperación satisface a la organización?",
+        "options": [
+          "Leer únicamente la tarifa mensual",
+          "Medir pérdidas y tiempo durante un ensayo de restauración",
+          "Contar solo los servidores comprados"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Eso estima un gasto.",
+          "Verifica resultados contra las necesidades del negocio.",
+          "La cantidad no acredita recuperación."
+        ]
+      },
+      "exam": {
+        "prompt": "Antes de una campaña se duplican pedidos de prueba y se mide la latencia. ¿Qué beneficio se intenta mejorar?",
+        "options": [
+          "Recuperación ante desastres",
+          "Previsibilidad del rendimiento",
+          "Cálculo del coste real de la campaña"
+        ],
+        "answer": 1,
+        "feedback": [
+          "En el ensayo no se pierde ni se restaura una carga.",
+          "Las mediciones ayudan a estimar capacidad para la campaña.",
+          "La medida observada es latencia bajo carga, no la facturación."
+        ]
+      }
+    },
+    {
+      "id": "900.02.03",
+      "title": "Seguridad y gobernanza",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud",
+      "theory": "La seguridad protege identidades, recursos y datos con controles como acceso mínimo y cifrado. La gobernanza define las reglas de la organización, quién decide y cómo verificar su cumplimiento a escala. Una política puede auditar recursos fuera de norma o impedir nuevas configuraciones. El registro de eventos permite investigar cambios. Migrar a la nube conserva la obligación del cliente de configurar controles adecuados.",
+      "task": "Un usuario autorizado crea recursos en una región prohibida por la empresa. ¿Qué aspectos revisarías?",
+      "solution": "Revisaría su rol y aplicaría una política de ubicaciones permitidas. Una identidad válida con permisos puede intentar una configuración que incumpla la norma.",
+      "quiz": {
+        "prompt": "¿Qué permite aplicar una norma de ubicación a varias suscripciones?",
+        "options": [
+          "Ampliar memoria de las VM",
+          "Cambiar la contraseña del auditor",
+          "Gobernanza con directivas asignadas en un ámbito común"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Es capacidad de cómputo.",
+          "No impone ubicaciones.",
+          "Evalúa recursos conforme a la norma compartida."
+        ]
+      },
+      "exam": {
+        "prompt": "Una organización necesita conocer quién cambió la configuración y cuándo. ¿Qué evidencia buscarías?",
+        "options": [
+          "Inventario actual de tipos y ubicaciones de recursos",
+          "Eventos de actividad de administración",
+          "Informe de recursos no conformes"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Un inventario del presente no acredita quién realizó una operación pasada.",
+          "Registran operaciones que pueden atribuirse a una identidad y un momento.",
+          "Detecta desviaciones, pero no sustituye el historial de operaciones administrativas."
+        ]
+      }
+    },
+    {
+      "id": "900.02.04",
+      "title": "Facilidad de administración",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud",
+      "theory": "La administración de la nube abarca desplegar, supervisar, actualizar y escalar servicios. Para administrar en la nube podés usar un portal web, CLI, PowerShell, API y plantillas. Los mecanismos programables permiten repetir operaciones y controlar diferencias entre entornos. El autoservicio requiere roles apropiados, y la automatización requiere comprobar resultados.",
+      "task": "Un operador cambia a mano veinte entornos y uno queda distinto. ¿Cómo reducirías ese riesgo?",
+      "solution": "Describiría la configuración en una plantilla versionada, la desplegaría con parámetros y comprobaría el estado resultante.",
+      "quiz": {
+        "prompt": "¿Qué mecanismo facilita reproducir una configuración revisada en veinte entornos?",
+        "options": [
+          "Una plantilla versionada",
+          "Una captura del portal",
+          "Una factura consolidada"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Describe el estado requerido y permite repetirlo.",
+          "Documenta una vista pero no aplica configuración.",
+          "Resume costes."
+        ]
+      },
+      "exam": {
+        "prompt": "Un operador quiere inspeccionar un recurso visualmente y otro consultar cien desde un script. ¿Qué beneficio se observa?",
+        "options": [
+          "Alta disponibilidad de la aplicación",
+          "Elasticidad por demanda",
+          "Diversas interfaces de administración"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Cambiar de consola no aporta una instancia redundante a la aplicación.",
+          "En el caso se cambia de herramienta, no la capacidad de la carga.",
+          "El portal y las herramientas programables sirven a tareas distintas."
+        ]
+      }
+    }
+  ]
+}

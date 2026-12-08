@@ -1,0 +1,187 @@
+{
+  "id": "az900-08",
+  "title": "Estimar y explicar la factura",
+  "summary": "Construí una estimación reproducible y decidí cómo detectar desvíos reales.",
+  "prereq": "Entender consumo y modalidades de compra.",
+  "domain": 3,
+  "diagram": {
+    "title": "Del presupuesto al gasto observado",
+    "rows": [
+      [
+        "Antes de desplegar",
+        "Calculadora con región, tamaño y horas",
+        "Estimación"
+      ],
+      [
+        "Durante el mes",
+        "Cost Analysis por servicio o etiqueta",
+        "Gasto observado"
+      ],
+      [
+        "Al cruzar un umbral",
+        "Presupuesto y notificación",
+        "Investigar el desvío"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Un proyecto presupuestó 100 unidades y gastó 130. ¿Cómo investigarías y mejorarías el mes siguiente?",
+    "options": [
+      "Desglosar consumo real por servicio y proyecto y ajustar las hipótesis de la calculadora",
+      "Cambiar todas las etiquetas para obtener descuento",
+      "Crear un presupuesto menor y asumir que apagará las VM"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Relaciona la evidencia histórica con el pronóstico.",
+      "Clasificar gasto no cambia el precio del servicio.",
+      "La alerta por sí sola no interrumpe recursos."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.08.01",
+      "title": "Variables de coste",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure",
+      "theory": "El coste depende de producto, región, nivel de servicio, cantidad y tiempo de uso, operaciones, tráfico aplicable, licenciamiento y modalidad de compra. Los medidores pueden incluir capacidad aprovisionada aunque la aplicación esté ociosa. Para explicar una diferencia, mantené constantes las demás variables y separá cómputo, almacenamiento y transferencia. Las tarifas reales dependen del acuerdo y deben consultarse para la región elegida.",
+      "task": "Dos VM idénticas acumulan costes distintos en el mes. ¿Qué compararías antes de atribuirlo al tamaño?",
+      "solution": "Horas asignadas, región, licencia, discos, tráfico, descuentos y otras diferencias del desglose. El mismo tamaño no asegura igual factura.",
+      "quiz": {
+        "prompt": "Una aplicación mueve mucho más tráfico saliente hacia Internet. ¿Qué variable revisarías además del cómputo?",
+        "options": [
+          "Transferencia de datos facturable",
+          "Número de grupos de recursos",
+          "Nombre DNS del proyecto"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Puede tener un medidor independiente según el destino y la oferta.",
+          "Agrupar no mide esos bytes.",
+          "El nombre no cuantifica el tráfico saliente."
+        ]
+      },
+      "exam": {
+        "prompt": "Una VM tiene baja utilización pero sigue asignada todo el mes. ¿Por qué puede generar gasto?",
+        "options": [
+          "Se factura capacidad de cómputo aprovisionada durante el tiempo asignado",
+          "Solo se factura la cantidad de instrucciones que ejecuta el invitado",
+          "Basta con cerrar la sesión del sistema para liberar el cómputo"
+        ],
+        "answer": 0,
+        "feedback": [
+          "La CPU ociosa no libera la instancia.",
+          "El cómputo de esta VM aprovisionada se mide por capacidad asignada y tiempo.",
+          "Cerrar sesión deja la instancia asignada."
+        ]
+      }
+    },
+    {
+      "id": "900.08.02",
+      "title": "Calculadora de precios",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators",
+      "theory": "La calculadora de precios modela una configuración antes de desplegarla. Añadí servicio, región, SKU, cantidad, horas y almacenamiento. Representá también componentes auxiliares. Un cálculo no reserva capacidad ni constituye factura. Compará escenarios variando una hipótesis cada vez, por ejemplo diez frente a cuarenta horas por semana. Para contrastar después, usá el consumo real.",
+      "task": "Con tarifas ficticias de 3 por hora y 5 fijos por disco, compará 10 y 20 horas con un disco.",
+      "solution": "Los totales son 35 y 65. Solo cambió el término de cómputo. La estimación depende de que no haya otros cargos.",
+      "quiz": {
+        "prompt": "¿Qué herramienta conviene usar para estimar una aplicación aún no desplegada?",
+        "options": [
+          "Log Analytics",
+          "Resource Health",
+          "Calculadora de precios de Azure"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Consulta telemetría recopilada.",
+          "Informa la salud de recursos.",
+          "Permite modelar servicios e hipótesis."
+        ]
+      },
+      "exam": {
+        "prompt": "Una estimación de cómputo resulta menor que la factura. ¿Qué conviene hacer primero?",
+        "options": [
+          "Contrastar servicios, horas y supuestos con los medidores reales",
+          "Asumir que el presupuesto limita los cargos al valor de la estimación",
+          "Comparar únicamente el número de VM sin revisar su tiempo ni componentes asociados"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Permite identificar componentes omitidos.",
+          "La estimación y el presupuesto no imponen ese tope.",
+          "Dos configuraciones con igual número de VM pueden facturar importes distintos."
+        ]
+      }
+    },
+    {
+      "id": "900.08.03",
+      "title": "Cost Management",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/6-describe-azure-tool",
+      "theory": "Microsoft Cost Management permite analizar y agrupar costes por ámbito, servicio, recurso o etiqueta disponible, revisar tendencias y crear presupuestos. Las alertas pueden usar gasto real o previsto y avisar al alcanzar umbrales. Los datos tienen latencia de procesamiento. Un presupuesto por sí solo no detiene recursos. Una respuesta operativa necesita decisiones o automatización explícita y controlada.",
+      "task": "Se configura un presupuesto de 100 con aviso al 80 %. ¿Qué ocurre si se supera el umbral de gasto real?",
+      "solution": "Se genera la notificación configurada al procesarse los datos. La carga puede seguir funcionando y acumulando gasto.",
+      "quiz": {
+        "prompt": "¿Qué opción muestra qué servicio produjo el mayor incremento de gasto real?",
+        "options": [
+          "Análisis de costes en Cost Management",
+          "Una estimación nueva sin datos históricos",
+          "Un bloqueo de eliminación"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Permite agrupar y comparar el gasto observado.",
+          "Modela hipótesis futuras.",
+          "Protege recursos."
+        ]
+      },
+      "exam": {
+        "prompt": "Al alcanzar el presupuesto de una suscripción, las VM siguen funcionando. ¿Qué explicación encaja?",
+        "options": [
+          "Al configurar un umbral real, las VM deberían desasignarse sin otra acción",
+          "La notificación presupuestaria por sí sola no detiene recursos",
+          "El presupuesto convierte automáticamente el exceso en un descuento"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Un umbral genera un aviso según configuración. La respuesta operativa es adicional.",
+          "Una acción de control requiere otro mecanismo.",
+          "Los descuentos dependen de condiciones comerciales distintas."
+        ]
+      }
+    },
+    {
+      "id": "900.08.04",
+      "title": "Etiquetas de coste",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags",
+      "theory": "Las etiquetas son pares clave-valor como Proyecto=Ventas o CentroCoste=42. Permiten clasificar recursos y analizar cargos etiquetados. Un nombre coherente y una cobertura suficiente son esenciales. Las etiquetas de un grupo no se copian por defecto a todos los recursos. Azure Policy puede imponer convenciones y Cost Management ofrece herencia de etiquetas para registros de coste en ámbitos compatibles. Una etiqueta no concede acceso.",
+      "task": "Un recurso sin etiqueta genera gasto sin atribución. ¿Cómo distinguirías dos metas distintas?",
+      "solution": "Etiquetaría el recurso o aplicaría una política para clasificarlo. Para la vista de costes revisaría la herencia disponible, que afecta al análisis y no necesariamente modifica las etiquetas del recurso.",
+      "quiz": {
+        "prompt": "¿Qué usarías para repartir gasto entre proyectos que comparten una suscripción?",
+        "options": [
+          "Zonas de disponibilidad como cuentas contables",
+          "Roles de propietario para todos",
+          "Etiquetas coherentes y análisis de costes"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Las zonas atienden resiliencia física.",
+          "Alteran acceso sin clasificar cargos.",
+          "Permiten agrupar costes con valores de proyecto."
+        ]
+      },
+      "exam": {
+        "prompt": "Una etiqueta CentroCoste solo está en el grupo. ¿Qué deberías verificar antes de asumir que está en cada recurso?",
+        "options": [
+          "Si existe una política que aplica la etiqueta a los recursos",
+          "Que el grupo y los recursos tengan la misma región",
+          "Que Cost Management muestre el coste bajo ese valor"
+        ],
+        "answer": 0,
+        "feedback": [
+          "La propagación física de etiquetas no es automática.",
+          "Compartir región no aplica etiquetas.",
+          "La herencia para informes puede clasificar cargos sin modificar las etiquetas del recurso."
+        ]
+      }
+    }
+  ]
+}

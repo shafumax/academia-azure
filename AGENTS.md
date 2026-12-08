@@ -8,6 +8,8 @@ El alcance activo abarca exclusivamente AZ-900 y AZ-104. Dedicar la investigaci�
 
 ## Autoría del contenido
 
+AZ-900 ya tiene once módulos publicados. Al actualizar su temario, contrastar cada identificador de la matriz con la sección del aula, su caso práctico y las preguntas de módulo y simulacro. Mantener las claves históricas de los intentos y verificar la selección de los tres dominios. [Matriz publicada](docs/teoria/AZ-900.md)
+
 - Estructurar cada módulo de todas las certificaciones con teoría ilustrada, práctica guiada, reto autónomo y evaluación explicada. Repartir una explicación extensa en varias clases y mantener todos los detalles que cambien la respuesta a un caso.
 - En cada clase teórica, elegir una imagen que permita interpretar una relación, seguir un procedimiento o predecir un resultado. Incluir rótulos en español, texto alternativo y, en diagramas complejos, una explicación equivalente. Verificar el comportamiento representado, la procedencia, la legibilidad móvil y los dos temas.
 - Para cada pregunta interna, enlazar la sección de clase donde se enseñan los conocimientos necesarios para resolverla y explicar sus distractores. Incluir prerrequisitos, diferencias entre opciones similares, permisos, valores por defecto, límites o excepciones cuando afecten la decisión. Registrar la fuente oficial de cada detalle.

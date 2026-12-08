@@ -1,0 +1,290 @@
+[
+  {
+    "id": "multi-900.01.02",
+    "lesson": "az900-01",
+    "objective": "900.01.02",
+    "prompt": "En las tres modalidades de servicio, ¿qué dos tareas conserva la organización que consume Azure?",
+    "pick": 2,
+    "options": [
+      "Gobernar quién accede a sus datos",
+      "Reparar el hardware del host",
+      "Parchar siempre el hipervisor",
+      "Clasificar y gestionar sus datos"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "La organización sigue definiendo los permisos.",
+      "Es responsabilidad del proveedor.",
+      "Esa capa la opera el proveedor.",
+      "La responsabilidad de los datos continúa con el cliente."
+    ]
+  },
+  {
+    "id": "multi-900.02.01",
+    "lesson": "az900-02",
+    "objective": "900.02.01",
+    "prompt": "Una aplicación debe escalar horizontalmente y resistir la pérdida de una zona. ¿Qué dos decisiones se complementan?",
+    "pick": 2,
+    "options": [
+      "Aumentar solo la RAM de una VM",
+      "Añadir instancias que atiendan la misma carga",
+      "Crear otra etiqueta de región",
+      "Distribuir instancias y tráfico entre zonas"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      3
+    ],
+    "feedback": [
+      "Eso escala verticalmente.",
+      "Aumenta la capacidad horizontal.",
+      "No cambia la topología física.",
+      "Reduce el impacto de una zona indisponible."
+    ]
+  },
+  {
+    "id": "multi-900.03.02",
+    "lesson": "az900-03",
+    "objective": "900.03.02",
+    "prompt": "Una API se ejecuta en App Service. ¿Qué dos tareas corresponden al equipo de la aplicación?",
+    "pick": 2,
+    "options": [
+      "Actualizar librerías incluidas en el despliegue",
+      "Sustituir el disco del servidor físico",
+      "Configurar identidades y secretos de la aplicación",
+      "Mantener el hipervisor del host"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      2
+    ],
+    "feedback": [
+      "Forman parte del paquete del cliente.",
+      "El proveedor opera el hardware.",
+      "El equipo define el acceso de su código.",
+      "La plataforma opera esa capa."
+    ]
+  },
+  {
+    "id": "multi-900.01.06",
+    "lesson": "az900-01",
+    "objective": "900.01.06",
+    "prompt": "Seleccioná dos decisiones comerciales coherentes con estas cargas.",
+    "pick": 2,
+    "options": [
+      "Exigir Spot para todo sistema que no tolera interrupciones",
+      "Comprometer varios años para una prueba única de un día",
+      "Comparar compromisos para una base estable y elegible",
+      "Evaluar Spot para lotes que pueden reintentarse"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "El desalojo puede interrumpirlo.",
+      "Podría generar un compromiso innecesario.",
+      "Una carga previsible puede aprovechar descuentos.",
+      "El procesamiento tolera un desalojo."
+    ]
+  },
+  {
+    "id": "multi-900.04.04",
+    "lesson": "az900-04",
+    "objective": "900.04.04",
+    "prompt": "¿Qué dos afirmaciones describen correctamente un grupo de recursos?",
+    "pick": 2,
+    "options": [
+      "Un mismo grupo puede pertenecer a dos suscripciones simultáneamente",
+      "Puede contener recursos en diferentes regiones",
+      "Puede agrupar recursos que se retiran juntos",
+      "Trasladar recursos entre grupos crea una copia regional"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "Cada grupo pertenece a una suscripción.",
+      "El grupo lógico no fija su ubicación física.",
+      "Apoya un ciclo de vida común.",
+      "Una operación de agrupación no replica los datos."
+    ]
+  },
+  {
+    "id": "multi-900.05.06",
+    "lesson": "az900-05",
+    "objective": "900.05.06",
+    "prompt": "Una sede ya tiene conectividad enrutada a una VNet. Para que sus clientes lleguen al extremo privado de un servicio por su nombre, ¿qué dos elementos comprobarías?",
+    "pick": 2,
+    "options": [
+      "Private Endpoint asociado al recurso",
+      "Una VM con el nombre del servicio",
+      "Resolución del nombre hacia la IP privada",
+      "Una zona de disponibilidad por usuario"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      2
+    ],
+    "feedback": [
+      "Proporciona el destino con IP privada.",
+      "No crea un vínculo privado con el recurso.",
+      "El cliente debe llegar al destino correcto.",
+      "No determina la resolución ni el extremo."
+    ]
+  },
+  {
+    "id": "multi-900.06.03",
+    "lesson": "az900-06",
+    "objective": "900.06.03",
+    "prompt": "Para un sistema que usa replicación geográfica, ¿qué dos propiedades conviene explicar en una revisión de continuidad?",
+    "pick": 2,
+    "options": [
+      "Una copia geográfica impide que se replique una eliminación",
+      "La copia secundaria puede ir por detrás de la primaria",
+      "Todas las opciones permiten leer la secundaria antes del failover",
+      "Debe conservarse una estrategia de recuperación histórica"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      3
+    ],
+    "feedback": [
+      "Un cambio no deseado también puede propagarse.",
+      "La propagación entre regiones es asíncrona.",
+      "Para esa lectura se necesita una variante con acceso de lectura.",
+      "La redundancia por sí sola no recupera cualquier versión anterior."
+    ]
+  },
+  {
+    "id": "multi-900.07.05",
+    "lesson": "az900-07",
+    "objective": "900.07.05",
+    "prompt": "Un auditor externo solamente necesita leer configuración de los recursos de un proyecto. ¿Qué dos decisiones limitan su acceso?",
+    "pick": 2,
+    "options": [
+      "Asignar un rol de lectura sobre recursos",
+      "Darle Propietario para que pueda entrar",
+      "Asignar el rol en la raíz del directorio",
+      "Elegir como ámbito el grupo del proyecto"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Evita conceder acciones de modificación.",
+      "Agrega gestión de acceso y escritura.",
+      "Amplía el alcance fuera del proyecto o mezcla ámbitos de identidad.",
+      "Delimita los recursos alcanzados."
+    ]
+  },
+  {
+    "id": "multi-900.08.03",
+    "lesson": "az900-08",
+    "objective": "900.08.03",
+    "prompt": "Un equipo controla su gasto mensual. ¿Qué dos acciones puede realizar con Cost Management?",
+    "pick": 2,
+    "options": [
+      "Garantizar que la factura coincida con la estimación",
+      "Revisar costes desglosados por servicio",
+      "Configurar avisos al alcanzar umbrales de presupuesto",
+      "Apagar todos los recursos por el mero hecho de definir un presupuesto"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "La estimación depende del consumo.",
+      "Permite localizar el origen de un desvío.",
+      "Permite reaccionar al gasto real o previsto.",
+      "Hace falta una respuesta adicional."
+    ]
+  },
+  {
+    "id": "multi-900.09.02",
+    "lesson": "az900-09",
+    "objective": "900.09.02",
+    "prompt": "Querés introducir un requisito de regiones permitidas de forma gradual. Elegí dos pasos compatibles con Azure Policy.",
+    "pick": 2,
+    "options": [
+      "Auditar recursos para conocer las excepciones",
+      "Aplicar un bloqueo CanNotDelete para filtrar ubicaciones",
+      "Probar un efecto Deny para nuevas operaciones no conformes",
+      "Confiar en que Audit migre automáticamente las VM existentes"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      2
+    ],
+    "feedback": [
+      "Permite observar incumplimientos antes de bloquear.",
+      "El bloqueo protege frente al borrado.",
+      "Puede impedir la creación fuera de las regiones permitidas.",
+      "La auditoría no migra recursos."
+    ]
+  },
+  {
+    "id": "multi-900.10.05",
+    "lesson": "az900-10",
+    "objective": "900.10.05",
+    "prompt": "¿Qué dos características permiten reutilizar un despliegue ARM en distintos entornos?",
+    "pick": 2,
+    "options": [
+      "Una plantilla solo se ejecuta en el equipo del autor",
+      "Las dependencias se documentan únicamente en capturas",
+      "Parámetros que varían por entorno",
+      "Definiciones declarativas de recursos"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "El despliegue usa el plano de administración de Azure.",
+      "Pueden declararse en la definición.",
+      "Separan valores de la estructura.",
+      "El motor conoce el estado solicitado."
+    ]
+  },
+  {
+    "id": "multi-900.11.03",
+    "lesson": "az900-11",
+    "objective": "900.11.03",
+    "prompt": "Una web tarda en responder y se necesita notificar al equipo si se repite. Elegí dos acciones que generan evidencia y respuesta.",
+    "pick": 2,
+    "options": [
+      "Seguir solicitudes y dependencias con Application Insights",
+      "Configurar una alerta de Azure Monitor con un grupo de acciones",
+      "Consultar solo la calculadora de precios",
+      "Cambiar nombres de las etiquetas"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Ayuda a ubicar la latencia en el recorrido.",
+      "Evalúa una señal y notifica.",
+      "Estima un coste, no la latencia.",
+      "Organiza metadatos sin instrumentar la web."
+    ]
+  }
+]

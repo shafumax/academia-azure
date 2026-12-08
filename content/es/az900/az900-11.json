@@ -1,0 +1,151 @@
+{
+  "id": "az900-11",
+  "title": "Diagnosticar rendimiento y salud",
+  "summary": "Separá recomendaciones, incidencias del proveedor y telemetría de la aplicación.",
+  "prereq": "Distinguir una aplicación de sus recursos de infraestructura.",
+  "domain": 3,
+  "diagram": {
+    "title": "Qué investigar cuando la web tarda",
+    "rows": [
+      [
+        "¿Hay incidencias del proveedor?",
+        "Azure Service Health",
+        "Avisos para las suscripciones"
+      ],
+      [
+        "¿Qué petición falla?",
+        "Application Insights y Azure Monitor",
+        "Trazas, métricas y dependencias"
+      ],
+      [
+        "¿Cómo mejorar la configuración?",
+        "Azure Advisor",
+        "Recomendaciones personalizadas"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Los usuarios ven errores al pagar, otra región comunica una incidencia general y el equipo debe evitar atribuciones precipitadas. ¿Qué harías primero?",
+    "options": [
+      "Comprobar los avisos que afectan a la suscripción y correlacionarlos con solicitudes y dependencias de la aplicación",
+      "Aplicar toda recomendación de ahorro",
+      "Aumentar el presupuesto"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Distingue un impacto del proveedor de un error propio.",
+      "No investiga qué está causando el fallo.",
+      "Cambia el seguimiento del gasto y no aporta evidencia de disponibilidad."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.11.01",
+      "title": "Azure Advisor",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor",
+      "theory": "Azure Advisor analiza configuración y telemetría para recomendar mejoras en fiabilidad, seguridad, rendimiento, coste y excelencia operativa. Priorizá recomendaciones por impacto, esfuerzo y necesidades del negocio. Una sugerencia de redimensionar una VM exige comprobar picos y calendario antes de aplicar el cambio. Advisor orienta mejoras; para incidentes activos se requieren señales de salud y telemetría.",
+      "task": "Una VM casi nunca supera el 5 % de CPU pero ejecuta un cierre contable mensual. ¿Aplicarías de inmediato una sugerencia de ahorro?",
+      "solution": "Revisaría datos durante el pico mensual, memoria y dependencias. La recomendación justifica investigar el tamaño adecuado.",
+      "quiz": {
+        "prompt": "¿Qué herramienta sugiere mejoras personalizadas para recursos existentes?",
+        "options": [
+          "Calculadora de precios",
+          "Cloud Shell",
+          "Azure Advisor"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Modela configuraciones hipotéticas.",
+          "Es una consola.",
+          "Propone acciones por categoría e impacto."
+        ]
+      },
+      "exam": {
+        "prompt": "Una recomendación propone reducir el tamaño de una VM. ¿Qué evidencia usarías antes de actuar?",
+        "options": [
+          "Solo la utilización media del último instante",
+          "Métricas representativas de sus ciclos de carga",
+          "Solo el coste estimado del tamaño inferior"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Puede ocultar picos de cierre o procesos periódicos.",
+          "Evitan degradar el servicio durante picos.",
+          "Mide ahorro potencial sin verificar capacidad."
+        ]
+      }
+    },
+    {
+      "id": "900.11.02",
+      "title": "Azure Service Health",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health",
+      "theory": "Azure Status muestra una visión pública y amplia de los servicios. Service Health personaliza incidentes, mantenimiento planeado y avisos para servicios y regiones relevantes para la suscripción. Resource Health describe el estado y el historial de recursos individuales compatibles. La ausencia de una incidencia general no descarta un error en el código o dependencias de la aplicación.",
+      "task": "Hay una VM con problemas, una ventana de mantenimiento que afecta a la suscripción y un informe mundial de servicio. Asigná una vista a cada caso.",
+      "solution": "Para la VM miraría Resource Health, para mantenimiento Service Health y para panorama público Azure Status.",
+      "quiz": {
+        "prompt": "¿Qué consultar para recibir avisos de mantenimiento relevantes para una suscripción?",
+        "options": [
+          "La calculadora de precios",
+          "Azure Service Health",
+          "Una etiqueta de mantenimiento"
+        ],
+        "answer": 1,
+        "feedback": [
+          "No publica eventos operativos.",
+          "Personaliza avisos sobre servicios y regiones utilizados.",
+          "Solo describe el recurso."
+        ]
+      },
+      "exam": {
+        "prompt": "Se quiere saber si una VM concreta está afectada por un problema de plataforma. ¿Qué vista es la más específica?",
+        "options": [
+          "La vista pública Azure Status",
+          "Resource Health",
+          "Azure Advisor y sus sugerencias de fiabilidad"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Su alcance amplio no es tan específico como el estado de la VM afectada.",
+          "Informa sobre el estado del recurso individual.",
+          "Recomienda mejoras y no sustituye el historial de salud del recurso."
+        ]
+      }
+    },
+    {
+      "id": "900.11.03",
+      "title": "Azure Monitor",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor",
+      "theory": "Azure Monitor recopila y analiza métricas, registros y trazas. Las métricas son series numéricas temporales apropiadas para tendencias y umbrales. Log Analytics permite consultar registros, habitualmente con KQL en un área de trabajo. Las reglas de alerta evalúan señales y los grupos de acciones definen notificaciones o respuestas. Application Insights observa aplicaciones, solicitudes, tiempos, excepciones y dependencias. La calidad del diagnóstico depende de instrumentación y datos disponibles.",
+      "task": "Una web tiene CPU normal y pagos lentos. ¿Qué mirarías más allá del promedio de CPU?",
+      "solution": "Revisaría en Application Insights las duraciones de solicitudes y dependencias de pago. Consultaría registros correlacionados en Log Analytics y definiría un umbral de alerta para la señal adecuada.",
+      "quiz": {
+        "prompt": "¿Qué componente ayuda a rastrear una petición lenta y su dependencia de base de datos?",
+        "options": [
+          "Application Insights",
+          "Azure Advisor como trazador de solicitudes",
+          "Azure Policy"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correlaciona telemetría de aplicación y dependencias instrumentadas.",
+          "Emite recomendaciones, no traza peticiones.",
+          "Evalúa conformidad de recursos."
+        ]
+      },
+      "exam": {
+        "prompt": "Hay que consultar registros con KQL y avisar al equipo si se cumple una condición. ¿Qué combinación usarías?",
+        "options": [
+          "Una recomendación de Advisor y un presupuesto",
+          "Service Health con avisos de mantenimiento",
+          "Log Analytics y una alerta con grupo de acciones"
+        ],
+        "answer": 2,
+        "feedback": [
+          "No ejecutan la consulta de registros ni notifican sobre esa señal de la web.",
+          "Notifica eventos de plataforma y no evalúa la condición KQL de la aplicación.",
+          "La consulta analiza registros y la alerta inicia la notificación."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "id": "az900-01",
+  "title": "De comprar servidores a consumir servicios",
+  "summary": "Planificá una campaña de tres días sin comprar capacidad para todo el año.",
+  "prereq": "Saber usar una aplicación y un navegador.",
+  "domain": 1,
+  "diagram": {
+    "title": "Cómo cambia el gasto durante una campaña",
+    "rows": [
+      [
+        "Publicar",
+        "Solicitar capacidad en minutos",
+        "Empieza el consumo"
+      ],
+      [
+        "Atender el pico",
+        "Añadir instancias",
+        "Aumentan las unidades medidas"
+      ],
+      [
+        "Cerrar",
+        "Liberar cómputo y revisar discos",
+        "Pueden quedar cargos"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una fábrica conserva el control físico de la línea de producción y necesita atender picos de pedidos por Internet. ¿Qué diseño probarías?",
+    "options": [
+      "Migrar todo a un único servidor público",
+      "Integrar la planta privada con una aplicación en nube pública",
+      "Comprar capacidad máxima para ambos sistemas"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Incumple la exigencia de control físico en la planta.",
+      "Conserva la parte industrial y permite ampliar la aplicación bajo demanda.",
+      "Mantiene toda la inversión por adelantado y desaprovecha la demanda variable."
+    ]
+  },
+  "sections": [
+    {
+      "id": "900.01.01",
+      "title": "Un servicio bajo demanda",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/3-what-cloud-compute",
+      "theory": "La nube entrega capacidad de cómputo, almacenamiento y otros servicios por red. El cliente solicita recursos mediante una interfaz o API, el proveedor los aprovisiona y mide su uso. Capacidad bajo demanda significa poder pedirla cuando hace falta, dentro de las cuotas y de la capacidad disponible. Una aplicación que se abre por Internet puede seguir alojada en un servidor convencional.",
+      "task": "El equipo tarda seis semanas en comprar un servidor. ¿Qué parte del proceso cambiaría con una VM en la nube?",
+      "solution": "Solicitaría tamaño, región e imagen por software. Aún tendría que configurar la aplicación, estimar el gasto y liberar los recursos al terminar.",
+      "quiz": {
+        "prompt": "¿Qué propiedad permite crear capacidad para una prueba esta tarde?",
+        "options": [
+          "Aprovisionamiento bajo demanda",
+          "Depreciación de equipos",
+          "Una red Wi-Fi más rápida"
+        ],
+        "answer": 0,
+        "feedback": [
+          "El equipo solicita capacidad al servicio cuando la requiere.",
+          "Describe la contabilidad de activos físicos.",
+          "Mejora el acceso local, pero no aprovisiona capacidad."
+        ]
+      },
+      "exam": {
+        "prompt": "Un laboratorio crea veinte entornos idénticos mediante una API y los elimina al terminar. ¿Qué capacidad está aprovechando?",
+        "options": [
+          "Elasticidad automática basada en CPU",
+          "Conmutación por error automática",
+          "Aprovisionamiento programable"
+        ],
+        "answer": 2,
+        "feedback": [
+          "El caso describe un despliegue solicitado por API. El caso no menciona una regla que responda a métricas.",
+          "Los entornos se retiran intencionadamente al terminar, no por la caída de una ubicación.",
+          "Puede pedir y liberar recursos del proveedor por software."
+        ]
+      }
+    },
+    {
+      "id": "900.01.02",
+      "title": "Responsabilidad compartida",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/4-describe-shared-responsibility-model",
+      "theory": "El proveedor protege los edificios, la red física y los hosts. En IaaS el cliente mantiene el sistema invitado y lo que instala. En PaaS el proveedor mantiene también la plataforma. En SaaS opera la aplicación terminada. El cliente sigue siendo responsable de sus datos, cuentas, configuración de acceso y dispositivos en los tres modelos.",
+      "task": "Un empleado deja la empresa que usa correo SaaS. Repartí entre proveedor y cliente el mantenimiento del servidor y la baja del acceso.",
+      "solution": "El proveedor mantiene el servidor. La empresa revoca el acceso del empleado y decide la conservación de sus datos.",
+      "quiz": {
+        "prompt": "Una empresa contrata una aplicación SaaS. ¿Qué tarea sigue siendo suya?",
+        "options": [
+          "Retirar permisos al personal que cambia de puesto",
+          "Sustituir el disco físico del host",
+          "Aplicar parches al hipervisor"
+        ],
+        "answer": 0,
+        "feedback": [
+          "La organización gobierna el acceso a sus datos.",
+          "Lo hace el proveedor.",
+          "La infraestructura física y de virtualización la opera el proveedor."
+        ]
+      },
+      "exam": {
+        "prompt": "Un auditor detecta cuentas con privilegios innecesarios en una VM de Azure. ¿Quién debe corregirlas?",
+        "options": [
+          "Microsoft, porque opera el host de la VM",
+          "El cliente que administra las cuentas y permisos",
+          "El proveedor del sistema operativo al publicar un parche"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Operar el host y el hipervisor no implica administrar las cuentas del invitado.",
+          "El control de identidades sigue siendo una responsabilidad del cliente.",
+          "Un parche no decide qué privilegios necesita cada cuenta."
+        ]
+      }
+    },
+    {
+      "id": "900.01.03",
+      "title": "Nubes pública, privada e híbrida",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models",
+      "theory": "Una nube pública ofrece servicios del proveedor a varios clientes con aislamiento lógico. Una privada dedica el entorno a una organización y puede estar en sus instalaciones o en un proveedor. La híbrida integra recursos privados y públicos para un mismo proceso. Una dirección IP privada dentro de Azure limita el acceso de red pero no transforma el modelo de propiedad de la nube.",
+      "task": "Un hospital usa una VNet sin acceso público en Azure. ¿Alcanza eso para clasificar su nube como privada?",
+      "solution": "No. La red está aislada dentro de la nube pública. Para clasificar el despliegue hay que mirar quién presta el entorno y cómo se integra.",
+      "quiz": {
+        "prompt": "¿Qué distingue a una nube privada?",
+        "options": [
+          "Uso exclusivo por una organización",
+          "Toda conexión pasa por Internet",
+          "Siempre ofrece correo terminado"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Puede estar alojada dentro o fuera de sus instalaciones.",
+          "La conectividad no determina la exclusividad.",
+          "Eso describe un posible servicio SaaS."
+        ]
+      },
+      "exam": {
+        "prompt": "Una cadena conecta su datacenter privado con análisis en Azure para procesar el mismo inventario. ¿Qué modelo describe la solución?",
+        "options": [
+          "Privado exclusivamente",
+          "SaaS como modelo de despliegue",
+          "Híbrido"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Parte de la carga se ejecuta en la nube pública.",
+          "SaaS clasifica el servicio ofrecido, no la integración de entornos.",
+          "Integra procesos entre la infraestructura privada y la pública."
+        ]
+      }
+    },
+    {
+      "id": "900.01.04",
+      "title": "Elección del modelo de nube",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models",
+      "theory": "Elegir un despliegue exige separar requisitos físicos, regulatorios y operativos. Una aplicación con demanda imprevisible puede ampliar capacidad en nube pública. El control físico exclusivo puede justificar una nube privada. Una integración híbrida exige conectividad, identidad y operación coordinadas. Las reglas de residencia dependen de servicio y región, y deben comprobarse incluso en la nube.",
+      "task": "Una cadena conserva cajas locales que funcionan durante un corte de Internet y consolida ventas en Azure. Identificá el vínculo crítico.",
+      "solution": "La sincronización entre entornos depende de la conectividad. Las ventas locales pueden continuar y enviarse al restablecerse la conexión.",
+      "quiz": {
+        "prompt": "Se exige conservar un equipo industrial en planta y procesar datos agregados en Azure. ¿Qué estrategia satisface ambas condiciones?",
+        "options": [
+          "Trasladar el equipo industrial a Azure",
+          "Aislar completamente la planta",
+          "Integración híbrida"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Incumple el requisito de permanencia.",
+          "Impide enviar los datos agregados.",
+          "Distribuye las tareas según su restricción física."
+        ]
+      },
+      "exam": {
+        "prompt": "Una empresa nueva quiere iniciar un servicio mundial sin comprar infraestructura propia. ¿Qué despliegue facilita empezar?",
+        "options": [
+          "Nube pública",
+          "Nube privada construida en sus propias instalaciones",
+          "Nube híbrida que dependa de un nuevo centro propio"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Permite aprovisionar capacidad del proveedor en las regiones elegidas.",
+          "Requiere adquirir y preparar capacidad física.",
+          "Añade un entorno privado que el negocio no necesita para empezar."
+        ]
+      }
+    },
+    {
+      "id": "900.01.05",
+      "title": "Consumo medido",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model",
+      "theory": "En un centro propio, comprar servidores suele ser inversión de capital (CapEx). En el pago por uso se contrata capacidad como gasto operativo (OpEx). Se mide según el servicio, por ejemplo horas de cómputo, GB almacenados u operaciones. Apagar un sistema invitado puede dejar la VM asignada. Desasignar la VM evita su cargo de cómputo bajo demanda mientras está desasignada, pero los discos conservados siguen generando cargos.",
+      "task": "Una VM de pruebas se desasigna el viernes y conserva dos discos. ¿Qué revisarías el lunes en el desglose de gasto?",
+      "solution": "Separaría el medidor de cómputo de los de almacenamiento. La desasignación afecta al primero y los discos conservaron los datos todo el fin de semana.",
+      "quiz": {
+        "prompt": "Una VM desasignada mantiene datos en discos administrados. ¿Qué coste puede subsistir?",
+        "options": [
+          "El de los discos aprovisionados",
+          "El mismo coste de cómputo bajo demanda de la VM activa",
+          "Solo el coste de crear la suscripción"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Se conservan como recursos facturables.",
+          "La desasignación libera esa capacidad.",
+          "El consumo se contabiliza por recurso y medidor."
+        ]
+      },
+      "exam": {
+        "prompt": "En una prueba, 3 instancias consumen 4 horas cada una. A una tarifa ficticia de 2 unidades por hora de instancia, ¿cuánto cómputo se estima?",
+        "options": [
+          "12 unidades",
+          "24 unidades",
+          "8 unidades"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Cuenta las horas de instancia, pero falta aplicar la tarifa.",
+          "Se multiplican 3 instancias por 4 horas y por 2.",
+          "Solo contempla una instancia."
+        ]
+      }
+    },
+    {
+      "id": "900.01.06",
+      "title": "Modelos de precios",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options",
+      "theory": "El pago por uso permite variar el consumo sin adquirir capacidad a largo plazo. Para uso previsible, una reserva elegible ofrece descuento a cambio de un compromiso de duración. Un plan de ahorro compromete gasto por hora en cómputo elegible. Las VM Spot aprovechan capacidad sobrante a menor precio y pueden ser desalojadas. Compará alcance del descuento, estabilidad de la carga y tolerancia a interrupciones.",
+      "task": "Separá un servicio contable constante de un lote nocturno que puede reiniciarse.",
+      "solution": "Evaluaría compromiso para la base estable y Spot para los lotes tolerantes al desalojo. Para demanda nueva y poco conocida empezaría con pago por uso.",
+      "quiz": {
+        "prompt": "Querés ejecutar lotes interrumpibles al aprovechar capacidad sobrante. ¿Qué modalidad encaja?",
+        "options": [
+          "SaaS",
+          "Spot",
+          "Reserva como garantía contra cualquier interrupción"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Es un modelo de servicio.",
+          "Puede reducir el precio a cambio del posible desalojo.",
+          "Una reserva de precio no da esa garantía."
+        ]
+      },
+      "exam": {
+        "prompt": "Una carga estable funciona todo el año y el equipo puede comprometer consumo. ¿Qué conviene comparar con el pago por uso?",
+        "options": [
+          "Reservas y planes de ahorro elegibles",
+          "Mayor tamaño de VM sin revisar utilización",
+          "Usar únicamente Spot para cualquier carga constante"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Un compromiso adecuado puede reducir el precio efectivo.",
+          "Aumentar capacidad puede incrementar coste; el caso busca comparar condiciones comerciales para demanda conocida.",
+          "La estabilidad de la demanda no asegura tolerancia a desalojos."
+        ]
+      }
+    },
+    {
+      "id": "900.01.07",
+      "title": "Ejecución sin servidor",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/6-functions",
+      "theory": "Sin servidor significa que el proveedor aprovisiona y mantiene infraestructura para ejecutar código. Una función puede responder a un temporizador, una cola o una solicitud HTTP. El equipo configura el código, las identidades, los desencadenadores y el comportamiento ante errores. Escalado y facturación dependen del plan elegido. Aún existen servidores, aunque el desarrollador no los administre.",
+      "task": "Cada imagen nueva exige generar una miniatura. Identificá evento, código y destino.",
+      "solution": "La llegada del archivo dispara una función que lee la imagen, genera la miniatura y la guarda. La identidad de la función necesita permisos de lectura y escritura apropiados.",
+      "quiz": {
+        "prompt": "¿Cuál es un desencadenador para ejecutar una función cada madrugada?",
+        "options": [
+          "Una etiqueta de coste",
+          "Una reserva de cómputo",
+          "Un temporizador"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Solo clasifica recursos.",
+          "Es una modalidad comercial.",
+          "El servicio invoca el código según la programación."
+        ]
+      },
+      "exam": {
+        "prompt": "Se ejecutan unos segundos de código cuando llega un mensaje. ¿Qué sigue configurando el equipo con Azure Functions?",
+        "options": [
+          "El calendario de parches del sistema operativo de cada host",
+          "El número fijo de servidores físicos para cada mensaje",
+          "El desencadenador y los permisos del código"
+        ],
+        "answer": 2,
+        "feedback": [
+          "El proveedor mantiene los hosts de la plataforma.",
+          "La abstracción del servicio separa la función de los hosts físicos.",
+          "El proveedor opera los servidores y el equipo define la función."
+        ]
+      }
+    }
+  ]
+}
