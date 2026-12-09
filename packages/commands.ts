@@ -1,5 +1,5 @@
-import type { Operation } from "./simulation.ts";
-import { resourceScope } from "./simulation.ts";
+import type { Actor, Cloud, Operation } from "./simulation.ts";
+import { apply, resourceScope } from "./simulation.ts";
 
 type Spec = {
   cmd: string;
@@ -80,10 +80,35 @@ for (const [verb, kind] of [
     "-ObjectId Equipo-Soporte -RoleDefinitionName Reader -Scope " + scope,
   );
 export type Shell = "cli" | "ps";
-export function examples(shell: Shell) {
+const queries = new Set(["resources", "read", "grants", "groups", "members"]);
+export function examples(shell: Shell, review = false) {
   return table
-    .filter((x) => (shell === "cli") === x.cmd.startsWith("az "))
+    .filter(
+      (x) =>
+        (shell === "cli") === x.cmd.startsWith("az ") &&
+        (!review || queries.has(x.kind)),
+    )
     .map((x) => (x.cmd + " " + x.example).trim());
+}
+export function runCommand(
+  cloud: Cloud,
+  actor: Actor,
+  shell: Shell,
+  input: string,
+  review = false,
+): string {
+  const command = input.trim();
+  if (["ayuda", "help"].includes(command.toLowerCase()))
+    return examples(shell, review).join("\n");
+  try {
+    const operation = parse(command, shell);
+    if (review && !queries.has(operation.kind))
+      return "Para modificar recursos, abrí un nuevo intento.";
+    // Las lecturas del motor pueden registrar evidencia en la nube del intento.
+    return apply(review ? structuredClone(cloud) : cloud, actor, operation);
+  } catch (error) {
+    return (error as Error).message;
+  }
 }
 export function parse(input: string, shell: Shell): Operation {
   if (input.length > 1000)

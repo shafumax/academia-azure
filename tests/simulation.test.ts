@@ -10,9 +10,40 @@ import {
   team,
   subscription,
 } from "../packages/simulation.ts";
-import { parse } from "../packages/commands.ts";
+import { parse, runCommand } from "../packages/commands.ts";
 import { emptyProfile } from "../packages/model.ts";
 import { change, expire } from "../apps/api/learning.ts";
+test("la consola de repaso permite consultar con la identidad del intento y conserva la evidencia evaluada", () => {
+  const cloud = initialCloud("alta");
+  const snapshot = structuredClone(cloud);
+  const read = "Get-AzResourceGroup -Name rg-soporte";
+  assert.equal(
+    JSON.parse(runCommand(cloud, "admin", "ps", read, true)).name,
+    "rg-soporte",
+  );
+  assert.match(
+    runCommand(cloud, "ana", "ps", read, true),
+    /AuthorizationFailed/,
+  );
+  assert.match(
+    runCommand(cloud, "admin", "cli", "az group list", true),
+    /rg-soporte/,
+  );
+  const help = runCommand(cloud, "admin", "ps", "ayuda", true);
+  assert.match(help, /Get-AzResourceGroup/);
+  assert.doesNotMatch(help, /New-AzResourceGroup/);
+  assert.match(
+    runCommand(
+      cloud,
+      "admin",
+      "ps",
+      "New-AzResourceGroup -Name rg-demo -Location eastus",
+      true,
+    ),
+    /nuevo intento/,
+  );
+  assert.deepEqual(cloud, snapshot);
+});
 test("portal, CLI y PowerShell observan el mismo recurso", () => {
   const c = initialCloud("alta");
   apply(

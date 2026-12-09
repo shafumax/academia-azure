@@ -2,7 +2,7 @@ import { exercises, runExercise } from "./operations.ts";
 import { randomUUID, randomInt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { apply, grade, initialCloud } from "../../packages/simulation.ts";
-import { parse, examples } from "../../packages/commands.ts";
+import { runCommand } from "../../packages/commands.ts";
 import { courses, type BankItem } from "./courses.ts";
 import { courseInfo } from "../../packages/courses.ts";
 import type {
@@ -304,14 +304,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
   }
   if (a.type === "command") {
     const cmd = v.trim();
-    let result: string;
-    try {
-      result = ["ayuda", "help"].includes(cmd.toLowerCase())
-        ? examples(t.shell).join("\n")
-        : apply(t.cloud, t.actor, parse(cmd, t.shell));
-    } catch (e) {
-      result = (e as Error).message;
-    }
+    const result = runCommand(t.cloud, t.actor, t.shell, cmd);
     t.history.push({
       shell: t.shell,
       command: cmd.slice(0, 1000),

@@ -9,7 +9,7 @@ import {
   Lightbulb,
   RotateCcw,
 } from "lucide-react";
-import type { Attempt, Lab as LabInfo } from "../../packages/model";
+import type { Attempt, Lab as LabInfo, Transcript } from "../../packages/model";
 import {
   findGroup,
   resourceScope,
@@ -17,7 +17,7 @@ import {
   team,
 } from "../../packages/simulation";
 import type { Operation } from "../../packages/simulation";
-import { examples } from "../../packages/commands";
+import { examples, runCommand } from "../../packages/commands";
 import type { Send } from "./ui";
 export function LabView({
   lab,
@@ -40,6 +40,8 @@ export function LabView({
     [cmd, setCmd] = useState(""),
     [region, setRegion] = useState("eastus");
   const [showHelp, setHelp] = useState(false);
+  const [reviewHistory, setReviewHistory] = useState<Transcript[]>([]);
+  const shell = tab === "ps" ? "ps" : "cli";
   const act = (
     type: "actor" | "hint" | "grade" | "shell" | "command",
     value?: string,
@@ -379,38 +381,59 @@ export function LabView({
                 local
               </p>
               <p>
-                Usá <b>ayuda</b> para ver el subconjunto disponible. Los
-                identificadores del ejercicio son locales.
+                {t.done &&
+                  "Intento resuelto. Podés consultar el estado final con la identidad que usaste. "}
+                Escribí <b>ayuda</b> para ver los comandos disponibles.
               </p>
-              <button onClick={() => setHelp(!showHelp)}>
+              <button
+                aria-expanded={showHelp}
+                onClick={() => setHelp(!showHelp)}
+              >
                 Comandos disponibles
               </button>
-              {showHelp && (
-                <pre>{examples(tab === "ps" ? "ps" : "cli").join("\n")}</pre>
-              )}
-              {t.history.slice(-12).map((h, i) => (
-                <pre key={i}>{"› " + h.command + "\n" + h.output}</pre>
-              ))}
+              {showHelp && <pre>{examples(shell, t.done).join("\n")}</pre>}
+              {[...t.history.slice(-12), ...reviewHistory]
+                .slice(-12)
+                .map((h, i) => (
+                  <pre key={i}>{"› " + h.command + "\n" + h.output}</pre>
+                ))}
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
-                  if (cmd.trim() && (await act("command", cmd))) setCmd("");
+                  const command = cmd.trim();
+                  if (!command) return;
+                  if (t.done) {
+                    const output = runCommand(
+                      t.cloud,
+                      t.actor,
+                      shell,
+                      command,
+                      true,
+                    );
+                    setReviewHistory((history) => [
+                      ...history.slice(-11),
+                      { shell, command, output },
+                    ]);
+                  } else if (!(await act("command", command))) return;
+                  setCmd((draft) => (draft === cmd ? "" : draft));
                 }}
               >
                 <label>
                   Comando
                   <input
                     autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    enterKeyHint="go"
                     spellCheck={false}
                     value={cmd}
                     onChange={(e) => setCmd(e.target.value)}
                     placeholder={
                       tab === "cli" ? "az group list" : "Get-AzResourceGroup"
                     }
-                    disabled={t.done}
                   />
                 </label>
-                <button disabled={t.done || !cmd.trim()}>
+                <button type="submit" disabled={!cmd.trim()}>
                   Ejecutar <ArrowRight size={15} />
                 </button>
               </form>

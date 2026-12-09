@@ -724,6 +724,8 @@ pre {
 }
 .terminal input {
   width: 100%;
+  min-height: 44px;
+  font: 16px/1.4 Consolas, monospace;
 }
 .terminal form {
   display: grid;
