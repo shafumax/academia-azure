@@ -198,6 +198,14 @@ fieldset {
 fieldset button {
   justify-self: start;
 }
+.work-body form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.work-body form button {
+  justify-self: start;
+}
 hr {
   border: 0;
   border-top: 1px solid var(--line);

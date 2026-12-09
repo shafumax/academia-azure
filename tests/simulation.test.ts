@@ -33,6 +33,24 @@ test("portal, CLI y PowerShell observan el mismo recurso", () => {
     }),
   );
 });
+test("alta admite equipo-soporte en minúsculas y reutiliza el mismo grupo desde el portal y las terminales", () => {
+  const c = initialCloud("alta");
+  apply(c, "admin", { kind: "create-group", name: " equipo-soporte " });
+  assert.equal(
+    apply(c, "admin", { kind: "create-group", name: team }),
+    "El grupo ya existe.",
+  );
+  assert.equal(Object.keys(c.groups).length, 2);
+  assert.throws(() =>
+    apply(c, "ana", { kind: "member", name: team, member: "ana" }),
+  );
+  apply(c, "admin", { kind: "member", name: team, member: "ana" });
+  assert.equal(
+    apply(c, "admin", { kind: "members", name: "EQUIPO-SOPORTE" }),
+    "ana",
+  );
+  assert.ok(grade(c, "alta").every((check) => check.ok));
+});
 test("alta guiada, acceso mínimo y ámbito excesivo", () => {
   const c = initialCloud("alta");
   assert.ok(!grade(c, "alta").every((x) => x.ok));

@@ -10,7 +10,12 @@ import {
   RotateCcw,
 } from "lucide-react";
 import type { Attempt, Lab as LabInfo } from "../../packages/model";
-import { resourceScope, subscription, team } from "../../packages/simulation";
+import {
+  findGroup,
+  resourceScope,
+  subscription,
+  team,
+} from "../../packages/simulation";
 import type { Operation } from "../../packages/simulation";
 import { examples } from "../../packages/commands";
 import type { Send } from "./ui";
@@ -25,7 +30,8 @@ export function LabView({
 }) {
   const [tab, setTab] = useState("portal"),
     [panel, setPanel] = useState("Directorio"),
-    [name, setName] = useState(""),
+    [groupName, setGroupName] = useState(""),
+    [resourceName, setResourceName] = useState(""),
     [who, setWho] = useState("ana"),
     [group, setGroup] = useState(team),
     [scope, setScope] = useState(resourceScope("rg-soporte")),
@@ -40,7 +46,7 @@ export function LabView({
   ) => send({ type, id: t.id, value });
   const op = (op: Operation) => send({ type: "operation", id: t.id, op });
   const groups = Object.keys(t.cloud.groups),
-    selected = groups.includes(group) ? group : groups[0],
+    selected = findGroup(t.cloud, group) ?? groups[0],
     names = Object.keys(t.cloud.resources);
   const last = t.history.at(-1);
   return (
@@ -116,18 +122,73 @@ export function LabView({
                       </span>
                     </div>
                   ))}
-                  <fieldset disabled={t.done || t.actor !== "admin"}>
+                  {t.done ? (
+                    <div>
+                      <p>
+                        Este intento está resuelto. Podés volver a practicar
+                        desde el principio.
+                      </p>
+                      <button
+                        onClick={() =>
+                          send({ type: "lab", value: lab.id, mode: "nuevo" })
+                        }
+                      >
+                        Practicar de nuevo
+                      </button>
+                    </div>
+                  ) : (
+                    t.actor !== "admin" && (
+                      <div>
+                        <p>
+                          Para crear el grupo o agregar miembros, usá la
+                          identidad Administrador del laboratorio.
+                        </p>
+                        <button onClick={() => act("actor", "admin")}>
+                          Cambiar a Administrador
+                        </button>
+                      </div>
+                    )
+                  )}
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const name = groupName.trim();
+                      if (!name || t.done || t.actor !== "admin") return;
+                      const profile = await op({ kind: "create-group", name });
+                      const attempt = profile?.attempts.find(
+                        (a) => a.id === t.id,
+                      );
+                      const created = attempt && findGroup(attempt.cloud, name);
+                      if (created) {
+                        setGroup(created);
+                        setGroupName((draft) =>
+                          draft.trim() === name ? "" : draft,
+                        );
+                      }
+                    }}
+                  >
                     <label>
                       Nuevo grupo
                       <input
-                        value={name}
-                        placeholder="Equipo-Soporte"
-                        onChange={(e) => setName(e.target.value)}
+                        value={groupName}
+                        disabled={t.done}
+                        autoCapitalize="none"
+                        autoComplete="off"
+                        spellCheck={false}
+                        enterKeyHint="go"
+                        onChange={(e) => setGroupName(e.target.value)}
                       />
                     </label>
-                    <button onClick={() => op({ kind: "create-group", name })}>
+                    <button
+                      type="submit"
+                      disabled={
+                        t.done || t.actor !== "admin" || !groupName.trim()
+                      }
+                    >
                       Crear grupo
                     </button>
+                  </form>
+                  <fieldset disabled={t.done || t.actor !== "admin"}>
                     <label>
                       Grupo
                       <select
@@ -276,8 +337,8 @@ export function LabView({
                     <label>
                       Nombre del grupo nuevo
                       <input
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        value={resourceName}
+                        onChange={(e) => setResourceName(e.target.value)}
                         placeholder="rg-demo"
                       />
                     </label>
@@ -293,7 +354,11 @@ export function LabView({
                     </label>
                     <button
                       onClick={() =>
-                        op({ kind: "create-resource", name, location: region })
+                        op({
+                          kind: "create-resource",
+                          name: resourceName,
+                          location: region,
+                        })
                       }
                     >
                       Crear grupo de recursos

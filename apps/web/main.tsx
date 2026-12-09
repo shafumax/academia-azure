@@ -142,6 +142,13 @@ function App() {
   const [section, id, objective] = page.split("/");
   useEffect(() => {
     if (
+      section === "lab" &&
+      p &&
+      catalog?.labs.some((l) => l.id === id) &&
+      !p.attempts.some((a) => a.scenario === id)
+    )
+      void send({ type: "lab", value: id });
+    if (
       section === "clase" &&
       id &&
       p &&
@@ -510,6 +517,19 @@ function App() {
     );
   else if (section === "lab" && lab && attempt)
     content = <LabView key={attempt.id} lab={lab} t={attempt} send={send} />;
+  else if (section === "lab" && lab)
+    content = (
+      <section className="panel">
+        <h1>{lab.title}</h1>
+        {error ? (
+          <button onClick={() => openLab(lab.id)}>
+            Reintentar abrir el laboratorio
+          </button>
+        ) : (
+          <p role="status">Abriendo el laboratorio…</p>
+        )}
+      </section>
+    );
   else if (section === "evaluaciones")
     content = <Assessments p={prof} send={send} catalog={c} />;
   else if (section === "intento" && exam)

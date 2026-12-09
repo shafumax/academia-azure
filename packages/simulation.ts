@@ -73,14 +73,21 @@ function validName(value: string) {
     throw Error("Nombre no válido. Usá letras, números y guiones.");
   return value;
 }
+export function findGroup(c: Cloud, input: string): string | undefined {
+  const name = input.trim();
+  if (Object.hasOwn(c.groups, name)) return name;
+  return Object.keys(c.groups).find(
+    (key) => key.toLowerCase() === name.toLowerCase(),
+  );
+}
 export function apply(c: Cloud, actor: Actor, op: Operation): string {
   const name = op.name ?? "";
+  const group = findGroup(c, name);
   if (op.kind === "groups")
     return Object.keys(c.groups).join(", ") || "Directorio vacío.";
   if (op.kind === "members") {
-    if (!Object.hasOwn(c.groups, name))
-      throw Error("El grupo indicado no existe.");
-    return c.groups[name].join(", ") || "Sin miembros.";
+    if (group === undefined) throw Error("El grupo indicado no existe.");
+    return c.groups[group].join(", ") || "Sin miembros.";
   }
   if (op.kind === "resources")
     return JSON.stringify(
@@ -131,18 +138,15 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     );
   if (op.kind === "grants") return JSON.stringify(c.grants, null, 2);
   if (op.kind === "create-group") {
-    validName(name);
-    if (Object.hasOwn(c.groups, name)) return "El grupo ya existe.";
-    c.groups[name] = [];
+    const displayName = validName(name.trim());
+    if (group !== undefined) return "El grupo ya existe.";
+    c.groups[displayName] = [];
   } else if (op.kind === "member") {
-    if (
-      !Object.hasOwn(c.groups, name) ||
-      !["ana", "luis"].includes(op.member ?? "")
-    )
+    if (group === undefined || !["ana", "luis"].includes(op.member ?? ""))
       throw Error("Elegí un grupo existente y un usuario del directorio.");
-    if (c.groups[name].includes(op.member!))
+    if (c.groups[group].includes(op.member!))
       return "El usuario ya pertenece al grupo.";
-    c.groups[name].push(op.member!);
+    c.groups[group].push(op.member!);
   } else if (op.kind === "create-resource") {
     const target = validName(name),
       location = op.location ?? "";
@@ -156,7 +160,7 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     c.resources[target] = location;
   } else if (op.kind === "assign" || op.kind === "revoke") {
     if (
-      !Object.hasOwn(c.groups, name) ||
+      group === undefined ||
       !["Reader", "Contributor"].includes(op.role ?? "") ||
       ![subscription, ...Object.keys(c.resources).map(resourceScope)].includes(
         op.scope ?? "",
@@ -164,7 +168,7 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     )
       throw Error("Revisá grupo, rol y ámbito de la asignación.");
     const item: Grant = {
-      group: name,
+      group,
       role: op.role as Role,
       scope: op.scope!,
     };
@@ -180,15 +184,20 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
 }
 export type Check = { label: string; ok: boolean };
 export function grade(c: Cloud, s: Scenario): Check[] {
-  const members = c.groups[team] ?? [];
+  const supportGroups = Object.keys(c.groups).filter(
+    (name) => name.toLowerCase() === team.toLowerCase(),
+  );
+  const correctMembers = supportGroups.filter(
+    (name) => c.groups[name].length === 1 && c.groups[name][0] === "ana",
+  );
   const checks: Check[] = [
     {
       label: "El grupo Equipo-Soporte existe",
-      ok: Object.hasOwn(c.groups, team),
+      ok: supportGroups.length > 0,
     },
     {
       label: "Ana es su única integrante",
-      ok: members.length === 1 && members[0] === "ana",
+      ok: correctMembers.length > 0,
     },
   ];
   if (s === "alta") return checks;
@@ -197,7 +206,7 @@ export function grade(c: Cloud, s: Scenario): Check[] {
       label: "El grupo recibe Reader en rg-soporte",
       ok: c.grants.some(
         (g) =>
-          g.group === team &&
+          supportGroups.includes(g.group) &&
           g.role === "Reader" &&
           g.scope === resourceScope(support),
       ),
