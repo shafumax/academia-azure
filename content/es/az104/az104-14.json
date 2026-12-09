@@ -1,0 +1,264 @@
+{
+  "id": "az104-14",
+  "title": "Investigar señales y configurar alertas",
+  "summary": "Correlacioná métricas, registros y alertas para explicar un incidente de rendimiento y comprobar la recuperación.",
+  "prereq": "Distinguir un recurso, su ámbito y el intervalo temporal observado.",
+  "domain": 5,
+  "diagram": {
+    "title": "Del síntoma a su evidencia",
+    "rows": [
+      [
+        "Métrica",
+        "Agregación temporal",
+        "Umbral"
+      ],
+      [
+        "Registro",
+        "Área de trabajo",
+        "Consulta KQL"
+      ],
+      [
+        "Regla de alerta",
+        "Grupo de acciones",
+        "Notificación"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una alerta se activó y nadie recibió el correo. La CPU ya volvió a la normalidad. ¿Qué comprobación corresponde?",
+    "options": [
+      "Volver a crear el grupo de recursos",
+      "Revisar el grupo de acciones y probar el destinatario",
+      "Cambiar el tamaño de la VM"
+    ],
+    "feedback": [
+      "El alcance del problema está en la acción de aviso.",
+      "La activación ya demuestra que se cumplió la condición.",
+      "No valida la entrega de la notificación."
+    ],
+    "answer": 1
+  },
+  "sections": [
+    {
+      "id": "104.14.01",
+      "title": "Métricas",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/essentials/data-platform-metrics",
+      "theory": "Las métricas son series numéricas con ámbito, unidad, marca temporal y a veces dimensiones. En Metrics Explorer elegí recurso, métrica, período, granularidad y agregación. Una media de una hora puede ocultar un pico de minutos. Compará por instancia o dimensión cuando esté disponible. Interpretá porcentajes, conteos y totales según el significado de cada métrica antes de fijar un umbral.",
+      "task": "Dos instancias promedian 50 % de CPU entre ambas, pero una llega a saturarse. ¿Qué vista abrirías?",
+      "solution": "Dividiría por instancia y reduciría el intervalo de agregación. Compararía máximo y promedio con latencia real de la aplicación.",
+      "quiz": {
+        "prompt": "¿Qué cambio permite descubrir un pico oculto por promedios horarios?",
+        "options": [
+          "Reducir granularidad y revisar la agregación adecuada",
+          "Aumentar el período a un año sin cambiar agregación",
+          "Cambiar la etiqueta de la VM"
+        ],
+        "feedback": [
+          "Preserva variaciones cortas que se diluyen al promediar.",
+          "No revela necesariamente el detalle.",
+          "No altera la serie."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una gráfica de transacciones usa Sum y otra Average. ¿Qué debes comparar antes de concluir que hay pérdida?",
+        "options": [
+          "El nombre del operador",
+          "Unidad, intervalo y agregación",
+          "Solo el color de ambas curvas"
+        ],
+        "feedback": [
+          "No altera la métrica.",
+          "Un total del período no equivale al promedio por muestra.",
+          "No informa la transformación."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.14.02",
+      "title": "Configuración de registros",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/essentials/diagnostic-settings",
+      "theory": "El registro de actividad describe operaciones del plano de administración. Los registros de recursos requieren configurar las categorías y el destino apropiados para su recopilación. Una configuración de diagnóstico puede enviar datos a Log Analytics, Storage o Event Hubs según el servicio. Para telemetría del SO invitado pueden necesitarse Azure Monitor Agent y reglas de recopilación de datos (DCR). Definí retención y permisos del destino.",
+      "task": "Se creó el workspace pero no aparecen registros de un servicio. ¿Qué verificar además de permisos de consulta?",
+      "solution": "Comprobaría configuración de diagnóstico del recurso, categorías, destino, generación de eventos y retardo de ingesta. Un workspace vacío por sí solo no recolecta todos los registros.",
+      "quiz": {
+        "prompt": "¿Qué usar para enviar categorías de registros de un recurso compatible a un workspace?",
+        "options": [
+          "Solo un grupo de acciones",
+          "Una etiqueta Monitor",
+          "Configuración de diagnóstico con categorías y destino"
+        ],
+        "feedback": [
+          "Notifica alertas, no recopila esos registros.",
+          "No establece recopilación.",
+          "Configura el flujo hacia Log Analytics."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "La métrica de plataforma tiene datos pero faltan eventos del SO invitado de una VM. ¿Qué revisar?",
+        "options": [
+          "Agente y DCR asociados para esa fuente",
+          "Cambiar la IP pública",
+          "Recrear la gráfica de plataforma"
+        ],
+        "feedback": [
+          "Plataforma e invitado tienen mecanismos distintos.",
+          "No configura recopilación del SO.",
+          "No incorpora eventos del invitado."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.14.03",
+      "title": "Análisis de registros",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-overview",
+      "theory": "Log Analytics consulta tablas mediante KQL. Comenzá por identificar tabla, ámbito temporal y columnas. where filtra, project selecciona columnas y summarize agrupa o agrega. En Heartbeat, max(TimeGenerated) por Computer permite comparar el último latido observado entre los equipos que enviaron registros. Ausencia de filas puede significar falta de datos, filtro incorrecto o ausencia del evento. Contrastá con un inventario conocido.",
+      "task": "Consultás Heartbeat de la última hora y una VM del inventario no aparece. ¿Prueba eso que fue eliminada?",
+      "solution": "No. Revisaría ámbito del workspace, ventana, agente y configuración de recopilación. Una consulta de los registros existentes no enumera máquinas que nunca enviaron datos.",
+      "quiz": {
+        "prompt": "¿Qué expresión KQL obtiene el último latido observado por equipo?",
+        "options": [
+          "Heartbeat | summarize max(TimeGenerated) by Computer",
+          "Heartbeat | count",
+          "Heartbeat | project Computer"
+        ],
+        "feedback": [
+          "Agrupa por equipo y obtiene el instante máximo.",
+          "Solo cuenta todas las filas.",
+          "Selecciona la columna sin agregar por tiempo."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una consulta sobre cinco minutos no devuelve filas durante una incidencia de ayer. ¿Qué ajustar primero?",
+        "options": [
+          "Permisos de escritura del disco",
+          "Número de zonas de la VM",
+          "Ventana temporal y ámbito de la consulta"
+        ],
+        "feedback": [
+          "No modifican la ventana consultada.",
+          "No recupera datos fuera del filtro.",
+          "El evento buscado está fuera del intervalo."
+        ],
+        "answer": 2
+      },
+      "example": {
+        "title": "KQL · último latido por equipo observado",
+        "code": "Heartbeat\n| where TimeGenerated > ago(1h)\n| summarize Ultimo = max(TimeGenerated) by Computer\n| order by Ultimo asc",
+        "interpretation": "La primera fila muestra el latido más antiguo entre los últimos observados durante la hora. Si un equipo no envió ningún latido en esa ventana, no aparecerá en los resultados. Compará la lista con el inventario esperado."
+      }
+    },
+    {
+      "id": "104.14.04",
+      "title": "Alertas y acciones",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-overview",
+      "theory": "Una regla de alerta vincula ámbito, señal, condición, ventana y frecuencia de evaluación. Los grupos de acciones contienen destinatarios y automatizaciones. Una regla de procesamiento de alertas puede agregar o suprimir grupos de acciones según alcance y horario. Suprimir notificaciones no equivale a impedir la generación de la alerta. Comprobá historial de activación y entrega de la acción por separado.",
+      "task": "Se necesita conservar evidencia de alertas durante mantenimiento y silenciar avisos al equipo de guardia.",
+      "solution": "Configuraría una regla de procesamiento acotada al ámbito y horario para suprimir acciones. Probaría que la alerta sigue visible y que la notificación se reanuda después.",
+      "quiz": {
+        "prompt": "¿Qué componente especifica a quién se notifica una alerta?",
+        "options": [
+          "DCR",
+          "Área de trabajo sola",
+          "Grupo de acciones"
+        ],
+        "feedback": [
+          "Controla recopilación de datos.",
+          "Almacena registros sin definir destinatarios.",
+          "Agrupa destinatarios y respuestas."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "La alerta se activó pero no llegó correo durante la ventana de mantenimiento. ¿Qué revisar?",
+        "options": [
+          "El nombre del grupo de recursos",
+          "Grupo de acciones y reglas de procesamiento aplicables",
+          "Solo el umbral de CPU"
+        ],
+        "feedback": [
+          "No identifica la supresión.",
+          "La activación y la notificación son etapas diferentes.",
+          "Ya se produjo la activación."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.14.05",
+      "title": "Insights",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/fundamentals/overview",
+      "theory": "Azure Monitor ofrece experiencias Insights para interpretar recursos como VM, cuentas de almacenamiento y redes. Seleccioná la vista adecuada y verificá requisitos de recopilación, permisos, granularidad y recursos cubiertos. Las métricas de disponibilidad, transacciones y latencia de Storage pueden ayudar a separar límites de servicio de problemas del cliente. VM insights aporta señales del sistema cuando está configurado.",
+      "task": "La web está lenta y el equipo sospecha de Storage. ¿Cómo contrastarías esa hipótesis?",
+      "solution": "Correlacionaría latencia, transacciones y errores del almacenamiento con los mismos minutos e instancias que reportan lentitud. Revisaría también tiempos del cliente y dependencias.",
+      "quiz": {
+        "prompt": "¿Qué explica que una vista de rendimiento del invitado esté vacía en VM insights?",
+        "options": [
+          "La existencia de una IP privada",
+          "El uso de discos administrados",
+          "Falta de configuración de recopilación o de datos del invitado"
+        ],
+        "feedback": [
+          "No determina por sí sola la ingesta.",
+          "No impide esa vista en general.",
+          "La vista depende de la telemetría disponible."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Se detectan picos de latencia de Storage para una sola operación. ¿Cómo investigarías?",
+        "options": [
+          "Filtrar por dimensiones y comparar en el mismo intervalo con errores y carga",
+          "Comparar un promedio mensual de otra cuenta",
+          "Cambiar de región antes de medir"
+        ],
+        "feedback": [
+          "Ayuda a identificar el origen de la degradación.",
+          "Mezcla tiempos y cargas diferentes.",
+          "No comprueba la causa."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.14.06",
+      "title": "Network Watcher y Connection Monitor",
+      "source": "https://learn.microsoft.com/es-es/azure/network-watcher/connection-monitor-overview",
+      "theory": "Network Watcher ofrece diagnósticos específicos, como siguiente salto, verificación de flujo IP en casos admitidos y pruebas de conectividad. Connection Monitor ejecuta pruebas repetidas entre extremos y conserva señales de disponibilidad o latencia. Definí origen, destino, protocolo, puerto y frecuencia. Verificá agentes o requisitos de los extremos y elegí pruebas que representen el servicio real.",
+      "task": "Se sospecha de un corte intermitente entre una VM y una API. ¿Cómo diferenciarías diagnóstico puntual de seguimiento?",
+      "solution": "Ejecutaría una prueba puntual para el incidente actual y configuraría Connection Monitor sobre el puerto de la API para observar fallos y latencia a lo largo del tiempo.",
+      "quiz": {
+        "prompt": "¿Qué elegir para medir periódicamente conectividad entre extremos?",
+        "options": [
+          "Connection Monitor con configuración de prueba",
+          "Una única consulta de siguiente salto",
+          "Una recomendación de precio"
+        ],
+        "feedback": [
+          "Permite observar cambios en disponibilidad y latencia.",
+          "Solo informa el resultado en ese momento.",
+          "No mide conectividad."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Hay que saber qué decisión de NSG explica un flujo concreto de una VM compatible. ¿Qué herramienta de Network Watcher evaluar?",
+        "options": [
+          "Una gráfica mensual de coste",
+          "Una consulta de CPU",
+          "Verificación de flujo IP con dirección y tupla del flujo"
+        ],
+        "feedback": [
+          "No evalúa reglas.",
+          "No explica una decisión NSG.",
+          "Ayuda a identificar regla y acción aplicables."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

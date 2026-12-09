@@ -1,0 +1,331 @@
+{
+  "id": "az104-10",
+  "title": "Publicar una web con App Service",
+  "summary": "Preparar staging, verificar el certificado y dirigir conexiones por el camino correcto.",
+  "prereq": "Conocer DNS, TLS, planes de hospedaje y redes privadas.",
+  "domain": 3,
+  "diagram": {
+    "title": "Tres pruebas previas al intercambio",
+    "rows": [
+      [
+        "Host personalizado",
+        "DNS y validación",
+        "Nombre asociado"
+      ],
+      [
+        "HTTPS",
+        "Certificado y vinculación",
+        "Cliente confía"
+      ],
+      [
+        "Staging",
+        "Configuración de ranura",
+        "Dependencia correcta"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una web privada puede recibir tráfico interno, pero no llega a una base en la VNet. ¿Qué recorrido investigarías?",
+    "options": [
+      "Solo la vinculación TLS del dominio público",
+      "El historial del último swap sin revisar la red",
+      "La integración saliente, nombre de la base, rutas y controles en destino"
+    ],
+    "feedback": [
+      "No establece el camino a la base.",
+      "No demuestra conectividad al destino.",
+      "El Private Endpoint de entrada de la web no configura esa salida."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.10.01",
+      "title": "Plan de hospedaje",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-app-service-plans/",
+      "theory": "Un plan de App Service define recursos de cómputo, región, sistema operativo y nivel de hospedaje. Varias aplicaciones del plan pueden compartir capacidad. Comprobá compatibilidad del runtime y del nivel con características como ranuras, escala y redes. En niveles dedicados el plan puede generar gasto aunque una aplicación se detenga. Planificá el aislamiento entre cargas que compiten por capacidad.",
+      "task": "Dos aplicaciones tienen picos simultáneos en el mismo plan. ¿Qué medirías antes de cambiar una aplicación?",
+      "solution": "Mediría utilización del plan y consumo por aplicación. Evaluaría aumentar capacidad o separar cargas en planes distintos para aislar el pico.",
+      "quiz": {
+        "prompt": "¿Qué determina la capacidad de cómputo compartida por varias web apps?",
+        "options": [
+          "El nombre DNS",
+          "La etiqueta del certificado",
+          "El plan de App Service"
+        ],
+        "feedback": [
+          "No proporciona CPU.",
+          "No establece capacidad.",
+          "Aloja sus instancias y define el nivel."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Se borra una web app y siguen apareciendo cargos de hospedaje dedicado. ¿Qué revisar?",
+        "options": [
+          "Si el plan sigue aprovisionado y qué otras apps aloja",
+          "Solo la caché del navegador",
+          "La identidad del visitante"
+        ],
+        "feedback": [
+          "El plan tiene ciclo de vida y coste propios.",
+          "No genera el cargo.",
+          "No elimina el plan."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.10.02",
+      "title": "Escalado del plan",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-app-service-plans/",
+      "theory": "Escalar verticalmente cambia el tamaño o nivel del plan y puede habilitar características. Escalar horizontalmente cambia el número de instancias admitidas. Distinguí escalado manual de autoscale basado en reglas disponibles para el nivel. Varias aplicaciones pueden compartir la capacidad del plan. Evitá depender de sesiones en memoria local si las solicitudes se distribuyen entre instancias.",
+      "task": "Necesitás más memoria por proceso y no podés dividir ese proceso entre instancias.",
+      "solution": "Compararía tamaños y escalaría verticalmente si corresponde. Añadir instancias puede atender más solicitudes sin aumentar la memoria disponible para ese proceso.",
+      "quiz": {
+        "prompt": "¿Qué cambio aumenta la cantidad de instancias de hospedaje?",
+        "options": [
+          "Cambiar el dominio",
+          "Escalado horizontal",
+          "Subir solo memoria por instancia"
+        ],
+        "feedback": [
+          "No cambia cómputo.",
+          "Reparte carga entre más instancias.",
+          "Es escalado vertical."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Tras agregar instancias, algunos usuarios pierden sesión. ¿Qué dependencia investigar?",
+        "options": [
+          "Número de etiquetas",
+          "Estado almacenado únicamente en memoria de una instancia",
+          "Nombre del certificado solamente"
+        ],
+        "feedback": [
+          "No participa en el reparto.",
+          "Otra réplica puede recibir la solicitud siguiente.",
+          "No conserva estado de sesión."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.10.03",
+      "title": "Aplicación web",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-azure-app-services/",
+      "theory": "Al crear la web app elegí plan compatible, publicación por código o contenedor, runtime admitido y nombre disponible. Configurá parámetros y secretos mediante mecanismos apropiados. Inspeccioná registros de despliegue y arranque y probá un endpoint funcional. Una respuesta de la página predeterminada no demuestra que se publicó tu versión.",
+      "task": "La URL responde pero muestra la página de bienvenida. ¿Qué evidencia buscarías?",
+      "solution": "El registro de despliegue, la ruta o imagen publicada, el comando de arranque y una respuesta con la versión esperada de la aplicación.",
+      "quiz": {
+        "prompt": "¿Qué prueba mejor que se publicó la versión correcta?",
+        "options": [
+          "Tener una URL reservada",
+          "Respuesta verificable de la aplicación y registros del despliegue",
+          "Existencia del grupo de recursos"
+        ],
+        "feedback": [
+          "No acredita qué contenido se ejecuta.",
+          "Comprueba artefacto y ejecución.",
+          "Solo identifica el ámbito."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Una aplicación compilada para un runtime no compatible falla al arrancar. ¿Qué decisión evaluar?",
+        "options": [
+          "Elegir runtime compatible o empaquetar el propio en un contenedor admitido",
+          "Cambiar solo el nombre DNS",
+          "Subir la cuota de etiquetas"
+        ],
+        "feedback": [
+          "Alinea el entorno con la aplicación.",
+          "No instala dependencias.",
+          "No modifica el runtime."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.10.04",
+      "title": "Certificados y TLS",
+      "source": "https://learn.microsoft.com/es-es/azure/app-service/configure-ssl-bindings",
+      "theory": "Para servir HTTPS con un dominio personalizado verificá que el nombre esté asociado a la aplicación y que el certificado sea válido para ese host, con clave privada disponible cuando corresponda. Creá la vinculación TLS y comprobá cadena de confianza y expiración desde un cliente. HTTPS Only redirige HTTP y la versión TLS mínima define protocolos admitidos. Ninguno de estos ajustes crea por sí solo el certificado.",
+      "task": "El nombre resuelve correctamente pero el navegador acusa un certificado para otro host.",
+      "solution": "Revisaría el nombre del certificado y la vinculación SNI del dominio concreto. Después validaría la conexión por ese nombre, no solo por el nombre predeterminado.",
+      "quiz": {
+        "prompt": "¿Qué enlaza un certificado con el host personalizado que atenderá la aplicación?",
+        "options": [
+          "Una vinculación TLS del nombre en App Service",
+          "Una etiqueta en la suscripción",
+          "Solo cambiar TTL"
+        ],
+        "feedback": [
+          "Permite presentar el certificado correspondiente.",
+          "No interviene en TLS.",
+          "No asocia certificados."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Activaste HTTPS Only y sigue fallando la validación de nombre. ¿Qué falta comprobar?",
+        "options": [
+          "La ubicación del cliente",
+          "Que el certificado asociado cubra ese nombre y sea válido",
+          "Que el plan tenga más CPU"
+        ],
+        "feedback": [
+          "No sustituye la vinculación.",
+          "Forzar HTTPS no corrige la identidad del certificado.",
+          "No soluciona una discrepancia de nombre."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.10.05",
+      "title": "Dominio personalizado",
+      "source": "https://learn.microsoft.com/es-es/azure/app-service/app-service-web-tutorial-custom-domain",
+      "theory": "Para incorporar un dominio personalizado se debe demostrar control del dominio con el registro de verificación indicado y configurar la resolución hacia la aplicación. Un subdominio suele usar CNAME y un dominio raíz puede requerir A u otra capacidad compatible del proveedor. Verificá registros exactos solicitados por el portal, TTL y propagación. La comprobación de propiedad y la vinculación TLS son pasos distintos.",
+      "task": "La validación de propiedad funciona, pero los visitantes llegan al sitio anterior. ¿Qué compararías?",
+      "solution": "Consultaría los registros A o CNAME desde los resolutores de los clientes, la delegación y el TTL anterior. La prueba de propiedad no redirige por sí sola todo el tráfico.",
+      "quiz": {
+        "prompt": "¿Qué demuestra un registro TXT de verificación solicitado por App Service?",
+        "options": [
+          "Que todas las cachés DNS expiraron",
+          "Control de la configuración del dominio",
+          "Que el certificado TLS ya está vinculado"
+        ],
+        "feedback": [
+          "No controla sus tiempos.",
+          "Permite validar la propiedad.",
+          "Es otro paso."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "El subdominio debe seguir el hostname predeterminado de una app. ¿Qué tipo de registro suele convenir?",
+        "options": [
+          "CNAME para el subdominio",
+          "MX",
+          "NS hacia una VM web"
+        ],
+        "feedback": [
+          "Crea un alias al nombre de destino.",
+          "Indica servidores de correo.",
+          "Delega autoridad DNS, no es un alias web."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.10.06",
+      "title": "Copia de seguridad",
+      "source": "https://learn.microsoft.com/es-es/azure/app-service/manage-backup",
+      "theory": "Comprobá si el nivel y sistema operativo admiten el mecanismo de backup elegido. Para una copia personalizada, configurá almacenamiento de destino y acceso autorizado con vigencia suficiente, frecuencia y retención. Revisá qué contenido y bases de datos incluye realmente el mecanismo usado. Restaurá en una aplicación o ranura de prueba y validá datos, configuración y disponibilidad de dependencias externas.",
+      "task": "La copia del sitio fue exitosa pero la base externa no se recuperó. ¿Qué revisarías?",
+      "solution": "El alcance de la copia y la protección independiente de la base. Un éxito del trabajo del sitio no implica que todas sus dependencias quedaran incluidas.",
+      "quiz": {
+        "prompt": "¿Qué evidencia valida mejor la recuperabilidad de una web app?",
+        "options": [
+          "Solo que el horario esté configurado",
+          "Una etiqueta Backup",
+          "Restauración de prueba con comprobación de contenido y dependencias"
+        ],
+        "feedback": [
+          "No demuestra copia ni restauración.",
+          "No crea protección.",
+          "Mide el resultado utilizable."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Las copias personalizadas dejan de escribirse en el destino. ¿Qué revisar además de la capacidad?",
+        "options": [
+          "El alias del sitio público únicamente",
+          "El idioma del portal",
+          "Vigencia y permisos de la autorización al almacenamiento"
+        ],
+        "feedback": [
+          "No determina permiso de escritura del backup.",
+          "No cambia la autorización.",
+          "La copia depende del acceso al destino."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.10.07",
+      "title": "Red de la aplicación",
+      "source": "https://learn.microsoft.com/es-es/azure/app-service/networking-features",
+      "theory": "La integración con VNet permite que la aplicación alcance destinos mediante la red virtual por su camino de salida. Un Private Endpoint admite tráfico de entrada por IP privada hacia la aplicación. Las restricciones de acceso y DNS deben configurarse según el camino deseado. Habilitar integración saliente no hace privado el ingreso público. Verificá cada sentido desde la identidad y red correctas.",
+      "task": "La app debe consultar una base privada y, además, solo recibir visitantes internos. ¿Qué dos recorridos diseñarías?",
+      "solution": "Integración de salida y resolución hacia la base. Para entrada, extremo privado, DNS y restricciones del acceso público, probados desde dentro y fuera.",
+      "quiz": {
+        "prompt": "¿Qué configuración ayuda a una web app a llamar por la VNet a un servicio interno?",
+        "options": [
+          "Integración de App Service con VNet",
+          "Solo un Private Endpoint de entrada a la web",
+          "Solo un dominio personalizado"
+        ],
+        "feedback": [
+          "Atiende el camino saliente de la app.",
+          "No establece ese camino saliente.",
+          "No proporciona enrutamiento privado."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Después de habilitar integración con VNet, el sitio aún responde desde Internet. ¿Qué explica el resultado?",
+        "options": [
+          "Toda integración necesita 24 horas para cerrar Internet",
+          "El nombre de la base debe ser igual al de la web",
+          "El ingreso y la integración saliente son controles distintos"
+        ],
+        "feedback": [
+          "No realiza ese cierre automáticamente.",
+          "No determina acceso público.",
+          "Hay que configurar y verificar las restricciones del ingreso."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.10.08",
+      "title": "Ranuras de despliegue",
+      "source": "https://learn.microsoft.com/es-es/azure/app-service/deploy-staging-slots",
+      "theory": "Una ranura es una aplicación activa con hostname y configuración propios dentro de un plan compatible. Publicá en staging, verificá dependencias, calentamiento y salud, y luego intercambiá con producción. Los valores marcados como específicos de ranura permanecen vinculados a ella durante el intercambio. Un swap no revierte automáticamente cambios externos, como una migración incompatible de base de datos.",
+      "task": "Staging y producción usan bases diferentes. ¿Cómo evitarías que el intercambio cruce cadenas de conexión?",
+      "solution": "Marcaría los valores apropiados como configuración específica de ranura y probaría ambas conexiones antes y después. Aseguraría compatibilidad del esquema externo.",
+      "quiz": {
+        "prompt": "¿Qué mecanismo permite desplegar y validar antes de intercambiar con producción?",
+        "options": [
+          "Una zona DNS vacía",
+          "Una ranura de despliegue en un plan compatible",
+          "Una segunda etiqueta de versión"
+        ],
+        "feedback": [
+          "No aloja la aplicación.",
+          "Ofrece un destino separado para publicar y probar.",
+          "No ejecuta la versión."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Tras invertir el swap la aplicación antigua no puede leer la nueva base. ¿Qué faltó planificar?",
+        "options": [
+          "Una nueva suscripción por swap",
+          "Reducir el TTL a cero",
+          "Compatibilidad y recuperación de cambios de esquema externos"
+        ],
+        "feedback": [
+          "No resuelve el esquema.",
+          "No corrige compatibilidad.",
+          "El swap intercambia aplicación y configuración según reglas, no deshace una migración externa."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

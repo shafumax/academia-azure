@@ -1,0 +1,243 @@
+{
+  "id": "az104-07",
+  "title": "Revisar y desplegar infraestructura con ARM y Bicep",
+  "summary": "Detectar un cambio fuera de ámbito antes de aplicar una definición reutilizable.",
+  "prereq": "Saber leer nombres, tipos y valores en JSON.",
+  "domain": 3,
+  "diagram": {
+    "title": "De la definición al recurso observado",
+    "rows": [
+      [
+        "Plantilla",
+        "Parámetros del entorno",
+        "Identidad y ubicación"
+      ],
+      [
+        "What-if",
+        "Cambios previstos",
+        "Revisión del operador"
+      ],
+      [
+        "Aplicación",
+        "Operaciones de despliegue",
+        "Estado comprobado"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una plantilla exportada contiene identificadores absolutos de producción. ¿Qué harías antes de reutilizarla?",
+    "options": [
+      "Copiar las credenciales al archivo de salidas",
+      "Revisar y parametrizar dependencias, validar el destino y contrastar la vista previa",
+      "Cambiar solo la extensión a bicep"
+    ],
+    "feedback": [
+      "Expondría secretos y no corrige el ámbito.",
+      "Evita enlazar por error recursos externos del entorno original.",
+      "No traduce ni revisa la definición."
+    ],
+    "answer": 1
+  },
+  "sections": [
+    {
+      "id": "104.07.01",
+      "title": "Interpretación de plantillas",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/overview",
+      "theory": "Una plantilla ARM describe estado deseado en JSON. Bicep expresa el mismo modelo mediante declaraciones y referencias simbólicas. Leé primero el ámbito y los parámetros, luego tipo, versión de API, nombre, ubicación, SKU y propiedades de cada recurso. Una referencia simbólica puede establecer una dependencia implícita. Las salidas permiten comunicar valores resultantes. Evitá exponer credenciales en salidas o historial.",
+      "task": "La aplicación consume una cuenta definida en la misma plantilla. ¿Qué ventaja tiene referenciar el recurso en Bicep?",
+      "solution": "La referencia conserva la relación entre definiciones y puede establecer el orden necesario. Verificaría que se usa la propiedad del recurso previsto y que la salida no contiene secretos.",
+      "quiz": {
+        "prompt": "¿Qué sección de ARM declara valores que pueden variar entre entornos al desplegar?",
+        "options": [
+          "resources",
+          "parameters",
+          "outputs"
+        ],
+        "feedback": [
+          "Declara recursos.",
+          "Separa entradas de la definición reutilizable.",
+          "Publica resultados del despliegue."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "La segunda declaración consume una propiedad de un recurso con nombre simbólico. ¿Qué inferir en Bicep?",
+        "options": [
+          "El recurso se duplica automáticamente",
+          "Puede existir una dependencia implícita",
+          "Siempre debe ejecutarse en paralelo"
+        ],
+        "feedback": [
+          "Una referencia no crea otra instancia.",
+          "El motor puede ordenar operaciones por referencias.",
+          "La relación puede exigir orden."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.07.02",
+      "title": "Modificar una plantilla ARM",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/syntax",
+      "theory": "Al modificar una plantilla JSON, diferenciá los parámetros de la plantilla y el archivo de valores del entorno. Una expresión como [parameters('location')] toma la entrada llamada location. Conservá tipos admitidos y referencias al cambiar nombres. Un cambio de propiedad puede ser una actualización permitida, una sustitución o una operación no admitida. Validá requisitos del tipo y revisá el cambio previsto.",
+      "task": "Te piden cambiar solo la región para un entorno nuevo sin duplicar la plantilla.",
+      "solution": "Conservaría la expresión de ubicación y cambiaría el valor de entrada en el archivo de parámetros. Verificaría la región admitida y el ámbito del nuevo despliegue.",
+      "quiz": {
+        "prompt": "¿Qué elemento modificar para usar otra SKU ya parametrizada en pruebas?",
+        "options": [
+          "El nombre del archivo de salida",
+          "El identificador del inquilino",
+          "El valor del parámetro de SKU para pruebas"
+        ],
+        "feedback": [
+          "No cambia el valor de entrada.",
+          "No selecciona SKU.",
+          "Evita bifurcar la definición común."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Renombraste un parámetro y la validación falla por una referencia antigua. ¿Qué reparar?",
+        "options": [
+          "Reasignar roles de red",
+          "Declaración, expresiones y archivo de valores que usen ese nombre",
+          "Añadir más capacidad al plan"
+        ],
+        "feedback": [
+          "No corrige sintaxis ni nombres.",
+          "Deben concordar.",
+          "No resuelve la referencia."
+        ],
+        "answer": 1
+      },
+      "example": {
+        "title": "Fragmento ARM · valor predeterminado y referencia",
+        "code": "\"parameters\": {\n  \"location\": { \"type\": \"string\", \"defaultValue\": \"[resourceGroup().location]\" }\n}",
+        "interpretation": "En la propiedad location del recurso se usa \"[parameters('location')]\". Si el grupo está en westeurope y se envía northeurope como parámetro, el recurso solicitará northeurope."
+      }
+    },
+    {
+      "id": "104.07.03",
+      "title": "Modificar un archivo Bicep",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/overview",
+      "theory": "En Bicep, param declara entradas, var calcula valores, resource define recursos y output expone resultados. Dos recursos con nombres simbólicos distintos pueden referenciarse sin construir manualmente identificadores. Usá existing cuando la declaración referencia un recurso que ya existe y no debe desplegarse. Revisá alcance y API porque un nombre válido en otro ámbito puede resolver a un recurso diferente.",
+      "task": "La red ya existe y solo necesitás su identificador. ¿Cómo la representarías en la revisión?",
+      "solution": "Como referencia existing con el nombre y ámbito correctos, y usaría su propiedad id. Comprobaría que el cambio previsto no intenta crear una red nueva.",
+      "quiz": {
+        "prompt": "¿Qué palabra indica que la plantilla Bicep referencia un recurso ya existente?",
+        "options": [
+          "existing",
+          "output",
+          "param"
+        ],
+        "feedback": [
+          "Identifica una referencia en lugar de un recurso a crear.",
+          "Declara un resultado.",
+          "Describe una entrada."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Dos entornos tienen redes homónimas en grupos diferentes. ¿Qué debe distinguir las referencias?",
+        "options": [
+          "El número de parámetros",
+          "El ámbito además del nombre",
+          "Solo la posición en el archivo"
+        ],
+        "feedback": [
+          "No cambia el alcance.",
+          "El identificador ARM incluye suscripción y grupo.",
+          "No identifica al recurso existente."
+        ],
+        "answer": 1
+      },
+      "example": {
+        "title": "Bicep · leer el estado deseado",
+        "code": "param nombre string\nparam ubicacion string = resourceGroup().location\n\nresource cuenta 'Microsoft.Storage/storageAccounts@2023-05-01' = {\n  name: nombre\n  location: ubicacion\n  kind: 'StorageV2'\n  sku: { name: 'Standard_LRS' }\n  properties: { supportsHttpsTrafficOnly: true }\n}\n\noutput idCuenta string = cuenta.id",
+        "interpretation": "Ubicá el parámetro cuyo valor debe ser un nombre de cuenta válido y globalmente único. Para ensayar almacenamiento entre zonas, el cambio que revisarías es Standard_LRS a Standard_ZRS. Comprobá primero que la región y la cuenta admiten la conversión."
+      }
+    },
+    {
+      "id": "104.07.04",
+      "title": "Desplegar una plantilla",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/deploy-cli",
+      "theory": "Seleccioná el comando de despliegue acorde al ámbito. Para un grupo de recursos, az deployment group what-if permite inspeccionar cambios y az deployment group create aplica la plantilla. Indicá grupo, archivo y parámetros. La identidad necesita permisos de despliegue y de las operaciones sobre recursos. What-if es una previsión y puede contener cambios no resueltos. Revisá operaciones del despliegue si falla una dependencia.",
+      "task": "La vista previa muestra un cambio de nombre inesperado en producción. ¿Cómo procederías?",
+      "solution": "Detendría la aplicación, confirmaría suscripción y archivo de parámetros y revisaría la identidad lógica del recurso. Volvería a ejecutar la vista previa antes de aplicar.",
+      "quiz": {
+        "prompt": "¿Qué operación permite inspeccionar cambios previstos sin aplicar el despliegue?",
+        "options": [
+          "What-if en el ámbito previsto",
+          "Cambiar el nombre de la plantilla",
+          "Consultar solo outputs de ayer"
+        ],
+        "feedback": [
+          "Muestra una previsión sobre el estado existente.",
+          "No evalúa recursos.",
+          "Reflejan otro despliegue."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "El operador puede leer el grupo pero falla al crear una cuenta mediante plantilla. ¿Qué verificar?",
+        "options": [
+          "Que la plantilla esté en otra región",
+          "Que el operador pertenezca a todos los grupos de administración",
+          "Permisos de despliegue y de escritura del tipo de recurso en el ámbito"
+        ],
+        "feedback": [
+          "El archivo no concede permisos.",
+          "No es requisito.",
+          "La lectura sola no cubre la creación."
+        ],
+        "answer": 2
+      },
+      "example": {
+        "title": "Azure CLI · revisar un despliegue a nivel de grupo",
+        "code": "az deployment group what-if --resource-group rg-aula --template-file cuenta.bicep --parameters nombre=stacademiaensayo01",
+        "interpretation": "Leé si el plan prevé crear o modificar la cuenta. En el ejemplo el grupo debe existir y el nombre debe estar disponible para una cuenta nueva. La vista previa solicita permisos de despliegue. El comando se estudia como ejemplo de Azure CLI real."
+      }
+    },
+    {
+      "id": "104.07.05",
+      "title": "Exportar y convertir",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/decompile",
+      "theory": "Se puede exportar una plantilla de recursos existentes o recuperar la plantilla de un despliegue previo. La exportación es un punto de partida: puede contener valores específicos, omitir propiedades o no representar todos los recursos. La descompilación de JSON ARM a Bicep requiere revisar advertencias, parámetros y dependencias. Validá la versión ajustada en un ámbito de prueba.",
+      "task": "Querés reproducir producción en pruebas. ¿Qué cambiarías en una exportación antes de aplicarla?",
+      "solution": "Separaría identificadores específicos y datos sensibles, parametrizaría nombres y ubicación, revisaría recursos no exportados y contrastaría what-if con el inventario esperado.",
+      "quiz": {
+        "prompt": "¿Qué diferencia el historial de despliegue de una exportación actual?",
+        "options": [
+          "El historial conserva la definición utilizada en ese despliegue",
+          "Siempre contiene todos los cambios manuales posteriores",
+          "Es una copia de los datos de la aplicación"
+        ],
+        "feedback": [
+          "Los recursos pueden haber cambiado desde entonces.",
+          "El historial no se reescribe así.",
+          "Describe infraestructura."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Tras descompilar JSON a Bicep, ¿qué demuestra que el resultado sirve al nuevo entorno?",
+        "options": [
+          "Solo que el archivo tenga extensión bicep",
+          "Reemplazar cada ID por el mismo valor original",
+          "Revisión de advertencias y prueba del despliegue con parámetros del destino"
+        ],
+        "feedback": [
+          "No valida su significado.",
+          "Puede apuntar al entorno equivocado.",
+          "La conversión no asegura reutilización directa."
+        ],
+        "answer": 2
+      },
+      "example": {
+        "title": "CLI de Bicep · descompilar una plantilla",
+        "code": "az bicep decompile --file plantilla.json",
+        "interpretation": "Revisá el archivo .bicep resultante. Identificá valores específicos del entorno y dependencias que convenga expresar con referencias simbólicas antes de reutilizarlo."
+      }
+    }
+  ]
+}

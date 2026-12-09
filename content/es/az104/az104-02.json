@@ -1,0 +1,151 @@
+{
+  "id": "az104-02",
+  "title": "Delegar acceso y comprobar privilegio mínimo",
+  "summary": "Explicar por qué una persona puede leer Soporte y por qué otra operación debe seguir bloqueada.",
+  "prereq": "Comprender usuario, grupo y jerarquía de recursos.",
+  "domain": 1,
+  "diagram": {
+    "title": "Ruta de evaluación del permiso",
+    "rows": [
+      [
+        "Quién",
+        "Usuario o grupo",
+        "Principal identificado"
+      ],
+      [
+        "Qué",
+        "Rol y acciones",
+        "Operación permitida"
+      ],
+      [
+        "Dónde",
+        "Ámbito y ancestros",
+        "Recursos alcanzados"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "La asignación parece correcta pero un compañero prueba con su cuenta de administrador. ¿Qué falta?",
+    "options": [
+      "Repetir lectura autorizada y operación restringida con la identidad miembro",
+      "Validar solo que el nombre del rol existe",
+      "Asignar Owner para eliminar dudas"
+    ],
+    "feedback": [
+      "Así se comprueba acceso efectivo y alcance.",
+      "No identifica el sujeto ni el ámbito.",
+      "Oculta errores y concede permisos innecesarios."
+    ],
+    "answer": 0
+  },
+  "sections": [
+    {
+      "id": "104.02.01",
+      "title": "Roles incorporados",
+      "source": "https://learn.microsoft.com/es-es/training/modules/secure-azure-resources-with-rbac/",
+      "theory": "Una definición de rol enumera operaciones del plano de administración y, si corresponde, del plano de datos. Lector puede inspeccionar configuración. Colaborador administra recursos sin poder normalmente asignar roles. Propietario también administra acceso. Para leer contenido de blobs mediante Entra se necesita un rol de datos apropiado. Consultá la definición y la operación solicitada antes de elegir el rol.",
+      "task": "Una auditora puede ver la cuenta pero no el contenido de sus blobs usando Entra. ¿Qué revisarías?",
+      "solution": "Identificaría la acción de datos y asignaría, si procede, Storage Blob Data Reader en el contenedor requerido. Verificaría por separado la conectividad del cliente.",
+      "quiz": {
+        "prompt": "¿Qué rol concede lectura de blobs con Entra en el ámbito apropiado?",
+        "options": [
+          "Network Contributor",
+          "Storage Blob Data Reader",
+          "Reader de recursos"
+        ],
+        "feedback": [
+          "Gestiona recursos de red.",
+          "Incluye operaciones de lectura de datos de blobs.",
+          "Permite leer configuración del recurso."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Un técnico debe desplegar recursos, pero no administrar quién recibe acceso. ¿Qué rol incorporado compararías primero?",
+        "options": [
+          "Owner",
+          "Reader",
+          "Contributor"
+        ],
+        "feedback": [
+          "Incluye administración de acceso adicional.",
+          "No permite los despliegues.",
+          "Administra recursos sin conceder normalmente asignaciones de rol."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.02.02",
+      "title": "Asignaciones por ámbito",
+      "source": "https://learn.microsoft.com/es-es/training/modules/secure-azure-resources-with-rbac/",
+      "theory": "Una asignación RBAC vincula la identidad, el rol y el ámbito. Se puede asignar en grupo de administración, suscripción, grupo de recursos o recurso compatible. Las asignaciones de los ancestros alcanzan a sus descendientes. Una asignación restringida adicional no recorta otra más amplia. Para crear la asignación, el operador necesita autorización para escribir asignaciones de roles en ese ámbito.",
+      "task": "Soporte debe leer un grupo y nada en Finanzas. ¿Cómo comprobarías que tu solución es mínima?",
+      "solution": "Asignaría Reader al grupo de seguridad en el grupo de recursos de Soporte. Probaría lectura en ambos destinos con una identidad miembro y comprobaría que no puede escribir.",
+      "quiz": {
+        "prompt": "¿Qué tres valores identifican la concesión que debe revisar un administrador?",
+        "options": [
+          "Suscripción, presupuesto y etiqueta",
+          "Entidad de seguridad, rol y ámbito",
+          "Usuario, región y zona"
+        ],
+        "feedback": [
+          "Describen organización o costes.",
+          "Explican quién puede hacer qué y dónde.",
+          "La ubicación no define las acciones autorizadas."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Una persona tiene Contributor en la suscripción. Añadís Reader en un grupo. ¿Qué ocurre con sus permisos de escritura allí?",
+        "options": [
+          "La concesión superior sigue alcanzando al grupo",
+          "Reader reemplaza al rol superior",
+          "Se requiere renovar la suscripción"
+        ],
+        "feedback": [
+          "Los permisos permitidos se acumulan salvo restricciones aplicables.",
+          "Una asignación inferior no anula automáticamente otra.",
+          "No es un cambio comercial."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.02.03",
+      "title": "Acceso efectivo",
+      "source": "https://learn.microsoft.com/es-es/training/modules/secure-azure-resources-with-rbac/",
+      "theory": "Para interpretar acceso efectivo enumerá asignaciones directas, pertenencias de grupos y ámbitos superiores. Revisá también restricciones como asignaciones de denegación, políticas o bloqueos según la operación. Comprobá la identidad usada, espera de propagación y token de sesión. Un control de red y un permiso sobre datos se evalúan por separado. Una prueba con el administrador no demuestra el acceso del usuario afectado.",
+      "task": "Ana recibe acceso denegado. Como administrador ves el recurso. ¿Qué evidencia vale para cerrar el incidente?",
+      "solution": "Registrar la denegación como Ana, corregir el origen de la asignación y repetir como Ana la operación prevista y una fuera de ámbito. Verificar además el acceso de terceros que debían conservarlo.",
+      "quiz": {
+        "prompt": "El usuario no tiene roles directos y aun así lee la VM. ¿Qué consultarías?",
+        "options": [
+          "Solo las propiedades de la NIC",
+          "Solo el propietario de facturación",
+          "Sus grupos y las asignaciones heredadas"
+        ],
+        "feedback": [
+          "No enumeran asignaciones.",
+          "No determina ese acceso.",
+          "Pueden explicar el permiso efectivo."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Una política impide crear en una región aunque el usuario sea Contributor. ¿Qué permite distinguir la causa?",
+        "options": [
+          "El código y detalle del rechazo junto con la asignación de política",
+          "Añadir otro rol Contributor idéntico",
+          "Probar con otra VM ya existente"
+        ],
+        "feedback": [
+          "La autorización del rol y la conformidad se evalúan separadamente.",
+          "No corrige la ubicación no conforme.",
+          "Leerla no reproduce la operación de creación."
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

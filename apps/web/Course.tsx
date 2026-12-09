@@ -8,29 +8,25 @@ import {
 } from "lucide-react";
 import type {
   Catalog,
+  Track,
   Exam,
   Lesson,
   Profile,
   Unit,
 } from "../../packages/model";
 import { go, type Send } from "./ui";
-export const domains = [
-  "Conceptos de nube",
-  "Arquitectura y servicios",
-  "Administración y gobernanza",
-];
-const weights = ["25–30 %", "35–40 %", "30–35 %"];
+import { courseInfo } from "../../packages/courses";
 export function examTitle(e: Exam) {
-  if (e.mode === "integral") return "Simulacro integral AZ-900";
+  if (e.mode === "integral") return "Simulacro integral " + e.track;
   if (e.mode === "unidad") return "Evaluación de módulo";
   return e.mode === "ensayo" ? "Miniensayo" : "Prueba de módulo inicial";
 }
-export async function startFundamentals(send: Send, lesson?: string) {
+export async function startCourse(send: Send, track: Track, lesson?: string) {
   const mode = lesson ? "unidad" : "integral";
-  const p = await send({ type: "exam", value: "AZ-900", mode, id: lesson });
+  const p = await send({ type: "exam", value: track, mode, id: lesson });
   const exam = p?.exams.findLast(
     (e) =>
-      e.track === "AZ-900" &&
+      e.track === track &&
       e.mode === mode &&
       e.lesson === lesson &&
       !e.finished,
@@ -40,7 +36,7 @@ export async function startFundamentals(send: Send, lesson?: string) {
 export function domainScores(e: Exam, c: Catalog) {
   const byId = new Map(c.questions.map((q) => [q.id, q]));
   const unitDomains = new Map(c.lessons.map((l) => [l.id, l.unit?.domain]));
-  return domains.map((title, i) => {
+  return courseInfo[e.track].domains.map((title, i) => {
     const results = e.results.filter(
       (r) => unitDomains.get(byId.get(r.id)?.lesson ?? "") === i + 1,
     );
@@ -51,54 +47,92 @@ export function domainScores(e: Exam, c: Catalog) {
     };
   });
 }
-export function FundamentalsRoute({
+export function CourseRoute({
+  track,
   c,
   p,
   send,
 }: {
+  track: Track;
   c: Catalog;
   p: Profile;
   send: Send;
 }) {
-  const modules = c.lessons.filter((l) => l.unit);
+  const info = courseInfo[track];
+  const { domains, weights } = info;
+  const modules = c.lessons.filter((l) => l.track === track && l.unit);
+  const objectives = modules.reduce((n, l) => n + l.unit!.sections.length, 0);
   const passed = (id: string) =>
     p.exams.some(
       (e) => e.lesson === id && e.finished && e.results.every((r) => r.hit),
     );
   const solved = (id: string) =>
-    p.workshops?.[id]?.checks.every(Boolean) && p.decisions?.["reto-" + id]?.ok;
-  const last = p.exams.findLast((e) => e.mode === "integral" && e.finished);
+    p.workshops?.[id]?.checks.every(Boolean) &&
+    p.decisions?.["reto-" + id]?.ok &&
+    (!c.exercises.some((x) => x.lesson === id) ||
+      p.exercises?.some((x) => x.lesson === id && x.done));
+  const last = p.exams.findLast(
+    (e) => e.track === track && e.mode === "integral" && e.finished,
+  );
   const scores = last ? domainScores(last, c) : [];
   const next = modules.find(
     (l) => !p.read.includes(l.id) || !solved(l.id) || !passed(l.id),
   );
+  const pendingLab =
+    track === "AZ-104" &&
+    c.labs.find((l) => !p.attempts.some((a) => a.scenario === l.id && a.done));
   const weakest = [...scores].sort(
     (a, b) => a.hits / a.count - b.hits / b.count,
   )[0];
   return (
     <>
       <p className="lead">
-        Preparación en español para los 57 objetivos de AZ-900. Empezá con las
-        dos clases introductorias y avanzá por los tres dominios.
+        Estudiá los {objectives} objetivos de {track} en {modules.length}{" "}
+        módulos. Cada dominio incluye casos de administración y una evaluación
+        por módulo.
       </p>
       <div className="panel">
         <h2>Antes de empezar</h2>
         <p>
-          Alcanza con saber usar un navegador. Hacé los casos con tus propias
-          palabras antes de consultar la solución. Cada módulo termina con un
-          taller, un reto sin guía y una evaluación.
+          {info.prereq} Hacé los casos con tus propias palabras antes de
+          consultar la solución. Cada módulo termina con un taller, un reto sin
+          guía y una evaluación.
         </p>
         <div className="actions">
           {c.lessons
-            .filter((l) => l.track === "AZ-900" && !l.unit)
+            .filter((l) => l.track === track && !l.unit)
             .map((l) => (
               <button key={l.id} onClick={() => go("clase/" + l.id)}>
                 <BookOpen size={15} />
                 {l.title}
               </button>
             ))}
+          {track === "AZ-104" && (
+            <button onClick={() => go("labs")}>
+              Practicar permisos en el simulador
+            </button>
+          )}
         </div>
       </div>
+      {track === "AZ-104" && (
+        <div className="panel">
+          <h2>Laboratorios de diagnóstico</h2>
+          <p>
+            Aplicá un cambio y demostrá con sondas qué ocurrió. Podés retomar el
+            ensayo desde el módulo.
+          </p>
+          <div className="actions">
+            {c.exercises.map((x) => (
+              <button
+                key={x.lesson}
+                onClick={() => go("clase/" + x.lesson + "/diagnostico")}
+              >
+                {x.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {domains.map((d, i) => (
         <section className="panel curriculum-domain" key={d}>
           <small>
@@ -129,21 +163,23 @@ export function FundamentalsRoute({
       <section className="panel curriculum-domain">
         <h2>Preparación para rendir</h2>
         <p>
-          Guía de habilidades vigente desde el 20 de julio de 2026. Las
-          preguntas de práctica son originales de la academia.
+          Guía de habilidades vigente desde el {info.revision}. Las preguntas de
+          práctica son originales de la academia.
         </p>
         <p>
-          {modules.filter((l) => p.read.includes(l.id)).length}/11 módulos
-          leídos · {modules.filter((l) => solved(l.id)).length}/11 prácticas
-          completas · {modules.filter((l) => passed(l.id)).length}/11
+          {modules.filter((l) => p.read.includes(l.id)).length}/{modules.length}{" "}
+          módulos leídos · {modules.filter((l) => solved(l.id)).length}/
+          {modules.length} prácticas completas ·{" "}
+          {modules.filter((l) => passed(l.id)).length}/{modules.length}
           evaluaciones con todos los objetivos acertados en un intento.
         </p>
         <p>
-          El simulacro selecciona 40 preguntas originales entre los tres
-          dominios y guarda las respuestas durante 45 minutos. Como referencia
-          de estudio de la academia, buscá al menos un 80 % en cada dominio y
-          volvé sobre los errores. Microsoft utiliza una escala de puntuación
-          propia.
+          El simulacro selecciona 40 preguntas originales entre los{" "}
+          {domains.length}
+          dominios y guarda las respuestas durante {info.minutes} minutos. Como
+          referencia de estudio de la academia, buscá al menos un 80 % en cada
+          dominio y volvé sobre los errores. Microsoft utiliza una escala de
+          puntuación propia.
         </p>
         {last && (
           <p>
@@ -163,21 +199,29 @@ export function FundamentalsRoute({
           </p>
         ) : weakest && weakest.hits / weakest.count < 0.8 ? (
           <p>Priorizá {weakest.title.toLowerCase()} en tu próximo repaso.</p>
+        ) : pendingLab ? (
+          <p>
+            Para completar la práctica de acceso, abrí{" "}
+            <button className="link" onClick={() => go("labs")}>
+              {pendingLab.title}
+            </button>
+            .
+          </p>
         ) : !last ? (
           <p>
             Ya completaste los módulos y sus prácticas. Hacé el simulacro para
-            medir cómo integrás los tres dominios bajo tiempo.
+            medir cómo integrás los dominios bajo tiempo.
           </p>
         ) : (
           <p>
             <b>Objetivo de preparación de la academia alcanzado.</b> Completaste
-            los once módulos, sus prácticas y el criterio interno por dominio.
-            Contrastá tus resultados con la práctica de Microsoft antes de
-            elegir fecha.
+            los {modules.length} módulos, sus prácticas y el criterio interno
+            por dominio. Contrastá tus resultados con la práctica de Microsoft
+            antes de elegir fecha.
           </p>
         )}
         <div className="actions">
-          <button className="primary" onClick={() => startFundamentals(send)}>
+          <button className="primary" onClick={() => startCourse(send, track)}>
             <ClipboardCheck size={16} />
             Abrir simulacro integral
           </button>
@@ -189,7 +233,11 @@ export function FundamentalsRoute({
         </div>
         <p>
           <a
-            href="https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/"
+            href={
+              "https://learn.microsoft.com/es-es/credentials/certifications/" +
+              info.credential +
+              "/"
+            }
             target="_blank"
             rel="noreferrer"
           >
@@ -201,7 +249,10 @@ export function FundamentalsRoute({
           </a>
           {" · "}
           <a
-            href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900"
+            href={
+              "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/" +
+              track.toLowerCase()
+            }
             target="_blank"
             rel="noreferrer"
           >
@@ -212,14 +263,24 @@ export function FundamentalsRoute({
     </>
   );
 }
-export function UnitReading({ unit, target }: { unit: Unit; target?: string }) {
+export function UnitReading({
+  unit,
+  track,
+  target,
+}: {
+  track: Track;
+  unit: Unit;
+  target?: string;
+}) {
   useEffect(() => {
     if (target) document.getElementById("tema-" + target)?.scrollIntoView();
   }, [target, unit]);
   return (
     <>
       <div className="panel">
-        <small>{domains[unit.domain - 1]} · Conocimientos previos</small>
+        <small>
+          {courseInfo[track].domains[unit.domain - 1]} · Conocimientos previos
+        </small>
         <p>{unit.prereq}</p>
         <details>
           <summary>Vocabulario del módulo</summary>
@@ -255,6 +316,15 @@ export function UnitReading({ unit, target }: { unit: Unit; target?: string }) {
           <small>{s.id}</small>
           <h2>{s.title}</h2>
           <p>{s.theory}</p>
+          {s.example && (
+            <figure>
+              <figcaption>{s.example.title}</figcaption>
+              <pre>
+                <code>{s.example.code}</code>
+              </pre>
+              <p>{s.example.interpretation}</p>
+            </figure>
+          )}
           <h3>Aplicalo al caso</h3>
           <p>{s.task}</p>
           <details>

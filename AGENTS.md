@@ -2,13 +2,13 @@
 
 ## Estado actual
 
-El MVP fue aprobado con la condición de completar el roadmap con fuentes oficiales. Las matrices de AZ-900 y AZ-104 ya relacionan las 139 viñetas de objetivos con teoría oficial. La implementación del módulo inicial está autorizada. Para comprobar cambios, ejecutar `npm test`, `npm run build` y el recorrido afectado en Docker. [Arquitectura](ARCHITECTURE.md)
+El MVP fue aprobado con la condición de completar el roadmap con fuentes oficiales. Las matrices de AZ-900 y AZ-104 ya relacionan las 139 viñetas de objetivos con teoría oficial. Las dos rutas están publicadas. Para comprobar cambios, ejecutar `npm test`, `npm run build` y el recorrido afectado en Docker. [Arquitectura](ARCHITECTURE.md)
 
 El alcance activo abarca exclusivamente AZ-900 y AZ-104. Dedicar la investigación, la autoría, los simuladores y las evaluaciones de esta etapa a objetivos de estas dos rutas. La investigación de las demás certificaciones queda archivada hasta que el responsable decida retomarla.
 
 ## Autoría del contenido
 
-AZ-900 ya tiene once módulos publicados. Al actualizar su temario, contrastar cada identificador de la matriz con la sección del aula, su caso práctico y las preguntas de módulo y simulacro. Mantener las claves históricas de los intentos y verificar la selección de los tres dominios. [Matriz publicada](docs/teoria/AZ-900.md)
+AZ-900 tiene once módulos y AZ-104 tiene quince. Al actualizar sus temarios, contrastar cada identificador de la matriz con la sección del aula, su caso práctico y las preguntas de módulo y simulacro. Mantener las claves históricas de los intentos y verificar la selección de los tres dominios de AZ-900 y los cinco de AZ-104. [Matriz AZ-900](docs/teoria/AZ-900.md) · [Matriz AZ-104](docs/teoria/AZ-104.md)
 
 - Estructurar cada módulo de todas las certificaciones con teoría ilustrada, práctica guiada, reto autónomo y evaluación explicada. Repartir una explicación extensa en varias clases y mantener todos los detalles que cambien la respuesta a un caso.
 - En cada clase teórica, elegir una imagen que permita interpretar una relación, seguir un procedimiento o predecir un resultado. Incluir rótulos en español, texto alternativo y, en diagramas complejos, una explicación equivalente. Verificar el comportamiento representado, la procedencia, la legibilidad móvil y los dos temas.

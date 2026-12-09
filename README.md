@@ -2,7 +2,7 @@
 
 Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (AZ-900) y administración (AZ-104). La academia propone un entorno local donde podés cambiar un permiso, comprobar a quién afecta y explicar por qué. Los laboratorios están pensados para funcionar sin suscripción de Azure.
 
-AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos clases introductorias. Cada módulo incorpora casos resueltos, un taller autocorregido, un reto autónomo y una evaluación. AZ-104 ofrece su módulo inicial de identidades y permisos con tres laboratorios. [Ruta y lecturas de AZ-900](docs/teoria/AZ-900.md) · [Plan de AZ-104](docs/teoria/AZ-104.md)
+AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos clases introductorias. Cada módulo incorpora casos resueltos, un taller autocorregido, un reto autónomo y una evaluación. AZ-104 cubre **82 objetivos en 15 módulos**. Podés delegar acceso, investigar un bloqueo de red o comprobar una recuperación antes de rendir un simulacro que abarca los cinco dominios. [Ruta y lecturas de AZ-900](docs/teoria/AZ-900.md) · [Ruta y lecturas de AZ-104](docs/teoria/AZ-104.md)
 
 [Probar el aula](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
 
@@ -62,10 +62,11 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 
 | Entrega | Alcance inicial |
 |---|---|
-| Ruta en español | AZ-900 cuenta con sus once módulos y dos clases introductorias. AZ-104 comienza con dos clases sobre Entra ID y RBAC. |
+| Ruta en español | AZ-900 cuenta con sus once módulos y dos clases introductorias. AZ-104 ofrece quince módulos y dos clases introductorias. |
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
-| Tres laboratorios | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
-| Evaluación | AZ-900 incluye pruebas por módulo y simulacro integral con resultados por dominio. AZ-104 ofrece dos modalidades de prueba del módulo inicial. |
+| Laboratorios de acceso | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
+| Diagnósticos de administración | Cuatro ensayos de configuración con pruebas de lectura y escritura de blobs, intercambio de ranuras, reglas de entrada y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
+| Evaluación | Ambas rutas tienen evaluación por módulo y simulacro con resultados por dominio. AZ-104 reúne 82 preguntas de módulo y un banco independiente de 97 para simulacros de 40 preguntas en 100 minutos. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |
 | Experiencia | Tema claro y oscuro, uso por teclado, lectura en móvil y terminal accesible. Entorno local con Docker Compose, datos en volumen y acceso desde el navegador de Windows. |
 

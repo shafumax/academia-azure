@@ -1,0 +1,572 @@
+[
+  {
+    "lesson": "az104-01",
+    "title": "Configurar el caso de usuarios y grupos en entra",
+    "brief": "Prepará el acceso de una consultora individual a un proyecto, conservá trazabilidad y probá SSPR con una cuenta interna.",
+    "hint": "Separá las decisiones sobre identidad externa, pertenencia y prueba de autoservicio.",
+    "fields": [
+      {
+        "label": "Consultora",
+        "options": [
+          "Cuenta compartida",
+          "Invitada B2B individual",
+          "Administradora global"
+        ],
+        "answer": 1,
+        "reason": "La representación individual mantiene atribución y permite retirar la relación."
+      },
+      {
+        "label": "Membresía manual de proyecto",
+        "options": [
+          "Grupo de seguridad asignado",
+          "Grupo dinámico sin regla",
+          "Grupo de recursos"
+        ],
+        "answer": 0,
+        "reason": "La lista asignada se controla de forma explícita."
+      },
+      {
+        "label": "Cuenta piloto",
+        "options": [
+          "Solo creada",
+          "Solo etiquetada",
+          "En ámbito, licenciada y registrada"
+        ],
+        "answer": 2,
+        "reason": "Son condiciones necesarias para una prueba representativa del autoservicio."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-02",
+    "title": "Configurar el caso de roles de azure y ámbito",
+    "brief": "Un equipo debe ver configuración en Soporte, conservar Finanzas aislado y carecer de escritura.",
+    "hint": "Seleccioná el sujeto de la asignación, el rol y el menor ámbito suficiente.",
+    "fields": [
+      {
+        "label": "Sujeto",
+        "options": [
+          "Grupo de seguridad Soporte",
+          "Toda la empresa",
+          "Cuenta de facturación"
+        ],
+        "answer": 0,
+        "reason": "La concesión debe aplicarse al equipo designado."
+      },
+      {
+        "label": "Rol",
+        "options": [
+          "Owner",
+          "Contributor",
+          "Reader"
+        ],
+        "answer": 2,
+        "reason": "Reader cubre la lectura de configuración sin escritura."
+      },
+      {
+        "label": "Ámbito",
+        "options": [
+          "Suscripción completa",
+          "Grupo de recursos Soporte",
+          "Grupo Finanzas"
+        ],
+        "answer": 1,
+        "reason": "El grupo correcto delimita los recursos que heredan la asignación."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-03",
+    "title": "Configurar el caso de organización y control de la suscripción",
+    "brief": "Tres suscripciones de una división requieren limitar regiones, permitir modificaciones administrativas y avisar ante un gasto previsto.",
+    "hint": "Elegí una rama común y distinguí impedir cambios de notificar gasto.",
+    "fields": [
+      {
+        "label": "Norma regional",
+        "options": [
+          "Directiva en un disco",
+          "Deny en el grupo de administración de la división",
+          "Solo una etiqueta"
+        ],
+        "answer": 1,
+        "reason": "La asignación del padre alcanza las suscripciones descendientes."
+      },
+      {
+        "label": "Protección de borrado",
+        "options": [
+          "ReadOnly",
+          "CanNotDelete",
+          "Visor de costes"
+        ],
+        "answer": 1,
+        "reason": "CanNotDelete preserva las modificaciones autorizadas."
+      },
+      {
+        "label": "Seguimiento del gasto",
+        "options": [
+          "Bloqueo de cuenta",
+          "Cambiar región",
+          "Presupuesto con alerta prevista"
+        ],
+        "answer": 2,
+        "reason": "El aviso permite intervenir sin asumir un corte automático."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-04",
+    "title": "Configurar el caso de acceso a los datos almacenados",
+    "brief": "Un socio necesita descargar un objeto por una hora desde la red permitida. Diseñá una credencial limitada y una prueba con control negativo.",
+    "hint": "Un camino de red permitido todavía exige permiso de datos.",
+    "fields": [
+      {
+        "label": "Permiso",
+        "options": [
+          "Escritura total",
+          "Lectura del blob",
+          "Propietario de cuenta"
+        ],
+        "answer": 1,
+        "reason": "Leer un objeto no exige administrar la cuenta."
+      },
+      {
+        "label": "Vigencia",
+        "options": [
+          "Permanente",
+          "Un año",
+          "Una hora y HTTPS"
+        ],
+        "answer": 2,
+        "reason": "Limita la ventana de uso prevista."
+      },
+      {
+        "label": "Comprobación",
+        "options": [
+          "Leer el objeto y comprobar rechazo de escritura",
+          "Leer como propietario",
+          "Comprobar solo la emisión del token"
+        ],
+        "answer": 0,
+        "reason": "La prueba reproduce la identidad y operación del consumidor."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-05",
+    "title": "Configurar el caso de cuentas y protección de almacenamiento",
+    "brief": "Una carga requiere tolerancia zonal primaria y lectura desde la secundaria antes de conmutar. Se automatizará una copia separada de objetos y se verificará su resultado.",
+    "hint": "Separá redundancia de la cuenta, transferencia del lote y evidencia final.",
+    "fields": [
+      {
+        "label": "Redundancia",
+        "options": [
+          "LRS",
+          "ZRS",
+          "RA-GZRS compatible"
+        ],
+        "answer": 2,
+        "reason": "Combina zonas en primaria con secundaria legible."
+      },
+      {
+        "label": "Transferencia repetible",
+        "options": [
+          "AzCopy con acceso mínimo",
+          "Azure Advisor",
+          "Etiqueta de copia"
+        ],
+        "answer": 0,
+        "reason": "AzCopy permite automatizar el trabajo."
+      },
+      {
+        "label": "Criterio de cierre",
+        "options": [
+          "Inicio del trabajo",
+          "Estado final y muestras verificadas en destino",
+          "Cuenta creada"
+        ],
+        "answer": 1,
+        "reason": "La comprobación debe demostrar que llegaron los objetos."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-06",
+    "title": "Configurar el caso de comparticiones de archivos y blobs",
+    "brief": "Una empresa necesita acceso inmediato a blobs poco leídos, recuperar sobrescrituras y evitar que una regla afecte a borradores.",
+    "hint": "Elegí nivel según latencia y separá retención de selección de objetos.",
+    "fields": [
+      {
+        "label": "Nivel",
+        "options": [
+          "Archive",
+          "Cold en línea compatible",
+          "Rehidratación pendiente"
+        ],
+        "answer": 1,
+        "reason": "La carga tiene un requisito de lectura inmediata."
+      },
+      {
+        "label": "Sobrescrituras",
+        "options": [
+          "Versionado y validación de versión anterior",
+          "Solo firewall",
+          "Solo acceso anónimo"
+        ],
+        "answer": 0,
+        "reason": "Permite identificar un estado anterior."
+      },
+      {
+        "label": "Regla de ciclo de vida",
+        "options": [
+          "Toda la cuenta sin filtros",
+          "Cambiar nombre al grupo",
+          "Prefijo y antigüedad comprobados"
+        ],
+        "answer": 2,
+        "reason": "Acota el efecto a los objetos que cumplen ambas condiciones."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-07",
+    "title": "Configurar el caso de despliegues declarativos con arm y bicep",
+    "brief": "Prepará una plantilla reutilizable que referencia una red existente y se aplicará en pruebas antes de producción.",
+    "hint": "Separá referencia, variable de entorno y control previo.",
+    "fields": [
+      {
+        "label": "Red existente",
+        "options": [
+          "Crear una red nueva",
+          "Referencia existing con ámbito correcto",
+          "Exportar la factura"
+        ],
+        "answer": 1,
+        "reason": "Una referencia permite utilizar el ID previsto sin declarar su creación."
+      },
+      {
+        "label": "Ubicación",
+        "options": [
+          "Parámetro por entorno",
+          "Copia manual de toda la plantilla",
+          "Nombre del operador"
+        ],
+        "answer": 0,
+        "reason": "Mantiene una definición reutilizable."
+      },
+      {
+        "label": "Antes de aplicar",
+        "options": [
+          "Ejecutar create en producción primero",
+          "Borrar historial",
+          "Revisar what-if en el grupo correcto"
+        ],
+        "answer": 2,
+        "reason": "La vista previa ayuda a descubrir cambios no previstos."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-08",
+    "title": "Configurar el caso de administración de máquinas virtuales",
+    "brief": "Una aplicación debe tolerar caída de zona y conservar datos de trabajo durante un redimensionamiento. Un proceso necesita más memoria individual.",
+    "hint": "Separá resiliencia física, persistencia y capacidad por instancia.",
+    "fields": [
+      {
+        "label": "Cómputo disponible",
+        "options": [
+          "Un proceso por grupo de recursos",
+          "Réplicas entre zonas y tráfico hacia instancias sanas",
+          "Una VM más grande en la misma zona"
+        ],
+        "answer": 1,
+        "reason": "La distribución debe abarcar el fallo previsto."
+      },
+      {
+        "label": "Datos imprescindibles",
+        "options": [
+          "Disco temporal como única copia",
+          "Disco persistente con protección validada",
+          "Solo caché local"
+        ],
+        "answer": 1,
+        "reason": "El cambio de host puede perder almacenamiento temporal."
+      },
+      {
+        "label": "Memoria individual",
+        "options": [
+          "Más etiquetas",
+          "Más registros DNS",
+          "Tamaño compatible con más RAM"
+        ],
+        "answer": 2,
+        "reason": "La escala vertical aumenta la memoria de cada instancia."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-09",
+    "title": "Configurar el caso de contenedores administrados",
+    "brief": "La API usa imagen privada, escucha en 8080 y requiere canario sin reemplazar toda la versión anterior.",
+    "hint": "Recorré autorización de imagen, enlace de ingreso y control de tráfico.",
+    "fields": [
+      {
+        "label": "Identidad del consumidor",
+        "options": [
+          "Publicador con escritura",
+          "Extracción del repositorio requerido",
+          "Administrador de directorio"
+        ],
+        "answer": 1,
+        "reason": "Ejecutar la imagen solo requiere extraerla."
+      },
+      {
+        "label": "Puerto objetivo",
+        "options": [
+          "8080",
+          "80 por defecto sin verificar",
+          "Puerto de administración del registro"
+        ],
+        "answer": 0,
+        "reason": "Debe coincidir con el proceso."
+      },
+      {
+        "label": "Publicación inicial",
+        "options": [
+          "Una revisión y reemplazo total",
+          "Deshabilitar ingreso",
+          "Varias revisiones y pesos 90/10"
+        ],
+        "answer": 2,
+        "reason": "Permite exposición gradual de la versión nueva."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-10",
+    "title": "Configurar el caso de publicación en app service",
+    "brief": "Una web necesita desplegar una versión gradual, consumir una base privada y ofrecer HTTPS con dominio propio.",
+    "hint": "Identificá qué componente atiende cada sentido de conexión.",
+    "fields": [
+      {
+        "label": "Publicación",
+        "options": [
+          "Staging validado y swap",
+          "Editar archivos directamente en producción",
+          "Cambiar una etiqueta"
+        ],
+        "answer": 0,
+        "reason": "Reduce el riesgo mediante validación de la versión candidata."
+      },
+      {
+        "label": "Salida hacia base",
+        "options": [
+          "Solo Private Endpoint de la web",
+          "Integración VNet y DNS de la base",
+          "Solo un registro TXT"
+        ],
+        "answer": 1,
+        "reason": "La integración de salida permite llamar al destino privado."
+      },
+      {
+        "label": "TLS",
+        "options": [
+          "Solo HTTPS Only",
+          "Solo registro de propiedad",
+          "Certificado válido vinculado al nombre"
+        ],
+        "answer": 2,
+        "reason": "La redirección y la verificación DNS no sustituyen el certificado."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-11",
+    "title": "Configurar el caso de conectividad entre redes",
+    "brief": "Diseñá una subred convencional para 28 direcciones utilizables, enlazá dos VNet y verificá un servicio HTTPS.",
+    "hint": "Primero resolvé capacidad de direccionamiento, después enlace y finalmente el flujo real.",
+    "fields": [
+      {
+        "label": "Subred",
+        "options": [
+          "/28",
+          "/27",
+          "/26 sin solapamiento"
+        ],
+        "answer": 2,
+        "reason": "/27 deja 27 direcciones utilizables y /26 supera el requisito."
+      },
+      {
+        "label": "Interconexión",
+        "options": [
+          "Peering comprobado en ambos sentidos",
+          "Solo compartir directorio",
+          "Copiar el nombre de subred"
+        ],
+        "answer": 0,
+        "reason": "El vínculo requiere espacios compatibles y estado conectado."
+      },
+      {
+        "label": "Prueba",
+        "options": [
+          "Solo ping",
+          "TCP 443 con ruta de ida y de regreso",
+          "Solo consultar la factura"
+        ],
+        "answer": 1,
+        "reason": "La prueba debe representar la operación de aplicación."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-12",
+    "title": "Configurar el caso de acceso seguro a la red",
+    "brief": "Permitir HTTPS solo desde el grupo frontend hacia backend y mantener la administración de VM sin publicar RDP individual.",
+    "hint": "Los ASG representan extremos y el NSG define la regla. La administración privada usa su propio recorrido.",
+    "fields": [
+      {
+        "label": "Regla de entrada",
+        "options": [
+          "Permitir cualquier origen",
+          "Origen ASG frontend, destino ASG backend, TCP 443",
+          "Permitir todos los puertos"
+        ],
+        "answer": 1,
+        "reason": "Acota origen, destino y puerto del caso."
+      },
+      {
+        "label": "Prueba",
+        "options": [
+          "Solo como administrador local",
+          "Conexión nueva permitida y otra desde origen ajeno",
+          "Solo sesión anterior"
+        ],
+        "answer": 1,
+        "reason": "Contrasta resultado y aislamiento con flujos nuevos."
+      },
+      {
+        "label": "Administración",
+        "options": [
+          "Abrir RDP a Internet",
+          "Compartir contraseña",
+          "Bastion hacia IP privada"
+        ],
+        "answer": 2,
+        "reason": "Permite probar administración sin publicar RDP individualmente."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-13",
+    "title": "Configurar el caso de resolución de nombres y distribución de tráfico",
+    "brief": "Los servidores escuchan en TCP 443 y responden a una comprobación de salud en TCP 8443. El servicio debe permanecer privado y disponible aunque falle una instancia.",
+    "hint": "Revisá quién resuelve el nombre, qué dirección publica el frontend y qué puerto responde a la sonda.",
+    "fields": [
+      {
+        "label": "Resolución de nombres",
+        "options": [
+          "DNS público",
+          "Zona privada vinculada a la red cliente",
+          "Archivo local en un servidor"
+        ],
+        "answer": 1,
+        "reason": "El vínculo permite a los clientes de la red consultar los registros privados mediante la resolución de Azure."
+      },
+      {
+        "label": "Frontend",
+        "options": [
+          "IP pública",
+          "IP privada de la subred",
+          "Dirección de difusión"
+        ],
+        "answer": 1,
+        "reason": "El balanceador interno acepta conexiones a la IP privada."
+      },
+      {
+        "label": "Comprobación periódica",
+        "options": [
+          "Sonda TCP 8443 con tráfico de sonda permitido",
+          "Registro TXT",
+          "Sonda a puerto cerrado"
+        ],
+        "answer": 0,
+        "reason": "La sonda debe alcanzar un puerto con respuesta en cada backend."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-14",
+    "title": "Configurar el caso de observabilidad en azure monitor",
+    "brief": "La guardia necesita recibir un aviso si la CPU media de una VM supera el umbral durante el intervalo establecido y conservar los registros de un servicio compatible.",
+    "hint": "Separá la señal numérica, el destinatario y el envío de registros.",
+    "fields": [
+      {
+        "label": "Señal para el umbral",
+        "options": [
+          "Registro TXT",
+          "Métrica de porcentaje de CPU",
+          "Lista de roles"
+        ],
+        "answer": 1,
+        "reason": "La métrica proporciona una serie numérica con agregación e intervalo."
+      },
+      {
+        "label": "Destino de la notificación",
+        "options": [
+          "Grupo de acciones",
+          "Zona DNS",
+          "Tabla de rutas"
+        ],
+        "answer": 0,
+        "reason": "La regla invoca al grupo que contiene los destinatarios."
+      },
+      {
+        "label": "Conservar registros del recurso",
+        "options": [
+          "Pareamiento",
+          "Bloqueo de lectura",
+          "Configuración de diagnóstico hacia Log Analytics"
+        ],
+        "answer": 2,
+        "reason": "Seleccioná categorías admitidas y el área de trabajo que consultarás."
+      }
+    ]
+  },
+  {
+    "lesson": "az104-15",
+    "title": "Configurar el caso de copias y recuperación ante desastres",
+    "brief": "Una base quedó corrupta a las 09.05. Producción sigue atendiendo consultas. Recuperá una copia verificable sin reemplazar el servicio activo.",
+    "hint": "Compará el instante de corrupción con la hora de cada punto disponible.",
+    "fields": [
+      {
+        "label": "Punto de origen",
+        "options": [
+          "08.00, anterior a la corrupción",
+          "10.00, posterior a la corrupción",
+          "Réplica actual corrupta"
+        ],
+        "answer": 0,
+        "reason": "El punto íntegro precede al incidente."
+      },
+      {
+        "label": "Destino",
+        "options": [
+          "Sobrescribir producción",
+          "Destino alternativo aislado",
+          "Eliminar el disco actual"
+        ],
+        "answer": 1,
+        "reason": "El entorno alternativo permite validar sin interrumpir el original."
+      },
+      {
+        "label": "Criterio de aceptación",
+        "options": [
+          "Existe el recurso",
+          "Terminó el despliegue",
+          "Lectura de registros conocidos y validación funcional"
+        ],
+        "answer": 2,
+        "reason": "El estado de la tarea de restauración no demuestra por sí solo la integridad de los datos."
+      }
+    ]
+  }
+]

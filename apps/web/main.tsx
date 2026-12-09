@@ -1,3 +1,4 @@
+import { OperationsLab } from "./Exercise";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -28,12 +29,7 @@ import { go, percent, requestId } from "./ui";
 import { Topology, Mark, Figure } from "./Art";
 import { LabView } from "./Lab";
 import { Theory } from "./Theory";
-import {
-  FundamentalsRoute,
-  UnitReading,
-  UnitWorkshop,
-  startFundamentals,
-} from "./Fundamentos";
+import { CourseRoute, UnitReading, UnitWorkshop, startCourse } from "./Course";
 import { Assessments, ExamView, Progress } from "./Study";
 const nav = [
   ["aula", "Mi aula", LayoutDashboard],
@@ -222,9 +218,8 @@ function App() {
               <div className="course-meta">
                 <span>
                   <BookOpen size={14} />
-                  {code === "AZ-900"
-                    ? "11 módulos y 2 clases introductorias"
-                    : list.length + " clases"}
+                  {list.filter((l) => l.unit).length} módulos y{" "}
+                  {list.filter((l) => !l.unit).length} clases introductorias
                 </span>
                 <b>{percent(completed, list.length)} %</b>
               </div>
@@ -251,6 +246,22 @@ function App() {
             </span>
             <span className="duration">
               <Clock3 size={14} /> {l.minutes} min
+            </span>
+            <ChevronRight size={17} />
+          </button>
+        ))}
+        {c.exercises.map((x) => (
+          <button
+            className="lab-row"
+            key={x.lesson}
+            onClick={() => go("clase/" + x.lesson + "/diagnostico")}
+          >
+            <span className="lab-icon">
+              <FlaskConical size={19} />
+            </span>
+            <span className="row-title">
+              <strong>{x.title}</strong>
+              <small>AZ-104 · Diagnóstico con sondas</small>
             </span>
             <ChevronRight size={17} />
           </button>
@@ -372,37 +383,7 @@ function App() {
       <>
         <div className="kicker">{track} · Ruta de aprendizaje</div>
         <h1>{titles[track]}</h1>
-        {track === "AZ-900" ? (
-          <FundamentalsRoute c={c} p={prof} send={send} />
-        ) : (
-          <>
-            <p className="lead">Clases disponibles del módulo inicial.</p>
-            <div className="panel">
-              {c.lessons
-                .filter((l) => l.track === track)
-                .map((l) => (
-                  <button
-                    key={l.id}
-                    className="lesson-row"
-                    onClick={() => go("clase/" + l.id)}
-                  >
-                    {prof.read.includes(l.id) ? <CheckCircle2 /> : <BookOpen />}
-                    <span>
-                      <b>{l.title}</b>
-                      <small>{l.summary}</small>
-                    </span>
-                    <Clock3 size={15} />
-                    {l.minutes} min <ChevronRight size={16} />
-                  </button>
-                ))}
-            </div>
-            <div className="actions">
-              <button onClick={() => go("evaluaciones")}>
-                Evaluar el módulo
-              </button>
-            </div>
-          </>
-        )}
+        <CourseRoute c={c} p={prof} send={send} track={track} />
         <Theory key={track} track={track} />
       </>
     );
@@ -418,8 +399,27 @@ function App() {
         <p className="lead">{lesson.summary}</p>
         {lesson.unit ? (
           <>
-            <UnitReading unit={lesson.unit} target={objective} />
+            <UnitReading
+              unit={lesson.unit}
+              track={lesson.track}
+              target={objective}
+            />
             <UnitWorkshop key={lesson.id} l={lesson} p={prof} send={send} />
+            {c.exercises
+              .filter((x) => x.lesson === lesson.id)
+              .map((exercise) => {
+                const attempt = prof.exercises?.findLast(
+                  (a) => a.lesson === lesson.id,
+                );
+                return (
+                  <OperationsLab
+                    key={attempt?.id ?? lesson.id}
+                    exercise={exercise}
+                    attempt={attempt}
+                    send={send}
+                  />
+                );
+              })}
           </>
         ) : (
           <div className="panel reading">
@@ -475,7 +475,7 @@ function App() {
               if (await send({ type: "read", id: lesson.id }))
                 following
                   ? go("clase/" + following.id)
-                  : go(lesson.unit ? "ruta/AZ-900" : "labs");
+                  : go(lesson.unit ? "ruta/" + lesson.track : "labs");
             }}
           >
             {prof.read.includes(lesson.id)
@@ -486,7 +486,7 @@ function App() {
           <button
             onClick={() =>
               lesson.unit
-                ? startFundamentals(send, lesson.id)
+                ? startCourse(send, lesson.track, lesson.id)
                 : go("evaluaciones")
             }
           >
@@ -501,7 +501,9 @@ function App() {
         <div className="kicker">AZ-104 · Simulador local</div>
         <h1>Laboratorios</h1>
         <p className="lead">
-          Usá el portal, Azure CLI y PowerShell sobre los mismos recursos.
+          Practicá identidad y acceso con el portal, Azure CLI y PowerShell. En
+          los diagnósticos podés aplicar cambios y comprobar el servicio con
+          sondas.
         </p>
         {labList()}
       </>

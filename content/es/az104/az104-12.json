@@ -1,0 +1,223 @@
+{
+  "id": "az104-12",
+  "title": "Restringir el acceso de red sin interrumpir el servicio",
+  "summary": "Predecir el resultado de una conexión nueva y comprobar mínimo acceso.",
+  "prereq": "Comprender flujos TCP, subredes y extremos PaaS.",
+  "domain": 4,
+  "diagram": {
+    "title": "Evaluación de acceso en tres capas",
+    "rows": [
+      [
+        "Origen real",
+        "IP o ASG",
+        "Coincidencia del flujo"
+      ],
+      [
+        "NSG aplicables",
+        "Prioridad y acción",
+        "Permitir en cada nivel"
+      ],
+      [
+        "Destino",
+        "Resolución y autorización",
+        "Operación completada"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una cuenta debe ser alcanzable por IP privada desde una sucursal. ¿Qué conjunto revisarías?",
+    "options": [
+      "Private Endpoint aprobado, DNS privado y ruta desde la sucursal",
+      "Solo service endpoint y dirección pública",
+      "Solo rol de datos en la cuenta"
+    ],
+    "feedback": [
+      "Los tres participan en la conectividad al destino privado.",
+      "No crea la IP privada solicitada.",
+      "Autoriza acciones pero no diseña la conectividad."
+    ],
+    "answer": 0
+  },
+  "sections": [
+    {
+      "id": "104.12.01",
+      "title": "NSG y ASG",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-network-security-groups/",
+      "theory": "Los grupos de seguridad de red (NSG) filtran flujos con reglas de dirección, prioridad, origen, destino, protocolo y puerto. Una prioridad numérica menor se evalúa antes. Un grupo de seguridad de aplicaciones (ASG) representa conjuntos de interfaces compatibles para usar en origen o destino de reglas. La pertenencia a un ASG no permite tráfico por sí sola. Probá reglas para tráfico nuevo y con identidades de red realistas.",
+      "task": "Solo el frontend debe llegar al backend por HTTPS. ¿Qué representarían los ASG?",
+      "solution": "Asociaría las interfaces a sus ASG y aplicaría una regla de entrada con origen frontend, destino backend y TCP 443. Comprobaría también desde una interfaz fuera del frontend.",
+      "quiz": {
+        "prompt": "¿Qué papel cumple un ASG en una regla?",
+        "options": [
+          "Otorga roles de Entra",
+          "Realiza balanceo",
+          "Identifica grupos lógicos de interfaces como origen o destino"
+        ],
+        "feedback": [
+          "Es una entidad de red.",
+          "No distribuye tráfico.",
+          "Evita depender solo de listas de IP."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un Allow a prioridad 300 no funciona por un Deny coincidente a prioridad 200 en el mismo NSG. ¿Por qué?",
+        "options": [
+          "La prioridad 200 se evalúa primero",
+          "Siempre gana Allow",
+          "Hay que mover la VM de región"
+        ],
+        "feedback": [
+          "La primera coincidencia determina la acción.",
+          "Las reglas se ordenan por prioridad.",
+          "No cambia la prioridad."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.12.02",
+      "title": "Reglas efectivas",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-network-security-groups/",
+      "theory": "Si una NIC y su subred tienen NSG, el tráfico debe pasar los filtros aplicables de ambos. Un Allow en la NIC no compensa un Deny en la subred. Las reglas son con estado y el retorno de un flujo permitido se trata como parte de la conexión. Para probar una modificación abrí una conexión nueva. Las reglas de seguridad efectivas ayudan a explicar qué filtros aplican a una NIC.",
+      "task": "Una regla de NIC permite 443 y la subred lo deniega. ¿Qué vería un cliente que inicia una conexión nueva?",
+      "solution": "El flujo quedaría denegado. Ajustaría solo el control necesario y comprobaría el conjunto efectivo antes de repetir la prueba.",
+      "quiz": {
+        "prompt": "¿Qué condición debe satisfacer un flujo nuevo cuando hay NSG en NIC y subred?",
+        "options": [
+          "Ser permitido solo por la regla más reciente",
+          "Responder a ping",
+          "Ser permitido por todos los NSG aplicables"
+        ],
+        "feedback": [
+          "La fecha no da precedencia entre NSG.",
+          "No valida puertos TCP.",
+          "Una autorización en un nivel no anula una denegación en el otro."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Una conexión existente sigue viva tras un cambio de regla. ¿Qué harías para probar el nuevo comportamiento?",
+        "options": [
+          "Abrir un flujo nuevo con los mismos extremos y puerto",
+          "Eliminar todas las NIC",
+          "Concluir que todos los puertos están abiertos"
+        ],
+        "feedback": [
+          "El seguimiento de estado puede conservar conexiones existentes.",
+          "No es necesario para la prueba.",
+          "La observación no lo demuestra."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.12.03",
+      "title": "Azure Bastion",
+      "source": "https://learn.microsoft.com/es-es/azure/bastion/bastion-overview",
+      "theory": "Azure Bastion facilita sesiones RDP o SSH hacia VM por sus IP privadas. En un despliegue dedicado verificá el diseño de AzureBastionSubnet, tamaño y SKU exigidos, IP del servicio cuando corresponda, permisos del usuario y reglas de red hacia la VM. El cliente normalmente se conecta al servicio por TLS. Bastion no sustituye credenciales del sistema operativo ni autoriza por sí solo el ingreso a la VM.",
+      "task": "Una VM privada requiere administración sin publicar RDP a Internet. ¿Qué camino validarías?",
+      "solution": "Del navegador autorizado al servicio Bastion y de Bastion a la IP privada y puerto de la VM. Confirmaría permisos y credenciales del invitado sin abrir el puerto a Internet.",
+      "quiz": {
+        "prompt": "¿Qué evita necesitar IP pública individual en cada VM administrada por Bastion?",
+        "options": [
+          "La réplica de discos",
+          "La conexión desde Bastion a la IP privada de la VM",
+          "Una etiqueta RDP"
+        ],
+        "feedback": [
+          "No proporciona acceso interactivo.",
+          "La sesión usa el camino del servicio.",
+          "No establece una sesión."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "El usuario ve Bastion pero falla la sesión con una VM concreta. ¿Qué revisar?",
+        "options": [
+          "Solo que tenga permiso sobre la factura",
+          "Cambiar el nombre de la subred de la VM a AzureBastionSubnet",
+          "Acceso al recurso, autenticación invitada y conectividad Bastion–VM"
+        ],
+        "feedback": [
+          "No concede acceso al SO.",
+          "Esa subred se reserva para Bastion dedicado.",
+          "La visibilidad del servicio no valida esos requisitos."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.12.04",
+      "title": "Endpoints de servicio",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-network/virtual-network-service-endpoints-overview",
+      "theory": "Un endpoint de servicio habilita una ruta de la subred hacia un servicio PaaS compatible utilizando la red de Azure. El servicio sigue usando su endpoint público y puede restringirlo a redes permitidas. Habilitar el endpoint en la subred y permitirla en la cuenta son pasos separados. No se crea una NIC con IP privada para la instancia PaaS.",
+      "task": "El requisito acepta el endpoint público de Storage pero exige reconocer solo una subred autorizada.",
+      "solution": "Configuraría endpoint de servicio y regla de VNet en la cuenta, comprobaría acceso desde esa subred y denegación desde otra usando igual identidad.",
+      "quiz": {
+        "prompt": "¿Qué dirección sigue usando el cliente con un service endpoint de Storage?",
+        "options": [
+          "La IP del usuario de Entra",
+          "La del endpoint público del servicio",
+          "Una IP privada dedicada del recurso obligatoria"
+        ],
+        "feedback": [
+          "Las identidades no tienen esa función.",
+          "La selección de subred restringe el camino autorizado.",
+          "Eso caracteriza a Private Endpoint."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se habilita el endpoint en una subred pero el firewall de la cuenta sigue rechazando acceso. ¿Qué falta revisar?",
+        "options": [
+          "Solo el nombre del grupo",
+          "Una directiva de retención",
+          "La regla de red virtual que admite esa subred en el servicio"
+        ],
+        "feedback": [
+          "No autoriza subredes.",
+          "No altera el filtro de red.",
+          "El endpoint por sí solo no otorga acceso al recurso."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.12.05",
+      "title": "Endpoints privados",
+      "source": "https://learn.microsoft.com/es-es/azure/private-link/private-endpoint-overview",
+      "theory": "Un Private Endpoint crea una NIC con IP privada para conectarse a una instancia y subrecurso de un servicio compatible mediante Private Link. Revisá aprobación de la conexión, grupo de destino, DNS privado y vínculo de la zona a la VNet. Los clientes externos a esa VNet pueden necesitar reenvío DNS y ruta. Controlá por separado el acceso público. Para Storage, los subservicios como blob y file pueden requerir destinos y zonas distintos.",
+      "task": "Un cliente interno resuelve el nombre de Blob a la dirección pública pese a existir el extremo privado aprobado.",
+      "solution": "Revisaría la zona DNS privada apropiada, el registro y su vínculo o reenvío hacia la red del cliente. Comprobaría respuesta DNS y lectura autorizada.",
+      "quiz": {
+        "prompt": "¿Qué comprobar si un Private Endpoint está en estado pendiente?",
+        "options": [
+          "Aumentar la cuota de discos",
+          "Cambiar la etiqueta del contenedor",
+          "Aprobación de la conexión por quien controla el recurso"
+        ],
+        "feedback": [
+          "No aprueba la conexión.",
+          "No modifica Private Link.",
+          "La interfaz por sí sola no establece una conexión autorizada."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "La aplicación usa Azure Files pero el extremo configurado apunta al subrecurso blob. ¿Qué corregir?",
+        "options": [
+          "Seleccionar el subrecurso file y su resolución privada apropiada",
+          "Solo cambiar el nombre del archivo",
+          "Dar Owner a todos los usuarios"
+        ],
+        "feedback": [
+          "Los subservicios tienen endpoints distintos.",
+          "No modifica el destino de red.",
+          "No crea el extremo correcto."
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

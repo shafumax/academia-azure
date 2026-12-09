@@ -1,0 +1,223 @@
+{
+  "id": "az104-11",
+  "title": "Construir y diagnosticar rutas entre redes",
+  "summary": "Encontrar qué salto explica la pérdida de conectividad entre dos aplicaciones.",
+  "prereq": "Manejar prefijos IPv4, subredes y rutas.",
+  "domain": 4,
+  "diagram": {
+    "title": "Camino de una solicitud de aplicación",
+    "rows": [
+      [
+        "Origen",
+        "Resolución y ruta efectiva",
+        "Siguiente salto"
+      ],
+      [
+        "Tránsito",
+        "Peering o appliance",
+        "Reenvío autorizado"
+      ],
+      [
+        "Destino",
+        "Puerto y regreso",
+        "Respuesta verificable"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Un camino entre spokes dejó de funcionar cuando la appliance perdió el reenvío en su NIC. ¿Qué evidencia cerrarías después de repararlo?",
+    "options": [
+      "Siguiente salto esperado y conexión de aplicación exitosa con retorno",
+      "Solo que ambos peerings figuren Connected",
+      "Solo que ambos grupos tengan Owner"
+    ],
+    "feedback": [
+      "Comprueba tanto el diseño de ruta como el flujo de extremo a extremo.",
+      "No prueba que la appliance reenvíe.",
+      "RBAC no enruta paquetes."
+    ],
+    "answer": 0
+  },
+  "sections": [
+    {
+      "id": "104.11.01",
+      "title": "Redes y subredes",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-virtual-networks/",
+      "theory": "Diseñá espacios CIDR sin solapamiento entre redes que deban conectarse. Cada subred debe estar contenida en el espacio de la VNet y separada de las demás. Azure reserva cinco direcciones IPv4 por subred. Una /27 contiene 32 direcciones en total y deja 27 utilizables en una subred convencional. Prevé crecimiento y requisitos de subredes dedicadas o delegadas.",
+      "task": "La aplicación necesita 28 direcciones utilizables en una subred convencional. ¿Sirve una /27?",
+      "solution": "No. Sus 32 direcciones menos cinco reservadas dejan 27. Evaluaría una /26 dentro de un bloque libre y comprobaría que no se superpone con otra subred.",
+      "quiz": {
+        "prompt": "¿Cuántas IP utilizables deja una subred IPv4 convencional /28 en Azure?",
+        "options": [
+          "11",
+          "16",
+          "14"
+        ],
+        "feedback": [
+          "De 16 direcciones totales Azure reserva cinco.",
+          "Incluye las reservadas.",
+          "Descuenta solo dos y no las cinco reservadas."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Antes de crear el peering se detecta que ambas VNet usan el mismo prefijo. ¿Qué corregir?",
+        "options": [
+          "El diseño de direccionamiento para evitar solapamientos",
+          "Solo el nombre de las subredes",
+          "El tamaño de la NIC"
+        ],
+        "feedback": [
+          "El peering requiere espacios compatibles.",
+          "No cambia prefijos.",
+          "No elimina el solapamiento."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.11.02",
+      "title": "Emparejamiento",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-vnet-peering/",
+      "theory": "El peering conecta espacios no solapados por la red de Microsoft. Revisá los dos vínculos, estado Connected y opciones de acceso de red virtual. Autorizar tráfico reenviado o tránsito de gateway son decisiones distintas. Dos peerings que comparten un hub no permiten tránsito automático entre spokes. Tras modificar espacios de direcciones puede ser necesario sincronizar el peering.",
+      "task": "A comunica con Hub y Hub con B, pero A no llega a B. ¿Qué supuesto revisarías?",
+      "solution": "El peering no es transitivo por defecto. Diseñaría peering directo o tránsito explícito con rutas y un dispositivo de reenvío apropiado y probaría el retorno.",
+      "quiz": {
+        "prompt": "¿Qué verificar para considerar establecido un peering bilateral?",
+        "options": [
+          "Estado de los vínculos y espacios de direcciones en ambos extremos",
+          "Solo la existencia de un grupo común",
+          "Que las VM usen el mismo nombre"
+        ],
+        "feedback": [
+          "Un vínculo unilateral puede no estar conectado.",
+          "No crea conexión.",
+          "No afecta al peering."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Un spoke debe usar el gateway del hub. ¿Qué combinación investigar?",
+        "options": [
+          "Solo una zona DNS pública",
+          "Tránsito de gateway habilitado en el hub y uso de gateway remoto en el spoke",
+          "Una etiqueta Gateway en ambos"
+        ],
+        "feedback": [
+          "Resuelve nombres pero no aporta gateway.",
+          "Las opciones deben ser compatibles en ambos extremos.",
+          "No configura tránsito."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.11.03",
+      "title": "Direcciones IP públicas",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-network/ip-services/public-ip-addresses",
+      "theory": "Una dirección IP pública es un recurso asociado a una configuración compatible, como un frontend o una NIC. Elegí versión IP, SKU, asignación y zona compatibles con el servicio. Para despliegues actuales usá SKU soportadas como Standard y revisá sus requisitos de seguridad y compatibilidad. Una IP pública no abre puertos por sí sola. Probá la aplicación en el protocolo permitido.",
+      "task": "Se requiere una dirección estable para el frontend público de un balanceador Standard.",
+      "solution": "Configuraría una IP pública estática compatible con la SKU y la zona del frontend. Validaría asociación, reglas y resolución si hay nombre DNS.",
+      "quiz": {
+        "prompt": "Una VM tiene IP pública pero no acepta el tráfico previsto. ¿Qué verificar además de la asociación?",
+        "options": [
+          "Solo el coste mensual de la IP",
+          "El número de discos",
+          "NSG, reglas del invitado y proceso que escucha"
+        ],
+        "feedback": [
+          "No autoriza conexiones.",
+          "No abre puertos.",
+          "La IP no concede acceso al puerto."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "El frontend rechaza la asociación de una IP pública. ¿Qué revisar primero?",
+        "options": [
+          "Compatibilidad de SKU, versión y zona entre recursos",
+          "El rol de datos de Blob",
+          "El número de usuarios invitados"
+        ],
+        "feedback": [
+          "La asignación requiere parámetros compatibles.",
+          "No cambia compatibilidad de red.",
+          "No selecciona frontend."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.11.04",
+      "title": "Rutas definidas por el usuario",
+      "source": "https://learn.microsoft.com/es-es/training/modules/control-network-traffic-flow-with-routes/",
+      "theory": "Una tabla de rutas se asocia a una subred. Una ruta definida por el usuario (UDR) especifica prefijo de destino y tipo de siguiente salto. Para una appliance virtual comprobá IP privada de destino, reenvío IP en la NIC, reenvío dentro del dispositivo y ruta de retorno. El prefijo más específico gana entre rutas aplicables, con reglas de preferencia a igualdad de prefijo. Inspeccioná las rutas efectivas de la NIC.",
+      "task": "Una ruta por defecto desvía tráfico a una appliance, pero la conexión no completa la respuesta. ¿Qué analizarías?",
+      "solution": "La ruta efectiva de ida y retorno y el reenvío en la appliance. Confirmaría que no hay una ruta más específica o un filtro que cambie el camino.",
+      "quiz": {
+        "prompt": "¿A qué elemento se asocia una tabla UDR para afectar el tráfico de las VM?",
+        "options": [
+          "Al grupo de administración",
+          "A la subred",
+          "Al usuario invitado"
+        ],
+        "feedback": [
+          "Ese ámbito organiza gobierno.",
+          "Sus recursos reciben rutas efectivas según la asociación.",
+          "No es una entidad de enrutamiento."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Dos rutas aplican al destino, una /16 y otra /24 contenida en la primera. ¿Cuál se elige generalmente?",
+        "options": [
+          "Siempre la /16",
+          "La creada más recientemente",
+          "La /24 por prefijo más específico"
+        ],
+        "feedback": [
+          "Es menos específica.",
+          "La fecha no sustituye la selección por prefijo.",
+          "Describe un subconjunto más preciso."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.11.05",
+      "title": "Diagnóstico de conectividad",
+      "source": "https://learn.microsoft.com/es-es/training/modules/intro-to-azure-network-watcher/",
+      "theory": "Para diagnosticar conectividad registrá origen, destino, nombre o IP, puerto, protocolo y sentido. Compará resolución DNS con la dirección esperada, rutas efectivas y siguiente salto, reglas NSG y disponibilidad del destino. Network Watcher ofrece pruebas orientadas a conectividad y configuración. Una prueba de ping no demuestra el estado de un servicio TCP. Repetí la operación original tras la corrección y una que deba seguir bloqueada.",
+      "task": "El cliente resuelve el nombre correcto y llega a otros servicios, pero falla TCP 443. ¿Qué medirías?",
+      "solution": "La conectividad entre ese origen y destino en 443, reglas y rutas efectivas y escucha de la aplicación. Validaría el mismo flujo después del ajuste.",
+      "quiz": {
+        "prompt": "¿Qué evidencia identifica el camino de salida decidido para una NIC hacia un destino?",
+        "options": [
+          "Siguiente salto y rutas efectivas",
+          "Una consulta de costes",
+          "El certificado de la web"
+        ],
+        "feedback": [
+          "Permiten saber cómo se encamina ese destino.",
+          "No muestra rutas.",
+          "Se evalúa después de establecer conectividad."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Después de ajustar una regla para reparar HTTPS, ¿cómo cerrar el incidente?",
+        "options": [
+          "Abrir todos los puertos",
+          "Probar solo como administrador local del servidor",
+          "Verificar HTTPS desde el cliente afectado y que siga bloqueado el flujo ajeno"
+        ],
+        "feedback": [
+          "Puede ocultar la causa y ampliar exposición.",
+          "No reproduce el camino del cliente.",
+          "Demuestra reparación conservando aislamiento."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

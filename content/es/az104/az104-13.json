@@ -1,0 +1,151 @@
+{
+  "id": "az104-13",
+  "title": "Publicar nombres y distribuir conexiones",
+  "summary": "Publicá una aplicación con resolución de nombres y un balanceador que retire las instancias sin servicio.",
+  "prereq": "Conocer direcciones IP privadas, subredes y puertos TCP.",
+  "domain": 4,
+  "diagram": {
+    "title": "Del cliente al backend disponible",
+    "rows": [
+      [
+        "Nombre privado",
+        "Zona vinculada",
+        "Dirección privada"
+      ],
+      [
+        "Cliente",
+        "Regla del balanceador",
+        "Grupo de backends"
+      ],
+      [
+        "Sonda",
+        "Puerto de salud",
+        "Instancia apta"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Tras cambiar el DNS, la IP del frontend es correcta pero solo un backend recibe conexiones nuevas. ¿Qué evidencia examinarías primero?",
+    "options": [
+      "El TTL del nombre ya resuelto",
+      "El prefijo del nombre del grupo de recursos",
+      "El estado de la sonda de cada backend"
+    ],
+    "feedback": [
+      "El TTL no decide qué backend elige el balanceador.",
+      "El nombre del grupo no interviene en la selección.",
+      "Una sonda fallida excluye esa instancia de los flujos nuevos."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.13.01",
+      "title": "Azure DNS",
+      "source": "https://learn.microsoft.com/es-es/training/modules/host-domain-azure-dns/",
+      "theory": "Azure DNS hospeda zonas públicas y privadas. Para una zona pública delegá en el registrador o zona padre los servidores NS que asignó Azure. Configurá A o AAAA para direcciones, CNAME para alias compatibles y TXT para verificación. En una zona privada el vínculo a una VNet permite resolución en ese contexto. Considerá TTL y cachés al cambiar destinos y verificá el resultado desde el cliente relevante.",
+      "task": "Creaste un registro público y funciona consultando el servidor autoritativo de Azure, pero Internet sigue consultando al proveedor anterior.",
+      "solution": "Revisaría la delegación NS en el padre y los tiempos de caché. Crear una zona nueva no cambia automáticamente la autoridad del dominio.",
+      "quiz": {
+        "prompt": "¿Qué permite que un cliente de otra VNet resuelva una zona privada Azure DNS usando el diseño nativo?",
+        "options": [
+          "Delegar el dominio público al cliente",
+          "Abrir el puerto web de la aplicación",
+          "Un vínculo de esa zona con la VNet correspondiente"
+        ],
+        "feedback": [
+          "No crea el vínculo de zona privada.",
+          "No publica registros DNS.",
+          "El alcance de resolución debe incluir al cliente."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un alias de servicio debe apuntar a otro nombre y no a una IP fija. ¿Qué tipo de registro evaluar para un subdominio?",
+        "options": [
+          "MX",
+          "CNAME",
+          "A"
+        ],
+        "feedback": [
+          "Define destino de correo.",
+          "Expresa un alias hacia un nombre canónico.",
+          "Requiere una dirección IPv4."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.13.02",
+      "title": "Balanceador interno o público",
+      "source": "https://learn.microsoft.com/es-es/training/modules/intro-to-azure-load-balancer/",
+      "theory": "Azure Load Balancer opera en capa 4 sobre TCP o UDP. Un frontend interno usa una dirección privada y uno público una IP pública compatible. Asociá backend, sonda y regla con los puertos y protocolo requeridos. El NSG y el invitado deben permitir los flujos apropiados. Una regla de balanceo se distingue de una regla NAT de entrada dirigida a una instancia. Diseñá la salida por separado según las necesidades.",
+      "task": "Una API solo debe estar disponible desde la red corporativa. ¿Qué frontend elegirías?",
+      "solution": "Un balanceador interno accesible por las rutas privadas previstas. Validaría que la sonda considera sanas las instancias y que la aplicación responde desde el cliente.",
+      "quiz": {
+        "prompt": "¿Qué pieza determina si una instancia puede recibir nuevos flujos balanceados?",
+        "options": [
+          "La sonda de estado asociada a la regla",
+          "El TTL del registro DNS",
+          "La etiqueta de coste"
+        ],
+        "feedback": [
+          "Evalúa la salud del backend.",
+          "No comprueba salud del backend.",
+          "No decide enrutamiento."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Los usuarios deben acceder a un único frontend y repartir TCP 443 entre varias VM. ¿Qué configurar?",
+        "options": [
+          "Un registro TXT",
+          "Regla de balanceo, backend y sonda en el frontend adecuado",
+          "Una única regla NAT vinculada a una VM"
+        ],
+        "feedback": [
+          "No reparte tráfico.",
+          "Distribuye conexiones entre instancias sanas.",
+          "Dirigiría la conexión a esa instancia."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.13.03",
+      "title": "Diagnóstico del balanceo",
+      "source": "https://learn.microsoft.com/es-es/azure/load-balancer/load-balancer-troubleshoot",
+      "theory": "Cuando un backend figura no disponible, revisá que el proceso escucha, que el protocolo, puerto y ruta de la sonda coinciden y que la aplicación devuelve la respuesta de salud esperada. Para una sonda HTTP revisá la respuesta 200. Comprobá que NSG y firewall del invitado admitan el tráfico de sonda, por ejemplo mediante el service tag AzureLoadBalancer cuando aplica. Validá por separado el flujo real del cliente.",
+      "task": "La web escucha en 443 pero la sonda HTTP consulta /salud en 80 y obtiene un error. ¿Qué repararías?",
+      "solution": "Alinearía sonda y endpoint de salud con el diseño, probaría su respuesta y después verificaría una nueva solicitud desde el frontend. Conservaría restricciones para puertos no usados.",
+      "quiz": {
+        "prompt": "¿Qué dos observaciones separan un problema de sonda de un fallo del camino del usuario?",
+        "options": [
+          "Estado de la sonda y prueba del flujo del cliente",
+          "Solo número de grupos y etiquetas",
+          "Solo factura y cuota"
+        ],
+        "feedback": [
+          "Son recorridos con funciones distintas.",
+          "No aporta señal de conectividad.",
+          "No prueba salud."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Todos los backends dejaron de estar sanos tras cambiar NSG. ¿Qué comprobarías antes de agregar VM?",
+        "options": [
+          "Si se amplió el presupuesto",
+          "Si se admite el tráfico de la sonda al puerto de salud y la aplicación responde",
+          "Si el frontend tiene nombre más corto"
+        ],
+        "feedback": [
+          "No repara el camino.",
+          "Más instancias con el mismo filtro repetirían el fallo.",
+          "No determina salud."
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

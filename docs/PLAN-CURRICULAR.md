@@ -1,6 +1,6 @@
 # Plan teórico-práctico de AZ-900 y AZ-104
 
-Alcance activo del 7 de diciembre de 2026. AZ-900 introduce los fundamentos y AZ-104 profundiza en administración. Entre ambas rutas hay ocho dominios, 26 grupos de habilidades y 139 viñetas en las guías examinadas. Cada ruta tendrá su propio seguimiento y evaluación.
+Alcance activo del 9 de diciembre de 2026. AZ-900 introduce los fundamentos y AZ-104 profundiza en administración. Entre ambas rutas hay ocho dominios, 26 grupos de habilidades y 139 viñetas en las guías examinadas. Cada ruta tiene su propio seguimiento y evaluación.
 
 ## Alcance que habrá que verificar antes de publicar
 
@@ -13,7 +13,7 @@ Los recuentos proceden de la sección de habilidades medidas de las guías en in
 
 ## Cómo usar la matriz
 
-El inventario detallado conserva el orden de cada guía para contrastar su alcance. Cada identificador tiene un tema, un resultado de aprendizaje y una lectura oficial. Los once módulos publicados de AZ-900 siguen este inventario. Cada fila de su matriz abre la sección del aula con teoría y práctica. AZ-104 continúa en desarrollo. [57 objetivos de AZ-900](teoria/AZ-900.md) · [82 objetivos de AZ-104](teoria/AZ-104.md)
+El inventario detallado conserva el orden de cada guía para contrastar su alcance. Cada identificador tiene un tema, un resultado de aprendizaje y una lectura oficial. Los 26 módulos publicados siguen este inventario. Cada fila de ambas matrices abre la sección del aula con teoría y práctica. [57 objetivos de AZ-900](teoria/AZ-900.md) · [82 objetivos de AZ-104](teoria/AZ-104.md)
 
 En cada fila, la clase ilustrada enseñará a tomar una decisión y la práctica permitirá observar sus consecuencias. El módulo incorporará una variante guiada, un reto sin asistencia y preguntas originales con explicaciones para todas las opciones. En diseño de arquitectura, la evidencia será el cumplimiento de restricciones y la explicación del alumno. En administración, el corrector observará estado, permisos o señales.
 
@@ -55,11 +55,11 @@ En cada fila, la clase ilustrada enseñará a tomar una decisión y la práctica
 | Administración y despliegue | Elegir portal, terminal o plantilla para una tarea puntual y otra repetible. |
 | Monitorización | Elegir entre métricas de la aplicación, estado del servicio y recomendaciones ante tres avisos distintos. |
 
-## Qué material falta en AZ-104
+## Práctica por familia de AZ-104
 
-El primer caso del MVP cubre solo parte de identidad y gobernanza. La ruta completa deberá desarrollar las siguientes quince familias. La numeración es editorial y permitirá asociar cada viñeta de Microsoft con una clase, un laboratorio o una decisión observable y una pregunta. [Guía completa de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+Las quince familias publicadas incluyen casos razonados, talleres y evaluaciones. Los laboratorios con estado añaden verificación operativa en siete escenarios. La numeración editorial vincula cada objetivo con su clase y sus dos preguntas. [Guía completa de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
 
-| Familia | Actividad adicional para cerrar cobertura |
+| Familia | Tarea de administración estudiada |
 |---|---|
 | ID-1 · Usuarios y grupos | Crear identidades internas y externas, actualizar propiedades y revisar un caso de licencias y otro de recuperación de acceso mediante SSPR. |
 | ID-2 · Acceso a recursos | Comparar roles incorporados, asignaciones en varios niveles y permisos efectivos. |

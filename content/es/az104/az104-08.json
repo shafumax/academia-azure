@@ -1,0 +1,295 @@
+{
+  "id": "az104-08",
+  "title": "Operar una flota de máquinas virtuales",
+  "summary": "Resolver capacidad, persistencia y disponibilidad sin perder los datos que necesita el servicio.",
+  "prereq": "Reconocer VM, red virtual, almacenamiento persistente y zona.",
+  "domain": 3,
+  "diagram": {
+    "title": "Cambiar capacidad con datos protegidos",
+    "rows": [
+      [
+        "Medición",
+        "CPU, RAM y discos",
+        "Límite identificado"
+      ],
+      [
+        "Cambio",
+        "Tamaño o réplicas",
+        "Capacidad disponible"
+      ],
+      [
+        "Verificación",
+        "Arranque, volumen y carga",
+        "Servicio válido"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "El portal confirma el nuevo disco de datos pero el invitado no tiene un volumen utilizable. ¿Cuál es tu diagnóstico inicial?",
+    "options": [
+      "Eliminar los demás discos",
+      "Migrar la VM a otra suscripción",
+      "Revisar identificación, partición, sistema de archivos y montaje"
+    ],
+    "feedback": [
+      "Arriesga datos ajenos.",
+      "No monta el volumen.",
+      "El adjunto en Azure es una etapa distinta de la preparación del volumen."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.08.01",
+      "title": "Aprovisionar VM",
+      "source": "https://learn.microsoft.com/es-es/training/modules/intro-to-azure-virtual-machines/",
+      "theory": "Para crear una VM elegí imagen y generación compatibles, tamaño para CPU y RAM, disco del SO, NIC y subred. Verificá disponibilidad del tamaño y cuota de la familia en la región. Definí cómo se administrará con una credencial o mecanismo apropiado. Una IP pública no es necesaria si hay acceso privado autorizado. Validá estado de aprovisionamiento, arranque y servicio en el invitado.",
+      "task": "Una VM queda aprovisionada pero la aplicación no responde. ¿Qué sigue?",
+      "solution": "Revisaría diagnóstico de arranque, estado del servicio del invitado y conectividad autorizada al puerto de aplicación. El éxito de ARM no demuestra que la aplicación esté lista.",
+      "quiz": {
+        "prompt": "¿Qué combinación necesita una VM de Azure para su conectividad privada?",
+        "options": [
+          "Solo un disco de datos",
+          "NIC vinculada a una subred de una VNet",
+          "IP pública obligatoria para cada VM"
+        ],
+        "feedback": [
+          "No conecta la instancia.",
+          "Proporciona el enlace y la IP privada.",
+          "Una VM interna puede operar sin ella."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Una familia de VM falla por cuota aunque otra familia tiene capacidad. ¿Qué revisar antes de reintentar?",
+        "options": [
+          "La región del navegador",
+          "Cuota de esa familia y total regional de vCPU en la suscripción",
+          "El número de etiquetas"
+        ],
+        "feedback": [
+          "No reserva capacidad.",
+          "Ambos pueden condicionar el despliegue.",
+          "No amplía la cuota."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.08.02",
+      "title": "Cifrado en el host",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/disk-encryption-overview",
+      "theory": "El cifrado en el host extiende la protección a datos que maneja el host, incluidas cachés y disco temporal según la configuración. Se distingue del cifrado del lado del servicio de discos administrados. Verificá registro de la característica cuando proceda, tamaño compatible y restricciones de cifrado previas. Para habilitarlo en una VM existente compatible puede requerirse desasignarla y volverla a iniciar.",
+      "task": "El almacenamiento administrado ya cifra los discos pero el requisito menciona datos temporales en el host.",
+      "solution": "Revisaría compatibilidad de encryption at host, planificaría la interrupción necesaria y comprobaría después que la propiedad está habilitada y el servicio arranca.",
+      "quiz": {
+        "prompt": "¿Qué requisito justifica evaluar específicamente cifrado en el host?",
+        "options": [
+          "Proteger también datos temporales y cachés en el host",
+          "Crear una VPN entre sedes",
+          "Asignar MFA a usuarios"
+        ],
+        "feedback": [
+          "Amplía el alcance del cifrado en ese nivel.",
+          "Es conectividad.",
+          "Es control de identidad."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una VM existente compatible debe cambiar esa propiedad. ¿Qué impacto contemplar?",
+        "options": [
+          "Solo actualizar etiquetas",
+          "Posible desasignación y arranque posterior",
+          "Cambio de propietario del inquilino"
+        ],
+        "feedback": [
+          "No modifica protección de discos.",
+          "La modificación puede requerir liberar el host actual.",
+          "No habilita cifrado."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.08.03",
+      "title": "Trasladar VM",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/move-resource-group-and-subscription",
+      "theory": "Mover una VM entre grupos de recursos o suscripciones cambia su administración, no su región física. Validá tipos y dependencias como NIC y discos, permisos, cuotas y restricciones de traslado. Mover a otra región implica un proceso de migración o replicación compatible, reconstruir dependencias y validar red, direcciones y servicio en destino. No basta con editar location en una VM existente.",
+      "task": "Un cliente pide mejorar latencia trasladando su VM a un grupo situado en otra región. ¿Qué aclararías?",
+      "solution": "La ubicación de los metadatos del grupo no traslada la VM. Haría un plan regional con copia o replicación, validación y conmutación.",
+      "quiz": {
+        "prompt": "¿Qué cambio puede ocurrir al mover una VM a otro grupo sin migración regional?",
+        "options": [
+          "Cambia la arquitectura de CPU",
+          "Cambia su identificador ARM",
+          "Se replica automáticamente el disco a otra geografía"
+        ],
+        "feedback": [
+          "No es consecuencia necesaria.",
+          "Incluye el grupo de recursos.",
+          "El traslado administrativo no lo hace."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se prepara un traslado entre suscripciones. ¿Qué comprobar antes de ejecutarlo?",
+        "options": [
+          "Que las dos facturas tengan el mismo importe",
+          "Compatibilidad de dependencias, cuotas y permisos en ambos ámbitos",
+          "Solo que los nombres de grupo coincidan"
+        ],
+        "feedback": [
+          "No es requisito técnico.",
+          "El traslado puede incluir recursos vinculados y restricciones.",
+          "No valida dependencias."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.08.04",
+      "title": "Cambiar tamaño",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/sizes/overview",
+      "theory": "El tamaño elegido condiciona vCPU, memoria, rendimiento de discos y red y número de adjuntos. Consultá tamaños disponibles para la ubicación y el clúster de la VM. Si el tamaño deseado no está disponible en el clúster actual, puede requerirse desasignación. Un cambio de tamaño puede reiniciar el invitado y perder datos temporales. Protegé los datos persistentes y elegí una ventana.",
+      "task": "Una VM alcanza su límite de memoria al cierre mensual. ¿Qué medirías antes y después del cambio?",
+      "solution": "Memoria y presión de la carga, límites de discos y red del nuevo tamaño, disponibilidad regional y rendimiento durante una carga comparable.",
+      "quiz": {
+        "prompt": "Si un tamaño compatible aparece en la región pero no entre las opciones actuales de la VM, ¿qué evaluar?",
+        "options": [
+          "Eliminar el disco de datos prioritariamente",
+          "Desasignación para acceder a otro clúster compatible",
+          "Cambiar la zona horaria"
+        ],
+        "feedback": [
+          "No es el primer diagnóstico.",
+          "Puede exigir interrupción y disponibilidad de capacidad.",
+          "No cambia el clúster."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "El servicio guarda archivos críticos en el disco temporal. ¿Qué harías antes de redimensionar?",
+        "options": [
+          "Duplicar la etiqueta del disco",
+          "Mover los datos necesarios a almacenamiento persistente y verificarlos",
+          "Confiar en que toda VM conserva el host"
+        ],
+        "feedback": [
+          "No genera una copia.",
+          "La reasignación puede perder el contenido temporal.",
+          "No está garantizado."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.08.05",
+      "title": "Administrar discos",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/managed-disks-overview",
+      "theory": "Diferenciá disco del SO, discos de datos persistentes y almacenamiento temporal. Adjuntar un disco nuevo no crea por sí solo un volumen montado en el invitado. En el SO identificá el disco correcto, inicializá y formateá solo un disco nuevo que lo necesite, y montalo. Para ampliar uno existente, ajustá el disco en Azure y extendé partición y sistema de archivos del invitado según soporte.",
+      "task": "Azure muestra 256 GiB tras ampliar un disco, pero la aplicación aún ve 128. ¿Qué comprobarías?",
+      "solution": "Comprobaría que se trata del disco correcto y revisaría la partición y el sistema de archivos dentro de la VM antes de extenderlos con las herramientas apropiadas.",
+      "quiz": {
+        "prompt": "¿Qué paso puede faltar tras adjuntar un nuevo disco de datos vacío?",
+        "options": [
+          "Cambiar el DNS de la VM",
+          "Preparar y montar el volumen en el invitado",
+          "Transferir la suscripción"
+        ],
+        "feedback": [
+          "No prepara el disco.",
+          "La conexión en Azure no crea el sistema de archivos.",
+          "No es necesario."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Un disco adjunto contiene datos existentes. ¿Qué decisión protege esos datos?",
+        "options": [
+          "Formatear todos los discos adjuntos",
+          "Usar el disco temporal como única copia",
+          "Identificar el volumen y montarlo sin inicializarlo como nuevo"
+        ],
+        "feedback": [
+          "Destruye datos.",
+          "No garantiza persistencia.",
+          "El formateo borraría su contenido."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.08.06",
+      "title": "Disponibilidad de VM",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-virtual-machine-availability/",
+      "theory": "Las zonas de disponibilidad aíslan ubicaciones físicas dentro de una región. Distribuir réplicas entre zonas y encaminar tráfico a instancias sanas ayuda a tolerar la pérdida de una zona. Los conjuntos de disponibilidad distribuyen instancias entre dominios de fallo y de actualización. Un conjunto de disponibilidad no equivale a un despliegue multizona. Además de réplicas de cómputo, revisá datos y dependencias.",
+      "task": "Dos VM web están en zonas diferentes pero dependen de una base única zonal. ¿Qué riesgo permanece?",
+      "solution": "La aplicación completa puede dejar de funcionar si cae la zona de la base. Revisaría redundancia y recuperación de esa dependencia.",
+      "quiz": {
+        "prompt": "¿Qué protege un dominio de actualización en un conjunto de disponibilidad?",
+        "options": [
+          "Crea rutas privadas a PaaS",
+          "Separa grupos que pueden reiniciarse por mantenimiento planeado",
+          "Replica datos geográficamente"
+        ],
+        "feedback": [
+          "Es una capacidad de red.",
+          "Reduce interrupciones simultáneas.",
+          "No es su función."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se exige continuidad ante pérdida de zona. ¿Qué diseño debe comprobarse de extremo a extremo?",
+        "options": [
+          "Solo dos procesos en una única VM",
+          "Un grupo de recursos adicional",
+          "Réplicas y dependencias distribuidas con enrutamiento a instancias sanas"
+        ],
+        "feedback": [
+          "Comparten el mismo fallo.",
+          "No distribuye físicamente.",
+          "La continuidad exige poder servir peticiones completas."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.08.07",
+      "title": "Conjuntos de escalado",
+      "source": "https://learn.microsoft.com/es-es/azure/virtual-machine-scale-sets/overview",
+      "theory": "VM Scale Sets administra instancias de un modelo común. Elegí el modo de orquestación según requisitos y definí capacidad mínima, deseada y máxima. Las reglas de escalado consideran métricas, umbrales, ventanas y período de enfriamiento. Comprobá que la aplicación tolere agregar y retirar instancias y que la imagen o configuración común despliegue versiones consistentes.",
+      "task": "La CPU permanece alta y no se crean instancias. ¿Qué dos límites revisarías además de la métrica?",
+      "solution": "El máximo del perfil de escalado y la cuota regional disponible. Revisaría además ventana, enfriamiento y eventos de escalado antes de modificar umbrales.",
+      "quiz": {
+        "prompt": "¿Qué controla el intervalo tras una acción antes de que el escalado vuelva a reaccionar?",
+        "options": [
+          "El período de enfriamiento",
+          "La retención de discos",
+          "Una etiqueta de región"
+        ],
+        "feedback": [
+          "Evita reaccionar inmediatamente a efectos transitorios.",
+          "Controla otra cosa.",
+          "No regula escalado."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "El conjunto alcanza su máximo configurado durante un pico. ¿Qué explica que la regla ya no añada VM?",
+        "options": [
+          "Las sondas siempre detienen el autoscale",
+          "El tamaño del grupo de recursos",
+          "El límite de capacidad del perfil"
+        ],
+        "feedback": [
+          "No es la causa general.",
+          "No limita así la cantidad.",
+          "El umbral por sí solo no permite superar el máximo."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

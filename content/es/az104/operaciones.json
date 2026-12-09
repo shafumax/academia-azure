@@ -1,0 +1,330 @@
+[
+  {
+    "lesson": "az104-04",
+    "title": "Recuperar la lectura privada de facturas",
+    "brief": "Una misma identidad lectora prueba el endpoint público de Blob desde las subredes de nómina y visitas, ambas con endpoint de servicio configurado. Permití leer solo desde nómina. La identidad debe seguir sin poder escribir. El modelo utiliza un firewall de redes seleccionadas y RBAC de datos.",
+    "fields": [
+      {
+        "label": "Redes admitidas",
+        "options": [
+          "Ninguna",
+          "Solo nómina",
+          "Nómina y visitas"
+        ]
+      },
+      {
+        "label": "Rol de datos de la identidad",
+        "options": [
+          "Sin rol",
+          "Storage Blob Data Reader",
+          "Storage Blob Data Contributor"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "label": "Descargar factura desde nómina",
+        "yes": "HTTP 200 · contenido recibido",
+        "no": "HTTP 403 · lectura denegada",
+        "expected": true,
+        "when": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Descargar factura desde visitas",
+        "yes": "HTTP 200 · contenido recibido",
+        "no": "HTTP 403 · lectura denegada",
+        "expected": false,
+        "when": [
+          [
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Escribir una factura desde nómina",
+        "yes": "HTTP 201 · escritura permitida",
+        "no": "HTTP 403 · escritura denegada",
+        "expected": false,
+        "when": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": "az104-10",
+    "title": "Publicar una versión sin cruzar bases de datos",
+    "brief": "Producción sirve v1 con la base cobros. Preproducción sirve v2 con la base pruebas. Prepará los ajustes en ambas ranuras y elegí el estado de intercambio. Después consultá las dos aplicaciones. El modelo reproduce una publicación con dos ranuras y una cadena de conexión por ranura.",
+    "fields": [
+      {
+        "label": "Cadena de conexión en ambas ranuras",
+        "options": [
+          "Se intercambia con la aplicación",
+          "Permanece en su ranura"
+        ]
+      },
+      {
+        "label": "Estado de publicación",
+        "options": [
+          "Versiones iniciales",
+          "Ranuras intercambiadas"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "label": "Solicitar /version en producción",
+        "yes": "HTTP 200 · v2",
+        "no": "HTTP 200 · v1",
+        "expected": true,
+        "when": [
+          [
+            null,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Leer el identificador de base en producción",
+        "yes": "Base cobros",
+        "no": "Base pruebas",
+        "expected": true,
+        "when": [
+          [
+            [
+              1
+            ],
+            null
+          ],
+          [
+            null,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Leer el identificador de base en preproducción",
+        "yes": "Base pruebas",
+        "no": "Base cobros",
+        "expected": true,
+        "when": [
+          [
+            [
+              1
+            ],
+            null
+          ],
+          [
+            null,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Solicitar /version en preproducción",
+        "yes": "HTTP 200 · v1",
+        "no": "HTTP 200 · v2",
+        "expected": true,
+        "when": [
+          [
+            null,
+            [
+              1
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": "az104-12",
+    "title": "Restablecer HTTPS y conservar el aislamiento",
+    "brief": "El NSG del backend contiene una regla Deny TCP en prioridad 300 para todo origen y puerto. Editá una regla Allow anterior o posterior a ella. Únicamente el frontend debe abrir conexiones nuevas a TCP 443. Las pruebas generan flujos nuevos en un NSG de entrada simulado.",
+    "fields": [
+      {
+        "label": "Prioridad de la regla Allow",
+        "options": [
+          "400",
+          "200",
+          "250"
+        ]
+      },
+      {
+        "label": "Origen de la regla Allow",
+        "options": [
+          "Cualquier origen",
+          "ASG frontend"
+        ]
+      },
+      {
+        "label": "Puerto de destino de la regla Allow",
+        "options": [
+          "Cualquier puerto",
+          "443"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "label": "Conectar desde el frontend a TCP 443",
+        "yes": "Conexión establecida",
+        "no": "Tiempo de espera · flujo denegado",
+        "expected": true,
+        "when": [
+          [
+            [
+              1,
+              2
+            ],
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "label": "Conectar desde visitas a TCP 443",
+        "yes": "Conexión establecida",
+        "no": "Tiempo de espera · flujo denegado",
+        "expected": false,
+        "when": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0
+            ],
+            null
+          ]
+        ]
+      },
+      {
+        "label": "Conectar desde el frontend a TCP 22",
+        "yes": "Conexión establecida",
+        "no": "Tiempo de espera · flujo denegado",
+        "expected": false,
+        "when": [
+          [
+            [
+              1,
+              2
+            ],
+            null,
+            [
+              0
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": "az104-15",
+    "title": "Demostrar la recuperación de un pedido",
+    "brief": "A las 09.05 se sobrescribió el total del pedido F-17 con cero. A las 09.15 producción aceptó el pedido F-18. Restaurá una instantánea en un destino alternativo, recuperá el total histórico y conservá el nuevo pedido en producción. Cada configuración representa un ensayo independiente sobre los mismos datos iniciales.",
+    "fields": [
+      {
+        "label": "Punto de recuperación",
+        "options": [
+          "10.00 · posterior al incidente",
+          "08.00 · previo al incidente"
+        ]
+      },
+      {
+        "label": "Destino de restauración",
+        "options": [
+          "Sin restaurar",
+          "Producción",
+          "Entorno alternativo"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "label": "Buscar F-17 en el entorno alternativo",
+        "yes": "Pedido F-17 encontrado",
+        "no": "Destino alternativo sin el pedido",
+        "expected": true,
+        "when": [
+          [
+            null,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Conciliar F-17 por su total original en el entorno alternativo",
+        "yes": "Total conciliado · 180 EUR",
+        "no": "El total original no se encuentra en el destino",
+        "expected": true,
+        "when": [
+          [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "label": "Leer F-18 en producción",
+        "yes": "F-18 disponible",
+        "no": "F-18 ausente tras restaurar un punto anterior",
+        "expected": true,
+        "when": [
+          [
+            null,
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+]

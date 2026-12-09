@@ -6,7 +6,7 @@ El responsable aprobó el MVP con la condición de disponer de un roadmap comple
 
 ## Hitos y criterios de salida
 
-La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas de fundamentos y los tres laboratorios de administración. Se comprobó en Chrome que el alumno puede detectar un permiso excesivo, resolver el incidente y reanudar una evaluación. El reinicio de los servicios conservó la práctica, las respuestas y el plazo original. La entrega posterior priorizó AZ-900 a pedido del responsable y publicó los once módulos con sus evaluaciones. El siguiente bloque pendiente de administración es almacenamiento en AZ-104.
+La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas de fundamentos y los tres laboratorios de administración. Se comprobó en Chrome que el alumno puede detectar un permiso excesivo, resolver el incidente y reanudar una evaluación. El reinicio de los servicios conservó la práctica, las respuestas y el plazo original. La entrega posterior priorizó AZ-900 a pedido del responsable y publicó los once módulos con sus evaluaciones. La versión 0.3.0 entrega los quince módulos de AZ-104, su simulacro integral y cuatro laboratorios locales con sondas. El prototipo Azurite y la ampliación de operaciones compartidas entre terminales siguen como mejoras del simulador.
 
 | Hito | Entrega | Cómo se acepta |
 |---|---|---|
@@ -22,11 +22,11 @@ La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas d
 
 **AZ-900** abre el recorrido del alumno con conceptos de nube, arquitectura y servicios, y administración y gobernanza. Cada familia ya tiene una práctica propuesta en el [plan curricular](docs/PLAN-CURRICULAR.md). La matriz de AZ-900 enlaza con cada sección del curso publicado.
 
-**AZ-104** continúa con el módulo inicial de administración disponible. **AZ-900** ya ofrece los tres dominios, 57 casos por objetivo, once talleres y retos, 57 preguntas de evaluación de módulo y un banco independiente de 69 para simulacros.
+**AZ-104** cubre los cinco dominios con 82 casos por objetivo, quince talleres, quince retos, 82 preguntas de módulo y un banco independiente de 97 preguntas de simulacro. **AZ-900** ya ofrece los tres dominios, 57 casos por objetivo, once talleres y retos, 57 preguntas de evaluación de módulo y un banco independiente de 69 para simulacros.
 
-El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Cada objetivo ya tiene un identificador, un resultado esperado y una lectura oficial en la matriz fechada. Conforme se publiquen los módulos se vincularán también la clase, la práctica y la evaluación que lo cubren. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+El temario oficial consultado el 9 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Cada objetivo ya tiene un identificador, un resultado esperado y una lectura oficial en la matriz fechada. Cada fila abre la clase local con su caso práctico. Las preguntas remiten a esa sección mediante el mismo identificador. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
 
-| Dominio y peso oficial | Contenidos que habrá que cubrir | Ejemplo de evidencia práctica |
+| Dominio y peso oficial | Contenidos del curso | Ejemplo de evidencia práctica |
 |---|---|---|
 | Identidades y gobernanza · 20–25 % | Usuarios y grupos de Entra, acceso a recursos, suscripciones y gobernanza | Delegar lectura al grupo correcto en el menor ámbito suficiente y comprobar la herencia. |
 | Almacenamiento · 15–20 % | Acceso, cuentas, Azure Files y Blob Storage | Recuperar un blob y justificar la configuración que permitió restaurarlo. |
@@ -34,7 +34,7 @@ El temario oficial consultado el 6 de diciembre de 2026 identifica los objetivos
 | Redes virtuales · 15–20 % | Redes y subredes, acceso seguro, resolución de nombres y balanceo | Localizar una regla de red que impide el acceso previsto y demostrar que sigue bloqueado el tráfico ajeno al caso. |
 | Supervisión y mantenimiento · 10–15 % | Monitorización, copia de seguridad y recuperación | Interpretar una alerta, elegir un punto de recuperación y comprobar el resultado. |
 
-El miniensayo del MVP se identificará por su cobertura parcial. El simulacro integral seleccionará preguntas originales por dominio dentro de los rangos oficiales, conservará la selección al reanudar y explicará la respuesta al finalizar. El informe separará conocimiento evaluado y desempeño práctico.
+El miniensayo repasa las clases introductorias. El simulacro AZ-104 selecciona 9, 7, 10, 8 y 6 preguntas por dominio, respectivamente. Cada dominio aporta dos preguntas de selección múltiple. Al reanudar, se conservan selección, respuestas y vencimiento. El informe explica cada opción y enlaza la clase de repaso.
 
 ## Criterio de cobertura por módulo
 

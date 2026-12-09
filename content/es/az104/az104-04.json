@@ -1,0 +1,223 @@
+{
+  "id": "az104-04",
+  "title": "Autorizar el acceso a Storage",
+  "summary": "Permitir que un cliente lea un único objeto conservando controles de red y de datos.",
+  "prereq": "Comprender subred, identidad y tipos de recursos de Storage.",
+  "domain": 2,
+  "diagram": {
+    "title": "Tres controles sobre una sola lectura",
+    "rows": [
+      [
+        "Cliente",
+        "Ruta y DNS",
+        "Endpoint correcto"
+      ],
+      [
+        "Cuenta",
+        "Firewall o conexión privada",
+        "Solicitud admitida"
+      ],
+      [
+        "Objeto",
+        "Rol de datos o SAS",
+        "Lectura autorizada"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Tras regenerar una clave fallan varios clientes y otros siguen operativos. ¿Qué inventario necesitás?",
+    "options": [
+      "Solo el coste por cliente",
+      "Qué clave o firma usa cada consumidor",
+      "Solo los nombres de los contenedores"
+    ],
+    "feedback": [
+      "No explica autorización.",
+      "Permite identificar la dependencia concreta y migrarla de forma coordinada.",
+      "No identifican la credencial."
+    ],
+    "answer": 1
+  },
+  "sections": [
+    {
+      "id": "104.04.01",
+      "title": "Firewall y redes permitidas",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-network-security",
+      "theory": "El firewall de Storage limita las solicitudes que alcanzan el endpoint público. Podés autorizar redes virtuales con un endpoint de servicio compatible o rangos IP admitidos. Un Private Endpoint usa una interfaz con IP privada y requiere DNS y ruta correctos. Verificá acceso de red pública y excepciones configuradas. Superar el filtro de red no concede permisos sobre los datos.",
+      "task": "Dos subredes usan la misma identidad con lectura de blobs. Solo una debe entrar por el endpoint público. ¿Qué ensayo harías?",
+      "solution": "Configuraría el endpoint de servicio y la regla para la subred autorizada. Probaría lectura desde ambas con el mismo objeto e identidad para aislar la variable de red.",
+      "quiz": {
+        "prompt": "¿Qué cambio permite el camino por endpoint de servicio desde una subred seleccionada?",
+        "options": [
+          "Crear solo una zona DNS privada",
+          "Asignar Owner al usuario",
+          "Habilitar el endpoint en la subred y permitirla en la cuenta"
+        ],
+        "feedback": [
+          "No crea ese camino ni la regla.",
+          "No modifica el firewall.",
+          "Se necesitan configuración de red y regla de la cuenta."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Una identidad con permisos de datos lee desde una oficina y falla desde otra. ¿Qué investigar primero?",
+        "options": [
+          "Origen de la solicitud y reglas de red efectivas",
+          "Conceder otro rol de datos idéntico",
+          "Aumentar la retención de blobs"
+        ],
+        "feedback": [
+          "La identidad no ha cambiado, la ruta sí.",
+          "No corrige el filtro.",
+          "Es una protección de datos."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.04.02",
+      "title": "Firmas de acceso compartido",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-storage-security/",
+      "theory": "Una firma de acceso compartido (SAS) delimita servicio, recurso, permisos, vigencia y otras condiciones como HTTPS. Una SAS de delegación de usuario para Blob usa una clave de delegación obtenida con Entra. Una SAS de servicio o de cuenta puede firmarse con una clave de cuenta. Tratá el token como un secreto. Elegí el menor alcance y comprobá fecha UTC y permiso exacto con una operación permitida y otra denegada.",
+      "task": "Un proveedor solo necesita descargar un blob durante una hora. ¿Qué entregarías y qué verificarías?",
+      "solution": "Una SAS limitada al blob, lectura, HTTPS y expiración breve. Verificaría descarga y rechazo de escritura sin registrar ni publicar el token.",
+      "quiz": {
+        "prompt": "¿Qué SAS evita entregar una credencial firmada con la clave de cuenta para Blob?",
+        "options": [
+          "SAS de delegación de usuario",
+          "SAS de cuenta",
+          "Clave secundaria completa"
+        ],
+        "feedback": [
+          "Usa una clave de delegación obtenida mediante Entra.",
+          "Se firma con una clave de cuenta.",
+          "No restringe el acceso a un único blob."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Un enlace SAS permite listar pero falla al leer el contenido. ¿Qué compararías?",
+        "options": [
+          "La región del grupo de recursos",
+          "Permisos concedidos, tipo de recurso y vigencia",
+          "Solo la capacidad del contenedor"
+        ],
+        "feedback": [
+          "No amplía los permisos de la firma.",
+          "Listar y leer corresponden a operaciones diferentes.",
+          "No explica la autorización."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.04.03",
+      "title": "Directivas de acceso almacenadas",
+      "source": "https://learn.microsoft.com/es-es/rest/api/storageservices/define-stored-access-policy",
+      "theory": "Una directiva de acceso almacenada define permisos y tiempos para SAS de servicio asociadas a su identificador. Cambiarla o eliminarla afecta a las firmas vinculadas tras propagación. Las SAS de cuenta y de delegación de usuario no se vinculan a estas directivas. Un token ad hoc firmado con clave de cuenta tampoco adquiere esa relación por crear después una directiva.",
+      "task": "Un socio necesita acceso revocable conjuntamente a varios enlaces de servicio del mismo contenedor.",
+      "solution": "Crearía una directiva y emitiría cada SAS de servicio con su identificador. Ensayaría su revocación con un enlace de prueba y verificaría que los demás clientes legítimos conservan su acceso.",
+      "quiz": {
+        "prompt": "¿Qué tipo de firma admite referencia a la directiva almacenada del contenedor?",
+        "options": [
+          "SAS de delegación de usuario",
+          "SAS de servicio",
+          "SAS de cuenta"
+        ],
+        "feedback": [
+          "No admite ese vínculo.",
+          "Puede incorporar el identificador de la directiva.",
+          "No usa una directiva almacenada."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Eliminaste una directiva y un enlace ad hoc sigue funcionando. ¿Por qué?",
+        "options": [
+          "El enlace no referenciaba la directiva",
+          "La directiva protege solo las VM",
+          "Todo enlace SAS es permanente"
+        ],
+        "feedback": [
+          "Su autorización se definió en la propia SAS.",
+          "Sí se aplica a SAS de servicio vinculadas.",
+          "Puede expirar o invalidarse por otros cambios."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.04.04",
+      "title": "Claves de cuenta",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-account-keys-manage",
+      "theory": "Las claves compartidas de una cuenta tienen alcance amplio. En servicios compatibles, preferí identidades administradas y Entra. Si una integración usa claves, inventariá consumidores y cuál está en uso. Cambiá a una clave alternativa válida, comprobá el servicio y regenerá la clave retirada. Una regeneración invalida las firmas dependientes de esa clave. Conservá los secretos en un almacén apropiado.",
+      "task": "Dos aplicaciones usan la primera clave. ¿Qué paso debe anteceder a su regeneración planificada?",
+      "solution": "Migrarlas a la segunda clave o a Entra y verificar ambas operaciones. Incluiría en el inventario las SAS firmadas con la clave que se regenera.",
+      "quiz": {
+        "prompt": "¿Cuál es una razón operativa para disponer de dos claves de cuenta?",
+        "options": [
+          "Una es exclusivamente de lectura",
+          "Una corresponde únicamente a la réplica secundaria",
+          "Alternarlas durante una rotación coordinada"
+        ],
+        "feedback": [
+          "Las claves no dividen así permisos.",
+          "No es su función.",
+          "Permite mover consumidores antes de invalidar la anterior."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un cliente falla inmediatamente después de regenerar la clave de firma de su SAS. ¿Qué revisar?",
+        "options": [
+          "La capacidad del disco del cliente",
+          "El idioma del navegador",
+          "Dependencia de ese token respecto de la clave anterior"
+        ],
+        "feedback": [
+          "No explica la invalidación de la firma.",
+          "No afecta la clave usada.",
+          "Puede requerir emitir una nueva credencial limitada."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.04.05",
+      "title": "Azure Files con identidad",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/files/storage-files-active-directory-overview",
+      "theory": "En Azure Files sobre SMB, seleccioná un origen de identidad compatible, verificá red y resolución e identificá al usuario autenticado. Evaluá después el permiso sobre el recurso compartido y las ACL de archivos o directorios. Conceder un rol de datos del recurso compartido no elimina las restricciones de las ACL. Una prueba con clave de cuenta puede ocultar problemas en el acceso basado en identidad.",
+      "task": "Una empleada monta el recurso compartido pero no abre una carpeta. ¿Qué compararías con una carpeta que sí puede abrir?",
+      "solution": "Revisaría las ACL efectivas de ambas rutas para su identidad y grupos, junto con el rol sobre el recurso compartido. Probaría con la cuenta de la empleada.",
+      "quiz": {
+        "prompt": "¿Qué combinación permite evaluar acceso SMB por identidad hasta un archivo?",
+        "options": [
+          "Autenticación, autorización a nivel de compartición y ACL del archivo",
+          "Reader de administración y etiqueta de coste",
+          "Solo el DNS público"
+        ],
+        "feedback": [
+          "Son controles complementarios.",
+          "No conceden lectura del contenido.",
+          "Resolver un nombre no autoriza."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "El equipo verifica con la clave de cuenta un acceso que falla al usuario. ¿Qué falta para validar la reparación?",
+        "options": [
+          "Renombrar el archivo sin comprobar permisos",
+          "Quitar todas las ACL",
+          "Repetir la lectura usando la identidad afectada"
+        ],
+        "feedback": [
+          "No demuestra la causa.",
+          "Viola el alcance necesario.",
+          "La prueba con clave no valida los mismos controles."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

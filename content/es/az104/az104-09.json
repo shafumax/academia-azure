@@ -1,0 +1,187 @@
+{
+  "id": "az104-09",
+  "title": "Publicar y escalar contenedores",
+  "summary": "Comprobar qué imagen está ejecutándose y qué revisión recibe tráfico.",
+  "prereq": "Distinguir imagen, contenedor, registro y proceso.",
+  "domain": 3,
+  "diagram": {
+    "title": "Del registro al usuario",
+    "rows": [
+      [
+        "ACR",
+        "Imagen por digest",
+        "Contenido identificable"
+      ],
+      [
+        "Container App",
+        "Revisión preparada",
+        "Réplicas operativas"
+      ],
+      [
+        "Ingreso",
+        "Peso y puerto objetivo",
+        "Solicitud atendida"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Un lote nocturno termina con código cero y vuelve a iniciarse en ACI. ¿Qué ajustarías para evitar ejecución adicional tras éxito?",
+    "options": [
+      "Crear otra etiqueta latest",
+      "Política de reinicio acorde al lote",
+      "Peso de tráfico entre revisiones"
+    ],
+    "feedback": [
+      "No cambia la política.",
+      "OnFailure o Never permiten distinguir la finalización del reinicio incondicional.",
+      "Es una característica de Container Apps y no controla el reinicio del lote ACI."
+    ],
+    "answer": 1
+  },
+  "sections": [
+    {
+      "id": "104.09.01",
+      "title": "Registro de imágenes",
+      "source": "https://learn.microsoft.com/es-es/azure/container-registry/container-registry-intro",
+      "theory": "Azure Container Registry conserva imágenes en repositorios con etiquetas y manifiestos identificables por digest. Una etiqueta puede apuntar a otra versión si se vuelve a publicar. Para reproducibilidad desplegá una versión inmutable o un digest verificado. Concedé al agente de publicación permiso de escritura y a la carga solo extracción, según el modo de permisos del registro. Evitá distribuir las credenciales del administrador del registro.",
+      "task": "La misma etiqueta estable despliega contenido distinto después de una publicación. ¿Qué registrarías para reproducir el incidente?",
+      "solution": "El digest exacto de la imagen desplegada. Verificaría que la identidad de extracción puede obtener esa versión del repositorio esperado.",
+      "quiz": {
+        "prompt": "¿Qué identifica de manera estable el contenido de un manifiesto de imagen?",
+        "options": [
+          "Su digest",
+          "La palabra latest",
+          "La región del registro"
+        ],
+        "feedback": [
+          "Una etiqueta puede reasignarse.",
+          "Es una etiqueta mutable.",
+          "No identifica versión."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una carga necesita descargar una imagen privada en ejecución. ¿Qué acceso conceder?",
+        "options": [
+          "Solo lectura de configuración ARM",
+          "Permiso de extracción compatible con el modo de autorización del registro",
+          "Administración total del registro"
+        ],
+        "feedback": [
+          "No garantiza extracción de imágenes.",
+          "Permite leer sin publicar cambios.",
+          "Excede la necesidad de la carga."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.09.02",
+      "title": "Container Instances",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-azure-container-instances/",
+      "theory": "Azure Container Instances ejecuta contenedores en grupos. En un grupo, los contenedores comparten ciclo de vida y red y pueden compartir volúmenes. Configurá imagen, CPU, memoria, puertos y política de reinicio. El proceso debe escuchar en el puerto esperado. Para lotes, una política que no reinicie tras éxito evita repetir trabajos. Revisá eventos de creación y registros del contenedor.",
+      "task": "Un trabajo finaliza correctamente pero comienza de nuevo. ¿Qué propiedad investigarías?",
+      "solution": "La política de reinicio y el código de salida. Para un lote finito evaluaría OnFailure o Never según la política de reintentos necesaria.",
+      "quiz": {
+        "prompt": "¿Qué unidad de despliegue reúne contenedores relacionados en ACI?",
+        "options": [
+          "Ranura de App Service",
+          "Grupo de contenedores",
+          "Grupo de administración"
+        ],
+        "feedback": [
+          "Es otro modelo.",
+          "Comparte recursos de ejecución y red.",
+          "Organiza suscripciones."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Un grupo obtiene la imagen pero el cliente no llega al servicio. ¿Qué revisar?",
+        "options": [
+          "Solo permiso de publicar imágenes",
+          "La etiqueta de coste",
+          "Puerto expuesto, dirección del grupo y puerto donde escucha el proceso"
+        ],
+        "feedback": [
+          "No configura el proceso.",
+          "No abre puertos.",
+          "La extracción exitosa no prueba el ingreso."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.09.03",
+      "title": "Container Apps",
+      "source": "https://learn.microsoft.com/es-es/azure/container-apps/overview",
+      "theory": "Azure Container Apps ejecuta aplicaciones en un entorno administrado. Especificá imagen, recursos, configuración de ingreso, puerto de destino y acceso al registro. Un cambio de plantilla de la aplicación puede crear una revisión. En modo de múltiples revisiones se puede distribuir tráfico entre revisiones activas. Comprobá preparación y tráfico real antes de aumentar el peso de una versión nueva.",
+      "task": "La revisión nueva está activa pero no atiende solicitudes del dominio principal. ¿Qué verificarías?",
+      "solution": "Ingreso, puerto objetivo, estado de réplicas y distribución de tráfico. Una revisión lista con peso cero no recibe el tráfico normal asignado por porcentajes.",
+      "quiz": {
+        "prompt": "¿Qué permite exponer una nueva versión al diez por ciento de solicitudes en el modo adecuado?",
+        "options": [
+          "Asignar pesos entre revisiones activas",
+          "Mover el registro a otra región",
+          "Cambiar el nombre del entorno"
+        ],
+        "feedback": [
+          "Controla el reparto del tráfico.",
+          "No selecciona revisión.",
+          "No realiza distribución."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "La imagen escucha en 8080 pero el ingreso apunta a 80. ¿Qué ajustar?",
+        "options": [
+          "La cuota del grupo de recursos",
+          "El digest de otra aplicación",
+          "El puerto de destino al puerto real del proceso"
+        ],
+        "feedback": [
+          "No corrige el puerto.",
+          "Puede cambiar la carga sin corregir configuración.",
+          "Permite al ingreso entregar la solicitud."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.09.04",
+      "title": "Tamaño y escalado",
+      "source": "https://learn.microsoft.com/es-es/azure/container-apps/scale-app",
+      "theory": "En ACI se asignan CPU y memoria al grupo y sus contenedores. Para más capacidad puede ser necesario modificar o volver a desplegar el grupo o coordinar más grupos externamente. En Container Apps configurá recursos por réplica y límites mínimo y máximo, con reglas por tráfico o eventos compatibles. Escalar a cero depende de la configuración y del desencadenador. Calculá la capacidad total por réplicas y recursos por réplica.",
+      "task": "Cada réplica usa 0,5 vCPU y hay seis réplicas. ¿Qué capacidad se está solicitando y qué limita el crecimiento?",
+      "solution": "En conjunto solicitan 3 vCPU. El máximo de réplicas, la regla y las cuotas del entorno condicionan el crecimiento.",
+      "quiz": {
+        "prompt": "¿Qué controla el número máximo de réplicas de una Container App?",
+        "options": [
+          "El número de grupos de administración",
+          "El máximo de la configuración de escalado",
+          "La longitud de la etiqueta de imagen"
+        ],
+        "feedback": [
+          "No determina capacidad.",
+          "Limita la expansión de la revisión.",
+          "No fija réplicas."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Una aplicación de cola necesita reaccionar a la cantidad de trabajo pendiente. ¿Qué diseño elegirías primero?",
+        "options": [
+          "Un único grupo ACI sin automatización",
+          "Un registro premium por sí solo",
+          "Container Apps con regla de escalado por evento compatible"
+        ],
+        "feedback": [
+          "No obtiene por sí solo esa regla de autoescalado.",
+          "Almacena imágenes, no ejecuta réplicas.",
+          "Relaciona réplicas con la demanda de la cola."
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "id": "az104-15",
+  "title": "Recuperar datos y preparar la continuidad",
+  "summary": "Elegí un punto de recuperación, restaurá de forma aislada y comprobá el funcionamiento antes de devolver el servicio.",
+  "prereq": "Entender discos de VM, regiones, RBAC y almacenamiento de copias.",
+  "domain": 5,
+  "diagram": {
+    "title": "Del incidente a la recuperación comprobada",
+    "rows": [
+      [
+        "Copia programada",
+        "Punto de recuperación",
+        "Restauración"
+      ],
+      [
+        "Replicación",
+        "Conmutación de prueba",
+        "Red aislada"
+      ],
+      [
+        "Validación",
+        "Aprobación",
+        "Regreso al servicio"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "La empresa necesita probar su plan de Site Recovery sin afectar producción. ¿Qué harías?",
+    "options": [
+      "Ejecutar una conmutación real como primera prueba",
+      "Eliminar la protección de las máquinas",
+      "Ejecutar una conmutación de prueba en una red aislada y limpiarla al terminar"
+    ],
+    "feedback": [
+      "Transfiere la carga y afecta el servicio.",
+      "Deja de mantener la réplica necesaria para el ensayo.",
+      "Permite ensayar el arranque y validar las dependencias sin transferir el servicio activo."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.15.01",
+      "title": "Almacén de Recovery Services",
+      "source": "https://learn.microsoft.com/es-es/azure/backup/backup-azure-recovery-services-vault-overview",
+      "theory": "Un Recovery Services vault admite cargas como copias de VM de Azure y determinados sistemas de archivos o bases según la matriz de soporte, además de escenarios de Site Recovery. Para una VM Azure verificá región y elegibilidad del almacén y configurá redundancia y acceso antes de empezar la protección. Definí quién puede cambiar políticas o retirar protección. Un almacén vacío no implica que ya exista una copia.",
+      "task": "La VM figura en inventario, pero no tiene punto de recuperación. ¿Qué comprobarías?",
+      "solution": "Que esté protegida en el almacén compatible, tenga política asignada y haya terminado el primer trabajo. Verificaría la región de la VM y el almacén.",
+      "quiz": {
+        "prompt": "¿Qué tipo de almacén considerarías para la copia de una VM de Azure completa?",
+        "options": [
+          "Un contenedor cualquiera como único servicio de backup",
+          "Un grupo de acciones",
+          "Recovery Services vault compatible"
+        ],
+        "feedback": [
+          "No proporciona por sí solo protección administrada de la VM.",
+          "Notifica eventos.",
+          "Azure VM Backup usa este tipo de almacén."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Se crea un Recovery Services vault en otra región que la VM a proteger con Azure VM Backup. ¿Qué revisar?",
+        "options": [
+          "Solo el nombre del almacén",
+          "El tamaño de la fuente del portal",
+          "Requisito regional del par VM y almacén"
+        ],
+        "feedback": [
+          "No cambia su región.",
+          "No afecta elegibilidad.",
+          "El diseño debe satisfacer la ubicación admitida."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.15.02",
+      "title": "Almacén de Backup",
+      "source": "https://learn.microsoft.com/es-es/azure/backup/backup-vault-overview",
+      "theory": "Un Backup vault es otro tipo de recurso para orígenes compatibles, por ejemplo Azure Disk Backup. Compará la matriz fuente–tipo de almacén, ubicación, política y permisos de la identidad administrada del almacén. Un mismo nombre comercial Azure Backup no hace intercambiables los tipos de vault. Verificá la instancia protegida y el punto recuperable del origen concreto.",
+      "task": "Se quiere proteger un disco administrado como origen independiente, no la VM completa.",
+      "solution": "Revisaría soporte de Azure Disk Backup con Backup vault, permisos requeridos sobre disco y grupo de instantáneas, y probaría restaurar a un disco nuevo.",
+      "quiz": {
+        "prompt": "¿Qué criterio decide entre Backup vault y Recovery Services vault?",
+        "options": [
+          "Que ambos tengan la misma etiqueta",
+          "Compatibilidad del origen y del escenario de protección",
+          "El orden alfabético del nombre"
+        ],
+        "feedback": [
+          "No los vuelve intercambiables.",
+          "Los tipos admiten cargas diferentes.",
+          "No determina capacidades."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "El Backup vault existe pero falla la protección del disco por autorización. ¿Qué revisar?",
+        "options": [
+          "Identidad administrada y permisos sobre el disco y destino de instantáneas",
+          "Solo la contraseña del invitado",
+          "Cambiar DNS de la VM"
+        ],
+        "feedback": [
+          "La existencia del almacén no concede ese acceso.",
+          "No es la identidad del servicio de backup.",
+          "No otorga autorización."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.15.03",
+      "title": "Directivas de copia",
+      "source": "https://learn.microsoft.com/es-es/training/modules/intro-to-azure-backup/",
+      "theory": "Una directiva de copia define programación y retención según capacidades del origen. La frecuencia determina oportunidades para generar puntos y la retención cuánto tiempo permanecen. RPO expresa la pérdida temporal máxima tolerada y RTO el tiempo máximo de recuperación. Una política configurada no prueba que los trabajos hayan tenido éxito ni que la restauración cumpla el RTO. Revisá zona horaria y calendario.",
+      "task": "Se requiere como máximo perder cuatro horas de cambios y disponer de historial mensual. ¿Qué dos propiedades evaluarías?",
+      "solution": "Frecuencia compatible con el RPO y reglas de retención que conserven los puntos mensuales. Contrastar con puntos creados realmente y una restauración medida.",
+      "quiz": {
+        "prompt": "¿Qué propiedad decide cuántos días permanece un punto disponible?",
+        "options": [
+          "Frecuencia",
+          "Tamaño de la VM",
+          "Retención"
+        ],
+        "feedback": [
+          "Determina cuándo se intenta crear un punto.",
+          "No fija por sí solo la retención.",
+          "Define su conservación según la política."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Una copia diaria retiene 90 días. ¿Cumple por ese motivo un RPO de cuatro horas?",
+        "options": [
+          "Sí, noventa días implican noventa puntos por hora",
+          "Solo depende de las etiquetas",
+          "No, la frecuencia diaria puede dejar cambios de hasta un día entre puntos"
+        ],
+        "feedback": [
+          "Confunde retención con frecuencia.",
+          "No determinan RPO.",
+          "La retención no reduce ese intervalo."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.15.04",
+      "title": "Copia y restauración",
+      "source": "https://learn.microsoft.com/es-es/training/modules/protect-virtual-machines-with-azure-backup/",
+      "theory": "Habilitá protección del origen y verificá que la copia finalizó con un punto disponible. Seleccioná un punto anterior al incidente y el modo de restauración apropiado: VM nueva, discos o archivos según soporte. Siempre que sea posible restaurá primero en destino separado. Validá contenido, arranque, coherencia de aplicación, red y permisos. Documentá el tiempo consumido y el desfase real.",
+      "task": "La corrupción comenzó a las 12:10 y hay puntos de 12:00 y 12:30. ¿Cuál investigarías primero?",
+      "solution": "El de las 12:00, anterior al incidente. Restauraría una copia de prueba y comprobaría integridad y transacciones antes de promoverla.",
+      "quiz": {
+        "prompt": "¿Qué demuestra que se puede recuperar el dato correcto?",
+        "options": [
+          "Restaurar un punto válido y verificar contenido representativo",
+          "Una política con nombre Crítico",
+          "Un aumento de cuota"
+        ],
+        "feedback": [
+          "Un trabajo de copia exitoso solo acredita la creación del punto.",
+          "No prueba resultados.",
+          "No verifica integridad."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "La restauración terminó pero el servicio nuevo no inicia. ¿Qué falta para aceptar la recuperación?",
+        "options": [
+          "Validación de arranque y dependencias de aplicación y red",
+          "Marcar éxito por el estado del trabajo",
+          "Eliminar inmediatamente la fuente"
+        ],
+        "feedback": [
+          "El resultado operativo aún no está probado.",
+          "No demuestra que la aplicación funcione.",
+          "Podría perder opciones de recuperación."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.15.05",
+      "title": "Azure Site Recovery",
+      "source": "https://learn.microsoft.com/es-es/azure/site-recovery/azure-to-azure-tutorial-enable-replication",
+      "theory": "Azure Site Recovery replica cargas compatibles para recuperación ante desastre. Configurá región y recursos de destino, relaciones de red, política, almacenamiento de caché cuando aplique y supervisión de salud. Revisá RPO observado y puntos disponibles. Un test failover en red aislada comprueba el arranque sin desviar tráfico real. La replicación de cambios recientes no reemplaza copias históricas contra corrupción.",
+      "task": "El equipo quiere probar el plan regional sin interrumpir producción. ¿Qué modalidad usarías?",
+      "solution": "Test failover hacia una red de prueba aislada. Validaría aplicación y dependencias, recogería resultados y ejecutaría la limpieza de la prueba.",
+      "quiz": {
+        "prompt": "¿Qué aporta una red aislada durante el test failover?",
+        "options": [
+          "Convierte la réplica en una copia histórica permanente",
+          "Impide toda verificación de aplicación",
+          "Permite validar la réplica sin mezclarla con producción"
+        ],
+        "feedback": [
+          "No reemplaza backup.",
+          "Puede prepararse con dependencias de prueba.",
+          "Reduce conflictos y evita redirigir usuarios."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "El último punto replicado ya contiene datos corruptos. ¿Qué debe decidir el administrador?",
+        "options": [
+          "Seleccionar un punto anterior válido o acudir a backup según retención",
+          "Conmutar siempre al último punto",
+          "Cambiar solo el tamaño de la VM"
+        ],
+        "feedback": [
+          "La réplica puede reproducir la corrupción.",
+          "Podría trasladar el problema.",
+          "No corrige los datos."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.15.06",
+      "title": "Conmutación regional",
+      "source": "https://learn.microsoft.com/es-es/azure/site-recovery/azure-to-azure-tutorial-failover-failback",
+      "theory": "En una conmutación de Site Recovery seleccioná el punto conforme al equilibrio entre pérdida aceptada y tiempo de recuperación. Coordiná orden de dependencias, inicio en destino, red y DNS, y evitá escrituras simultáneas incompatibles. Verificá el servicio antes de confirmar el punto elegido. Tras consolidar la recuperación, configurá reprotección para replicar en sentido inverso y ensayá el retorno según el plan.",
+      "task": "La aplicación ya responde en la región secundaria. ¿Qué trabajo queda antes de considerar protegido el nuevo primario?",
+      "solution": "Validar integridad y tráfico, confirmar la recuperación y verificar reprotección en la dirección correcta. La conmutación no crea automáticamente una estrategia de retorno probada.",
+      "quiz": {
+        "prompt": "¿Qué acción proporciona protección hacia la región de origen después de una conmutación confirmada?",
+        "options": [
+          "Borrar la política anterior sin comprobar nada",
+          "Reprotección según la configuración soportada",
+          "Reducir TTL solamente"
+        ],
+        "feedback": [
+          "No protege el nuevo primario.",
+          "Define la replicación en el sentido de retorno.",
+          "Afecta resolución DNS, no replica datos."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Debés escoger entre dos puntos de recuperación. ¿Qué guía la decisión?",
+        "options": [
+          "El número de etiquetas de destino",
+          "Consistencia necesaria, datos que pueden perderse y tiempo de recuperación",
+          "El nombre más corto"
+        ],
+        "feedback": [
+          "No determina contenido.",
+          "El punto más reciente puede no ser el adecuado para el incidente.",
+          "No indica integridad."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.15.07",
+      "title": "Seguimiento de copias",
+      "source": "https://learn.microsoft.com/es-es/azure/backup/monitoring-and-alerts-overview",
+      "theory": "Supervisá trabajos, puntos de recuperación y alertas de Azure Backup. Para análisis histórico configurá la recopilación requerida y el destino compatible de informes. Una notificación de fallo debe identificar fuente y operación; investigá causa, repará y verificá el siguiente punto válido. El porcentaje de trabajos correctos puede ocultar una carga crítica sin proteger. Compará cobertura observada con inventario esperado.",
+      "task": "Nueve trabajos de nueve finalizaron, pero el negocio tiene diez VM críticas. ¿Qué indicador falta?",
+      "solution": "Comparar las diez fuentes previstas con las instancias protegidas y la antigüedad de su último punto. El porcentaje de los trabajos ejecutados excluye la fuente omitida.",
+      "quiz": {
+        "prompt": "¿Qué revisar después de corregir un fallo de backup?",
+        "options": [
+          "Solo cerrar la alerta",
+          "Cambiar el nombre de la política",
+          "Nuevo trabajo exitoso y punto recuperable de la fuente correcta"
+        ],
+        "feedback": [
+          "No crea una copia.",
+          "No prueba ejecución.",
+          "Confirma que se restableció la protección."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "El responsable necesita evolución mensual de trabajos y cobertura. ¿Qué preparar?",
+        "options": [
+          "Un aumento de CPU del vault",
+          "Datos de diagnóstico e informes de Backup en un destino compatible",
+          "Solo una captura de la última alerta"
+        ],
+        "feedback": [
+          "No configura informes.",
+          "Permite consulta histórica según retención.",
+          "No contiene un historial representativo."
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "az104-01",
+  "title": "Administrar identidades en Microsoft Entra",
+  "summary": "Dar de alta personal interno y proveedores sin mezclar pertenencia, licencias y acceso.",
+  "prereq": "Conocer la diferencia entre directorio y suscripción.",
+  "domain": 1,
+  "diagram": {
+    "title": "Del alta a la verificación del usuario",
+    "rows": [
+      [
+        "Identidad",
+        "Objeto en el inquilino",
+        "Identificador único"
+      ],
+      [
+        "Pertenencia",
+        "Regla o lista asignada",
+        "Miembros comprobados"
+      ],
+      [
+        "Servicio",
+        "Licencia y registro",
+        "Acceso comprobado"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una usuaria cambia de área y conserva una licencia inesperada. ¿Qué dato explica mejor su origen?",
+    "options": [
+      "Solo su suscripción Azure",
+      "Solo la región de residencia del recurso",
+      "Asignaciones directas y heredadas por sus grupos"
+    ],
+    "feedback": [
+      "La licencia de usuario se gestiona en el directorio.",
+      "No origina pertenencias.",
+      "Permiten ubicar quién mantiene el producto activo."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.01.01",
+      "title": "Alta de usuarios y grupos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/create-configure-manage-identities/",
+      "theory": "En Microsoft Entra ID, un usuario miembro tiene una identidad en el directorio y un grupo permite administrar personas en conjunto. Para conceder acceso a recursos elegí un grupo de seguridad. Una pertenencia asignada se modifica explícitamente. Una pertenencia dinámica se calcula con reglas basadas en atributos y requiere licenciamiento compatible. Verificá el identificador del objeto y quién pertenece al grupo antes de asignar permisos.",
+      "task": "Necesitás dar acceso a dos personas concretas y comprobar el alta hoy. ¿Cómo lo prepararías?",
+      "solution": "Crearía un grupo de seguridad de pertenencia asignada, añadiría los dos usuarios y cotejaría sus identificadores en la lista de miembros. El permiso sobre recursos se concede en una operación separada.",
+      "quiz": {
+        "prompt": "¿Qué elegirías para administrar manualmente una lista estable de operadores?",
+        "options": [
+          "Grupo dinámico por departamento",
+          "Grupo de recursos",
+          "Grupo de seguridad asignado"
+        ],
+        "feedback": [
+          "La regla decidiría la pertenencia.",
+          "Agrupa infraestructura de Azure.",
+          "Permite incorporar y retirar miembros explícitamente."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "El directorio muestra dos personas con el mismo nombre visible. ¿Qué usarías para comprobar el alta correcta?",
+        "options": [
+          "El identificador de objeto del usuario en el inquilino",
+          "Solo el nombre para mostrar",
+          "La ubicación de la suscripción"
+        ],
+        "feedback": [
+          "Distingue los objetos aunque compartan nombre.",
+          "Puede repetirse.",
+          "No identifica al miembro del directorio."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.01.02",
+      "title": "Propiedades y mantenimiento",
+      "source": "https://learn.microsoft.com/es-es/training/modules/create-configure-manage-identities/",
+      "theory": "Las propiedades de un usuario, como departamento, ubicación de uso y nombre principal, cumplen funciones distintas. Una regla dinámica puede emplear un atributo, por lo que un cambio de departamento puede modificar el acceso heredado de grupos. El propietario de un grupo administra la pertenencia según sus facultades. Para identidades sincronizadas comprobá si el atributo se administra en el directorio de origen y verificá el resultado después de la sincronización.",
+      "task": "Una usuaria cambia a Finanzas pero sigue en el grupo dinámico de Ventas. ¿Qué compararías?",
+      "solution": "Compararía el valor del atributo, el origen autorizado para editarlo, la regla y su estado de procesamiento. Verificaría pertenencia efectiva después de la reevaluación.",
+      "quiz": {
+        "prompt": "Un atributo sincronizado vuelve a su valor anterior. ¿Dónde investigar primero?",
+        "options": [
+          "En el grupo de recursos",
+          "En el rol Reader",
+          "En el directorio que actúa como origen de ese atributo"
+        ],
+        "feedback": [
+          "No administra propiedades del usuario.",
+          "No determina el valor de departamento.",
+          "La siguiente sincronización puede sobrescribir el cambio local."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un grupo debe reflejar automáticamente el departamento vigente. ¿Qué evidencia demuestra el cambio?",
+        "options": [
+          "Regla aplicable y pertenencia resultante tras su procesamiento",
+          "Una etiqueta con el nombre del departamento",
+          "Ser propietario del grupo"
+        ],
+        "feedback": [
+          "Comprueba tanto el criterio como su efecto.",
+          "Una etiqueta de Azure no modifica Entra.",
+          "Propiedad y pertenencia son relaciones distintas."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.01.03",
+      "title": "Licenciamiento",
+      "source": "https://learn.microsoft.com/es-es/entra/fundamentals/licensing",
+      "theory": "Una licencia habilita planes de servicio para un usuario. Antes de asignarla comprobá disponibilidad de unidades, ubicación de uso y compatibilidad de planes. Puede asignarse directamente o heredarse de un grupo con licenciamiento compatible. Revisá los errores por usuario. Si la licencia proviene del grupo, eliminar una asignación directa no elimina la herencia. El centro de administración de Microsoft 365 permite gestionar asignaciones.",
+      "task": "La licencia sigue activa después de retirar la asignación directa. ¿Qué explicaría la observación?",
+      "solution": "Revisaría los orígenes de asignación y los grupos que conceden la misma licencia. Corregiría la asignación correspondiente después de revisar a los demás usuarios afectados.",
+      "quiz": {
+        "prompt": "¿Qué revisar antes de comprar unidades cuando una asignación falla para una sola persona?",
+        "options": [
+          "Ubicación de uso, planes y motivo del error",
+          "El color del grupo",
+          "La región del grupo de recursos"
+        ],
+        "feedback": [
+          "Hay causas independientes de la cantidad de licencias.",
+          "No modifica la asignación.",
+          "No es la ubicación de uso del usuario."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Un grupo concede un producto a treinta personas y solo una debe perderlo. ¿Qué investigarías antes de modificar la licencia del grupo?",
+        "options": [
+          "Cambiar el rol Azure de la persona",
+          "Otras asignaciones de esa persona y finalidad del grupo",
+          "Eliminar la licencia del grupo completo"
+        ],
+        "feedback": [
+          "RBAC de recursos no administra esa licencia.",
+          "Permite retirar la concesión correcta preservando a los demás.",
+          "Afectaría a los otros miembros."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.01.04",
+      "title": "Invitados",
+      "source": "https://learn.microsoft.com/es-es/training/modules/create-configure-manage-identities/",
+      "theory": "En colaboración B2B invitás a una persona externa a usar su identidad para acceder a recursos de tu organización. La invitación crea una representación en el inquilino anfitrión. Canjear la invitación establece la relación de acceso, mientras los permisos dependen de asignaciones posteriores. Revisá restricciones de colaboración, estado de canje, grupo, ámbito y retirada al concluir el trabajo.",
+      "task": "Una invitada ya canjeó la invitación pero no ve el proyecto. ¿Qué dos etapas separarías?",
+      "solution": "Confirmaría el inquilino activo y el objeto invitado. Después comprobaría la asignación sobre la aplicación o recurso concreto y los controles de entrada aplicables.",
+      "quiz": {
+        "prompt": "¿Qué prueba que la invitación fue aceptada?",
+        "options": [
+          "Un cambio en la cuota",
+          "El estado de canje del usuario invitado",
+          "Un rol Propietario en Azure"
+        ],
+        "feedback": [
+          "No guarda relación con la invitación.",
+          "Registra la aceptación de la relación externa.",
+          "Es autorización de recursos, no evidencia de canje."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se requiere acceso de una consultora a una única aplicación durante un contrato. ¿Qué diseño preserva la atribución?",
+        "options": [
+          "Usuario compartido de todo el equipo",
+          "Conceder acceso a toda la suscripción para canjear la invitación",
+          "Identidad B2B individual con acceso limitado y revisión al cierre"
+        ],
+        "feedback": [
+          "Dificulta identificar a cada operador.",
+          "El canje no exige ese alcance.",
+          "Vincula las acciones a la persona y permite retirar el acceso."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.01.05",
+      "title": "Autoservicio de contraseñas",
+      "source": "https://learn.microsoft.com/es-es/entra/identity/authentication/concept-sspr-howitworks",
+      "theory": "El autoservicio de restablecimiento de contraseña (SSPR) exige habilitar la población, contar con licencia aplicable y registrar los métodos admitidos. Los métodos exigidos para restablecer pueden diferir de los de inicio de sesión. En entornos híbridos, escribir el cambio en el directorio local requiere configurar escritura diferida compatible y permisos del conector. Probá con una cuenta piloto no administrativa.",
+      "task": "Un usuario de prueba entra en el grupo piloto y no logra restablecer su contraseña. ¿Qué verificarías?",
+      "solution": "Ámbito, licencia, registro y número de métodos válidos. Si el inicio de sesión depende del directorio local, comprobaría además la escritura diferida y su resultado.",
+      "quiz": {
+        "prompt": "¿Qué habilita una prueba representativa de SSPR en la nube?",
+        "options": [
+          "Solo registrar el teléfono de un administrador",
+          "Una asignación Contributor en Azure",
+          "Un usuario incluido, licenciado y registrado con los métodos requeridos"
+        ],
+        "feedback": [
+          "No registra al usuario de prueba.",
+          "No habilita el restablecimiento.",
+          "La habilitación del grupo por sí sola no completa el registro."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "La contraseña nueva debe funcionar también en el directorio local sincronizado. ¿Qué requisito adicional revisarías?",
+        "options": [
+          "La escritura diferida de contraseñas y sus permisos",
+          "Un bloqueo ReadOnly en Azure",
+          "El tamaño del grupo piloto"
+        ],
+        "feedback": [
+          "Propaga el cambio hacia el origen local compatible.",
+          "Controla operaciones sobre recursos.",
+          "No proporciona el canal de escritura."
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

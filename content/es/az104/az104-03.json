@@ -1,0 +1,295 @@
+{
+  "id": "az104-03",
+  "title": "Gobernar suscripciones y controlar costes",
+  "summary": "Implantar una norma por rama y demostrar que la operación cotidiana sigue funcionando.",
+  "prereq": "Conocer asignaciones por ámbito y ciclo de vida del grupo.",
+  "domain": 1,
+  "diagram": {
+    "title": "Tres controles que no se intercambian",
+    "rows": [
+      [
+        "Región autorizada",
+        "Azure Policy",
+        "Cumplimiento verificable"
+      ],
+      [
+        "Borrado accidental",
+        "Bloqueo administrativo",
+        "Eliminación rechazada"
+      ],
+      [
+        "Gasto previsto",
+        "Presupuesto",
+        "Aviso configurable"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Una directiva debe incorporar etiquetas a recursos existentes. ¿Qué plan tiene sentido?",
+    "options": [
+      "Bloquear el grupo como solo lectura antes de remediar",
+      "Revisar conformidad y ejecutar remediación con permisos adecuados",
+      "Confiar en que una etiqueta del grupo se copia por defecto"
+    ],
+    "feedback": [
+      "Puede impedir los cambios necesarios.",
+      "Una asignación no prueba que todas las etiquetas se hayan escrito.",
+      "La herencia física no es automática."
+    ],
+    "answer": 1
+  },
+  "sections": [
+    {
+      "id": "104.03.01",
+      "title": "Directivas",
+      "source": "https://learn.microsoft.com/es-es/azure/governance/policy/overview",
+      "theory": "Azure Policy evalúa recursos contra definiciones asignadas en un ámbito. Una iniciativa agrupa definiciones. Audit registra desviaciones y Deny puede impedir solicitudes que incumplen. Modify y DeployIfNotExists pueden requerir una identidad administrada con permisos y una tarea de remediación sobre recursos existentes. Una exención documenta una excepción. Revisá resultados de cumplimiento y probá una solicitud conforme y otra no conforme.",
+      "task": "La empresa quiere imponer regiones permitidas a producción. ¿Cómo reducirías el riesgo de la implantación?",
+      "solution": "Auditaría la rama, revisaría exclusiones justificadas y probaría Deny en un ámbito piloto. Confirmaría que el despliegue correcto funciona y el de región prohibida falla.",
+      "quiz": {
+        "prompt": "¿Qué permite reunir varias definiciones en una asignación coherente?",
+        "options": [
+          "Un bloqueo",
+          "Una iniciativa de Policy",
+          "Una etiqueta"
+        ],
+        "feedback": [
+          "Protege operaciones administrativas.",
+          "Agrupa definiciones relacionadas.",
+          "Clasifica el recurso."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Cambiar una política a Audit deja visibles recursos antiguos fuera de norma. ¿Qué significa?",
+        "options": [
+          "El informe registra desviaciones sin reparar su configuración",
+          "Todas las regiones se han permitido",
+          "Se eliminan en la próxima evaluación"
+        ],
+        "feedback": [
+          "Audit no migra recursos.",
+          "El informe puede seguir marcando incumplimientos.",
+          "Auditar no borra recursos."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.03.02",
+      "title": "Bloqueos",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources",
+      "theory": "Los bloqueos CanNotDelete y ReadOnly actúan en el plano de administración. El primero admite cambios pero protege frente al borrado. El segundo restringe escrituras y operaciones de administración que usan POST. Se heredan desde sus ámbitos superiores. Para retirar un bloqueo se necesitan permisos específicos. Proteger una cuenta no protege automáticamente sus datos frente a operaciones por el endpoint de datos.",
+      "task": "Un equipo quiere actualizar etiquetas sin poder borrar la cuenta accidentalmente. ¿Qué probarías?",
+      "solution": "Aplicaría CanNotDelete en el ámbito mínimo, comprobaría la modificación autorizada y el rechazo de eliminación. Probaría protección de datos por un mecanismo distinto.",
+      "quiz": {
+        "prompt": "¿Qué bloqueo permite modificar y evita eliminar un recurso?",
+        "options": [
+          "Audit",
+          "CanNotDelete",
+          "ReadOnly"
+        ],
+        "feedback": [
+          "Es un efecto de Policy.",
+          "Restringe la eliminación administrativa.",
+          "También restringe modificaciones."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Hay un bloqueo heredado del grupo de recursos. ¿Qué revisar antes de intentar quitarlo desde una VM?",
+        "options": [
+          "El ámbito donde se creó y el permiso para retirarlo",
+          "Solo la zona de la VM",
+          "El propietario del disco físico"
+        ],
+        "feedback": [
+          "La VM hereda la protección del ancestro.",
+          "No es un ámbito de herencia.",
+          "No administra bloqueos Azure."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.03.03",
+      "title": "Etiquetas",
+      "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/tag-resources",
+      "theory": "Las etiquetas son pares clave-valor. El recurso necesita admitir etiquetas y la identidad necesita permisos suficientes. Etiquetar el grupo no modifica por defecto cada recurso. Azure Policy puede agregar o corregir etiquetas donde corresponda. Cost Management puede aplicar herencia para el análisis de costes en ámbitos compatibles. Revisá los metadatos del recurso si el requisito exige que la etiqueta esté escrita allí.",
+      "task": "Un informe clasifica gastos por proyecto, pero una consulta del recurso no devuelve Proyecto. ¿Hay contradicción?",
+      "solution": "No necesariamente. Inspeccionaría herencia de etiquetas en informes y la asignación de Policy que debe escribir en los recursos.",
+      "quiz": {
+        "prompt": "¿Qué evidencia confirma que el recurso está etiquetado físicamente?",
+        "options": [
+          "Leer su colección de etiquetas",
+          "Ver solo una categoría de factura",
+          "Leer el nombre de su grupo"
+        ],
+        "feedback": [
+          "Muestra el metadato persistido en ese recurso.",
+          "Puede derivar de herencia de costes.",
+          "No copia etiquetas."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Hay que corregir recursos ya existentes mediante una directiva Modify. ¿Qué paso evaluarías?",
+        "options": [
+          "Conceder Reader al alumno",
+          "Una tarea de remediación con los permisos adecuados",
+          "Esperar a que cambie el nombre del grupo"
+        ],
+        "feedback": [
+          "No proporciona permisos de remediación.",
+          "La asignación no implica corregir retrospectivamente cada recurso.",
+          "El nombre no ejecuta la corrección."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.03.04",
+      "title": "Grupos de recursos",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/",
+      "theory": "Un grupo de recursos pertenece a una suscripción y almacena metadatos en una región, aunque sus recursos pueden estar en otras. Agrupá por ciclo de vida, acceso y operaciones conjuntas. El borrado del grupo afecta a los recursos contenidos. Antes de mover recursos validá tipos compatibles, dependencias, bloqueos, cuotas y permisos en origen y destino. El identificador de recurso puede cambiar al moverlo.",
+      "task": "Un entorno de demostración se retirará el viernes. ¿Dónde pondrías una base compartida con producción?",
+      "solution": "Fuera del grupo temporal. Revisaría dependencias antes de eliminarlo y comprobaría la disponibilidad de la base después.",
+      "quiz": {
+        "prompt": "¿Qué criterio favorece retirar recursos como conjunto?",
+        "options": [
+          "Tener nombres de longitud similar",
+          "Compartir ciclo de vida en un grupo propio",
+          "Compartir zona horaria"
+        ],
+        "feedback": [
+          "No relaciona las operaciones.",
+          "Permite acotar las operaciones conjuntas.",
+          "No controla el borrado."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se traslada un recurso a otro grupo. ¿Qué revisar en integraciones externas?",
+        "options": [
+          "Referencias al identificador completo",
+          "La necesidad automática de una nueva región",
+          "Que se hayan copiado todas las asignaciones personalizadas"
+        ],
+        "feedback": [
+          "La ruta ARM incluye el grupo de recursos.",
+          "Cambiar de grupo no mueve físicamente la carga.",
+          "La herencia y referencias deben verificarse."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.03.05",
+      "title": "Suscripciones",
+      "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/",
+      "theory": "La suscripción es un límite de administración, consumo y numerosas cuotas. Está vinculada a un directorio. Antes de desplegar comprobá inquilino, suscripción activa y permisos del operador. Cambiar la selección de suscripción cambia el destino de la herramienta. Transferir propiedad de facturación o cambiar el directorio asociado son operaciones diferentes con consecuencias propias sobre identidades y acceso.",
+      "task": "Dos suscripciones tienen un grupo llamado pruebas. ¿Cómo evitás desplegar en la incorrecta?",
+      "solution": "Verificaría el identificador de suscripción y el identificador completo del ámbito antes de validar y desplegar. Comprobaría luego la operación en ese ámbito.",
+      "quiz": {
+        "prompt": "¿Qué identifica sin ambigüedad la suscripción de destino?",
+        "options": [
+          "Solo el nombre de la VM",
+          "La región de la consola",
+          "Su identificador de suscripción"
+        ],
+        "feedback": [
+          "Puede existir en muchos ámbitos.",
+          "No selecciona la suscripción.",
+          "El nombre visible puede repetirse."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un operador tiene cuota disponible en desarrollo y el despliegue en producción falla por cuota. ¿Qué revisar?",
+        "options": [
+          "El texto del presupuesto",
+          "La cuota específica del servicio, región y suscripción de producción",
+          "El número de usuarios de desarrollo"
+        ],
+        "feedback": [
+          "No aprovisiona cuota.",
+          "La disponible en otro ámbito puede no aplicar.",
+          "No transfiere cuota."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.03.06",
+      "title": "Control del gasto",
+      "source": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/quick-acm-cost-analysis",
+      "theory": "Usá Cost Analysis para desglosar gasto observado por servicio, recurso, ámbito o etiquetas. Un presupuesto compara con importe real o previsto y puede avisar al alcanzar un umbral. Los datos pueden llegar con retardo. El presupuesto por sí solo no apaga recursos. Advisor propone oportunidades de ahorro que requieren validar rendimiento, uso y compromisos antes de aplicarse.",
+      "task": "Un proyecto duplicó la factura aunque mantuvo el número de VM. ¿Qué investigarías?",
+      "solution": "Compararía horas, tamaños, discos, transferencia y precios por servicio y período. Revisaría recomendaciones de Advisor contra las métricas del proyecto.",
+      "quiz": {
+        "prompt": "¿Qué usarías para avisar cuando el gasto previsto exceda un importe?",
+        "options": [
+          "Una etiqueta con el importe",
+          "Solo un bloqueo CanNotDelete",
+          "Presupuesto con umbral previsto y destinatarios"
+        ],
+        "feedback": [
+          "No evalúa el gasto.",
+          "No controla consumo.",
+          "Relaciona pronóstico y notificación."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Advisor propone reducir tamaño de una VM con cierre mensual. ¿Qué comprobación evita una degradación?",
+        "options": [
+          "Medir el ciclo completo, incluido el pico",
+          "Aplicar todas las sugerencias a la vez",
+          "Reducir el presupuesto"
+        ],
+        "feedback": [
+          "Una media parcial puede ocultar demanda crítica.",
+          "Dificulta atribuir impacto.",
+          "No cambia el tamaño ni demuestra capacidad."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.03.07",
+      "title": "Grupos de administración",
+      "source": "https://learn.microsoft.com/es-es/azure/governance/management-groups/overview",
+      "theory": "Los grupos de administración organizan suscripciones de un directorio en una jerarquía. Una suscripción pertenece a un padre a la vez. Las asignaciones superiores pueden alcanzar sus descendientes. Mover una suscripción entre ramas cambia políticas y roles heredados, además de exigir permisos adecuados. Diseñá ramas estables y verificá el cumplimiento efectivo después del movimiento.",
+      "task": "Vas a mover pruebas a la rama Producción. ¿Qué dos inventarios compararías primero?",
+      "solution": "Directivas y roles heredados en origen y destino. Revisaría el impacto sobre despliegues permitidos y acceso de operadores antes de trasladar la suscripción.",
+      "quiz": {
+        "prompt": "¿Qué ámbito permite imponer una política común a varias suscripciones hermanas?",
+        "options": [
+          "Un grupo de recursos de una de ellas",
+          "Una zona de disponibilidad",
+          "Su grupo de administración padre"
+        ],
+        "feedback": [
+          "No contiene suscripciones.",
+          "Es un aislamiento físico.",
+          "Proporciona herencia a las descendientes."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Tras mover una suscripción cambian los recursos que puede crear su equipo. ¿Qué dato explica el cambio?",
+        "options": [
+          "Las asignaciones efectivas de su nueva rama",
+          "La región de las VM pasó a la del padre",
+          "Todas las licencias se reasignaron"
+        ],
+        "feedback": [
+          "El movimiento cambia ancestros y controles heredados.",
+          "Los grupos de administración no tienen ese efecto.",
+          "El movimiento no concede licencias."
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { courseInfo } from "../../packages/courses";
 import React, { useState, useEffect } from "react";
 import {
   ArrowRight,
@@ -9,7 +10,7 @@ import {
 import type { Catalog, Profile, Exam, Track } from "../../packages/model";
 import { go, percent } from "./ui";
 import type { Send } from "./ui";
-import { domainScores, examTitle, startFundamentals } from "./Fundamentos";
+import { domainScores, examTitle, startCourse } from "./Course";
 export function ExamView({
   exam,
   catalog,
@@ -231,9 +232,16 @@ export function recommendation(p: Profile, c: Catalog) {
     return {
       text: "En tu última evaluación quedó una respuesta por revisar.",
       title: c.lessons.find((l) => l.id === q.lesson)!.title,
-      page: "clase/" + q.lesson,
+      page: "clase/" + q.lesson + (q.objective ? "/" + q.objective : ""),
     };
   }
+  const exercise = p.exercises?.findLast((a) => !a.done);
+  if (exercise)
+    return {
+      text: "Quedan sondas por comprobar en tu ensayo.",
+      title: c.exercises.find((x) => x.lesson === exercise.lesson)!.title,
+      page: "clase/" + exercise.lesson + "/diagnostico",
+    };
   const active = p.attempts.findLast(
     (a) =>
       !a.done && a === p.attempts.findLast((t) => t.scenario === a.scenario),
@@ -279,8 +287,10 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
           [
             new Set(p.attempts.filter((a) => a.done).map((a) => a.scenario))
               .size +
+              new Set(p.exercises?.filter((a) => a.done).map((a) => a.lesson))
+                .size +
               "/" +
-              c.labs.length,
+              (c.labs.length + c.exercises.length),
             "Laboratorios resueltos",
           ],
           [p.exams.filter((e) => e.finished).length, "Evaluaciones entregadas"],
@@ -327,6 +337,18 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
                 <small>
                   {hits} aciertos en {results.length} respuestas
                 </small>
+                {p.workshops?.[l.id] && (
+                  <small>
+                    Taller{" "}
+                    {p.workshops[l.id].checks.every(Boolean)
+                      ? "resuelto"
+                      : "en revisión"}{" "}
+                    ·{" "}
+                    {p.workshops[l.id].guided
+                      ? "con orientación"
+                      : "sin orientación"}
+                  </small>
+                )}
                 {decisions.length > 0 && (
                   <small>
                     {solved.length} de {decisions.length} decisiones prácticas
@@ -340,21 +362,37 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
       </div>
       <h2>Historial de prácticas</h2>
       <div className="panel">
-        {p.attempts.length ? (
-          p.attempts
-            .slice()
-            .reverse()
-            .map((a) => (
+        {p.exercises
+          ?.slice()
+          .reverse()
+          .map((a) => {
+            const exercise = c.exercises.find((x) => x.lesson === a.lesson)!;
+            return (
               <div className="data-row" key={a.id}>
-                <b>{c.labs.find((l) => l.id === a.scenario)!.title}</b>
+                <b>{exercise.title}</b>
                 <span>
-                  {a.done ? "Resuelto" : "En curso"} · {a.hints} pistas
+                  {a.done ? "Resuelto" : "En curso"} ·{" "}
+                  {Object.values(a.observations).filter((o) => o.ok).length}/
+                  {exercise.probes.length} sondas verificadas
                 </span>
               </div>
-            ))
-        ) : (
-          <p>Tu primer intento aparecerá aquí al abrir un laboratorio.</p>
-        )}
+            );
+          })}
+        {p.attempts.length
+          ? p.attempts
+              .slice()
+              .reverse()
+              .map((a) => (
+                <div className="data-row" key={a.id}>
+                  <b>{c.labs.find((l) => l.id === a.scenario)!.title}</b>
+                  <span>
+                    {a.done ? "Resuelto" : "En curso"} · {a.hints} pistas
+                  </span>
+                </div>
+              ))
+          : !p.exercises?.length && (
+              <p>Tu primer intento aparecerá aquí al abrir un laboratorio.</p>
+            )}
       </div>
     </>
   );
@@ -380,34 +418,32 @@ export function Assessments({
       <div className="kicker">Evaluación del aprendizaje</div>
       <h1>Evaluaciones</h1>
       <p className="lead">
-        Evaluá cada módulo de fundamentos, ensayá los tres dominios de AZ-900 o
-        repasá el módulo inicial de AZ-104.
+        Elegí una certificación para evaluar un módulo o rendir un simulacro de
+        todos sus dominios.
       </p>
       <div className="course-grid">
         {(["AZ-900", "AZ-104"] as const).map((t) => (
           <section className="panel" key={t}>
             <div className="tag">{t}</div>
             <h2>{t === "AZ-900" ? "Fundamentos" : "Administración"}</h2>
-            {t === "AZ-900" ? (
-              <>
-                <p>
-                  Simulacro integral de 40 preguntas en 45 minutos. Cada módulo
-                  tiene además una evaluación por objetivos.
-                </p>
-                <div className="actions">
-                  <button onClick={() => go("ruta/AZ-900")}>
-                    Elegir módulo
-                  </button>
-                  <button
-                    className="primary"
-                    onClick={() => startFundamentals(send)}
-                  >
-                    Abrir simulacro integral
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
+            <>
+              <p>
+                Simulacro integral de 40 preguntas en {courseInfo[t].minutes}{" "}
+                minutos. Cada módulo tiene además una evaluación por objetivos.
+              </p>
+              <div className="actions">
+                <button onClick={() => go("ruta/" + t)}>Elegir módulo</button>
+                <button
+                  className="primary"
+                  onClick={() => startCourse(send, t)}
+                >
+                  Abrir simulacro integral
+                </button>
+              </div>
+            </>
+            {t === "AZ-104" && (
+              <details>
+                <summary>Repasar las clases introductorias</summary>
                 <p>
                   La prueba de módulo incluye tres preguntas. El miniensayo
                   incluye cuatro y dura cinco minutos.
@@ -423,7 +459,7 @@ export function Assessments({
                     Miniensayo
                   </button>
                 </div>
-              </>
+              </details>
             )}
           </section>
         ))}

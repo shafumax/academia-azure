@@ -78,11 +78,19 @@ export function Theory({ track }: { track: Track }) {
               <small>{t.id}</small>
               <b>{t.name}</b>
               <p>{t.goal}</p>
-              {track === "AZ-900" && (
-                <a href={"#clase/az900-" + t.id.split(".")[1] + "/" + t.id}>
-                  Estudiar este objetivo
-                </a>
-              )}
+
+              <a
+                href={
+                  "#clase/az" +
+                  t.id.split(".")[0] +
+                  "-" +
+                  t.id.split(".")[1] +
+                  "/" +
+                  t.id
+                }
+              >
+                Estudiar este objetivo
+              </a>
               {t.sources.map((s) => (
                 <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
                   {s.label} ↗{" "}

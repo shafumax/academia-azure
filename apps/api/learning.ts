@@ -1,16 +1,10 @@
+import { exercises, runExercise } from "./operations.ts";
 import { randomUUID, randomInt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { apply, grade, initialCloud } from "../../packages/simulation.ts";
 import { parse, examples } from "../../packages/commands.ts";
-import {
-  units,
-  questions,
-  practice,
-  finalPools,
-  workshops,
-  multiple,
-  type BankItem,
-} from "./fundamentals.ts";
+import { courses, type BankItem } from "./courses.ts";
+import { courseInfo } from "../../packages/courses.ts";
 import type {
   Action,
   Attempt,
@@ -33,20 +27,33 @@ const legacyBank = content.questions as (Question & {
   answer: number;
   feedback: string[];
 })[];
-const bank: BankItem[] = [...legacyBank, ...questions, ...multiple];
+const allCourses = Object.values(courses);
+const units = allCourses.flatMap((c) => c.units);
+const questions = allCourses.flatMap((c) => c.questions);
+const workshops = allCourses.flatMap((c) => c.workshops);
+const bank: BankItem[] = [
+  ...legacyBank,
+  ...questions,
+  ...allCourses.flatMap((c) => c.multiple),
+];
 const legacyDecisions = JSON.parse(
   readFileSync(
     new URL("../../content/es/decisiones.json", import.meta.url),
     "utf8",
   ),
 ) as (Catalog["cases"][number] & { answer: number; feedback: string[] })[];
-const decisions = [...legacyDecisions, ...practice];
+const decisions = [
+  ...legacyDecisions,
+  ...allCourses.flatMap((c) => c.practice),
+];
 export const catalog: Catalog = {
   ...content,
+  exercises,
   lessons: [
     ...content.lessons.filter((l) => l.track === "AZ-900"),
-    ...units,
+    ...courses["AZ-900"].units,
     ...content.lessons.filter((l) => l.track === "AZ-104"),
+    ...courses["AZ-104"].units,
   ],
   cases: decisions.map(({ answer, feedback, ...rest }) => rest),
   questions: bank.map(({ answer, feedback, correctOptions, ...q }) => q),
@@ -87,6 +94,12 @@ function shuffle<T>(items: T[]) {
 }
 export function change(p: Profile, a: Action, now = Date.now()) {
   const v = a.value ?? "";
+  if (
+    a.type === "exerciseStart" ||
+    a.type === "exerciseApply" ||
+    a.type === "exerciseProbe"
+  )
+    return runExercise(p, a, catalog.version);
   if (a.type === "workshop") {
     const w = workshops.find((x) => x.lesson === a.id);
     const values = a.values;
@@ -167,8 +180,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     if (
       !["AZ-900", "AZ-104"].includes(v) ||
       !["ensayo", "modulo", "unidad", "integral"].includes(a.mode ?? "") ||
-      ((a.mode === "unidad" || a.mode === "integral") && v !== "AZ-900") ||
-      (a.mode === "unidad" && !units.some((l) => l.id === a.id))
+      (a.mode === "unidad" &&
+        !units.some((l) => l.id === a.id && l.track === v))
     )
       throw Error("Elegí una evaluación válida.");
     const lesson = a.mode === "unidad" ? a.id : undefined;
@@ -184,7 +197,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       return;
     let ids: string[];
     if (a.mode === "integral") {
-      const counts = [11, 16, 13];
+      const counts = courseInfo[v as Track].distribution;
+      const { finalPools } = courses[v as Track];
       ids = shuffle(
         finalPools.flatMap((pool, i) => [
           ...shuffle([...pool.single]).slice(0, counts[i] - 2),
@@ -217,7 +231,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       answers: {},
       deadline:
         a.mode === "integral"
-          ? now + 45 * 60_000
+          ? now + courseInfo[v as Track].minutes * 60_000
           : a.mode === "ensayo"
             ? now + 5 * 60_000
             : null,

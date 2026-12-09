@@ -107,3 +107,9 @@ Cada vista dará prioridad a una tarea. La lección reunirá la pregunta, la fig
 La portada del alumno prioriza la próxima práctica, el motivo de la recomendación y el botón para retomarla. La lección ofrece una explicación breve y un ejemplo editable. El espacio de trabajo muestra el recurso, el encargo y la evidencia obtenida. En móvil, las vistas de encargo, portal y terminal se alternan conservando foco, historial y estado. Los errores llevan código técnico y explicación en español. Tema, contraste, foco visible, navegación por teclado y avisos de estado forman parte de los criterios de aceptación.
 
 La verificación combina pruebas de reglas de dominio y permisos con casos de equivalencia portal/CLI/PowerShell, validación del contenido y pruebas de extremo a extremo. Cada laboratorio tendrá una solución de referencia y contraejemplos. El piloto debe detectar tanto falsas aprobaciones como mensajes que impiden a un principiante descubrir qué investigar.
+
+## Ruta de administración publicada en la versión 0.3.0
+
+Los módulos, diagramas, casos y bancos de autoría propia se cargan desde `content/es/az104/`. La API conserva las claves de corrección. Cada simulacro persiste la muestra por dominio, sus respuestas, la revisión de contenido y el vencimiento en el perfil de PostgreSQL. Las claves anteriores de ambas rutas siguen disponibles.
+
+Los cuatro diagnósticos de Blob, App Service, NSG y restauración modelan un conjunto finito de configuraciones y resultados. El alumno aplica cambios y ejecuta sondas sobre ese estado. Un cambio efectivo invalida la evidencia de la configuración anterior. El servidor acredita el ensayo cuando todas las sondas observan el resultado previsto. Los tres laboratorios de identidad y acceso utilizan el motor compartido del portal y las terminales. Los siete escenarios funcionan sin suscripción.

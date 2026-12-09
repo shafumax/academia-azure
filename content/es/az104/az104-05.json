@@ -1,0 +1,223 @@
+{
+  "id": "az104-05",
+  "title": "Aprovisionar y proteger una cuenta de almacenamiento",
+  "summary": "Elegir replicación, cifrado y herramientas a partir de las pérdidas que admite la carga.",
+  "prereq": "Distinguir acceso a la cuenta de acceso a sus objetos.",
+  "domain": 2,
+  "diagram": {
+    "title": "Caminos de protección de almacenamiento",
+    "rows": [
+      [
+        "Hardware local",
+        "Copias de la cuenta",
+        "Tolerancia según redundancia"
+      ],
+      [
+        "Contenedores elegidos",
+        "Regla de objetos",
+        "Réplica asíncrona"
+      ],
+      [
+        "Datos en reposo",
+        "Clave activa",
+        "Acceso criptográfico"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "El destino contiene una réplica de la última escritura incorrecta. ¿Qué mecanismo necesitás evaluar para volver al estado anterior?",
+    "options": [
+      "Solo ampliar redundancia zonal",
+      "Solo otra clave administrada",
+      "Protección histórica como versiones o copia de seguridad"
+    ],
+    "feedback": [
+      "No selecciona el pasado.",
+      "Protege cifrado, no el historial.",
+      "Una réplica reciente puede incluir el cambio erróneo."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.05.01",
+      "title": "Aprovisionar una cuenta",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-storage-accounts/",
+      "theory": "Una cuenta de almacenamiento define un espacio de nombres, ubicación, redundancia y prestaciones. Para usos mixtos suele convenir una cuenta estándar de uso general v2. Las cuentas premium especializadas ofrecen tipos de servicio concretos. Verificá disponibilidad regional, nombre global único, requisitos de red, transferencia segura y acceso público antes de crearla. Inspeccioná el endpoint que corresponde al servicio utilizado.",
+      "task": "Un proyecto utiliza colas, blobs y tablas estándar. ¿Qué compararías al seleccionar el tipo de cuenta?",
+      "solution": "Verificaría que la cuenta admita los tres servicios, la redundancia y la región requeridas. Una cuenta premium especializada podría no incluirlos todos.",
+      "quiz": {
+        "prompt": "¿Qué propiedad de una cuenta influye en los servicios que admite?",
+        "options": [
+          "El nombre del grupo de administración",
+          "El tipo de cuenta y su rendimiento",
+          "El nombre de la etiqueta"
+        ],
+        "feedback": [
+          "No determina los servicios de datos.",
+          "Una especializada puede limitar el conjunto disponible.",
+          "Clasifica metadatos."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Un nombre de cuenta válido ya pertenece a otro cliente. ¿Qué corrección harías?",
+        "options": [
+          "Cambiar el contenedor",
+          "Elegir otro nombre globalmente único",
+          "Cambiar solo de suscripción"
+        ],
+        "feedback": [
+          "La colisión se produce en la cuenta.",
+          "El nombre participa en el endpoint del servicio.",
+          "No libera el nombre global."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.05.02",
+      "title": "Redundancia de la cuenta",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-redundancy",
+      "theory": "LRS mantiene copias en una ubicación primaria. ZRS distribuye copias de forma síncrona entre zonas. GRS agrega replicación asíncrona hacia una secundaria y GZRS combina zonas primarias con copia geográfica. Las variantes RA permiten lectura desde el endpoint secundario antes de una conmutación. Comprobá si la conversión elegida es compatible y qué puede perderse por el desfase regional. Redundancia y restauración histórica cubren riesgos distintos.",
+      "task": "Un requisito exige leer desde la secundaria durante pruebas sin promoverla y tolerar una caída de zona en la primaria.",
+      "solution": "Evaluaría RA-GZRS si está disponible y la carga tolera lectura potencialmente desactualizada. Probaría explícitamente el endpoint secundario.",
+      "quiz": {
+        "prompt": "¿Qué propiedad añade el prefijo RA a una modalidad georredundante?",
+        "options": [
+          "Escritura simultánea en las dos regiones",
+          "Replicación entre regiones síncrona",
+          "Lectura de la secundaria antes de la conmutación"
+        ],
+        "feedback": [
+          "La secundaria no se convierte así en primaria escribible.",
+          "La transferencia regional sigue siendo asíncrona.",
+          "El cliente debe utilizar el endpoint apropiado."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Se debe recuperar una versión borrada hace una semana. ¿Por qué la redundancia geográfica sola resulta insuficiente?",
+        "options": [
+          "El tamaño de cuenta es fijo",
+          "Una eliminación válida también puede propagarse",
+          "La secundaria nunca recibe datos"
+        ],
+        "feedback": [
+          "No determina retención histórica.",
+          "Se necesita protección histórica apropiada.",
+          "Sí recibe copias asíncronas."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.05.03",
+      "title": "Replicación de objetos",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/object-replication-overview",
+      "theory": "La replicación de objetos copia de forma asíncrona blobs de bloques entre cuentas compatibles mediante reglas que relacionan contenedores. Se necesita versionado en origen y destino y registro de cambios en origen. Revisá compatibilidad de cuenta, filtros de prefijo, política en ambos extremos y si la regla incluye objetos preexistentes. Comprobá el estado del blob en el destino antes de declarar completada la transferencia.",
+      "task": "Los blobs nuevos llegan a destino y los antiguos no. ¿Qué revisar antes de recrear la cuenta?",
+      "solution": "Revisaría el período de creación cubierto por la regla y los prefijos. Probaría con un blob del prefijo incluido y confirmaría su estado de replicación.",
+      "quiz": {
+        "prompt": "¿Qué requisito se aplica a ambos extremos de la replicación de objetos?",
+        "options": [
+          "Versionado de blobs",
+          "Registro de cambios en ambos extremos como regla general",
+          "IP pública para cada blob"
+        ],
+        "feedback": [
+          "Se requiere en las dos cuentas compatibles.",
+          "El requisito específico es en origen.",
+          "La dirección no se asigna por objeto."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Un administrador necesita que solo se copien objetos del prefijo facturas. ¿Qué configuración revisar?",
+        "options": [
+          "Una etiqueta del grupo de recursos",
+          "Una regla de escalado",
+          "Regla de replicación entre contenedores con filtro de prefijo"
+        ],
+        "feedback": [
+          "No selecciona blobs.",
+          "Controla capacidad de cómputo.",
+          "Permite acotar los objetos elegibles."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.05.04",
+      "title": "Cifrado de cuenta",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-service-encryption",
+      "theory": "Storage cifra los datos en reposo. Las claves administradas por Microsoft simplifican la operación. Con claves administradas por el cliente, Azure Storage usa una identidad para acceder a la clave en Key Vault o Managed HSM según configuración. Verificá permisos de clave, red, protección del almacén y disponibilidad de versiones. Deshabilitar o perder acceso a una clave activa puede impedir el acceso a los datos.",
+      "task": "La cuenta deja de servir datos después de cambiar restricciones de Key Vault. ¿Qué verificarías antes de modificar las ACL de blobs?",
+      "solution": "Comprobaría acceso de la identidad de la cuenta a la clave, estado y versión de la clave y controles de red. Después probaría lectura de un objeto conocido.",
+      "quiz": {
+        "prompt": "¿Qué componente necesita acceso a la clave administrada por el cliente para Storage?",
+        "options": [
+          "Cada lector humano de blobs como administrador del almacén",
+          "La subred como propietario del directorio",
+          "La identidad configurada para la cuenta"
+        ],
+        "feedback": [
+          "No es el diseño requerido.",
+          "No sustituye una identidad autorizada.",
+          "Ejecuta operaciones criptográficas autorizadas."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "¿Qué hay que preservar al rotar una clave que protege almacenamiento?",
+        "options": [
+          "Una nueva región por versión",
+          "Disponibilidad y permisos de la versión necesaria hasta verificar el cambio",
+          "Solo la etiqueta del almacén"
+        ],
+        "feedback": [
+          "La rotación no implica migración regional.",
+          "Evita interrumpir operaciones que aún dependan de ella.",
+          "No garantiza acceso criptográfico."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.05.05",
+      "title": "Herramientas de datos",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-use-azcopy-v10",
+      "theory": "Storage Explorer facilita inspección y transferencia gráfica. AzCopy automatiza copias entre rutas locales y endpoints compatibles. Elegí autenticación Entra o SAS apropiada, comprobá permisos de lectura de origen y escritura de destino y verificá rutas, filtros y resultados del trabajo. La sincronización puede eliminar contenido según opciones seleccionadas. Revisá el alcance antes de aplicarla a datos existentes.",
+      "task": "Vas a copiar un lote entre dos contenedores. ¿Qué comprobación aporta más que un mensaje de inicio?",
+      "solution": "Revisaría el estado final del trabajo, recuento de transferencias y errores, y cotejaría muestras en el destino. Probaría antes con un subconjunto y permisos mínimos.",
+      "quiz": {
+        "prompt": "¿Qué herramienta se presta a un trabajo repetible de transferencia por comandos?",
+        "options": [
+          "AzCopy",
+          "Azure Advisor",
+          "Azure Policy"
+        ],
+        "feedback": [
+          "Permite automatizar y observar el resultado de transferencias.",
+          "Emite recomendaciones.",
+          "Evalúa configuración."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una copia lee correctamente del origen pero devuelve autorización denegada al crear el objeto. ¿Qué revisarías primero?",
+        "options": [
+          "Permisos de datos y red del destino",
+          "Solo la licencia del lector de origen",
+          "El nivel de soporte del grupo de recursos"
+        ],
+        "feedback": [
+          "La lectura del origen no demuestra escritura en destino.",
+          "No concede escritura remota.",
+          "No autoriza el plano de datos."
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { Actor, Check, Cloud, Scenario } from "./simulation.ts";
 import type { Shell } from "./commands.ts";
 export type Track = "AZ-900" | "AZ-104";
 export type UnitSection = {
+  example?: { title: string; code: string; interpretation: string };
   id: string;
   title: string;
   source: string;
@@ -67,7 +68,23 @@ export type Question = {
   prompt: string;
   options: string[];
 };
+export type Exercise = {
+  lesson: string;
+  title: string;
+  brief: string;
+  fields: { label: string; options: string[] }[];
+  probes: string[];
+};
+export type ExerciseAttempt = {
+  id: string;
+  lesson: string;
+  contentVersion: number;
+  values: number[];
+  observations: Record<number, { result: string; ok: boolean }>;
+  done: boolean;
+};
 export type Catalog = {
+  exercises: Exercise[];
   cases: {
     id: string;
     lesson: string;
@@ -113,6 +130,7 @@ export type Exam = {
   }[];
 };
 export type Profile = {
+  exercises?: ExerciseAttempt[];
   workshops?: Record<
     string,
     { values: number[]; checks: boolean[]; feedback: string[]; guided: boolean }
@@ -135,6 +153,9 @@ export const emptyProfile = (): Profile => ({
 });
 export type Action = {
   type:
+    | "exerciseStart"
+    | "exerciseApply"
+    | "exerciseProbe"
     | "workshop"
     | "theme"
     | "decision"

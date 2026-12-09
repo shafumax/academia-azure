@@ -1,0 +1,362 @@
+[
+  {
+    "id": "multi-104.01.04",
+    "lesson": "az104-01",
+    "objective": "104.01.04",
+    "prompt": "Una consultora necesita colaborar durante un mes con sus propias credenciales. ¿Qué dos tareas separan la incorporación de la autorización?",
+    "pick": 2,
+    "options": [
+      "Compartir la contraseña de administración",
+      "Transferirle la suscripción",
+      "Invitar su identidad externa",
+      "Asignar solo el acceso que exige la tarea"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Impide la atribución individual y concede privilegios innecesarios.",
+      "La colaboración no exige cambiar la titularidad.",
+      "El objeto invitado representa a la colaboradora en el directorio.",
+      "La invitación por sí sola no concede permisos sobre recursos."
+    ]
+  },
+  {
+    "id": "multi-104.02.03",
+    "lesson": "az104-02",
+    "objective": "104.02.03",
+    "prompt": "Un usuario conserva acceso después de quitar una asignación en el recurso. ¿Qué dos fuentes de permisos revisarías?",
+    "pick": 2,
+    "options": [
+      "La zona de disponibilidad",
+      "Asignaciones heredadas del grupo de recursos o la suscripción",
+      "Roles asignados a grupos de los que es miembro",
+      "El nombre visible del recurso"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "La ubicación no determina la herencia de roles.",
+      "Las asignaciones en ámbitos superiores pueden seguir siendo efectivas.",
+      "La pertenencia puede aportar permisos adicionales.",
+      "Cambiar un nombre no concede roles."
+    ]
+  },
+  {
+    "id": "multi-104.03.06",
+    "lesson": "az104-03",
+    "objective": "104.03.06",
+    "prompt": "Un equipo necesita anticipar desvíos presupuestarios y explicar el gasto por aplicación. ¿Qué configurarías?",
+    "pick": 2,
+    "options": [
+      "Un presupuesto con alertas",
+      "Etiquetas consistentes para analizar costos",
+      "Un bloqueo de eliminación",
+      "Un NSG por factura"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Notifica al alcanzar umbrales configurados.",
+      "Permiten agrupar costos atribuibles por aplicación.",
+      "Protege recursos pero no analiza facturación.",
+      "Las reglas de red no clasifican cargos."
+    ]
+  },
+  {
+    "id": "multi-104.04.02",
+    "lesson": "az104-04",
+    "objective": "104.04.02",
+    "prompt": "Entregás acceso temporal de lectura a un único blob mediante SAS. ¿Qué dos restricciones configurás?",
+    "pick": 2,
+    "options": [
+      "Acotar el recurso y la fecha de expiración",
+      "Incluir la clave de cuenta en la URL",
+      "Conceder eliminación para poder descargar",
+      "Limitar los permisos a lectura"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Reduce el alcance y el período de uso.",
+      "No forma parte del acceso delegado que recibe el usuario.",
+      "La descarga no requiere borrar.",
+      "El consumidor no necesita modificar el objeto."
+    ]
+  },
+  {
+    "id": "multi-104.05.02",
+    "lesson": "az104-05",
+    "objective": "104.05.02",
+    "prompt": "Comparás LRS y ZRS para una carga que debe tolerar la pérdida de una zona. ¿Qué dos afirmaciones sustentan tu decisión?",
+    "pick": 2,
+    "options": [
+      "LRS crea una réplica geográfica accesible",
+      "ZRS reemplaza el historial de versiones",
+      "ZRS distribuye réplicas entre zonas de la región",
+      "Comprobar que el tipo de cuenta y la región admitan ZRS"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Las copias LRS se mantienen en una ubicación física.",
+      "La redundancia también replica cambios lógicos.",
+      "La separación zonal está diseñada para ese incidente.",
+      "La disponibilidad del servicio condiciona el diseño."
+    ]
+  },
+  {
+    "id": "multi-104.06.06",
+    "lesson": "az104-06",
+    "objective": "104.06.06",
+    "prompt": "Revisás una política de ciclo de vida que archiva blobs. ¿Qué dos aspectos comprobarías antes de aplicarla?",
+    "pick": 2,
+    "options": [
+      "La prioridad de la ruta de red",
+      "El filtro que selecciona los blobs",
+      "La tolerancia de la aplicación al tiempo de rehidratación",
+      "El color del contenedor en el portal"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "No selecciona datos para la política.",
+      "Delimita a qué objetos se aplicará la acción.",
+      "El nivel de archivo requiere recuperar los datos antes del acceso en línea.",
+      "No interviene en la evaluación de reglas."
+    ]
+  },
+  {
+    "id": "multi-104.07.04",
+    "lesson": "az104-07",
+    "objective": "104.07.04",
+    "prompt": "Un despliegue va a usar una plantilla declarativa en un grupo compartido. ¿Qué revisarías antes de ejecutarlo?",
+    "pick": 2,
+    "options": [
+      "El grupo objetivo y los parámetros del entorno",
+      "Los cambios previstos mediante what-if",
+      "La cantidad de pestañas abiertas en el portal",
+      "La asignación automática de propietario a la plantilla"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Determinan qué recursos recibirán la configuración.",
+      "Ayuda a detectar modificaciones inesperadas antes del despliegue.",
+      "No cambia el alcance del despliegue.",
+      "Una plantilla no adquiere permisos por guardarse."
+    ]
+  },
+  {
+    "id": "multi-104.08.05",
+    "lesson": "az104-08",
+    "objective": "104.08.05",
+    "prompt": "Se adjuntó un disco de datos nuevo y vacío a una VM Windows. ¿Qué pasos permiten a una aplicación empezar a escribir archivos?",
+    "pick": 2,
+    "options": [
+      "Inicializarlo y crear un volumen utilizable en el huésped",
+      "Eliminar el disco del sistema operativo",
+      "Crear una zona DNS privada",
+      "Verificar que el huésped detecta el disco correcto"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Adjuntarlo por sí solo no prepara un sistema de archivos.",
+      "Destruiría el entorno que ejecuta la aplicación.",
+      "La resolución de nombres no prepara almacenamiento local.",
+      "Evita actuar sobre un disco que ya contiene datos."
+    ]
+  },
+  {
+    "id": "multi-104.10.08",
+    "lesson": "az104-10",
+    "objective": "104.10.08",
+    "prompt": "Vas a intercambiar producción y preproducción en App Service. ¿Qué dos comprobaciones reducen el riesgo?",
+    "pick": 2,
+    "options": [
+      "Eliminar la ranura de producción antes de empezar",
+      "Convertir cada dominio en una subred",
+      "Validar la nueva versión en la ranura de origen",
+      "Identificar ajustes que deben permanecer asociados a su ranura"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Impediría el intercambio previsto.",
+      "Un dominio personalizado no controla el intercambio.",
+      "Permite detectar fallos antes del intercambio.",
+      "Las cadenas de conexión específicas del entorno pueden marcarse como ajustes de ranura."
+    ]
+  },
+  {
+    "id": "multi-104.11.04",
+    "lesson": "az104-11",
+    "objective": "104.11.04",
+    "prompt": "Una subred debe enviar un prefijo remoto a una aplicación virtual de red. ¿Qué dos configuraciones intervienen?",
+    "pick": 2,
+    "options": [
+      "Asignar un rol de facturación al tráfico",
+      "Asociar la tabla de rutas a la subred de origen",
+      "Configurar el prefijo y la IP del siguiente salto de tipo dispositivo virtual",
+      "Crear un registro TXT por paquete"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "Los roles de facturación no participan en el reenvío.",
+      "La asociación determina dónde se aplica la ruta definida por el usuario.",
+      "El tráfico coincidente se dirige a ese salto.",
+      "Los nombres no seleccionan rutas IP."
+    ]
+  },
+  {
+    "id": "multi-104.12.05",
+    "lesson": "az104-12",
+    "objective": "104.12.05",
+    "prompt": "El acceso a un servicio PaaS debe usar un punto de conexión privado. ¿Qué dos comprobaciones harías desde la red cliente?",
+    "pick": 2,
+    "options": [
+      "Resolver el nombre del servicio a la IP privada prevista",
+      "Verificar que la conexión privada está aprobada y accesible",
+      "Reemplazar el nombre por el de la suscripción",
+      "Otorgar propietario de suscripción a todo cliente"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Comprueba que el cliente usa la ruta privada deseada.",
+      "La resolución por sí sola no prueba conectividad.",
+      "El nombre de suscripción no identifica el endpoint.",
+      "No es requisito de transporte ni de resolución."
+    ]
+  },
+  {
+    "id": "multi-104.13.03",
+    "lesson": "az104-13",
+    "objective": "104.13.03",
+    "prompt": "Un backend sano desde su consola local no recibe conexiones nuevas del balanceador. ¿Qué dos elementos revisarías?",
+    "pick": 2,
+    "options": [
+      "Las reglas de red que permiten el tráfico de la sonda",
+      "El gasto mensual del backend",
+      "La etiqueta del centro de costo",
+      "El puerto y protocolo de la sonda"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Un filtrado puede marcar la instancia como no disponible.",
+      "La facturación no forma parte de la decisión de balanceo.",
+      "No determina la pertenencia ni la salud del backend.",
+      "Deben coincidir con una respuesta válida del servicio."
+    ]
+  },
+  {
+    "id": "multi-104.14.02",
+    "lesson": "az104-14",
+    "objective": "104.14.02",
+    "prompt": "Un recurso compatible debe enviar registros de diagnóstico a Log Analytics. ¿Qué seleccionás?",
+    "pick": 2,
+    "options": [
+      "Un conjunto de escalado de destino",
+      "Una regla DNS por evento",
+      "Las categorías de registro necesarias",
+      "El área de trabajo de destino"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "No es un almacén de registros de Log Analytics.",
+      "Los eventos no se ingieren mediante registros DNS.",
+      "La configuración especifica qué datos emite el recurso.",
+      "Determina dónde estarán disponibles para consulta."
+    ]
+  },
+  {
+    "id": "multi-104.14.04",
+    "lesson": "az104-14",
+    "objective": "104.14.04",
+    "prompt": "La guardia pide una alerta por CPU sostenida y un aviso por correo. ¿Qué dos partes configurarías?",
+    "pick": 2,
+    "options": [
+      "Un nuevo grupo de administración",
+      "Condición de la regla sobre la métrica, con umbral e intervalo",
+      "Un grupo de acciones con el destinatario",
+      "Un bloqueo de solo lectura"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "No es necesario para medir CPU o enviar el aviso.",
+      "Define cuándo se activa la alerta.",
+      "Conecta el estado de alerta con la notificación.",
+      "No establece un destinatario ni examina series temporales."
+    ]
+  },
+  {
+    "id": "multi-104.15.05",
+    "lesson": "az104-15",
+    "objective": "104.15.05",
+    "prompt": "Querés ensayar una recuperación regional con Site Recovery sin desviar los clientes de producción. ¿Qué dos acciones corresponden?",
+    "pick": 2,
+    "options": [
+      "Ejecutar una conmutación de prueba en una red aislada",
+      "Validar funcionalmente el arranque y limpiar la prueba",
+      "Detener indefinidamente la replicación como primer paso",
+      "Sobrescribir DNS de producción para toda la organización"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Evita conflictos con los servicios activos.",
+      "Comprueba dependencias y libera los recursos del ensayo.",
+      "Interrumpe la protección y no es necesario para probar.",
+      "Desviaría clientes reales al entorno de prueba."
+    ]
+  }
+]

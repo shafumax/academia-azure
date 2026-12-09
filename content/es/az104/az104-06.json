@@ -1,0 +1,295 @@
+{
+  "id": "az104-06",
+  "title": "Recuperar archivos y administrar blobs",
+  "summary": "Seleccionar el punto recuperable correcto sin sobrescribir una copia válida.",
+  "prereq": "Conocer cuenta, contenedor, compartición y permisos de datos.",
+  "domain": 2,
+  "diagram": {
+    "title": "Elegir el objeto que se recupera",
+    "rows": [
+      [
+        "Blob sobrescrito",
+        "Versión anterior",
+        "Copiar y validar"
+      ],
+      [
+        "Contenedor eliminado",
+        "Retención de contenedor",
+        "Restaurar y revisar objetos"
+      ],
+      [
+        "Archivo SMB modificado",
+        "Instantánea de compartición",
+        "Recuperar archivo"
+      ]
+    ]
+  },
+  "challenge": {
+    "prompt": "Falta una carpeta en Azure Files y una instantánea anterior la contiene. ¿Cuál es el siguiente paso prudente?",
+    "options": [
+      "Deshacer la eliminación de un contenedor Blob",
+      "Pasar la compartición a Archive",
+      "Recuperar los archivos desde la instantánea y contrastar su contenido"
+    ],
+    "feedback": [
+      "Es otro servicio.",
+      "No recupera archivos de SMB.",
+      "Permite validar antes de sustituir datos actuales."
+    ],
+    "answer": 2
+  },
+  "sections": [
+    {
+      "id": "104.06.01",
+      "title": "Azure Files",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-azure-files-file-sync/",
+      "theory": "Una compartición de Azure Files se crea en una cuenta compatible. Elegí protocolo SMB o NFS, rendimiento, redundancia y capacidad según la carga. El cliente necesita conectividad al endpoint y credenciales apropiadas. Para SMB verificá el camino de red incluido TCP 445 cuando corresponda. Probá montar, escribir y leer desde un cliente representativo y confirmá que una identidad sin permisos queda excluida.",
+      "task": "Una aplicación heredada necesita una unidad de red Windows. ¿Cómo probarías el aprovisionamiento?",
+      "solution": "Crearía una compartición SMB compatible, comprobaría DNS y conectividad y la montaría con la identidad de la aplicación. Validaría el archivo desde otro cliente autorizado.",
+      "quiz": {
+        "prompt": "¿Qué crear para montar un directorio compartido SMB desde varios clientes?",
+        "options": [
+          "Un contenedor Blob con nombre de carpeta",
+          "Una cola",
+          "Un recurso compartido Azure Files compatible"
+        ],
+        "feedback": [
+          "No crea por sí mismo una compartición SMB.",
+          "Almacena mensajes.",
+          "Expone un sistema de archivos compartido."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "Un cliente autorizado ni siquiera establece la conexión SMB. ¿Qué revisar antes de ampliar su rol?",
+        "options": [
+          "DNS y conectividad al endpoint por el puerto aplicable",
+          "El número de propietarios del grupo",
+          "El nivel Archive"
+        ],
+        "feedback": [
+          "Los permisos solo pueden evaluarse cuando el cliente llega al servicio.",
+          "No restablece el camino de red.",
+          "Pertenece a blobs."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.06.02",
+      "title": "Contenedores de blobs",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-blob-storage/",
+      "theory": "Un contenedor agrupa blobs dentro de una cuenta. Crealo con acceso privado salvo necesidad justificada y configurá roles del plano de datos. Para permitir lecturas anónimas se requiere que lo admita la cuenta y que el nivel de acceso del contenedor lo permita. Una dirección pública accesible no implica lectura anónima. Probá la misma URL con y sin identidad.",
+      "task": "Un cliente conoce la URL del blob y recibe un rechazo sin iniciar sesión. ¿Eso prueba que la red está caída?",
+      "solution": "No. Verificaría acceso anónimo de cuenta y contenedor y probaría con una identidad autorizada. Si el objetivo es privacidad, el rechazo anónimo puede ser correcto.",
+      "quiz": {
+        "prompt": "¿Dónde se agrupan administrativamente los blobs de una aplicación en una cuenta?",
+        "options": [
+          "En un contenedor de blobs",
+          "En una cola por archivo",
+          "En un conjunto de disponibilidad"
+        ],
+        "feedback": [
+          "Organiza los objetos y permite delimitar acceso.",
+          "Las colas transportan mensajes.",
+          "Distribuye VM."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "La cuenta prohíbe acceso anónimo. ¿Basta con configurar acceso público en un contenedor?",
+        "options": [
+          "Sí, el contenedor siempre prevalece",
+          "Sí, si el nombre se publica por DNS",
+          "No, la configuración de cuenta restringe esa posibilidad"
+        ],
+        "feedback": [
+          "El ajuste superior puede prohibirlo.",
+          "Resolver un nombre no concede acceso.",
+          "Deben ser compatibles ambos niveles."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.06.03",
+      "title": "Niveles de almacenamiento",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-blob-storage/",
+      "theory": "Hot, Cool y Cold son niveles en línea para blobs compatibles. Archive está fuera de línea y exige rehidratación antes de leer el contenido. Compará coste de almacenamiento, accesos, recuperación, eliminación temprana y plazo máximo de entrega. Algunas combinaciones de redundancia y nivel no admiten Archive. Verificá el estado de rehidratación antes de ejecutar procesos que necesitan el contenido.",
+      "task": "Un contrato exige recuperar grabaciones en segundos aunque se consulten pocas veces. ¿Qué nivel descartarías primero?",
+      "solution": "Archive por el tiempo de rehidratación. Compararía los niveles en línea y modelaría el coste de lectura y retención.",
+      "quiz": {
+        "prompt": "¿Qué distingue Archive de Cold para el proceso lector?",
+        "options": [
+          "Ambos exigen restaurar la cuenta",
+          "Archive garantiza menor latencia",
+          "Debe rehidratarse para leer el contenido"
+        ],
+        "feedback": [
+          "Los niveles en línea permiten lectura directa.",
+          "Su finalidad es archivo de acceso infrecuente.",
+          "Cold sigue en línea."
+        ],
+        "answer": 2
+      },
+      "exam": {
+        "prompt": "El coste sube al borrar pronto objetos en niveles fríos. ¿Qué partida investigar?",
+        "options": [
+          "Cargos por eliminación temprana según nivel y permanencia",
+          "El coste por cada grupo de recursos",
+          "La cantidad de usuarios invitados"
+        ],
+        "feedback": [
+          "Además del precio por capacidad existen otras partidas.",
+          "El grupo no mide retención.",
+          "No explica el cargo por transición o borrado."
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "104.06.04",
+      "title": "Borrado recuperable de blobs y contenedores",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/soft-delete-container-overview",
+      "theory": "El borrado recuperable de blobs permite recuperar objetos eliminados dentro de la retención habilitada. La protección de contenedores es una opción distinta que permite restaurar contenedores eliminados durante su retención. Habilitar una opción después del borrado no recupera retroactivamente el contenido. Identificá si desapareció un objeto o todo su contenedor, y comprobá la fecha y el estado antes de intentar la restauración.",
+      "task": "Ayer desapareció un contenedor entero. ¿Qué dato decide si se puede recuperar por borrado recuperable?",
+      "solution": "Que la protección de contenedores estuviera habilitada al eliminarlo y el período siga vigente. Tras recuperar el contenedor validaría los objetos esperados.",
+      "quiz": {
+        "prompt": "¿Qué opción protege específicamente la eliminación del contenedor completo?",
+        "options": [
+          "Un presupuesto",
+          "Borrado recuperable de contenedores",
+          "Solo acceso Hot"
+        ],
+        "feedback": [
+          "No conserva contenido.",
+          "Difiere de recuperar un blob individual.",
+          "Es un nivel de acceso."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Se habilita borrado recuperable hoy y se pide recuperar un objeto eliminado antes de habilitarlo. ¿Qué cabe esperar?",
+        "options": [
+          "Duplicar el período restaura todo el pasado",
+          "Hace falta otra copia o mecanismo histórico válido",
+          "El objeto reaparece al cambiar de región"
+        ],
+        "feedback": [
+          "No recrea contenido que no estaba protegido.",
+          "La opción no es retroactiva.",
+          "La región no activa retención pasada."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.06.05",
+      "title": "Protección de Azure Files",
+      "source": "https://learn.microsoft.com/es-es/training/modules/configure-azure-files-file-sync/",
+      "theory": "Una instantánea de una compartición Azure Files es un punto de vista de solo lectura de los archivos en un momento. Podés recuperar un archivo desde una instantánea previa. El borrado recuperable de comparticiones protege contra eliminación de la compartición completa durante su retención. Definí una estrategia de copia conforme al requisito de recuperación y verificá el contenido restaurado.",
+      "task": "Se sobrescribió una hoja de cálculo mientras la compartición sigue operativa. ¿Qué usarías para recuperar una versión anterior?",
+      "solution": "Buscaría una instantánea o punto de copia anterior y restauraría el archivo, preferentemente a una ubicación de validación antes de sustituir la copia actual.",
+      "quiz": {
+        "prompt": "¿Qué usar para examinar el contenido de un archivo tal como estaba en un momento anterior?",
+        "options": [
+          "Una instantánea previa de la compartición",
+          "El nombre del recurso compartido",
+          "La cuota actual"
+        ],
+        "feedback": [
+          "Representa su contenido en ese instante.",
+          "No conserva datos históricos.",
+          "Solo limita o dimensiona capacidad."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Se elimina toda la compartición. ¿Qué protección nativa consultar primero si fue configurada?",
+        "options": [
+          "Crear otra con el mismo nombre inmediatamente",
+          "Borrado recuperable de comparticiones y retención restante",
+          "Cambiar el protocolo SMB a NFS"
+        ],
+        "feedback": [
+          "No acredita recuperación de los datos antiguos.",
+          "Permite deshacer la eliminación dentro del plazo.",
+          "No recupera el recurso."
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "104.06.06",
+      "title": "Ciclo de vida de blobs",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/lifecycle-management-overview",
+      "theory": "La administración del ciclo de vida aplica reglas a blobs compatibles. Acotá por contenedor, prefijo o etiquetas de índice compatibles y elegí condiciones temporales y acciones para bases, versiones o instantáneas. El procesamiento es periódico, no inmediato. La fecha pertinente depende de la regla. Revisá versiones antiguas y costes antes de definir eliminación.",
+      "task": "Solo se deben enfriar facturas antiguas, sin tocar borradores. ¿Cómo probarías el alcance?",
+      "solution": "Definiría prefijo y condición de edad y prepararía muestras de ambos prefijos y edades. Tras el ciclo de ejecución validaría el nivel de cada objeto.",
+      "quiz": {
+        "prompt": "¿Qué determina a qué subconjunto se aplica una regla?",
+        "options": [
+          "Filtros y condiciones de la política",
+          "El rol de quien lee la factura",
+          "La región del portal"
+        ],
+        "feedback": [
+          "El prefijo y la antigüedad pueden delimitar resultados.",
+          "No selecciona objetos del ciclo de vida.",
+          "No altera los filtros."
+        ],
+        "answer": 0
+      },
+      "exam": {
+        "prompt": "Una regla recién guardada aún no cambió el nivel de un objeto elegible. ¿Qué verificar antes de concluir que falló?",
+        "options": [
+          "Solo actualizar el navegador varias veces",
+          "Eliminar y recrear el contenedor",
+          "Tiempo del procesamiento periódico, tipo de blob y condición temporal"
+        ],
+        "feedback": [
+          "No inicia la evaluación.",
+          "Puede destruir los datos protegidos.",
+          "La evaluación no se ejecuta al instante por guardar."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "104.06.07",
+      "title": "Versiones de blobs",
+      "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/versioning-overview",
+      "theory": "El versionado de blobs conserva versiones identificables al modificar blobs compatibles. Para recuperar una sobrescritura, localizá la versión anterior por su identificador y contenido y copiala para hacerla actual. Los costes y retención de versiones necesitan control. Versionado, instantáneas, borrado recuperable y replicación resuelven problemas diferentes. Comprobá la compatibilidad del tipo de cuenta.",
+      "task": "El archivo sigue existiendo con contenido erróneo. ¿Cómo evitarías recuperar simplemente los mismos bytes?",
+      "solution": "Identificaría y leería una versión anterior al cambio, validaría el contenido y la copiaría como versión actual. Comprobaría el resultado desde un lector normal.",
+      "quiz": {
+        "prompt": "¿Qué distingue dos versiones del mismo blob?",
+        "options": [
+          "El propietario de la suscripción",
+          "Identificador de versión",
+          "Solo el nombre del contenedor"
+        ],
+        "feedback": [
+          "No identifica el estado del objeto.",
+          "Permite seleccionar un estado específico del objeto.",
+          "Ambas pueden compartirlo."
+        ],
+        "answer": 1
+      },
+      "exam": {
+        "prompt": "Tras habilitar versionado crece el consumo de capacidad. ¿Qué evaluar en la política?",
+        "options": [
+          "Desactivar lecturas anónimas",
+          "Retención y eliminación de versiones antiguas conforme al requisito",
+          "Solo reducir el número de etiquetas"
+        ],
+        "feedback": [
+          "Protege acceso pero no reduce la historia.",
+          "La historia conserva datos facturables.",
+          "No elimina versiones."
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

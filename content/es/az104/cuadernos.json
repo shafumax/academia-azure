@@ -1,0 +1,624 @@
+[
+  {
+    "lesson": "az104-01",
+    "terms": [
+      [
+        "Inquilino",
+        "Instancia del directorio de la organización."
+      ],
+      [
+        "SSPR",
+        "Autoservicio de restablecimiento de contraseña."
+      ],
+      [
+        "Canje",
+        "Aceptación de la invitación por la identidad externa."
+      ]
+    ],
+    "caption": "Informe de incorporación de tres personas",
+    "columns": [
+      "Persona",
+      "Estado",
+      "Dato observado"
+    ],
+    "rows": [
+      [
+        "Ana",
+        "Miembro interno",
+        "Licencia heredada de Operaciones"
+      ],
+      [
+        "Belén",
+        "Invitada",
+        "Invitación pendiente"
+      ],
+      [
+        "Carlos",
+        "Usuario piloto SSPR",
+        "Sin métodos registrados"
+      ]
+    ],
+    "prompt": "¿A quién debe atender primero el operador si el objetivo es probar autoservicio y qué acción distinta necesita la invitada?",
+    "why": "Carlos debe registrar los métodos requeridos y estar incluido en el ámbito con licencia compatible. Belén debe canjear la invitación y luego recibir la autorización específica. La licencia de Ana tiene un origen independiente."
+  },
+  {
+    "lesson": "az104-02",
+    "terms": [
+      [
+        "RBAC",
+        "Control de acceso basado en roles."
+      ],
+      [
+        "Plano de datos",
+        "Operaciones sobre el contenido del servicio."
+      ],
+      [
+        "Herencia",
+        "Efecto de la asignación de un ámbito superior."
+      ]
+    ],
+    "caption": "Auditoría de una delegación",
+    "columns": [
+      "Principal",
+      "Rol",
+      "Ámbito"
+    ],
+    "rows": [
+      [
+        "Equipo Soporte",
+        "Reader",
+        "rg-soporte"
+      ],
+      [
+        "Ana",
+        "Miembro",
+        "Equipo Soporte"
+      ],
+      [
+        "Equipo Finanzas",
+        "Reader",
+        "rg-finanzas"
+      ]
+    ],
+    "prompt": "Si Ana puede escribir en Soporte, ¿lo explican las asignaciones visibles?",
+    "why": "No. La lectura heredada del grupo no permite la escritura. Investigar otras concesiones de Ana o sus grupos y confirmar la identidad empleada en la prueba."
+  },
+  {
+    "lesson": "az104-03",
+    "terms": [
+      [
+        "Iniciativa",
+        "Conjunto de definiciones de directiva."
+      ],
+      [
+        "Ámbito",
+        "Recursos a los que se aplica una asignación."
+      ],
+      [
+        "Umbral previsto",
+        "Valor calculado a partir de la previsión de gasto."
+      ]
+    ],
+    "caption": "Revisión de un proyecto regional",
+    "columns": [
+      "Solicitud",
+      "Norma"
+    ],
+    "rows": [
+      [
+        "Crear en región A",
+        "Permitido"
+      ],
+      [
+        "Crear en región B",
+        "Prohibido"
+      ],
+      [
+        "Cambiar etiquetas",
+        "Permitido"
+      ],
+      [
+        "Borrar grupo crítico",
+        "Prohibido"
+      ]
+    ],
+    "prompt": "¿Qué controles separarías y cómo los probarías?",
+    "why": "Asignaría Policy con ubicaciones permitidas y bloqueo CanNotDelete sobre el grupo crítico. Probaría solicitudes de ambas regiones y una escritura administrativa legítima. Verificaría las denegaciones por su causa."
+  },
+  {
+    "lesson": "az104-04",
+    "terms": [
+      [
+        "SAS",
+        "Credencial delegada con alcance y vencimiento."
+      ],
+      [
+        "ACL",
+        "Lista que define permisos sobre un objeto."
+      ],
+      [
+        "SMB",
+        "Protocolo de acceso a archivos compartidos."
+      ]
+    ],
+    "caption": "Bitácora de lecturas del mismo blob",
+    "columns": [
+      "Origen",
+      "Identidad",
+      "Resultado"
+    ],
+    "rows": [
+      [
+        "Subred interna",
+        "Lector de datos",
+        "Lectura correcta"
+      ],
+      [
+        "Subred externa",
+        "Mismo lector",
+        "Rechazo por red"
+      ],
+      [
+        "Subred interna",
+        "Usuario sin rol",
+        "Rechazo por autorización"
+      ]
+    ],
+    "prompt": "¿Qué experimento separa el problema de red del de autorización?",
+    "why": "Compará las primeras dos filas manteniendo la identidad constante. Para probar autorización compará las dos solicitudes internas. Tras una corrección repetí también el control que debe continuar denegado."
+  },
+  {
+    "lesson": "az104-05",
+    "terms": [
+      [
+        "GZRS",
+        "Redundancia geográfica y de zona."
+      ],
+      [
+        "CMK",
+        "Clave de cifrado administrada por el cliente."
+      ],
+      [
+        "Registro de cambios",
+        "Secuencia que registra cambios del servicio Blob."
+      ]
+    ],
+    "caption": "Trazabilidad de una réplica de objetos",
+    "columns": [
+      "Propiedad",
+      "Origen",
+      "Destino"
+    ],
+    "rows": [
+      [
+        "Versionado",
+        "Activo",
+        "Activo"
+      ],
+      [
+        "Registro de cambios",
+        "Inactivo",
+        "Sin configurar"
+      ],
+      [
+        "Prefijo de regla",
+        "entrada/",
+        "recepción/"
+      ]
+    ],
+    "prompt": "¿Qué requisito falta y cómo lo comprobarías sin confundir la regla con una copia de toda la cuenta?",
+    "why": "Habilitaría el registro de cambios en origen, comprobaría la política en ambos extremos y probaría un blob compatible con el prefijo incluido. Un objeto fuera del prefijo es el control negativo."
+  },
+  {
+    "lesson": "az104-06",
+    "terms": [
+      [
+        "Rehidratar",
+        "Volver a poner un blob archivado en un nivel en línea."
+      ],
+      [
+        "Prefijo",
+        "Inicio de la ruta que selecciona objetos."
+      ],
+      [
+        "Retención",
+        "Plazo durante el cual existe un estado recuperable."
+      ]
+    ],
+    "caption": "Ventana de recuperación del archivo de ventas",
+    "columns": [
+      "Hora",
+      "Evento"
+    ],
+    "rows": [
+      [
+        "09:00",
+        "Versión A verificada"
+      ],
+      [
+        "09:30",
+        "Escritura incorrecta produce versión B"
+      ],
+      [
+        "10:00",
+        "Aplicación confirma que el blob aún existe"
+      ]
+    ],
+    "prompt": "¿Cómo devolverías los bytes correctos y verificarías el resultado?",
+    "why": "Validaría A por ID y contenido y la copiaría para hacerla actual. El contenedor sigue existiendo, por lo que restaurarlo entero no resuelve el problema específico."
+  },
+  {
+    "lesson": "az104-07",
+    "terms": [
+      [
+        "ARM",
+        "Plano de administración de recursos Azure."
+      ],
+      [
+        "Idempotencia",
+        "Repetir la misma configuración busca el mismo estado."
+      ],
+      [
+        "Dependencia",
+        "Recurso que debe estar disponible para crear o configurar otro."
+      ]
+    ],
+    "caption": "Informe de una vista previa",
+    "columns": [
+      "Dato",
+      "Valor esperado",
+      "Valor observado"
+    ],
+    "rows": [
+      [
+        "Suscripción",
+        "Laboratorio",
+        "Producción"
+      ],
+      [
+        "Grupo",
+        "rg-pruebas",
+        "rg-pruebas"
+      ],
+      [
+        "SKU",
+        "Standard_LRS",
+        "Standard_LRS"
+      ]
+    ],
+    "prompt": "¿Aplicarías la plantilla por coincidir grupo y SKU?",
+    "why": "Detendría el despliegue. El nombre del grupo coincide pero la suscripción y por tanto el ámbito completo son distintos. Corregiría el contexto y repetiría la vista previa."
+  },
+  {
+    "lesson": "az104-08",
+    "terms": [
+      [
+        "Dominio de fallo",
+        "Conjunto expuesto a un fallo físico común."
+      ],
+      [
+        "Disco temporal",
+        "Almacenamiento local sin garantía de persistencia."
+      ],
+      [
+        "Escalado horizontal",
+        "Variación de la cantidad de instancias."
+      ]
+    ],
+    "caption": "Ensayo de capacidad durante cierre mensual",
+    "columns": [
+      "Métrica",
+      "Antes",
+      "Con carga de cierre"
+    ],
+    "rows": [
+      [
+        "Memoria usada",
+        "45 %",
+        "98 %"
+      ],
+      [
+        "CPU",
+        "22 %",
+        "26 %"
+      ],
+      [
+        "Disco de datos en Azure",
+        "256 GiB",
+        "256 GiB"
+      ],
+      [
+        "Volumen en invitado",
+        "128 GiB",
+        "128 GiB"
+      ]
+    ],
+    "prompt": "¿Qué dos cambios independientes investigarías?",
+    "why": "El proceso requiere memoria por instancia, por lo que evaluaría un tamaño con más RAM. La diferencia del disco exige revisar y extender el volumen invitado. Más VM no aumenta la memoria del proceso existente."
+  },
+  {
+    "lesson": "az104-09",
+    "terms": [
+      [
+        "Digest",
+        "Identificador del contenido de un manifiesto."
+      ],
+      [
+        "Revisión",
+        "Versión desplegable de la plantilla de una Container App."
+      ],
+      [
+        "Réplica",
+        "Instancia de ejecución de una revisión."
+      ]
+    ],
+    "caption": "Canario de una API de pedidos",
+    "columns": [
+      "Revisión",
+      "Réplicas listas",
+      "Peso"
+    ],
+    "rows": [
+      [
+        "ventas-v1",
+        "3",
+        "100 %"
+      ],
+      [
+        "ventas-v2",
+        "1",
+        "0 %"
+      ]
+    ],
+    "prompt": "La nueva revisión está lista. ¿Qué paso falta para enviarle aproximadamente una de cada diez solicitudes?",
+    "why": "En modo de múltiples revisiones configuraría 90 % para v1 y 10 % para v2, validaría puerto y salud y observaría la distribución en una muestra suficiente. La presencia de una réplica lista no asigna peso."
+  },
+  {
+    "lesson": "az104-10",
+    "terms": [
+      [
+        "SNI",
+        "Selección del certificado TLS usando el nombre del host."
+      ],
+      [
+        "Ranura",
+        "Entorno de despliegue activo de una aplicación."
+      ],
+      [
+        "Escala vertical",
+        "Cambio en el tamaño o nivel del plan."
+      ]
+    ],
+    "caption": "Control de una publicación",
+    "columns": [
+      "Prueba",
+      "Producción",
+      "Staging"
+    ],
+    "rows": [
+      [
+        "Versión",
+        "1.4",
+        "1.5"
+      ],
+      [
+        "Base de datos",
+        "ventas-prod",
+        "ventas-test"
+      ],
+      [
+        "Cadena marcada específica de ranura",
+        "Sí",
+        "No"
+      ]
+    ],
+    "prompt": "¿Qué revisarías antes de intercambiar las ranuras?",
+    "why": "Alinearía la configuración específica de ranura para la conexión de cada entorno. Probaría la versión en staging y la compatibilidad del esquema. Validaría después la versión y el destino de datos de producción."
+  },
+  {
+    "lesson": "az104-11",
+    "terms": [
+      [
+        "CIDR",
+        "Prefijo que describe un bloque de direcciones."
+      ],
+      [
+        "UDR",
+        "Ruta definida por el usuario, aplicada mediante tabla de rutas."
+      ],
+      [
+        "Peering",
+        "Enlace directo de dos redes virtuales compatibles."
+      ]
+    ],
+    "caption": "Lectura de rutas efectivas de una NIC",
+    "columns": [
+      "Prefijo",
+      "Siguiente salto"
+    ],
+    "rows": [
+      [
+        "0.0.0.0/0",
+        "Appliance 10.0.0.4"
+      ],
+      [
+        "10.8.0.0/16",
+        "Peering"
+      ],
+      [
+        "10.8.4.0/24",
+        "Appliance 10.0.0.9"
+      ]
+    ],
+    "prompt": "¿Cuál es el siguiente salto para 10.8.4.25 y qué verificarías en sentido inverso?",
+    "why": "Coincide con /24, la ruta más específica de las tres. Revisaría el reenvío en 10.0.0.9 y el camino de respuesta antes de cambiar NSG."
+  },
+  {
+    "lesson": "az104-12",
+    "terms": [
+      [
+        "ASG",
+        "Agrupación lógica de interfaces para reglas."
+      ],
+      [
+        "NSG",
+        "Filtro de seguridad de red con reglas priorizadas."
+      ],
+      [
+        "Private Endpoint",
+        "Interfaz privada vinculada a una instancia de servicio."
+      ]
+    ],
+    "caption": "Reglas para TCP 443 hacia la aplicación",
+    "columns": [
+      "Nivel",
+      "Prioridad",
+      "Acción"
+    ],
+    "rows": [
+      [
+        "Subred",
+        "200",
+        "Denegar desde subred Clientes"
+      ],
+      [
+        "NIC",
+        "100",
+        "Permitir desde subred Clientes"
+      ],
+      [
+        "Aplicación",
+        "En escucha",
+        "Puerto 443"
+      ]
+    ],
+    "prompt": "¿Llegará una conexión nueva del cliente? ¿Qué cambio permitiría una excepción mínima?",
+    "why": "La subred deniega el flujo aunque la NIC permita. Evaluaría una regla más específica en la subred con prioridad numérica menor y validaría un flujo permitido y otro que siga denegado."
+  },
+  {
+    "lesson": "az104-13",
+    "terms": [
+      [
+        "Vínculo de red",
+        "Asocia una zona DNS privada con una red virtual"
+      ],
+      [
+        "Sonda",
+        "Comprueba periódicamente la salud de cada backend"
+      ],
+      [
+        "Frontend",
+        "Dirección a la que se conectan los clientes"
+      ]
+    ],
+    "caption": "Observaciones desde la red de pruebas",
+    "columns": [
+      "Origen",
+      "Prueba",
+      "Resultado"
+    ],
+    "rows": [
+      [
+        "Cliente de oficina",
+        "Nombre privado",
+        "Sin respuesta del resolvedor corporativo"
+      ],
+      [
+        "VM de red vinculada",
+        "Nombre privado",
+        "10.5.1.4"
+      ],
+      [
+        "Balanceador",
+        "Sonda en backend B",
+        "Tiempo agotado"
+      ]
+    ],
+    "prompt": "¿Por qué una resolución correcta desde la VM no garantiza que ambos servidores reciban conexiones?",
+    "why": "DNS resuelve el destino. El balanceador decide qué instancia admite flujos nuevos según la regla y la sonda."
+  },
+  {
+    "lesson": "az104-14",
+    "terms": [
+      [
+        "Dimensión",
+        "Permite separar series de una métrica"
+      ],
+      [
+        "Configuración de diagnóstico",
+        "Envía categorías de datos a destinos seleccionados"
+      ],
+      [
+        "Grupo de acciones",
+        "Define a quién notificar o qué acción ejecutar"
+      ]
+    ],
+    "caption": "Evidencia de una guardia de aplicaciones",
+    "columns": [
+      "Hora",
+      "Señal",
+      "Observación"
+    ],
+    "rows": [
+      [
+        "09.00",
+        "CPU promedio",
+        "32 %"
+      ],
+      [
+        "09.10",
+        "CPU promedio",
+        "91 %"
+      ],
+      [
+        "09.12",
+        "Registro de actividad",
+        "Cambio de tamaño de VM"
+      ]
+    ],
+    "prompt": "¿Esta coincidencia demuestra que el cambio causó el pico?",
+    "why": "No por sí sola. Contrastá el orden temporal, el recurso afectado, los registros de la aplicación y la serie desglosada por instancia."
+  },
+  {
+    "lesson": "az104-15",
+    "terms": [
+      [
+        "RPO",
+        "Pérdida de datos máxima aceptable medida en tiempo"
+      ],
+      [
+        "RTO",
+        "Tiempo objetivo para restablecer el servicio"
+      ],
+      [
+        "Conmutación de prueba",
+        "Ensayo de recuperación en un entorno aislado"
+      ]
+    ],
+    "caption": "Registro de recuperación de facturación",
+    "columns": [
+      "Hora",
+      "Evento",
+      "Evidencia"
+    ],
+    "rows": [
+      [
+        "08.00",
+        "Copia completada",
+        "Datos íntegros"
+      ],
+      [
+        "09.05",
+        "Corrupción lógica",
+        "Transacciones alteradas"
+      ],
+      [
+        "10.00",
+        "Copia completada",
+        "Incluye la corrupción"
+      ]
+    ],
+    "prompt": "¿Qué punto usarías y cómo demostrarías la recuperación?",
+    "why": "Elegí el punto de las 08.00, restaurá en un destino alternativo y verificá las transacciones y su consistencia con el responsable funcional."
+  }
+]
