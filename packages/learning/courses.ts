@@ -1,5 +1,5 @@
-import { courseInfo } from "../../packages/courses.ts";
-import { readFileSync, readdirSync } from "node:fs";
+import { courseInfo } from "../courses.ts";
+import { courseFiles } from "#course-files";
 import type {
   Catalog,
   Track,
@@ -8,7 +8,7 @@ import type {
   Unit,
   UnitSection,
   Workshop,
-} from "../../packages/model.ts";
+} from "../model.ts";
 
 type Item = {
   prompt: string;
@@ -31,18 +31,17 @@ export type BankItem = Question & {
 };
 function loadCourse(track: Track) {
   const prefix = track.toLowerCase().replace("-", "");
-  const dir = new URL("../../content/es/" + prefix + "/", import.meta.url);
-  const read = (name: string) =>
-    JSON.parse(readFileSync(new URL(name, dir), "utf8"));
+  const files = courseFiles(prefix);
+  const read = (name: string) => files[name];
   const workshops = read("talleres.json") as WorkshopSource[];
   const notebooks = read("cuadernos.json") as (Unit["notebook"] & {
     lesson: string;
   })[];
   const multiple = read("seleccion-multiple.json") as BankItem[];
-  const sources: UnitSource[] = readdirSync(dir)
+  const sources: UnitSource[] = Object.keys(files)
     .filter((name) => /^az(?:900|104)-\d\d\.json$/.test(name))
     .sort()
-    .map(read);
+    .map((name) => read(name) as UnitSource);
   const units: Lesson[] = sources.map((s) => {
     const w = workshops.find((w) => w.lesson === s.id)!;
     return {

@@ -113,3 +113,7 @@ La verificación combina pruebas de reglas de dominio y permisos con casos de eq
 Los módulos, diagramas, casos y bancos de autoría propia se cargan desde `content/es/az104/`. La API conserva las claves de corrección. Cada simulacro persiste la muestra por dominio, sus respuestas, la revisión de contenido y el vencimiento en el perfil de PostgreSQL. Las claves anteriores de ambas rutas siguen disponibles.
 
 Los cuatro diagnósticos de Blob, App Service, NSG y restauración modelan un conjunto finito de configuraciones y resultados. El alumno aplica cambios y ejecuta sondas sobre ese estado. Un cambio efectivo invalida la evidencia de la configuración anterior. El servidor acredita el ensayo cuando todas las sondas observan el resultado previsto. Los tres laboratorios de identidad y acceso utilizan el motor compartido del portal y las terminales. Los siete escenarios funcionan sin suscripción.
+
+## Edición pública de GitHub Pages
+
+El aula comparte el contenido, la simulación y la corrección de `packages/learning/` entre los dos despliegues. La compilación `npm run build:pages` selecciona un adaptador que guarda cada cambio de perfil en una transacción IndexedDB. Los plazos de examen se comprueban al volver a abrir el aula. Las respuestas de corrección forman parte del material descargado al navegador para poder realizar las prácticas allí. La compilación Docker usa el adaptador HTTP y PostgreSQL.

@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { randomUUID } from "node:crypto";
-import type { Action, Exercise, Profile } from "../../packages/model.ts";
+import operations from "../../content/es/az104/operaciones.json" with { type: "json" };
+import type { Action, Exercise, Profile } from "../model.ts";
 
 type Probe = {
   label: string;
@@ -10,12 +9,7 @@ type Probe = {
   when: (number[] | null)[][];
 };
 type Scenario = Omit<Exercise, "probes"> & { probes: Probe[] };
-const scenarios = JSON.parse(
-  readFileSync(
-    new URL("../../content/es/az104/operaciones.json", import.meta.url),
-    "utf8",
-  ),
-) as Scenario[];
+const scenarios = operations as Scenario[];
 export const exercises: Exercise[] = scenarios.map(
   ({ probes, ...scenario }) => ({
     ...scenario,
@@ -35,7 +29,7 @@ export function runExercise(
     const latest = history.findLast((a) => a.lesson === scenario.lesson);
     if (latest && !latest.done) return;
     history.push({
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       lesson: scenario.lesson,
       contentVersion,
       values: scenario.fields.map(() => 0),

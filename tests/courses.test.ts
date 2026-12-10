@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { catalog, change, expire } from "../apps/api/learning.ts";
-import { courses } from "../apps/api/courses.ts";
+import { catalog, change, expire } from "../packages/learning/learning.ts";
+import { courses } from "../packages/learning/courses.ts";
 import { courseInfo } from "../packages/courses.ts";
 import { emptyProfile } from "../packages/model.ts";
 

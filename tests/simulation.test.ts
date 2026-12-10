@@ -12,7 +12,7 @@ import {
 } from "../packages/simulation.ts";
 import { parse, runCommand } from "../packages/commands.ts";
 import { emptyProfile } from "../packages/model.ts";
-import { change, expire } from "../apps/api/learning.ts";
+import { change, expire } from "../packages/learning/learning.ts";
 test("la consola de repaso permite consultar con la identidad del intento y conserva la evidencia evaluada", () => {
   const cloud = initialCloud("alta");
   const snapshot = structuredClone(cloud);

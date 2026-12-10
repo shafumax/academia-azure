@@ -1,10 +1,10 @@
 import { exercises, runExercise } from "./operations.ts";
-import { randomUUID, randomInt } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { apply, grade, initialCloud } from "../../packages/simulation.ts";
-import { runCommand } from "../../packages/commands.ts";
+import baseCatalog from "../../content/es/catalogo.json" with { type: "json" };
+import decisionsData from "../../content/es/decisiones.json" with { type: "json" };
+import { apply, grade, initialCloud } from "../simulation.ts";
+import { runCommand } from "../commands.ts";
 import { courses, type BankItem } from "./courses.ts";
-import { courseInfo } from "../../packages/courses.ts";
+import { courseInfo } from "../courses.ts";
 import type {
   Action,
   Attempt,
@@ -13,14 +13,9 @@ import type {
   Profile,
   Question,
   Track,
-} from "../../packages/model.ts";
+} from "../model.ts";
 
-const content = JSON.parse(
-  readFileSync(
-    new URL("../../content/es/catalogo.json", import.meta.url),
-    "utf8",
-  ),
-) as Catalog & {
+const content = baseCatalog as unknown as Catalog & {
   questions: (Question & { answer: number; feedback: string[] })[];
 };
 const legacyBank = content.questions as (Question & {
@@ -36,12 +31,10 @@ const bank: BankItem[] = [
   ...questions,
   ...allCourses.flatMap((c) => c.multiple),
 ];
-const legacyDecisions = JSON.parse(
-  readFileSync(
-    new URL("../../content/es/decisiones.json", import.meta.url),
-    "utf8",
-  ),
-) as (Catalog["cases"][number] & { answer: number; feedback: string[] })[];
+const legacyDecisions = decisionsData as (Catalog["cases"][number] & {
+  answer: number;
+  feedback: string[];
+})[];
 const decisions = [
   ...legacyDecisions,
   ...allCourses.flatMap((c) => c.practice),
@@ -87,7 +80,7 @@ export function expire(p: Profile, now: number) {
 }
 function shuffle<T>(items: T[]) {
   for (let i = items.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1);
+    const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
   return items;
@@ -162,7 +155,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     if (last && a.mode !== "nuevo") return;
     const t: Attempt = {
       contentVersion: catalog.version,
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       scenario: lab.id,
       cloud: initialCloud(lab.id),
       actor: "admin",
@@ -223,7 +216,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     }
     p.exams.push({
       contentVersion: catalog.version,
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       track: v as Track,
       mode: a.mode as Exam["mode"],
       lesson,

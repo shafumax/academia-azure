@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { emptyProfile } from "../../packages/model.ts";
 import type { Action, Profile } from "../../packages/model.ts";
-import { catalog, change, expire } from "./learning.ts";
+import { catalog, change, expire } from "../../packages/learning/learning.ts";
 
 const api = Fastify({ bodyLimit: 12_000 });
 const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });

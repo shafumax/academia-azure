@@ -1,3 +1,4 @@
+import { openAula, saveAction } from "#profile-store";
 import { OperationsLab } from "./Exercise";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -25,12 +26,13 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import type { Action, Catalog, Profile, Track } from "../../packages/model";
-import { go, percent, requestId } from "./ui";
+import { go, percent } from "./ui";
 import { Topology, Mark, Figure } from "./Art";
 import { LabView } from "./Lab";
 import { Theory } from "./Theory";
 import { CourseRoute, UnitReading, UnitWorkshop, startCourse } from "./Course";
 import { Assessments, ExamView, Progress } from "./Study";
+const onPages = import.meta.env.MODE === "pages";
 const nav = [
   ["aula", "Mi aula", LayoutDashboard],
   ["rutas", "Rutas de aprendizaje", Route],
@@ -73,17 +75,17 @@ function App() {
     document.documentElement.dataset.theme = profile.theme;
   }
   useEffect(() => {
-    fetch("/api/profile")
-      .then(async (r) => {
-        if (!r.ok) throw Error();
-        const x = await r.json();
+    openAula()
+      .then((x) => {
         setCatalog(x.catalog);
         update(x.profile);
         setError("");
       })
       .catch(() =>
         setError(
-          "No se pudo abrir el aula local. Comprobá que los servicios estén disponibles.",
+          onPages
+            ? "No se pudo abrir el aula. Comprobá la conexión y que el navegador permita guardar datos del sitio."
+            : "No se pudo abrir el aula local. Comprobá que los servicios estén disponibles.",
         ),
       );
   }, [retry]);
@@ -111,30 +113,11 @@ function App() {
   async function save(action: Action) {
     if (!current.current) return;
     setError("");
-    const body = JSON.stringify({
-      action,
-      version: current.current.version,
-      request: requestId(),
-    });
     try {
-      let r: Response;
-      try {
-        r = await fetch("/api/profile", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body,
-        });
-      } catch {
-        r = await fetch("/api/profile", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body,
-        });
-      }
-      const data = await r.json();
-      if (data.profile) update(data.profile);
-      if (!r.ok) throw Error(data.error || "No se pudo guardar el cambio.");
-      return data.profile as Profile;
+      const result = await saveAction(action, current.current.version);
+      update(result.profile);
+      if (result.error) throw Error(result.error);
+      return result.profile;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error de conexión.");
     }
@@ -320,7 +303,7 @@ function App() {
             <h1>Mi aula</h1>
           </div>
           <span className="local">
-            <span /> Entorno local
+            <span /> {onPages ? "Progreso en este navegador" : "Entorno local"}
           </span>
         </div>
         <section className="hero">

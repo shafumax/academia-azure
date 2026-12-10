@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { catalog, change } from "../apps/api/learning.ts";
+import { catalog, change } from "../packages/learning/learning.ts";
 import { emptyProfile } from "../packages/model.ts";
 
 for (const [lesson, insufficient, unsafe, solution, alternative] of [

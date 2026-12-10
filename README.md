@@ -4,13 +4,17 @@ Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (
 
 AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos clases introductorias. Cada módulo incorpora casos resueltos, un taller autocorregido, un reto autónomo y una evaluación. AZ-104 cubre **82 objetivos en 15 módulos**. Podés delegar acceso, investigar un bloqueo de red o comprobar una recuperación antes de rendir un simulacro que abarca los cinco dominios. [Ruta y lecturas de AZ-900](docs/teoria/AZ-900.md) · [Ruta y lecturas de AZ-104](docs/teoria/AZ-104.md)
 
-[Probar el aula](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
+[Abrir el aula pública](https://shafumax.github.io/academia-azure/) · [Instalar con Docker](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
 
 ![Pantalla inicial del aula local con las rutas AZ-900 y AZ-104 y el acceso a los laboratorios](docs/imagenes/aula-inicial.png)
 
 ## Qué experiencia necesitás
 
 Para empezar **AZ-900** alcanza con saber usar un navegador. La primera clase introduce la nube y los modelos de servicio desde cero. Para pasar a **AZ-104**, ayuda poder explicar qué son una suscripción, un grupo de recursos y una identidad. La ruta de administración usa esos conceptos en sus primeros laboratorios. Para preparar el examen completo, Microsoft también espera familiaridad con sistemas operativos, redes, servidores y virtualización, además de experiencia con sus herramientas de administración. [Perfil oficial de AZ-104](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-104)
+
+## Estudiar desde el navegador
+
+El aula pública incluye las dos rutas, los laboratorios y los simulacros. Tu progreso se guarda en este navegador. Para retomar una actividad, abrí el mismo enlace en el mismo dispositivo y perfil. Borrar los datos del sitio elimina ese historial. La instalación Docker guarda su propio progreso en PostgreSQL.
 
 ## Arranque local
 
