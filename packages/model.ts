@@ -130,6 +130,7 @@ export type Exam = {
   }[];
 };
 export type Profile = {
+  workshopDrafts?: Record<string, { order: number[][]; values: number[]; guided: boolean }>;
   exercises?: ExerciseAttempt[];
   workshops?: Record<
     string,
@@ -157,6 +158,7 @@ export type Action = {
     | "exerciseApply"
     | "exerciseProbe"
     | "workshop"
+    | "workshopEdit"
     | "theme"
     | "decision"
     | "open"
@@ -174,6 +176,7 @@ export type Action = {
   id?: string;
   value?: string;
   index?: number;
+  optionIndex?: number;
   values?: number[];
   guided?: boolean;
   selected?: boolean;

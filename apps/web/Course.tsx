@@ -16,6 +16,7 @@ import type {
 } from "../../packages/model";
 import { go, type Send } from "./ui";
 import { courseInfo } from "../../packages/courses";
+import { answerState } from "../../packages/learning/evidence";
 export function examTitle(e: Exam) {
   if (e.mode === "integral") return "Simulacro integral " + e.track;
   if (e.mode === "unidad") return "Evaluación de módulo";
@@ -44,6 +45,9 @@ export function domainScores(e: Exam, c: Catalog) {
       title,
       hits: results.filter((r) => r.hit).length,
       count: results.length,
+      complete: results.filter((r) =>
+        answerState(e.answers[r.id], byId.get(r.id)?.pick) === "complete",
+      ).length,
     };
   });
 }
@@ -81,9 +85,10 @@ export function CourseRoute({
   const pendingLab =
     track === "AZ-104" &&
     c.labs.find((l) => !p.attempts.some((a) => a.scenario === l.id && a.done));
-  const weakest = [...scores].sort(
-    (a, b) => a.hits / a.count - b.hits / b.count,
+  const weakest = scores.filter((s) => s.complete >= 2).sort(
+    (a, b) => a.hits / a.complete - b.hits / b.complete,
   )[0];
+  const needsResponses = scores.some((s) => s.complete < s.count && s.hits / s.count < 0.8);
   return (
     <>
       <p className="lead">
@@ -197,8 +202,10 @@ export function CourseRoute({
             </button>
             .
           </p>
-        ) : weakest && weakest.hits / weakest.count < 0.8 ? (
+        ) : weakest && weakest.hits / weakest.complete < 0.8 ? (
           <p>Priorizá {weakest.title.toLowerCase()} en tu próximo repaso.</p>
+        ) : needsResponses ? (
+          <p>En el último simulacro quedaron preguntas sin completar. Volvé a practicar esos objetivos antes de valorar tu preparación.</p>
         ) : pendingLab ? (
           <p>
             Para completar la práctica de acceso, abrí{" "}
@@ -441,10 +448,19 @@ export function UnitWorkshop({
 }) {
   const w = l.unit!.workshop,
     previous = p.workshops?.[l.id];
-  const [values, setValues] = useState<number[]>(
+  const [localValues, setValues] = useState<number[]>(
     previous?.values ?? w.fields.map(() => -1),
   );
-  const [guided, setGuided] = useState(previous?.guided ?? false);
+  const [localGuided, setGuided] = useState(previous?.guided ?? false);
+  const draft = p.workshopDrafts?.[l.id];
+  if (l.track === "AZ-900" && !draft) return (
+    <section className="panel curriculum-domain">
+      <h2>{w.title}</h2>
+      <button onClick={() => send({ type: "open", id: l.id })}>Abrir taller</button>
+    </section>
+  );
+  const values = draft?.values ?? localValues;
+  const guided = draft?.guided ?? localGuided;
   const same = previous && values.every((v, i) => v === previous.values[i]);
   return (
     <section className="panel curriculum-domain">
@@ -453,7 +469,7 @@ export function UnitWorkshop({
       <p>{w.brief}</p>
       <button
         aria-expanded={guided}
-        onClick={() => setGuided(true)}
+        onClick={() => draft ? send({ type: "workshopEdit", id: l.id, guided: true }) : setGuided(true)}
         disabled={guided}
       >
         Consultar orientación
@@ -465,16 +481,16 @@ export function UnitWorkshop({
             {f.label}
             <select
               value={values[i]}
-              onChange={(e) =>
-                setValues((old) =>
-                  old.map((v, j) => (j === i ? Number(e.target.value) : v)),
-                )
-              }
+              onChange={(e) => {
+                const optionIndex = Number(e.target.value);
+                if (draft) void send({ type: "workshopEdit", id: l.id, index: i, optionIndex });
+                else setValues((old) => old.map((v, j) => j === i ? optionIndex : v));
+              }}
             >
               <option value={-1}>Elegí una configuración</option>
-              {f.options.map((o, j) => (
-                <option key={o} value={j}>
-                  {o}
+              {(draft?.order[i] ?? f.options.map((_, j) => j)).map((j) => (
+                <option key={j} value={j}>
+                  {f.options[j]}
                 </option>
               ))}
             </select>
@@ -484,7 +500,7 @@ export function UnitWorkshop({
       <button
         className="primary"
         disabled={values.includes(-1)}
-        onClick={() => send({ type: "workshop", id: l.id, values, guided })}
+        onClick={() => send({ type: "workshop", id: l.id, values: draft ? undefined : values, guided })}
       >
         Validar configuración
       </button>

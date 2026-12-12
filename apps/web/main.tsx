@@ -131,14 +131,11 @@ function App() {
       !p.attempts.some((a) => a.scenario === id)
     )
       void send({ type: "lab", value: id });
-    if (
-      section === "clase" &&
-      id &&
-      p &&
-      p.lastLesson !== id &&
-      catalog?.lessons.some((l) => l.id === id)
-    )
-      void send({ type: "open", id });
+    if (section === "clase" && p) {
+      const lesson = catalog?.lessons.find((l) => l.id === id);
+      const needsDraft = lesson?.track === "AZ-900" && lesson.unit && !p.workshopDrafts?.[id];
+      if (lesson && (p.lastLesson !== id || needsDraft)) void send({ type: "open", id });
+    }
   }, [page, !!p]);
   if (!catalog || !p)
     return (

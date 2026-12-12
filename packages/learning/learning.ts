@@ -99,7 +99,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     return runExercise(p, a, catalog.version);
   if (a.type === "workshop") {
     const w = workshops.find((x) => x.lesson === a.id);
-    const values = a.values;
+    const draft = p.workshopDrafts?.[a.id ?? ""];
+    const values = a.values ?? draft?.values;
     if (
       !w ||
       !Array.isArray(values) ||
@@ -113,12 +114,31 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     )
       throw Error("Completá cada decisión del taller.");
     p.workshops ??= {};
+    if (draft) {
+      draft.values = [...values];
+      draft.guided ||= a.guided === true;
+    }
     p.workshops[w.lesson] = {
-      values,
-      guided: a.guided === true,
+      values: [...values],
+      guided: draft?.guided ?? (a.guided === true),
       checks: w.fields.map((field, i) => values[i] === field.answer),
       feedback: w.fields.map((field) => field.reason),
     };
+    return;
+  }
+  if (a.type === "workshopEdit") {
+    const draft = p.workshopDrafts?.[a.id ?? ""];
+    if (!draft) throw Error("Abrí el taller para elegir una configuración.");
+    if (a.guided === true) {
+      draft.guided = true;
+      return;
+    }
+    const { index, optionIndex } = a;
+    if (index === undefined || !Number.isInteger(index) || optionIndex === undefined ||
+      !Number.isInteger(optionIndex) || !draft.order[index] ||
+      (optionIndex !== -1 && !draft.order[index].includes(optionIndex)))
+      throw Error("Elegí una opción del taller.");
+    draft.values[index] = optionIndex;
     return;
   }
   if (a.type === "decision") {
@@ -146,8 +166,22 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     return;
   }
   if (a.type === "read" || a.type === "open") {
-    if (!catalog.lessons.some((l) => l.id === a.id))
-      throw Error("Clase desconocida.");
+    const lesson = catalog.lessons.find((l) => l.id === a.id);
+    if (!lesson) throw Error("Clase desconocida.");
+    if (a.type === "open" && lesson.track === "AZ-900" && lesson.unit &&
+      !p.workshopDrafts?.[lesson.id]) {
+      const previous = p.workshops?.[lesson.id];
+      const fields = lesson.unit.workshop.fields;
+      p.workshopDrafts ??= {};
+      p.workshopDrafts[lesson.id] = {
+        order: fields.map((field) => {
+          const indices = field.options.map((_, i) => i);
+          return previous ? indices : shuffle(indices);
+        }),
+        values: previous ? [...previous.values] : fields.map(() => -1),
+        guided: previous?.guided ?? false,
+      };
+    }
     p.lastLesson = a.id!;
     if (a.type === "read" && !p.read.includes(a.id!)) p.read.push(a.id!);
     return;

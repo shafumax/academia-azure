@@ -114,6 +114,12 @@ Los módulos, diagramas, casos y bancos de autoría propia se cargan desde `cont
 
 Los cuatro diagnósticos de Blob, App Service, NSG y restauración modelan un conjunto finito de configuraciones y resultados. El alumno aplica cambios y ejecuta sondas sobre ese estado. Un cambio efectivo invalida la evidencia de la configuración anterior. El servidor acredita el ensayo cuando todas las sondas observan el resultado previsto. Los tres laboratorios de identidad y acceso utilizan el motor compartido del portal y las terminales. Los siete escenarios funcionan sin suscripción.
 
+## Persistencia de los talleres y evidencia de evaluación
+
+Los talleres de AZ-900 conservan en el perfil un borrador por módulo con el orden visible de las opciones, las selecciones y el uso de orientación. Los valores guardados identifican la opción por su índice en el contenido original. Al reabrir un taller validado antes de incorporar los borradores, se recuperan las selecciones, el orden original y la devolución. Los talleres nuevos sortean su orden al abrirse.
+
+Mi progreso calcula la evidencia a partir de las selecciones guardadas en cada evaluación entregada o vencida. Las respuestas completas sustentan el diagnóstico por módulo. Las selecciones parciales y las omisiones se cuentan por separado. El puntaje del examen usa todas las preguntas sorteadas.
+
 ## Edición pública de GitHub Pages
 
 El aula comparte el contenido, la simulación y la corrección de `packages/learning/` entre los dos despliegues. La compilación `npm run build:pages` selecciona un adaptador que guarda cada cambio de perfil en una transacción IndexedDB. Los plazos de examen se comprueban al volver a abrir el aula. Las respuestas de corrección forman parte del material descargado al navegador para poder realizar las prácticas allí. La compilación Docker usa el adaptador HTTP y PostgreSQL.

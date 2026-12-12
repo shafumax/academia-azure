@@ -11,6 +11,7 @@ import type { Catalog, Profile, Exam, Track } from "../../packages/model";
 import { go, percent } from "./ui";
 import type { Send } from "./ui";
 import { domainScores, examTitle, startCourse } from "./Course";
+import { answerState, lessonEvidence } from "../../packages/learning/evidence";
 export function ExamView({
   exam,
   catalog,
@@ -23,9 +24,7 @@ export function ExamView({
   const complete = (id: string) => {
     const given = exam.answers[id],
       q = catalog.questions.find((q) => q.id === id);
-    return Array.isArray(given)
-      ? given.length === q?.pick
-      : given !== undefined;
+    return answerState(given, q?.pick) === "complete";
   };
   const answered = exam.ids.filter(complete).length;
   const [now, setTime] = useState(Date.now()),
@@ -123,6 +122,8 @@ export function ExamView({
               Pregunta {(paged ? cursor : i) + 1} de {exam.ids.length}
             </small>
             <h3>{q.prompt}</h3>
+            {result && answerState(given, q.pick) === "omitted" && <p>Pregunta omitida</p>}
+            {result && answerState(given, q.pick) === "partial" && <p>Selección incompleta</p>}
             {q.pick && (
               <p>
                 Seleccioná {q.pick} opciones. En esta práctica se acredita el
@@ -226,14 +227,25 @@ export function ExamView({
 }
 export function recommendation(p: Profile, c: Catalog) {
   const latest = p.exams.findLast((e) => e.finished);
-  const missed = latest?.results.find((r) => !r.hit);
-  if (missed) {
-    const q = c.questions.find((x) => x.id === missed.id)!;
-    return {
-      text: "En tu última evaluación quedó una respuesta por revisar.",
-      title: c.lessons.find((l) => l.id === q.lesson)!.title,
-      page: "clase/" + q.lesson + (q.objective ? "/" + q.objective : ""),
-    };
+  if (latest) {
+    const byId = new Map(c.questions.map((q) => [q.id, q]));
+    const missed = latest.results.filter((r) => !r.hit);
+    const state = (id: string) => answerState(latest.answers[id], byId.get(id)?.pick);
+    const review = missed.find((r) => state(r.id) === "complete") ??
+      missed.find((r) => state(r.id) === "partial") ?? missed[0];
+    const q = review && byId.get(review.id);
+    if (q) {
+      const message = {
+        complete: "En tu última evaluación quedó una respuesta por revisar.",
+        partial: "En tu última evaluación quedó una selección múltiple incompleta.",
+        omitted: "En tu última evaluación quedó una pregunta sin responder. Podés practicar ese objetivo.",
+      };
+      return {
+        text: message[state(q.id)],
+        title: c.lessons.find((l) => l.id === q.lesson)!.title,
+        page: "clase/" + q.lesson + (q.objective ? "/" + q.objective : ""),
+      };
+    }
   }
   const exercise = p.exercises?.findLast((a) => !a.done);
   if (exercise)
@@ -276,6 +288,7 @@ export function recommendation(p: Profile, c: Catalog) {
 }
 export function Progress({ p, c }: { p: Profile; c: Catalog }) {
   const next = recommendation(p, c);
+  const evidence = lessonEvidence(p.exams, c.questions);
   return (
     <>
       <div className="kicker">Estudiante local</div>
@@ -312,12 +325,8 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
       <h2>Evidencia por habilidad</h2>
       <div className="panel">
         {c.lessons.map((l) => {
-          const results = p.exams
-            .flatMap((e) => e.results)
-            .filter(
-              (r) => c.questions.find((q) => q.id === r.id)?.lesson === l.id,
-            );
-          const hits = results.filter((r) => r.hit).length;
+          const { complete, hits, omitted, partial } = evidence.get(l.id) ??
+            { complete: 0, hits: 0, omitted: 0, partial: 0 };
           const decisions = c.cases.filter((task) => task.lesson === l.id);
           const solved = decisions.filter((task) => p.decisions?.[task.id]?.ok);
           return (
@@ -329,14 +338,16 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
                 </small>
               </span>
               <span>
-                {results.length < 2
+                {complete < 2
                   ? "Evidencia insuficiente"
-                  : percent(hits, results.length) >= 75
+                  : percent(hits, complete) >= 75
                     ? "Fortaleza observada"
                     : "Conviene repasar"}
                 <small>
-                  {hits} aciertos en {results.length} respuestas
+                  {hits} {hits === 1 ? "acierto" : "aciertos"} en {complete} {complete === 1 ? "respuesta completa" : "respuestas completas"}
                 </small>
+                {partial > 0 && <small>{partial} {partial === 1 ? "selección incompleta" : "selecciones incompletas"}</small>}
+                {omitted > 0 && <small>{omitted} {omitted === 1 ? "pregunta omitida" : "preguntas omitidas"}</small>}
                 {p.workshops?.[l.id] && (
                   <small>
                     Taller{" "}
