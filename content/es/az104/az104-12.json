@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un Allow a prioridad 300 no funciona por un Deny coincidente a prioridad 200 en el mismo NSG. ¿Por qué?",
+        "id": "exam-104.12.01-v2",
+        "prompt": "Las VM web y de administración comparten subred. Solo las interfaces web deben iniciar conexiones nuevas al backend por TCP 443. Ya existen los ASG Web y Backend con los miembros correctos y una regla Deny en prioridad 300. ¿Qué regla de entrada agregás al NSG del backend?",
         "options": [
-          "La prioridad 200 se evalúa primero",
-          "Siempre gana Allow",
-          "Hay que mover la VM de región"
+          "Allow TCP 443 de ASG Web a ASG Backend, prioridad 200.",
+          "Allow TCP 443 de la subred web a ASG Backend, prioridad 200.",
+          "Allow TCP 443 de ASG Web a ASG Backend, prioridad 400."
         ],
+        "answer": 0,
         "feedback": [
-          "La primera coincidencia determina la acción.",
-          "Las reglas se ordenan por prioridad.",
-          "No cambia la prioridad."
-        ],
-        "answer": 0
+          "Coincide con las interfaces autorizadas y con el puerto. Su prioridad numérica menor hace que se evalúe antes de la denegación.",
+          "También permitiría conexiones desde las VM de administración que comparten esa subred.",
+          "El origen y el destino son correctos, pero los flujos coincidentes ya habrán sido denegados por la regla 300."
+        ]
       }
     },
     {
@@ -97,25 +98,26 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Una conexión existente sigue viva tras un cambio de regla. ¿Qué harías para probar el nuevo comportamiento?",
+        "id": "exam-104.12.02-v2",
+        "prompt": "El NSG de la subred deniega TCP 443 desde la subred cliente en prioridad 200. El NSG de la NIC ya permite exactamente ese flujo en prioridad 100. El servicio escucha y debe seguir bloqueado para otros orígenes. ¿Qué cambio mínimo habilita conexiones nuevas del cliente?",
         "options": [
-          "Abrir un flujo nuevo con los mismos extremos y puerto",
-          "Eliminar todas las NIC",
-          "Concluir que todos los puertos están abiertos"
+          "Agregar otro permiso HTTPS para el cliente en el NSG de la NIC.",
+          "Permitir HTTPS desde cualquier subred en prioridad 150 de la subred destino.",
+          "Permitir el flujo del cliente en prioridad 150 del NSG de subred."
         ],
+        "answer": 2,
         "feedback": [
-          "El seguimiento de estado puede conservar conexiones existentes.",
-          "No es necesario para la prueba.",
-          "La observación no lo demuestra."
-        ],
-        "answer": 0
+          "La NIC ya permite ese origen y puerto. Un permiso adicional en ella no cambia la denegación de la subred.",
+          "La regla ganaría a la denegación, pero amplía el origen más allá de la población solicitada.",
+          "El tráfico entrante debe superar ambos NSG. La excepción específica en la subred resuelve el único bloqueo descrito."
+        ]
       }
     },
     {
       "id": "104.12.03",
       "title": "Azure Bastion",
       "source": "https://learn.microsoft.com/es-es/azure/bastion/bastion-overview",
-      "theory": "Azure Bastion facilita sesiones RDP o SSH hacia VM por sus IP privadas. En un despliegue dedicado verificá el diseño de AzureBastionSubnet, tamaño y SKU exigidos, IP del servicio cuando corresponda, permisos del usuario y reglas de red hacia la VM. El cliente normalmente se conecta al servicio por TLS. Bastion no sustituye credenciales del sistema operativo ni autoriza por sí solo el ingreso a la VM.",
+      "theory": "Azure Bastion facilita sesiones RDP o SSH hacia VM por sus IP privadas. En un despliegue dedicado verificá el diseño de AzureBastionSubnet, tamaño y SKU exigidos, IP del servicio cuando corresponda, permisos del usuario y reglas de red hacia la VM. El cliente normalmente se conecta al servicio por TLS. Bastion no sustituye credenciales del sistema operativo ni autoriza por sí solo el ingreso a la VM. En el recorrido SSH convencional, el NSG de la VM destino debe admitir TCP 22 desde el intervalo de AzureBastionSubnet. Para RDP se usa normalmente TCP 3389.",
       "task": "Una VM privada requiere administración sin publicar RDP a Internet. ¿Qué camino validarías?",
       "solution": "Del navegador autorizado al servicio Bastion y de Bastion a la IP privada y puerto de la VM. Confirmaría permisos y credenciales del invitado sin abrir el puerto a Internet.",
       "quiz": {
@@ -133,18 +135,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "El usuario ve Bastion pero falla la sesión con una VM concreta. ¿Qué revisar?",
+        "id": "exam-104.12.03-v2",
+        "prompt": "Un Bastion dedicado abre SSH hacia otras VM de la VNet. La VM nueva escucha en TCP 22 y las credenciales funcionan desde un host autorizado. El NSG de la VM deniega los demás orígenes. ¿Qué excepción permite usar Bastion conservando el acceso privado?",
         "options": [
-          "Solo que tenga permiso sobre la factura",
-          "Cambiar el nombre de la subred de la VM a AzureBastionSubnet",
-          "Acceso al recurso, autenticación invitada y conectividad Bastion–VM"
+          "Permitir TCP 443 desde AzureBastionSubnet en la VM.",
+          "Permitir TCP 22 desde AzureBastionSubnet en la VM.",
+          "Permitir TCP 22 desde la IP pública del operador en la VM."
         ],
+        "answer": 1,
         "feedback": [
-          "No concede acceso al SO.",
-          "Esa subred se reserva para Bastion dedicado.",
-          "La visibilidad del servicio no valida esos requisitos."
-        ],
-        "answer": 2
+          "HTTPS interviene entre el cliente y Bastion. La conexión del servicio al huésped Linux usa el puerto SSH indicado.",
+          "El tramo que falta es Bastion hacia la IP privada de la VM. La excepción debe preceder a la denegación coincidente.",
+          "La sesión SSH llega desde la subred de Bastion. La IP pública del operador no identifica ese tramo."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se habilita el endpoint en una subred pero el firewall de la cuenta sigue rechazando acceso. ¿Qué falta revisar?",
+        "id": "exam-104.12.04-v2",
+        "prompt": "Una cuenta Storage admite su endpoint público solo desde redes seleccionadas. La subred de Nómina ya tiene el endpoint de servicio Microsoft.Storage. El nombre resuelve a la IP pública prevista y la identidad tiene el rol de datos adecuado. Falta la regla de red de Nómina. ¿Qué cambio completa este diseño?",
         "options": [
-          "Solo el nombre del grupo",
-          "Una directiva de retención",
-          "La regla de red virtual que admite esa subred en el servicio"
+          "Agregar Nómina a las redes permitidas de la cuenta.",
+          "Crear un registro privado para el nombre público de Blob.",
+          "Asignar a la identidad otro rol de datos sobre el contenedor."
         ],
+        "answer": 0,
         "feedback": [
-          "No autoriza subredes.",
-          "No altera el filtro de red.",
-          "El endpoint por sí solo no otorga acceso al recurso."
-        ],
-        "answer": 2
+          "El endpoint de servicio identifica el tráfico de esa subred. El firewall de la cuenta todavía debe admitirla.",
+          "El caso usa el endpoint público con un endpoint de servicio. Un registro privado no autoriza la subred en el firewall.",
+          "Los permisos de datos ya están resueltos. No permiten atravesar una restricción de red de la cuenta."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "La aplicación usa Azure Files pero el extremo configurado apunta al subrecurso blob. ¿Qué corregir?",
+        "id": "exam-104.12.05-v2",
+        "prompt": "Una cuenta tiene un Private Endpoint aprobado para Blob. Desde la VNet, Blob resuelve a IP privada, pero el nombre de Azure Files resuelve a IP pública. El acceso público está deshabilitado y la aplicación debe montar un recurso compartido. ¿Qué configuración falta?",
         "options": [
-          "Seleccionar el subrecurso file y su resolución privada apropiada",
-          "Solo cambiar el nombre del archivo",
-          "Dar Owner a todos los usuarios"
+          "Usar para Files la IP privada ya asignada al endpoint de Blob.",
+          "Habilitar Microsoft.Storage como endpoint de servicio en la subred.",
+          "Crear el endpoint privado de file y configurar su resolución DNS."
         ],
+        "answer": 2,
         "feedback": [
-          "Los subservicios tienen endpoints distintos.",
-          "No modifica el destino de red.",
-          "No crea el extremo correcto."
-        ],
-        "answer": 0
+          "La interfaz corresponde al subrecurso blob. Cambiar DNS para apuntar a ella no crea una conexión privada al subrecurso file.",
+          "Ese mecanismo llega al endpoint público. No satisface el requisito de acceso privado de esta cuenta.",
+          "Cada subrecurso necesario debe disponer de su conexión privada y de resolución al destino correcto desde el cliente."
+        ]
       }
     }
   ]

@@ -11,6 +11,7 @@ import type {
 } from "../model.ts";
 
 type Item = {
+  id?: string;
   prompt: string;
   options: string[];
   answer: number;
@@ -80,10 +81,10 @@ function loadCourse(track: Track) {
   const questions = sources.flatMap((s) =>
     s.sections.flatMap((section) =>
       (["quiz", "exam"] as const).map((kind) => ({
-        id: kind + "-" + section.id,
         lesson: s.id,
         objective: section.id,
         ...section[kind],
+        id: section[kind].id ?? kind + "-" + section.id,
       })),
     ),
   ) satisfies (Question & { answer: number; feedback: string[] })[];

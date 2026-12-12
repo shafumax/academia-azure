@@ -29,4 +29,6 @@ AZ-900 tiene once módulos y AZ-104 tiene quince. Al actualizar sus temarios, co
 
 ## Revisión de fuentes
 
+Una pregunta publicada conserva su identificador, el orden de opciones y la clave. Para cambiarla, copiar la versión íntegra al archivo histórico de preguntas e incorporar la nueva revisión con otro identificador a la selección activa. Los intentos consultan las claves que guardaron al comenzar. Comprobar la reanudación de un intento anterior y su corrección antes de publicar. [Piloto de redes](docs/teoria/PILOTO-REDES-AZ-104.md)
+
 Usar Microsoft Learn como fuente primaria de comportamiento y la guía oficial como referencia de cobertura. En GitHub fijar el commit y enlazar al archivo que sustenta cada afirmación. Distinguir una capacidad vista en código, una declarada por el autor y una verificada en ejecución. Registrar limitaciones con suficiente precisión para que otro colaborador pueda repetir la comprobación.

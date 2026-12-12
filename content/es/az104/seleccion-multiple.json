@@ -216,16 +216,40 @@
     ]
   },
   {
-    "id": "multi-104.11.04",
+    "id": "multi-104.11.04-v2",
     "lesson": "az104-11",
     "objective": "104.11.04",
-    "prompt": "Una subred debe enviar un prefijo remoto a una aplicación virtual de red. ¿Qué dos configuraciones intervienen?",
+    "prompt": "La subred Aplicación debe enviar 10.70.0.0/16 al dispositivo virtual 10.1.0.4. El dispositivo y la ruta de retorno ya funcionan. Tenés una tabla vacía, sin asociaciones, y no hay rutas más específicas. ¿Qué dos cambios hacen que las VM de Aplicación usen ese salto?",
     "pick": 2,
     "options": [
-      "Asignar un rol de facturación al tráfico",
-      "Asociar la tabla de rutas a la subred de origen",
-      "Configurar el prefijo y la IP del siguiente salto de tipo dispositivo virtual",
-      "Crear un registro TXT por paquete"
+      "Asociar la tabla de rutas a la subred Aplicación.",
+      "Asociar la tabla solo a la subred del dispositivo virtual.",
+      "Crear la ruta 10.70.0.0/16 con salto Virtual appliance a 10.1.0.4.",
+      "Crear una ruta a 10.1.0.4/32 con siguiente salto Virtual network."
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      2
+    ],
+    "feedback": [
+      "La tabla se aplica al tráfico que sale de las interfaces de esa subred.",
+      "Eso afecta al tráfico que sale del dispositivo. No instala la ruta en la subred donde se origina el flujo.",
+      "El prefijo identifica los destinos y la IP privada identifica el dispositivo que procesará el tráfico.",
+      "Así solo se selecciona tráfico cuyo destino es la propia IP del dispositivo. Los paquetes destinados a 10.70.0.0/16 no coinciden."
+    ]
+  },
+  {
+    "id": "multi-104.12.05-v2",
+    "lesson": "az104-12",
+    "objective": "104.12.05",
+    "prompt": "Una sucursal con VPN y DNS propio debe leer blobs mediante un Private Endpoint aprobado. El acceso público debe seguir deshabilitado. En Azure funciona; en la sucursal el nombre público de la cuenta devuelve una IP pública. ¿Qué dos comprobaciones distinguen resolución y conectividad desde la sucursal?",
+    "pick": 2,
+    "options": [
+      "Confirmar que la cuenta admite la IP pública de salida de la sucursal.",
+      "Consultar el nombre habitual de Blob con el DNS usado por la aplicación.",
+      "Probar desde el cliente la conexión TCP 443 a la IP privada por la VPN.",
+      "Comprobar que la subred de Azure tenga habilitado Microsoft.Storage."
     ],
     "answer": 1,
     "correctOptions": [
@@ -233,47 +257,23 @@
       2
     ],
     "feedback": [
-      "Los roles de facturación no participan en el reenvío.",
-      "La asociación determina dónde se aplica la ruta definida por el usuario.",
-      "El tráfico coincidente se dirige a ese salto.",
-      "Los nombres no seleccionan rutas IP."
+      "La arquitectura exige usar el endpoint privado. Autorizar la salida pública no comprueba ese camino.",
+      "El resultado debe corresponder a la IP privada del endpoint. Si difiere, revisá el reenvío y la resolución de la zona privada.",
+      "Aísla el trayecto de red de la resolución del nombre. La validación final de la aplicación se hace por nombre y con su identidad.",
+      "La conexión solicitada usa Private Link. El endpoint de servicio de una subred de Azure no valida el trayecto de la sucursal."
     ]
   },
   {
-    "id": "multi-104.12.05",
-    "lesson": "az104-12",
-    "objective": "104.12.05",
-    "prompt": "El acceso a un servicio PaaS debe usar un punto de conexión privado. ¿Qué dos comprobaciones harías desde la red cliente?",
-    "pick": 2,
-    "options": [
-      "Resolver el nombre del servicio a la IP privada prevista",
-      "Verificar que la conexión privada está aprobada y accesible",
-      "Reemplazar el nombre por el de la suscripción",
-      "Otorgar propietario de suscripción a todo cliente"
-    ],
-    "answer": 0,
-    "correctOptions": [
-      0,
-      1
-    ],
-    "feedback": [
-      "Comprueba que el cliente usa la ruta privada deseada.",
-      "La resolución por sí sola no prueba conectividad.",
-      "El nombre de suscripción no identifica el endpoint.",
-      "No es requisito de transporte ni de resolución."
-    ]
-  },
-  {
-    "id": "multi-104.13.03",
+    "id": "multi-104.13.03-v2",
     "lesson": "az104-13",
     "objective": "104.13.03",
-    "prompt": "Un backend sano desde su consola local no recibe conexiones nuevas del balanceador. ¿Qué dos elementos revisarías?",
+    "prompt": "La sonda TCP 8080 marca sanas ambas VM. Los clientes de la subred autorizada usan el frontend TCP 443, pero la aplicación escucha en TCP 8443 en los backends. ¿Qué dos comprobaciones investigan el camino del cliente sin cambiar la prueba de salud?",
     "pick": 2,
     "options": [
-      "Las reglas de red que permiten el tráfico de la sonda",
-      "El gasto mensual del backend",
-      "La etiqueta del centro de costo",
-      "El puerto y protocolo de la sonda"
+      "Revisar que la regla lleve el frontend 443 al puerto 8443 del grupo.",
+      "Verificar si la sonda TCP recibe un código HTTP 200 en el puerto 8080.",
+      "Revisar una regla NAT hacia la primera VM para todos los flujos de clientes.",
+      "Verificar que los NSG admitan TCP 8443 desde la subred cliente."
     ],
     "answer": 0,
     "correctOptions": [
@@ -281,10 +281,10 @@
       3
     ],
     "feedback": [
-      "Un filtrado puede marcar la instancia como no disponible.",
-      "La facturación no forma parte de la decisión de balanceo.",
-      "No determina la pertenencia ni la salud del backend.",
-      "Deben coincidir con una respuesta válida del servicio."
+      "Una sonda sana no demuestra que la regla de balanceo envíe el tráfico de clientes al puerto correcto.",
+      "Este tipo de sonda comprueba la conexión TCP. El código HTTP corresponde a otro tipo de comprobación.",
+      "El servicio necesita distribuir conexiones entre los backends. Una traducción a una instancia concreta no valida la regla de balanceo.",
+      "Con el balanceo descrito, el tráfico del cliente debe superar los filtros del backend. El permiso para sondas en 8080 cubre un flujo distinto."
     ]
   },
   {

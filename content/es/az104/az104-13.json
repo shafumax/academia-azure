@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un alias de servicio debe apuntar a otro nombre y no a una IP fija. ¿Qué tipo de registro evaluar para un subdominio?",
+        "id": "exam-104.13.01-v2",
+        "prompt": "Migraste una zona DNS pública a Azure con todos sus registros. Una consulta directa a los servidores de Azure devuelve la IP nueva. Al consultar la delegación en la zona padre todavía aparecen los servidores del proveedor anterior. ¿Qué cambio dirige las consultas públicas a Azure?",
         "options": [
-          "MX",
-          "CNAME",
-          "A"
+          "Reducir el TTL del registro A publicado en Azure DNS.",
+          "Actualizar la delegación NS en la zona padre.",
+          "Modificar el registro A en el proveedor anterior."
         ],
+        "answer": 1,
         "feedback": [
-          "Define destino de correo.",
-          "Expresa un alias hacia un nombre canónico.",
-          "Requiere una dirección IPv4."
-        ],
-        "answer": 1
+          "Ese TTL afecta respuestas de Azure una vez consultado. La zona padre todavía remite las consultas a los servidores anteriores.",
+          "La delegación debe apuntar al conjunto de servidores asignado por Azure. Las respuestas en caché pueden seguir vigentes hasta su vencimiento.",
+          "Podría cambiar la respuesta que entrega ese proveedor, pero la autoridad continuaría delegada fuera de Azure."
+        ]
       }
     },
     {
@@ -97,25 +98,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Los usuarios deben acceder a un único frontend y repartir TCP 443 entre varias VM. ¿Qué configurar?",
+        "id": "exam-104.13.02-v2",
+        "prompt": "Una aplicación interna tiene dos VM sanas y debe recibir conexiones TCP 8443 en ambas desde una única IP privada. El balanceador interno ya tiene frontend, grupo de backends y sonda operativos. ¿Qué elemento conecta el puerto del frontend con el servicio de las VM?",
         "options": [
-          "Un registro TXT",
-          "Regla de balanceo, backend y sonda en el frontend adecuado",
-          "Una única regla NAT vinculada a una VM"
+          "Una regla de balanceo TCP del frontend al grupo de backends.",
+          "Una regla NAT de entrada que dirija TCP 8443 a la primera VM.",
+          "Una segunda sonda TCP que compruebe el puerto del frontend."
         ],
+        "answer": 0,
         "feedback": [
-          "No reparte tráfico.",
-          "Distribuye conexiones entre instancias sanas.",
-          "Dirigiría la conexión a esa instancia."
-        ],
-        "answer": 1
+          "Relaciona protocolo y puertos con el grupo. El balanceador distribuye conexiones nuevas entre instancias sanas.",
+          "Esa traducción dirige el tráfico a una instancia concreta. No distribuye las conexiones del servicio entre las dos VM.",
+          "La sonda determina salud de backends. Crear otra comprobación no configura la distribución del tráfico del cliente."
+        ]
       }
     },
     {
       "id": "104.13.03",
       "title": "Diagnóstico del balanceo",
       "source": "https://learn.microsoft.com/es-es/azure/load-balancer/load-balancer-troubleshoot",
-      "theory": "Cuando un backend figura no disponible, revisá que el proceso escucha, que el protocolo, puerto y ruta de la sonda coinciden y que la aplicación devuelve la respuesta de salud esperada. Para una sonda HTTP revisá la respuesta 200. Comprobá que NSG y firewall del invitado admitan el tráfico de sonda, por ejemplo mediante el service tag AzureLoadBalancer cuando aplica. Validá por separado el flujo real del cliente.",
+      "theory": "Cuando un backend figura no disponible, revisá que el proceso escucha, que el protocolo, puerto y ruta de la sonda coinciden y que la aplicación devuelve la respuesta de salud esperada. Para una sonda HTTP revisá la respuesta 200. Comprobá que NSG y firewall del invitado admitan el tráfico de sonda, por ejemplo mediante el service tag AzureLoadBalancer cuando aplica. Validá por separado el flujo real del cliente. Una sonda TCP comprueba que se establece la conexión; una sonda HTTP comprueba además la respuesta de la ruta configurada. Si el puerto de salud difiere del de servicio, comprobá por separado la regla que relaciona el puerto del frontend con el del backend y el acceso desde la subred cliente.",
       "task": "La web escucha en 443 pero la sonda HTTP consulta /salud en 80 y obtiene un error. ¿Qué repararías?",
       "solution": "Alinearía sonda y endpoint de salud con el diseño, probaría su respuesta y después verificaría una nueva solicitud desde el frontend. Conservaría restricciones para puertos no usados.",
       "quiz": {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Todos los backends dejaron de estar sanos tras cambiar NSG. ¿Qué comprobarías antes de agregar VM?",
+        "id": "exam-104.13.03-v2",
+        "prompt": "Un balanceador IPv4 usa una sonda HTTP en 8080 y atiende clientes en 443. Todas las VM devuelven 200 a la ruta de salud cuando se consulta localmente. Tras cambiar el NSG, sus reglas efectivas deniegan la entrada desde AzureLoadBalancer a 8080. ¿Qué cambio recupera la sonda manteniendo la restricción?",
         "options": [
-          "Si se amplió el presupuesto",
-          "Si se admite el tráfico de la sonda al puerto de salud y la aplicación responde",
-          "Si el frontend tiene nombre más corto"
+          "Permitir el puerto 443 desde AzureLoadBalancer en el NSG.",
+          "Cambiar la ruta HTTP de la sonda al documento principal del sitio.",
+          "Permitir TCP 8080 desde la etiqueta AzureLoadBalancer antes del Deny del NSG."
         ],
+        "answer": 2,
         "feedback": [
-          "No repara el camino.",
-          "Más instancias con el mismo filtro repetirían el fallo.",
-          "No determina salud."
-        ],
-        "answer": 1
+          "Es el puerto del cliente. La evidencia sitúa la denegación de la sonda en otro puerto.",
+          "La ruta de salud ya devuelve 200. Alterar el recurso HTTP no resuelve el bloqueo de transporte registrado.",
+          "La excepción permite que la sonda llegue al puerto donde escucha el servicio sin abrir ese puerto a todos los clientes."
+        ]
       }
     }
   ]

@@ -61,18 +61,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Antes de crear el peering se detecta que ambas VNet usan el mismo prefijo. ¿Qué corregir?",
+        "id": "exam-104.11.01-v2",
+        "prompt": "Una VNet 10.42.0.0/24 ya usa 10.42.0.0/26. Tenés que crear la subred más pequeña que permita asignar 28 direcciones IPv4 a interfaces de red. ¿Qué prefijo elegís?",
         "options": [
-          "El diseño de direccionamiento para evitar solapamientos",
-          "Solo el nombre de las subredes",
-          "El tamaño de la NIC"
+          "10.42.0.64/27",
+          "10.42.0.64/26",
+          "10.42.0.0/25"
         ],
+        "answer": 1,
         "feedback": [
-          "El peering requiere espacios compatibles.",
-          "No cambia prefijos.",
-          "No elimina el solapamiento."
-        ],
-        "answer": 0
+          "Con las cinco direcciones reservadas, esta subred deja 27 utilizables. Falta una.",
+          "Empieza después de la subred existente. Sus 64 direcciones dejan 59 utilizables. El tamaño inmediatamente inferior admite solo 27.",
+          "Tiene capacidad, pero incluye la subred existente y se solapa con ella."
+        ]
       }
     },
     {
@@ -97,25 +98,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Un spoke debe usar el gateway del hub. ¿Qué combinación investigar?",
+        "id": "exam-104.11.02-v2",
+        "prompt": "Las redes Ventas y Datos están emparejadas con Central. Cada una llega a Central. Sus espacios de direcciones son distintos y no hay gateways ni dispositivos de reenvío. ¿Qué cambio permite comunicación directa entre Ventas y Datos por la red de Microsoft?",
         "options": [
-          "Solo una zona DNS pública",
-          "Tránsito de gateway habilitado en el hub y uso de gateway remoto en el spoke",
-          "Una etiqueta Gateway en ambos"
+          "Autorizar tráfico reenviado en ambos enlaces a Central.",
+          "Habilitar el tránsito de gateway en la red Central.",
+          "Configurar un emparejamiento directo entre las redes Ventas y Datos."
         ],
+        "answer": 2,
         "feedback": [
-          "Resuelve nombres pero no aporta gateway.",
-          "Las opciones deben ser compatibles en ambos extremos.",
-          "No configura tránsito."
-        ],
-        "answer": 1
+          "Ese permiso admite tráfico que otro dispositivo reenvía. Central carece de tal dispositivo y el emparejamiento no es transitivo.",
+          "Central no tiene gateway. Esta opción comparte un gateway en diseños compatibles y no une dos redes por sí misma.",
+          "El nuevo par de vínculos proporciona la conectividad directa que se pide sin introducir un dispositivo de tránsito."
+        ]
       }
     },
     {
       "id": "104.11.03",
       "title": "Direcciones IP públicas",
       "source": "https://learn.microsoft.com/es-es/azure/virtual-network/ip-services/public-ip-addresses",
-      "theory": "Una dirección IP pública es un recurso asociado a una configuración compatible, como un frontend o una NIC. Elegí versión IP, SKU, asignación y zona compatibles con el servicio. Para despliegues actuales usá SKU soportadas como Standard y revisá sus requisitos de seguridad y compatibilidad. Una IP pública no abre puertos por sí sola. Probá la aplicación en el protocolo permitido.",
+      "theory": "Una dirección IP pública es un recurso asociado a una configuración compatible, como un frontend o una NIC. Elegí versión IP, SKU, asignación y zona compatibles con el servicio. Para despliegues actuales usá SKU soportadas como Standard y revisá sus requisitos de seguridad y compatibilidad. Una IP pública no abre puertos por sí sola. Probá la aplicación en el protocolo permitido. Con asignación estática, la dirección se conserva mientras exista el recurso de IP pública. En una asociación compatible podés desvincularlo de una NIC y reutilizarlo en otra. Crear un recurso estático nuevo no reserva el valor del anterior.",
       "task": "Se requiere una dirección estable para el frontend público de un balanceador Standard.",
       "solution": "Configuraría una IP pública estática compatible con la SKU y la zona del frontend. Validaría asociación, reglas y resolución si hay nombre DNS.",
       "quiz": {
@@ -133,18 +135,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "El frontend rechaza la asociación de una IP pública. ¿Qué revisar primero?",
+        "id": "exam-104.11.03-v2",
+        "prompt": "Un proveedor solo acepta conexiones a la dirección IPv4 pública actual de una VM. Se reemplazará su NIC durante una parada. La dirección es un recurso público Standard estático y la NIC nueva es compatible. ¿Cómo mantenés el destino que autorizó el proveedor?",
         "options": [
-          "Compatibilidad de SKU, versión y zona entre recursos",
-          "El rol de datos de Blob",
-          "El número de usuarios invitados"
+          "Conservar el recurso de IP pública y asociarlo a la nueva NIC.",
+          "Crear otra IP pública estática en la misma región.",
+          "Asignar a la NIC nueva la IP privada de la anterior."
         ],
+        "answer": 0,
         "feedback": [
-          "La asignación requiere parámetros compatibles.",
-          "No cambia compatibilidad de red.",
-          "No selecciona frontend."
-        ],
-        "answer": 0
+          "La dirección pertenece al recurso de IP pública. Conservar ese recurso permite reasociar la misma dirección durante la parada.",
+          "La asignación estática conserva la dirección del nuevo recurso. Estar en la misma región no reproduce la dirección anterior.",
+          "La dirección privada puede ser relevante dentro de la VNet, pero el proveedor se conecta a la dirección pública."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Dos rutas aplican al destino, una /16 y otra /24 contenida en la primera. ¿Cuál se elige generalmente?",
+        "id": "exam-104.11.04-v2",
+        "prompt": "La NIC de una VM muestra dos rutas efectivas activas: 10.60.0.0/16 hacia un dispositivo virtual y 10.60.8.0/24 hacia Virtual network peering. Para un paquete dirigido a 10.60.8.19, ¿qué recorrido predice esa tabla?",
         "options": [
-          "Siempre la /16",
-          "La creada más recientemente",
-          "La /24 por prefijo más específico"
+          "El dispositivo virtual de la ruta definida por el usuario.",
+          "El emparejamiento indicado por la ruta del /24.",
+          "El dispositivo virtual y después el emparejamiento."
         ],
+        "answer": 1,
         "feedback": [
-          "Es menos específica.",
-          "La fecha no sustituye la selección por prefijo.",
-          "Describe un subconjunto más preciso."
-        ],
-        "answer": 2
+          "Una ruta definida por el usuario no desplaza automáticamente a una ruta activa con un prefijo más específico.",
+          "El destino pertenece a ambos prefijos. Se aplica el prefijo coincidente más largo antes de comparar preferencias entre rutas de igual longitud.",
+          "La tabla selecciona un siguiente salto para ese paquete. Tener dos rutas coincidentes no crea una cadena entre sus destinos."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Después de ajustar una regla para reparar HTTPS, ¿cómo cerrar el incidente?",
+        "id": "exam-104.11.05-v2",
+        "prompt": "Un cliente de pedidos resuelve el nombre del servidor a la IP prevista. El servidor responde a ICMP, pero la aplicación sigue agotando el tiempo de espera en TCP 8443. ¿Qué prueba reproduce mejor el fallo desde Azure?",
         "options": [
-          "Abrir todos los puertos",
-          "Probar solo como administrador local del servidor",
-          "Verificar HTTPS desde el cliente afectado y que siga bloqueado el flujo ajeno"
+          "Comprobar con ping el destino desde otra VM de la subred.",
+          "Consultar el siguiente salto de la NIC hacia el servidor.",
+          "Probar con Network Watcher la conexión TCP de la VM cliente a destino en 8443."
         ],
+        "answer": 2,
         "feedback": [
-          "Puede ocultar la causa y ampliar exposición.",
-          "No reproduce el camino del cliente.",
-          "Demuestra reparación conservando aislamiento."
-        ],
-        "answer": 2
+          "Cambia el origen y vuelve a probar ICMP. Ese resultado ya es compatible con un fallo exclusivo del puerto de la aplicación.",
+          "Aclara la ruta elegida. Por sí solo no comprueba que se establezca la conexión al puerto afectado.",
+          "Conserva origen, destino y puerto del incidente. El resultado permite avanzar en el diagnóstico del trayecto que usa la aplicación."
+        ]
       }
     }
   ]

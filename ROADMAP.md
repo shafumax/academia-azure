@@ -38,6 +38,8 @@ El miniensayo repasa las clases introductorias. El simulacro AZ-104 selecciona 9
 
 ## Criterio de cobertura por módulo
 
+La revisión 4 incorpora 16 casos nuevos al dominio de redes de los simulacros AZ-104. Las versiones anteriores quedan disponibles para retomar y revisar intentos iniciados. El siguiente control editorial es observar cómo razonan alumnos ante estos casos y revisar los otros cuatro dominios. [Fuentes, medición y protocolo del piloto](docs/teoria/PILOTO-REDES-AZ-104.md)
+
 Para publicar un módulo, cada objetivo y subobjetivo de su alcance deberá tener una fila en la matriz editorial que enlace la fuente oficial fechada, la sección de teoría ilustrada, una tarea práctica y una evaluación con explicación. Una misma actividad podrá cubrir varios subobjetivos si permite observar cada resultado por separado. Para un objetivo conceptual, la práctica puede consistir en interpretar un diagrama, elegir una configuración y justificar la decisión.
 
 Antes de publicar cualquiera de las dos rutas completas, se cotejará su matriz con la guía oficial vigente de ese examen. El criterio de salida es **100 % de los objetivos y subobjetivos publicados vinculados y revisados**, además de una revisión inversa del banco para encontrar preguntas que exijan conocimientos todavía sin enseñar. Se registrarán los temas relacionados que surjan de la documentación oficial, junto con límites, excepciones y casos de decisión. Microsoft indica que sus objetivos ilustran las habilidades medidas y que el examen puede incluir temas relacionados. Ante una actualización se identificará qué clases, imágenes, prácticas y preguntas requieren revisión. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)

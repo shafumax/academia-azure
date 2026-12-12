@@ -1,0 +1,295 @@
+[
+  {
+    "id": "exam-104.11.01",
+    "lesson": "az104-11",
+    "objective": "104.11.01",
+    "prompt": "Antes de crear el peering se detecta que ambas VNet usan el mismo prefijo. ¿Qué corregir?",
+    "options": [
+      "El diseño de direccionamiento para evitar solapamientos",
+      "Solo el nombre de las subredes",
+      "El tamaño de la NIC"
+    ],
+    "feedback": [
+      "El peering requiere espacios compatibles.",
+      "No cambia prefijos.",
+      "No elimina el solapamiento."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "exam-104.11.02",
+    "lesson": "az104-11",
+    "objective": "104.11.02",
+    "prompt": "Un spoke debe usar el gateway del hub. ¿Qué combinación investigar?",
+    "options": [
+      "Solo una zona DNS pública",
+      "Tránsito de gateway habilitado en el hub y uso de gateway remoto en el spoke",
+      "Una etiqueta Gateway en ambos"
+    ],
+    "feedback": [
+      "Resuelve nombres pero no aporta gateway.",
+      "Las opciones deben ser compatibles en ambos extremos.",
+      "No configura tránsito."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "exam-104.11.03",
+    "lesson": "az104-11",
+    "objective": "104.11.03",
+    "prompt": "El frontend rechaza la asociación de una IP pública. ¿Qué revisar primero?",
+    "options": [
+      "Compatibilidad de SKU, versión y zona entre recursos",
+      "El rol de datos de Blob",
+      "El número de usuarios invitados"
+    ],
+    "feedback": [
+      "La asignación requiere parámetros compatibles.",
+      "No cambia compatibilidad de red.",
+      "No selecciona frontend."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "exam-104.11.04",
+    "lesson": "az104-11",
+    "objective": "104.11.04",
+    "prompt": "Dos rutas aplican al destino, una /16 y otra /24 contenida en la primera. ¿Cuál se elige generalmente?",
+    "options": [
+      "Siempre la /16",
+      "La creada más recientemente",
+      "La /24 por prefijo más específico"
+    ],
+    "feedback": [
+      "Es menos específica.",
+      "La fecha no sustituye la selección por prefijo.",
+      "Describe un subconjunto más preciso."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "exam-104.11.05",
+    "lesson": "az104-11",
+    "objective": "104.11.05",
+    "prompt": "Después de ajustar una regla para reparar HTTPS, ¿cómo cerrar el incidente?",
+    "options": [
+      "Abrir todos los puertos",
+      "Probar solo como administrador local del servidor",
+      "Verificar HTTPS desde el cliente afectado y que siga bloqueado el flujo ajeno"
+    ],
+    "feedback": [
+      "Puede ocultar la causa y ampliar exposición.",
+      "No reproduce el camino del cliente.",
+      "Demuestra reparación conservando aislamiento."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "exam-104.12.01",
+    "lesson": "az104-12",
+    "objective": "104.12.01",
+    "prompt": "Un Allow a prioridad 300 no funciona por un Deny coincidente a prioridad 200 en el mismo NSG. ¿Por qué?",
+    "options": [
+      "La prioridad 200 se evalúa primero",
+      "Siempre gana Allow",
+      "Hay que mover la VM de región"
+    ],
+    "feedback": [
+      "La primera coincidencia determina la acción.",
+      "Las reglas se ordenan por prioridad.",
+      "No cambia la prioridad."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "exam-104.12.02",
+    "lesson": "az104-12",
+    "objective": "104.12.02",
+    "prompt": "Una conexión existente sigue viva tras un cambio de regla. ¿Qué harías para probar el nuevo comportamiento?",
+    "options": [
+      "Abrir un flujo nuevo con los mismos extremos y puerto",
+      "Eliminar todas las NIC",
+      "Concluir que todos los puertos están abiertos"
+    ],
+    "feedback": [
+      "El seguimiento de estado puede conservar conexiones existentes.",
+      "No es necesario para la prueba.",
+      "La observación no lo demuestra."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "exam-104.12.03",
+    "lesson": "az104-12",
+    "objective": "104.12.03",
+    "prompt": "El usuario ve Bastion pero falla la sesión con una VM concreta. ¿Qué revisar?",
+    "options": [
+      "Solo que tenga permiso sobre la factura",
+      "Cambiar el nombre de la subred de la VM a AzureBastionSubnet",
+      "Acceso al recurso, autenticación invitada y conectividad Bastion–VM"
+    ],
+    "feedback": [
+      "No concede acceso al SO.",
+      "Esa subred se reserva para Bastion dedicado.",
+      "La visibilidad del servicio no valida esos requisitos."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "exam-104.12.04",
+    "lesson": "az104-12",
+    "objective": "104.12.04",
+    "prompt": "Se habilita el endpoint en una subred pero el firewall de la cuenta sigue rechazando acceso. ¿Qué falta revisar?",
+    "options": [
+      "Solo el nombre del grupo",
+      "Una directiva de retención",
+      "La regla de red virtual que admite esa subred en el servicio"
+    ],
+    "feedback": [
+      "No autoriza subredes.",
+      "No altera el filtro de red.",
+      "El endpoint por sí solo no otorga acceso al recurso."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "exam-104.12.05",
+    "lesson": "az104-12",
+    "objective": "104.12.05",
+    "prompt": "La aplicación usa Azure Files pero el extremo configurado apunta al subrecurso blob. ¿Qué corregir?",
+    "options": [
+      "Seleccionar el subrecurso file y su resolución privada apropiada",
+      "Solo cambiar el nombre del archivo",
+      "Dar Owner a todos los usuarios"
+    ],
+    "feedback": [
+      "Los subservicios tienen endpoints distintos.",
+      "No modifica el destino de red.",
+      "No crea el extremo correcto."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "exam-104.13.01",
+    "lesson": "az104-13",
+    "objective": "104.13.01",
+    "prompt": "Un alias de servicio debe apuntar a otro nombre y no a una IP fija. ¿Qué tipo de registro evaluar para un subdominio?",
+    "options": [
+      "MX",
+      "CNAME",
+      "A"
+    ],
+    "feedback": [
+      "Define destino de correo.",
+      "Expresa un alias hacia un nombre canónico.",
+      "Requiere una dirección IPv4."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "exam-104.13.02",
+    "lesson": "az104-13",
+    "objective": "104.13.02",
+    "prompt": "Los usuarios deben acceder a un único frontend y repartir TCP 443 entre varias VM. ¿Qué configurar?",
+    "options": [
+      "Un registro TXT",
+      "Regla de balanceo, backend y sonda en el frontend adecuado",
+      "Una única regla NAT vinculada a una VM"
+    ],
+    "feedback": [
+      "No reparte tráfico.",
+      "Distribuye conexiones entre instancias sanas.",
+      "Dirigiría la conexión a esa instancia."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "exam-104.13.03",
+    "lesson": "az104-13",
+    "objective": "104.13.03",
+    "prompt": "Todos los backends dejaron de estar sanos tras cambiar NSG. ¿Qué comprobarías antes de agregar VM?",
+    "options": [
+      "Si se amplió el presupuesto",
+      "Si se admite el tráfico de la sonda al puerto de salud y la aplicación responde",
+      "Si el frontend tiene nombre más corto"
+    ],
+    "feedback": [
+      "No repara el camino.",
+      "Más instancias con el mismo filtro repetirían el fallo.",
+      "No determina salud."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "multi-104.11.04",
+    "lesson": "az104-11",
+    "objective": "104.11.04",
+    "prompt": "Una subred debe enviar un prefijo remoto a una aplicación virtual de red. ¿Qué dos configuraciones intervienen?",
+    "pick": 2,
+    "options": [
+      "Asignar un rol de facturación al tráfico",
+      "Asociar la tabla de rutas a la subred de origen",
+      "Configurar el prefijo y la IP del siguiente salto de tipo dispositivo virtual",
+      "Crear un registro TXT por paquete"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "Los roles de facturación no participan en el reenvío.",
+      "La asociación determina dónde se aplica la ruta definida por el usuario.",
+      "El tráfico coincidente se dirige a ese salto.",
+      "Los nombres no seleccionan rutas IP."
+    ]
+  },
+  {
+    "id": "multi-104.12.05",
+    "lesson": "az104-12",
+    "objective": "104.12.05",
+    "prompt": "El acceso a un servicio PaaS debe usar un punto de conexión privado. ¿Qué dos comprobaciones harías desde la red cliente?",
+    "pick": 2,
+    "options": [
+      "Resolver el nombre del servicio a la IP privada prevista",
+      "Verificar que la conexión privada está aprobada y accesible",
+      "Reemplazar el nombre por el de la suscripción",
+      "Otorgar propietario de suscripción a todo cliente"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Comprueba que el cliente usa la ruta privada deseada.",
+      "La resolución por sí sola no prueba conectividad.",
+      "El nombre de suscripción no identifica el endpoint.",
+      "No es requisito de transporte ni de resolución."
+    ]
+  },
+  {
+    "id": "multi-104.13.03",
+    "lesson": "az104-13",
+    "objective": "104.13.03",
+    "prompt": "Un backend sano desde su consola local no recibe conexiones nuevas del balanceador. ¿Qué dos elementos revisarías?",
+    "pick": 2,
+    "options": [
+      "Las reglas de red que permiten el tráfico de la sonda",
+      "El gasto mensual del backend",
+      "La etiqueta del centro de costo",
+      "El puerto y protocolo de la sonda"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Un filtrado puede marcar la instancia como no disponible.",
+      "La facturación no forma parte de la decisión de balanceo.",
+      "No determina la pertenencia ni la salud del backend.",
+      "Deben coincidir con una respuesta válida del servicio."
+    ]
+  }
+]

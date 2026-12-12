@@ -1,6 +1,7 @@
 import { exercises, runExercise } from "./operations.ts";
 import baseCatalog from "../../content/es/catalogo.json" with { type: "json" };
 import decisionsData from "../../content/es/decisiones.json" with { type: "json" };
+import archivedNetworkQuestions from "../../content/es/historico/redes-v3.json" with { type: "json" };
 import { apply, grade, initialCloud } from "../simulation.ts";
 import { runCommand } from "../commands.ts";
 import { courses, type BankItem } from "./courses.ts";
@@ -27,6 +28,7 @@ const units = allCourses.flatMap((c) => c.units);
 const questions = allCourses.flatMap((c) => c.questions);
 const workshops = allCourses.flatMap((c) => c.workshops);
 const bank: BankItem[] = [
+  ...archivedNetworkQuestions,
   ...legacyBank,
   ...questions,
   ...allCourses.flatMap((c) => c.multiple),
