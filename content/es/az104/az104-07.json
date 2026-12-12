@@ -61,25 +61,26 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "La segunda declaración consume una propiedad de un recurso con nombre simbólico. ¿Qué inferir en Bicep?",
+        "id": "exam-104.07.01-v2",
+        "prompt": "Una plantilla Bicep declara una cuenta de almacenamiento y un módulo que configura una aplicación. Al módulo se le pasa cuenta.id como parámetro. ¿Cómo interpreta ARM esa referencia durante el despliegue?",
         "options": [
-          "El recurso se duplica automáticamente",
-          "Puede existir una dependencia implícita",
-          "Siempre debe ejecutarse en paralelo"
+          "Despliega primero el módulo",
+          "Espera a que la cuenta esté desplegada",
+          "Ejecuta ambos según su orden en el archivo"
         ],
+        "answer": 1,
         "feedback": [
-          "Una referencia no crea otra instancia.",
-          "El motor puede ordenar operaciones por referencias.",
-          "La relación puede exigir orden."
-        ],
-        "answer": 1
+          "El módulo consume un valor de la cuenta. La dependencia tiene el sentido contrario.",
+          "La referencia simbólica establece una dependencia implícita del módulo respecto de la cuenta.",
+          "La posición de las declaraciones en el archivo no establece el orden de ejecución."
+        ]
       }
     },
     {
       "id": "104.07.02",
       "title": "Modificar una plantilla ARM",
       "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/syntax",
-      "theory": "Al modificar una plantilla JSON, diferenciá los parámetros de la plantilla y el archivo de valores del entorno. Una expresión como [parameters('location')] toma la entrada llamada location. Conservá tipos admitidos y referencias al cambiar nombres. Un cambio de propiedad puede ser una actualización permitida, una sustitución o una operación no admitida. Validá requisitos del tipo y revisá el cambio previsto.",
+      "theory": "Al modificar una plantilla JSON, diferenciá los parámetros de la plantilla y el archivo de valores del entorno. Una expresión como [parameters('location')] toma la entrada llamada location. Conservá tipos admitidos y referencias al cambiar nombres. Un cambio de propiedad puede ser una actualización permitida, una sustitución o una operación no admitida. Validá requisitos del tipo y revisá el cambio previsto. Al desplegar, un valor explícito en el archivo de parámetros del entorno sustituye el valor predeterminado de la plantilla para ese despliegue.",
       "task": "Te piden cambiar solo la región para un entorno nuevo sin duplicar la plantilla.",
       "solution": "Conservaría la expresión de ubicación y cambiaría el valor de entrada en el archivo de parámetros. Verificaría la región admitida y el ámbito del nuevo despliegue.",
       "quiz": {
@@ -97,18 +98,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Renombraste un parámetro y la validación falla por una referencia antigua. ¿Qué reparar?",
+        "id": "exam-104.07.02-v2",
+        "prompt": "Una plantilla ARM usa el parámetro location al crear dos recursos. Su valor predeterminado sirve para desarrollo. Para producción debés usar otra región y conservar la misma plantilla en ambos entornos. ¿Qué cambiás?",
         "options": [
-          "Reasignar roles de red",
-          "Declaración, expresiones y archivo de valores que usen ese nombre",
-          "Añadir más capacidad al plan"
+          "El valor de location en el archivo de parámetros de producción",
+          "El valor predeterminado de location en la plantilla compartida",
+          "La ubicación del grupo de recursos que recibe el despliegue"
         ],
+        "answer": 0,
         "feedback": [
-          "No corrige sintaxis ni nombres.",
-          "Deben concordar.",
-          "No resuelve la referencia."
-        ],
-        "answer": 1
+          "El valor suministrado para este despliegue prevalece sobre el predeterminado y conserva la plantilla común.",
+          "Cambiaría también el comportamiento predeterminado en desarrollo.",
+          "La ubicación del grupo no sustituye el parámetro explícito que consumen los recursos."
+        ]
       },
       "example": {
         "title": "Fragmento ARM · valor predeterminado y referencia",
@@ -138,18 +140,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Dos entornos tienen redes homónimas en grupos diferentes. ¿Qué debe distinguir las referencias?",
+        "id": "exam-104.07.03-v2",
+        "prompt": "Dos grupos contienen una red llamada vnet-app. Desde un despliegue en rg-web debés consultar la que ya existe en rg-red sin modificarla. ¿Cómo declarás la referencia en Bicep?",
         "options": [
-          "El número de parámetros",
-          "El ámbito además del nombre",
-          "Solo la posición en el archivo"
+          "Como recurso nuevo en el ámbito de rg-red",
+          "Como recurso existing en el ámbito de rg-web",
+          "Como recurso existing en el ámbito de rg-red"
         ],
+        "answer": 2,
         "feedback": [
-          "No cambia el alcance.",
-          "El identificador ARM incluye suscripción y grupo.",
-          "No identifica al recurso existente."
-        ],
-        "answer": 1
+          "Una declaración de despliegue puede crear o actualizar la red. El encargo solo pide consultarla.",
+          "Resolvería el nombre en rg-web y podría identificar otra red.",
+          "existing y el ámbito de rg-red identifican la red correcta sin desplegarla de nuevo."
+        ]
       },
       "example": {
         "title": "Bicep · leer el estado deseado",
@@ -179,18 +182,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "El operador puede leer el grupo pero falla al crear una cuenta mediante plantilla. ¿Qué verificar?",
+        "id": "exam-104.07.04-v2",
+        "prompt": "Antes de aprobar un cambio, el responsable pide ver qué recursos cambiarían al usar los parámetros de producción en rg-api. Todavía no autorizó aplicar cambios. ¿Qué operación usás?",
         "options": [
-          "Que la plantilla esté en otra región",
-          "Que el operador pertenezca a todos los grupos de administración",
-          "Permisos de despliegue y de escritura del tipo de recurso en el ámbito"
+          "what-if de grupo con los parámetros de producción",
+          "Validación de la sintaxis local del archivo Bicep",
+          "Despliegue de grupo con los parámetros de producción"
         ],
+        "answer": 0,
         "feedback": [
-          "El archivo no concede permisos.",
-          "No es requisito.",
-          "La lectura sola no cubre la creación."
-        ],
-        "answer": 2
+          "Contrasta la declaración prevista con el estado del ámbito y presenta los cambios estimados.",
+          "Comprobar la sintaxis no compara la propuesta con los recursos actuales de rg-api.",
+          "El despliegue solicita aplicar los cambios y excede esta etapa de revisión."
+        ]
       },
       "example": {
         "title": "Azure CLI · revisar un despliegue a nivel de grupo",
@@ -220,18 +224,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Tras descompilar JSON a Bicep, ¿qué demuestra que el resultado sirve al nuevo entorno?",
+        "id": "exam-104.07.05-v2",
+        "prompt": "Descompilaste una plantilla ARM exportada de producción. El archivo Bicep compila, pero una propiedad todavía contiene el identificador completo de una red de producción. El nuevo entorno debe quedar aislado. ¿Qué verificás antes de desplegar?",
         "options": [
-          "Solo que el archivo tenga extensión bicep",
-          "Reemplazar cada ID por el mismo valor original",
-          "Revisión de advertencias y prueba del despliegue con parámetros del destino"
+          "Que el nombre de la plantilla incluya el entorno de destino",
+          "Que la referencia de red se resuelva en el entorno de prueba",
+          "Que la exportación original pertenezca a un despliegue exitoso"
         ],
+        "answer": 1,
         "feedback": [
-          "No valida su significado.",
-          "Puede apuntar al entorno equivocado.",
-          "La conversión no asegura reutilización directa."
-        ],
-        "answer": 2
+          "El nombre del archivo no cambia el identificador que se entrega al proveedor del recurso.",
+          "La descompilación puede conservar identificadores del origen. Parametrizá o reemplazá esa referencia y revisá el destino resultante.",
+          "Un despliegue correcto en origen acredita aquel entorno, no la independencia de la copia."
+        ]
       },
       "example": {
         "title": "CLI de Bicep · descompilar una plantilla",

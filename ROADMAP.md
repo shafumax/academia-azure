@@ -38,7 +38,7 @@ El miniensayo repasa las clases introductorias. El simulacro AZ-104 selecciona 9
 
 ## Criterio de cobertura por módulo
 
-La revisión 4 incorporó 16 casos nuevos de redes al simulacro AZ-104. La revisión 5 sustituyó los 18 de identidad y gobernanza. Los intentos iniciados conservan las preguntas de su revisión. Quedan por revisar cómputo, supervisión y mantenimiento, y almacenamiento. La prueba con alumnos sigue pendiente. [Piloto de redes](docs/teoria/PILOTO-REDES-AZ-104.md) · [Fuentes y medición de identidad y gobernanza](docs/teoria/IDENTIDAD-GOBERNANZA-AZ-104.md)
+El simulacro AZ-104 incluye 16 casos revisados de redes (revisión 4), 18 de identidad y gobernanza (revisión 5) y 27 de cómputo (revisión 6). Los intentos iniciados conservan las preguntas de su revisión. Quedan por revisar almacenamiento y supervisión y mantenimiento. La prueba con alumnos sigue pendiente. [Redes](docs/teoria/PILOTO-REDES-AZ-104.md) · [Identidad y gobernanza](docs/teoria/IDENTIDAD-GOBERNANZA-AZ-104.md) · [Cómputo](docs/teoria/COMPUTO-AZ-104.md)
 
 Para publicar un módulo, cada objetivo y subobjetivo de su alcance deberá tener una fila en la matriz editorial que enlace la fuente oficial fechada, la sección de teoría ilustrada, una tarea práctica y una evaluación con explicación. Una misma actividad podrá cubrir varios subobjetivos si permite observar cada resultado por separado. Para un objetivo conceptual, la práctica puede consistir en interpretar un diagrama, elegir una configuración y justificar la decisión.
 

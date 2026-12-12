@@ -1,0 +1,482 @@
+[
+  {
+    "lesson": "az104-07",
+    "objective": "104.07.01",
+    "prompt": "La segunda declaración consume una propiedad de un recurso con nombre simbólico. ¿Qué inferir en Bicep?",
+    "options": [
+      "El recurso se duplica automáticamente",
+      "Puede existir una dependencia implícita",
+      "Siempre debe ejecutarse en paralelo"
+    ],
+    "feedback": [
+      "Una referencia no crea otra instancia.",
+      "El motor puede ordenar operaciones por referencias.",
+      "La relación puede exigir orden."
+    ],
+    "answer": 1,
+    "id": "exam-104.07.01"
+  },
+  {
+    "lesson": "az104-07",
+    "objective": "104.07.02",
+    "prompt": "Renombraste un parámetro y la validación falla por una referencia antigua. ¿Qué reparar?",
+    "options": [
+      "Reasignar roles de red",
+      "Declaración, expresiones y archivo de valores que usen ese nombre",
+      "Añadir más capacidad al plan"
+    ],
+    "feedback": [
+      "No corrige sintaxis ni nombres.",
+      "Deben concordar.",
+      "No resuelve la referencia."
+    ],
+    "answer": 1,
+    "id": "exam-104.07.02"
+  },
+  {
+    "lesson": "az104-07",
+    "objective": "104.07.03",
+    "prompt": "Dos entornos tienen redes homónimas en grupos diferentes. ¿Qué debe distinguir las referencias?",
+    "options": [
+      "El número de parámetros",
+      "El ámbito además del nombre",
+      "Solo la posición en el archivo"
+    ],
+    "feedback": [
+      "No cambia el alcance.",
+      "El identificador ARM incluye suscripción y grupo.",
+      "No identifica al recurso existente."
+    ],
+    "answer": 1,
+    "id": "exam-104.07.03"
+  },
+  {
+    "lesson": "az104-07",
+    "objective": "104.07.04",
+    "prompt": "El operador puede leer el grupo pero falla al crear una cuenta mediante plantilla. ¿Qué verificar?",
+    "options": [
+      "Que la plantilla esté en otra región",
+      "Que el operador pertenezca a todos los grupos de administración",
+      "Permisos de despliegue y de escritura del tipo de recurso en el ámbito"
+    ],
+    "feedback": [
+      "El archivo no concede permisos.",
+      "No es requisito.",
+      "La lectura sola no cubre la creación."
+    ],
+    "answer": 2,
+    "id": "exam-104.07.04"
+  },
+  {
+    "lesson": "az104-07",
+    "objective": "104.07.05",
+    "prompt": "Tras descompilar JSON a Bicep, ¿qué demuestra que el resultado sirve al nuevo entorno?",
+    "options": [
+      "Solo que el archivo tenga extensión bicep",
+      "Reemplazar cada ID por el mismo valor original",
+      "Revisión de advertencias y prueba del despliegue con parámetros del destino"
+    ],
+    "feedback": [
+      "No valida su significado.",
+      "Puede apuntar al entorno equivocado.",
+      "La conversión no asegura reutilización directa."
+    ],
+    "answer": 2,
+    "id": "exam-104.07.05"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.01",
+    "prompt": "Una familia de VM falla por cuota aunque otra familia tiene capacidad. ¿Qué revisar antes de reintentar?",
+    "options": [
+      "La región del navegador",
+      "Cuota de esa familia y total regional de vCPU en la suscripción",
+      "El número de etiquetas"
+    ],
+    "feedback": [
+      "No reserva capacidad.",
+      "Ambos pueden condicionar el despliegue.",
+      "No amplía la cuota."
+    ],
+    "answer": 1,
+    "id": "exam-104.08.01"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.02",
+    "prompt": "Una VM existente compatible debe cambiar esa propiedad. ¿Qué impacto contemplar?",
+    "options": [
+      "Solo actualizar etiquetas",
+      "Posible desasignación y arranque posterior",
+      "Cambio de propietario del inquilino"
+    ],
+    "feedback": [
+      "No modifica protección de discos.",
+      "La modificación puede requerir liberar el host actual.",
+      "No habilita cifrado."
+    ],
+    "answer": 1,
+    "id": "exam-104.08.02"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.03",
+    "prompt": "Se prepara un traslado entre suscripciones. ¿Qué comprobar antes de ejecutarlo?",
+    "options": [
+      "Que las dos facturas tengan el mismo importe",
+      "Compatibilidad de dependencias, cuotas y permisos en ambos ámbitos",
+      "Solo que los nombres de grupo coincidan"
+    ],
+    "feedback": [
+      "No es requisito técnico.",
+      "El traslado puede incluir recursos vinculados y restricciones.",
+      "No valida dependencias."
+    ],
+    "answer": 1,
+    "id": "exam-104.08.03"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.04",
+    "prompt": "El servicio guarda archivos críticos en el disco temporal. ¿Qué harías antes de redimensionar?",
+    "options": [
+      "Duplicar la etiqueta del disco",
+      "Mover los datos necesarios a almacenamiento persistente y verificarlos",
+      "Confiar en que toda VM conserva el host"
+    ],
+    "feedback": [
+      "No genera una copia.",
+      "La reasignación puede perder el contenido temporal.",
+      "No está garantizado."
+    ],
+    "answer": 1,
+    "id": "exam-104.08.04"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.05",
+    "prompt": "Un disco adjunto contiene datos existentes. ¿Qué decisión protege esos datos?",
+    "options": [
+      "Formatear todos los discos adjuntos",
+      "Usar el disco temporal como única copia",
+      "Identificar el volumen y montarlo sin inicializarlo como nuevo"
+    ],
+    "feedback": [
+      "Destruye datos.",
+      "No garantiza persistencia.",
+      "El formateo borraría su contenido."
+    ],
+    "answer": 2,
+    "id": "exam-104.08.05"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.06",
+    "prompt": "Se exige continuidad ante pérdida de zona. ¿Qué diseño debe comprobarse de extremo a extremo?",
+    "options": [
+      "Solo dos procesos en una única VM",
+      "Un grupo de recursos adicional",
+      "Réplicas y dependencias distribuidas con enrutamiento a instancias sanas"
+    ],
+    "feedback": [
+      "Comparten el mismo fallo.",
+      "No distribuye físicamente.",
+      "La continuidad exige poder servir peticiones completas."
+    ],
+    "answer": 2,
+    "id": "exam-104.08.06"
+  },
+  {
+    "lesson": "az104-08",
+    "objective": "104.08.07",
+    "prompt": "El conjunto alcanza su máximo configurado durante un pico. ¿Qué explica que la regla ya no añada VM?",
+    "options": [
+      "Las sondas siempre detienen el autoscale",
+      "El tamaño del grupo de recursos",
+      "El límite de capacidad del perfil"
+    ],
+    "feedback": [
+      "No es la causa general.",
+      "No limita así la cantidad.",
+      "El umbral por sí solo no permite superar el máximo."
+    ],
+    "answer": 2,
+    "id": "exam-104.08.07"
+  },
+  {
+    "lesson": "az104-09",
+    "objective": "104.09.01",
+    "prompt": "Una carga necesita descargar una imagen privada en ejecución. ¿Qué acceso conceder?",
+    "options": [
+      "Solo lectura de configuración ARM",
+      "Permiso de extracción compatible con el modo de autorización del registro",
+      "Administración total del registro"
+    ],
+    "feedback": [
+      "No garantiza extracción de imágenes.",
+      "Permite leer sin publicar cambios.",
+      "Excede la necesidad de la carga."
+    ],
+    "answer": 1,
+    "id": "exam-104.09.01"
+  },
+  {
+    "lesson": "az104-09",
+    "objective": "104.09.02",
+    "prompt": "Un grupo obtiene la imagen pero el cliente no llega al servicio. ¿Qué revisar?",
+    "options": [
+      "Solo permiso de publicar imágenes",
+      "La etiqueta de coste",
+      "Puerto expuesto, dirección del grupo y puerto donde escucha el proceso"
+    ],
+    "feedback": [
+      "No configura el proceso.",
+      "No abre puertos.",
+      "La extracción exitosa no prueba el ingreso."
+    ],
+    "answer": 2,
+    "id": "exam-104.09.02"
+  },
+  {
+    "lesson": "az104-09",
+    "objective": "104.09.03",
+    "prompt": "La imagen escucha en 8080 pero el ingreso apunta a 80. ¿Qué ajustar?",
+    "options": [
+      "La cuota del grupo de recursos",
+      "El digest de otra aplicación",
+      "El puerto de destino al puerto real del proceso"
+    ],
+    "feedback": [
+      "No corrige el puerto.",
+      "Puede cambiar la carga sin corregir configuración.",
+      "Permite al ingreso entregar la solicitud."
+    ],
+    "answer": 2,
+    "id": "exam-104.09.03"
+  },
+  {
+    "lesson": "az104-09",
+    "objective": "104.09.04",
+    "prompt": "Una aplicación de cola necesita reaccionar a la cantidad de trabajo pendiente. ¿Qué diseño elegirías primero?",
+    "options": [
+      "Un único grupo ACI sin automatización",
+      "Un registro premium por sí solo",
+      "Container Apps con regla de escalado por evento compatible"
+    ],
+    "feedback": [
+      "No obtiene por sí solo esa regla de autoescalado.",
+      "Almacena imágenes, no ejecuta réplicas.",
+      "Relaciona réplicas con la demanda de la cola."
+    ],
+    "answer": 2,
+    "id": "exam-104.09.04"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.01",
+    "prompt": "Se borra una web app y siguen apareciendo cargos de hospedaje dedicado. ¿Qué revisar?",
+    "options": [
+      "Si el plan sigue aprovisionado y qué otras apps aloja",
+      "Solo la caché del navegador",
+      "La identidad del visitante"
+    ],
+    "feedback": [
+      "El plan tiene ciclo de vida y coste propios.",
+      "No genera el cargo.",
+      "No elimina el plan."
+    ],
+    "answer": 0,
+    "id": "exam-104.10.01"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.02",
+    "prompt": "Tras agregar instancias, algunos usuarios pierden sesión. ¿Qué dependencia investigar?",
+    "options": [
+      "Número de etiquetas",
+      "Estado almacenado únicamente en memoria de una instancia",
+      "Nombre del certificado solamente"
+    ],
+    "feedback": [
+      "No participa en el reparto.",
+      "Otra réplica puede recibir la solicitud siguiente.",
+      "No conserva estado de sesión."
+    ],
+    "answer": 1,
+    "id": "exam-104.10.02"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.03",
+    "prompt": "Una aplicación compilada para un runtime no compatible falla al arrancar. ¿Qué decisión evaluar?",
+    "options": [
+      "Elegir runtime compatible o empaquetar el propio en un contenedor admitido",
+      "Cambiar solo el nombre DNS",
+      "Subir la cuota de etiquetas"
+    ],
+    "feedback": [
+      "Alinea el entorno con la aplicación.",
+      "No instala dependencias.",
+      "No modifica el runtime."
+    ],
+    "answer": 0,
+    "id": "exam-104.10.03"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.04",
+    "prompt": "Activaste HTTPS Only y sigue fallando la validación de nombre. ¿Qué falta comprobar?",
+    "options": [
+      "La ubicación del cliente",
+      "Que el certificado asociado cubra ese nombre y sea válido",
+      "Que el plan tenga más CPU"
+    ],
+    "feedback": [
+      "No sustituye la vinculación.",
+      "Forzar HTTPS no corrige la identidad del certificado.",
+      "No soluciona una discrepancia de nombre."
+    ],
+    "answer": 1,
+    "id": "exam-104.10.04"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.05",
+    "prompt": "El subdominio debe seguir el hostname predeterminado de una app. ¿Qué tipo de registro suele convenir?",
+    "options": [
+      "CNAME para el subdominio",
+      "MX",
+      "NS hacia una VM web"
+    ],
+    "feedback": [
+      "Crea un alias al nombre de destino.",
+      "Indica servidores de correo.",
+      "Delega autoridad DNS, no es un alias web."
+    ],
+    "answer": 0,
+    "id": "exam-104.10.05"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.06",
+    "prompt": "Las copias personalizadas dejan de escribirse en el destino. ¿Qué revisar además de la capacidad?",
+    "options": [
+      "El alias del sitio público únicamente",
+      "El idioma del portal",
+      "Vigencia y permisos de la autorización al almacenamiento"
+    ],
+    "feedback": [
+      "No determina permiso de escritura del backup.",
+      "No cambia la autorización.",
+      "La copia depende del acceso al destino."
+    ],
+    "answer": 2,
+    "id": "exam-104.10.06"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.07",
+    "prompt": "Después de habilitar integración con VNet, el sitio aún responde desde Internet. ¿Qué explica el resultado?",
+    "options": [
+      "Toda integración necesita 24 horas para cerrar Internet",
+      "El nombre de la base debe ser igual al de la web",
+      "El ingreso y la integración saliente son controles distintos"
+    ],
+    "feedback": [
+      "No realiza ese cierre automáticamente.",
+      "No determina acceso público.",
+      "Hay que configurar y verificar las restricciones del ingreso."
+    ],
+    "answer": 2,
+    "id": "exam-104.10.07"
+  },
+  {
+    "lesson": "az104-10",
+    "objective": "104.10.08",
+    "prompt": "Tras invertir el swap la aplicación antigua no puede leer la nueva base. ¿Qué faltó planificar?",
+    "options": [
+      "Una nueva suscripción por swap",
+      "Reducir el TTL a cero",
+      "Compatibilidad y recuperación de cambios de esquema externos"
+    ],
+    "feedback": [
+      "No resuelve el esquema.",
+      "No corrige compatibilidad.",
+      "El swap intercambia aplicación y configuración según reglas, no deshace una migración externa."
+    ],
+    "answer": 2,
+    "id": "exam-104.10.08"
+  },
+  {
+    "id": "multi-104.07.04",
+    "lesson": "az104-07",
+    "objective": "104.07.04",
+    "prompt": "Un despliegue va a usar una plantilla declarativa en un grupo compartido. ¿Qué revisarías antes de ejecutarlo?",
+    "pick": 2,
+    "options": [
+      "El grupo objetivo y los parámetros del entorno",
+      "Los cambios previstos mediante what-if",
+      "La cantidad de pestañas abiertas en el portal",
+      "La asignación automática de propietario a la plantilla"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Determinan qué recursos recibirán la configuración.",
+      "Ayuda a detectar modificaciones inesperadas antes del despliegue.",
+      "No cambia el alcance del despliegue.",
+      "Una plantilla no adquiere permisos por guardarse."
+    ]
+  },
+  {
+    "id": "multi-104.08.05",
+    "lesson": "az104-08",
+    "objective": "104.08.05",
+    "prompt": "Se adjuntó un disco de datos nuevo y vacío a una VM Windows. ¿Qué pasos permiten a una aplicación empezar a escribir archivos?",
+    "pick": 2,
+    "options": [
+      "Inicializarlo y crear un volumen utilizable en el huésped",
+      "Eliminar el disco del sistema operativo",
+      "Crear una zona DNS privada",
+      "Verificar que el huésped detecta el disco correcto"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Adjuntarlo por sí solo no prepara un sistema de archivos.",
+      "Destruiría el entorno que ejecuta la aplicación.",
+      "La resolución de nombres no prepara almacenamiento local.",
+      "Evita actuar sobre un disco que ya contiene datos."
+    ]
+  },
+  {
+    "id": "multi-104.10.08",
+    "lesson": "az104-10",
+    "objective": "104.10.08",
+    "prompt": "Vas a intercambiar producción y preproducción en App Service. ¿Qué dos comprobaciones reducen el riesgo?",
+    "pick": 2,
+    "options": [
+      "Eliminar la ranura de producción antes de empezar",
+      "Convertir cada dominio en una subred",
+      "Validar la nueva versión en la ranura de origen",
+      "Identificar ajustes que deben permanecer asociados a su ranura"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Impediría el intercambio previsto.",
+      "Un dominio personalizado no controla el intercambio.",
+      "Permite detectar fallos antes del intercambio.",
+      "Las cadenas de conexión específicas del entorno pueden marcarse como ajustes de ranura."
+    ]
+  }
+]

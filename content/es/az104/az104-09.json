@@ -61,25 +61,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una carga necesita descargar una imagen privada en ejecución. ¿Qué acceso conceder?",
+        "id": "exam-104.09.01-v2",
+        "prompt": "Producción debe arrancar exactamente la imagen de ACR que pasó las pruebas. El equipo puede volver a publicar etiquetas. ¿Qué referencia conserva la identidad del artefacto aunque mañana se reasigne la etiqueta?",
         "options": [
-          "Solo lectura de configuración ARM",
-          "Permiso de extracción compatible con el modo de autorización del registro",
-          "Administración total del registro"
+          "El repositorio con la etiqueta estable",
+          "El repositorio con el digest aprobado",
+          "El repositorio con la etiqueta de la rama de versión"
         ],
+        "answer": 1,
         "feedback": [
-          "No garantiza extracción de imágenes.",
-          "Permite leer sin publicar cambios.",
-          "Excede la necesidad de la carga."
-        ],
-        "answer": 1
+          "Una etiqueta estable puede terminar apuntando a un manifiesto distinto.",
+          "El digest identifica el manifiesto por su contenido. La imagen debe seguir disponible en el registro.",
+          "El nombre de una rama no vuelve inmutable una etiqueta que se puede reasignar."
+        ]
       }
     },
     {
       "id": "104.09.02",
       "title": "Container Instances",
       "source": "https://learn.microsoft.com/es-es/training/modules/configure-azure-container-instances/",
-      "theory": "Azure Container Instances ejecuta contenedores en grupos. En un grupo, los contenedores comparten ciclo de vida y red y pueden compartir volúmenes. Configurá imagen, CPU, memoria, puertos y política de reinicio. El proceso debe escuchar en el puerto esperado. Para lotes, una política que no reinicie tras éxito evita repetir trabajos. Revisá eventos de creación y registros del contenedor.",
+      "theory": "Azure Container Instances ejecuta contenedores en grupos. En un grupo, los contenedores comparten ciclo de vida y red y pueden compartir volúmenes. Configurá imagen, CPU, memoria, puertos y política de reinicio. El proceso debe escuchar en el puerto esperado. Para lotes, una política que no reinicie tras éxito evita repetir trabajos. Revisá eventos de creación y registros del contenedor. Always reinicia incluso después de salir con código 0. OnFailure reinicia tras una salida con error y Never deja el contenedor detenido en ambos casos.",
       "task": "Un trabajo finaliza correctamente pero comienza de nuevo. ¿Qué propiedad investigarías?",
       "solution": "La política de reinicio y el código de salida. Para un lote finito evaluaría OnFailure o Never según la política de reintentos necesaria.",
       "quiz": {
@@ -97,18 +98,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Un grupo obtiene la imagen pero el cliente no llega al servicio. ¿Qué revisar?",
+        "id": "exam-104.09.02-v2",
+        "prompt": "Un contenedor de ACI procesa un lote y termina con código 0 al completarlo. Si termina con error, debe volver a ejecutarse automáticamente. ¿Qué política cumple las dos condiciones?",
         "options": [
-          "Solo permiso de publicar imágenes",
-          "La etiqueta de coste",
-          "Puerto expuesto, dirección del grupo y puerto donde escucha el proceso"
+          "OnFailure",
+          "Always",
+          "Never"
         ],
+        "answer": 0,
         "feedback": [
-          "No configura el proceso.",
-          "No abre puertos.",
-          "La extracción exitosa no prueba el ingreso."
-        ],
-        "answer": 2
+          "Reinicia el contenedor tras una salida con error y permite que finalice tras una salida correcta.",
+          "También reiniciaría después de procesar correctamente el lote.",
+          "Dejaría el contenedor detenido después de un error."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "La imagen escucha en 8080 pero el ingreso apunta a 80. ¿Qué ajustar?",
+        "id": "exam-104.09.03-v2",
+        "prompt": "En Azure Container Apps tenés dos revisiones activas y listas, con ingreso HTTP. Querés enviar aproximadamente una de cada diez solicitudes nuevas a la revisión candidata mediante la URL común. ¿Qué configurás?",
         "options": [
-          "La cuota del grupo de recursos",
-          "El digest de otra aplicación",
-          "El puerto de destino al puerto real del proceso"
+          "Una réplica candidata por cada nueve réplicas estables",
+          "Un parámetro de CPU diez veces menor para la candidata",
+          "Pesos de tráfico de 10 y 90 entre las revisiones"
         ],
+        "answer": 2,
         "feedback": [
-          "No corrige el puerto.",
-          "Puede cambiar la carga sin corregir configuración.",
-          "Permite al ingreso entregar la solicitud."
-        ],
-        "answer": 2
+          "La cantidad de réplicas aporta capacidad. No define el porcentaje de tráfico entre revisiones.",
+          "La asignación de CPU cambia recursos por réplica, no el enrutamiento de las solicitudes.",
+          "En modo de múltiples revisiones, los pesos distribuyen el tráfico del ingreso común entre revisiones activas."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Una aplicación de cola necesita reaccionar a la cantidad de trabajo pendiente. ¿Qué diseño elegirías primero?",
+        "id": "exam-104.09.04-v2",
+        "prompt": "Una revisión de Container Apps tiene una regla HTTP, mínimo cero y máximo cinco réplicas. Sin tráfico escala a cero. Se exige que mantenga al menos una réplica lista incluso sin solicitudes. ¿Qué parámetro ajustás?",
         "options": [
-          "Un único grupo ACI sin automatización",
-          "Un registro premium por sí solo",
-          "Container Apps con regla de escalado por evento compatible"
+          "El máximo de réplicas de cinco a seis",
+          "El mínimo de réplicas de cero a una",
+          "El umbral de solicitudes simultáneas por réplica"
         ],
+        "answer": 1,
         "feedback": [
-          "No obtiene por sí solo esa regla de autoescalado.",
-          "Almacena imágenes, no ejecuta réplicas.",
-          "Relaciona réplicas con la demanda de la cola."
-        ],
-        "answer": 2
+          "Subir el techo no modifica el número mínimo permitido en reposo.",
+          "Ese mínimo impide escalar a cero durante los períodos sin tráfico.",
+          "Un umbral de carga regula el escalado por solicitudes. Sin solicitudes no garantiza capacidad mínima."
+        ]
       }
     }
   ]

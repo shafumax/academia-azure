@@ -43,7 +43,7 @@
       "id": "104.08.01",
       "title": "Aprovisionar VM",
       "source": "https://learn.microsoft.com/es-es/training/modules/intro-to-azure-virtual-machines/",
-      "theory": "Para crear una VM elegí imagen y generación compatibles, tamaño para CPU y RAM, disco del SO, NIC y subred. Verificá disponibilidad del tamaño y cuota de la familia en la región. Definí cómo se administrará con una credencial o mecanismo apropiado. Una IP pública no es necesaria si hay acceso privado autorizado. Validá estado de aprovisionamiento, arranque y servicio en el invitado.",
+      "theory": "Para crear una VM elegí imagen y generación compatibles, tamaño para CPU y RAM, disco del SO, NIC y subred. Verificá disponibilidad del tamaño y cuota de la familia en la región. Definí cómo se administrará con una credencial o mecanismo apropiado. Una IP pública no es necesaria si hay acceso privado autorizado. Validá estado de aprovisionamiento, arranque y servicio en el invitado. La cuota total regional y la cuota regional de la familia deben tener suficientes vCPU libres al mismo tiempo. Superar los controles de cuota no garantiza disponibilidad física.",
       "task": "Una VM queda aprovisionada pero la aplicación no responde. ¿Qué sigue?",
       "solution": "Revisaría diagnóstico de arranque, estado del servicio del invitado y conectividad autorizada al puerto de aplicación. El éxito de ARM no demuestra que la aplicación esté lista.",
       "quiz": {
@@ -61,25 +61,26 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Una familia de VM falla por cuota aunque otra familia tiene capacidad. ¿Qué revisar antes de reintentar?",
+        "id": "exam-104.08.01-v2",
+        "prompt": "Una VM requiere ocho vCPU de una familia concreta. En la región quedan doce vCPU de cuota total y cuatro de cuota en esa familia. Debés mantener tamaño y región. ¿Qué solicitud resuelve la restricción observada?",
         "options": [
-          "La región del navegador",
-          "Cuota de esa familia y total regional de vCPU en la suscripción",
-          "El número de etiquetas"
+          "Aumentar la cuota regional total en cuatro vCPU",
+          "Aumentar la cuota de la familia en otra región",
+          "Aumentar en cuatro vCPU la cuota regional de esa familia"
         ],
+        "answer": 2,
         "feedback": [
-          "No reserva capacidad.",
-          "Ambos pueden condicionar el despliegue.",
-          "No amplía la cuota."
-        ],
-        "answer": 1
+          "La capacidad regional total de cuota ya alcanza. Seguirían faltando cuatro en la familia.",
+          "Las cuotas se evalúan en la región del despliegue.",
+          "La operación debe caber en ambos límites. Ocho vCPU libres en esa familia bastan para superar este control de cuota."
+        ]
       }
     },
     {
       "id": "104.08.02",
       "title": "Cifrado en el host",
       "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/disk-encryption-overview",
-      "theory": "El cifrado en el host extiende la protección a datos que maneja el host, incluidas cachés y disco temporal según la configuración. Se distingue del cifrado del lado del servicio de discos administrados. Verificá registro de la característica cuando proceda, tamaño compatible y restricciones de cifrado previas. Para habilitarlo en una VM existente compatible puede requerirse desasignarla y volverla a iniciar.",
+      "theory": "El cifrado en el host extiende la protección a datos que maneja el host, incluidas cachés y disco temporal según la configuración. Se distingue del cifrado del lado del servicio de discos administrados. Verificá registro de la característica cuando proceda, tamaño compatible y restricciones de cifrado previas. Para habilitarlo en una VM existente compatible es necesario desasignarla y volverla a iniciar.",
       "task": "El almacenamiento administrado ya cifra los discos pero el requisito menciona datos temporales en el host.",
       "solution": "Revisaría compatibilidad de encryption at host, planificaría la interrupción necesaria y comprobaría después que la propiedad está habilitada y el servicio arranca.",
       "quiz": {
@@ -97,27 +98,28 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una VM existente compatible debe cambiar esa propiedad. ¿Qué impacto contemplar?",
+        "id": "exam-104.08.02-v2",
+        "prompt": "Una VM compatible ya usa cifrado del lado del servicio en sus discos. El requisito nuevo incluye proteger los datos del disco temporal en el host. ¿Qué cambio programás sobre la VM existente?",
         "options": [
-          "Solo actualizar etiquetas",
-          "Posible desasignación y arranque posterior",
-          "Cambio de propietario del inquilino"
+          "Rotar la clave de cifrado de los discos administrados",
+          "Desasignar la VM, activar el cifrado en el host y arrancarla",
+          "Crear instantáneas de los discos y cifrarlas antes del reinicio"
         ],
+        "answer": 1,
         "feedback": [
-          "No modifica protección de discos.",
-          "La modificación puede requerir liberar el host actual.",
-          "No habilita cifrado."
-        ],
-        "answer": 1
+          "Rotar una clave de los discos administrados no amplía la protección al disco temporal.",
+          "El cifrado en el host cubre ese almacenamiento. En una VM existente, el cambio requiere desasignación y posterior arranque.",
+          "Las instantáneas de los discos persistentes no incluyen el disco temporal del host."
+        ]
       }
     },
     {
       "id": "104.08.03",
       "title": "Trasladar VM",
       "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/move-resource-group-and-subscription",
-      "theory": "Mover una VM entre grupos de recursos o suscripciones cambia su administración, no su región física. Validá tipos y dependencias como NIC y discos, permisos, cuotas y restricciones de traslado. Mover a otra región implica un proceso de migración o replicación compatible, reconstruir dependencias y validar red, direcciones y servicio en destino. No basta con editar location en una VM existente.",
-      "task": "Un cliente pide mejorar latencia trasladando su VM a un grupo situado en otra región. ¿Qué aclararías?",
-      "solution": "La ubicación de los metadatos del grupo no traslada la VM. Haría un plan regional con copia o replicación, validación y conmutación.",
+      "theory": "Mover una VM entre grupos de recursos o suscripciones cambia su administración, no su región física. Validá tipos y dependencias como NIC y discos, permisos, cuotas y restricciones de traslado. Mover a otra región implica un proceso de migración o replicación compatible, reconstruir dependencias y validar red, direcciones y servicio en destino. No basta con editar location en una VM existente. Para el traslado administrativo entre suscripciones mediante ARM, ambas suscripciones deben estar activas y pertenecer al mismo inquilino de Microsoft Entra. Compará sus identificadores de inquilino antes de validar el movimiento.",
+      "task": "La VM y sus dependencias admiten el traslado. Tenés cuota y permisos en dos suscripciones, pero sus identificadores de inquilino difieren. ¿Procede solicitar el movimiento con ARM?",
+      "solution": "El movimiento directo exige el mismo inquilino. Compararía primero los identificadores de directorio. Si coincidieran, aún habría que validar dependencias, permisos y cuotas en ambos ámbitos. Si difieren, corresponde planificar otra vía de migración.",
       "quiz": {
         "prompt": "¿Qué cambio puede ocurrir al mover una VM a otro grupo sin migración regional?",
         "options": [
@@ -133,18 +135,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se prepara un traslado entre suscripciones. ¿Qué comprobar antes de ejecutarlo?",
+        "id": "exam-104.08.03-v2",
+        "prompt": "Querés mover una VM y sus dependencias a otra suscripción mediante la operación Mover de ARM. Ambas suscripciones están activas y tenés los permisos necesarios. Una pertenece al directorio Norte y la otra al directorio Sur. ¿Qué dato impide este traslado directo?",
         "options": [
-          "Que las dos facturas tengan el mismo importe",
-          "Compatibilidad de dependencias, cuotas y permisos en ambos ámbitos",
-          "Solo que los nombres de grupo coincidan"
+          "Las suscripciones pertenecen a distintos inquilinos de Microsoft Entra",
+          "Los grupos de origen y destino tienen identificadores de recurso distintos",
+          "La VM conservaría su región después del traslado administrativo"
         ],
+        "answer": 0,
         "feedback": [
-          "No es requisito técnico.",
-          "El traslado puede incluir recursos vinculados y restricciones.",
-          "No valida dependencias."
-        ],
-        "answer": 1
+          "El traslado entre suscripciones exige que ambas pertenezcan al mismo inquilino. Los permisos en los dos directorios no eliminan ese requisito.",
+          "Al cambiar de grupo o suscripción cambian los identificadores ARM. Es una consecuencia que se debe gestionar.",
+          "Mover entre suscripciones no cambia la región física. Mantenerla es compatible con el traslado."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "El servicio guarda archivos críticos en el disco temporal. ¿Qué harías antes de redimensionar?",
+        "id": "exam-104.08.04-v2",
+        "prompt": "El tamaño de VM solicitado está disponible en la región pero no en el clúster actual. Hay archivos de trabajo que deben conservarse en el disco temporal. ¿Qué plan protege esos archivos antes de intentar el cambio?",
         "options": [
-          "Duplicar la etiqueta del disco",
-          "Mover los datos necesarios a almacenamiento persistente y verificarlos",
-          "Confiar en que toda VM conserva el host"
+          "Detener solo el sistema invitado y mantener los archivos en el disco temporal",
+          "Crear una instantánea del disco del sistema y redimensionar desde el portal",
+          "Copiar los archivos a almacenamiento persistente y desasignar la VM"
         ],
+        "answer": 2,
         "feedback": [
-          "No genera una copia.",
-          "La reasignación puede perder el contenido temporal.",
-          "No está garantizado."
-        ],
-        "answer": 1
+          "Apagar el invitado no convierte el disco temporal en persistente ni libera la asignación del clúster.",
+          "La instantánea del disco del sistema no contiene archivos guardados en otro disco temporal.",
+          "La copia mantiene los archivos fuera del host. Desasignar permite intentar la asignación en otro clúster con el tamaño requerido."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Un disco adjunto contiene datos existentes. ¿Qué decisión protege esos datos?",
+        "id": "exam-104.08.05-v2",
+        "prompt": "Ampliaste un disco de datos administrado. En Windows, Administración de discos ya muestra el espacio adicional como no asignado, contiguo al volumen D:. La aplicación sigue viendo la capacidad anterior de D:. ¿Qué hacés?",
         "options": [
-          "Formatear todos los discos adjuntos",
-          "Usar el disco temporal como única copia",
-          "Identificar el volumen y montarlo sin inicializarlo como nuevo"
+          "Extender el volumen D: hacia el espacio disponible",
+          "Crear otro volumen con una letra diferente",
+          "Aumentar una vez más el tamaño del disco en Azure"
         ],
+        "answer": 0,
         "feedback": [
-          "Destruye datos.",
-          "No garantiza persistencia.",
-          "El formateo borraría su contenido."
-        ],
-        "answer": 2
+          "El disco ya creció. Extender el volumen existente permite que D: use el espacio adicional.",
+          "El volumen nuevo tendría capacidad propia y D: mantendría su límite actual.",
+          "Más capacidad física seguiría sin pertenecer a D: hasta extenderlo en el invitado."
+        ]
       }
     },
     {
@@ -241,18 +246,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se exige continuidad ante pérdida de zona. ¿Qué diseño debe comprobarse de extremo a extremo?",
+        "id": "exam-104.08.06-v2",
+        "prompt": "Una aplicación tiene dos VM sin estado, con datos y balanceo ya preparados para tolerar una caída zonal. Hoy ambas VM están en la misma zona. ¿Qué distribución de cómputo cubre la pérdida completa de esa zona?",
         "options": [
-          "Solo dos procesos en una única VM",
-          "Un grupo de recursos adicional",
-          "Réplicas y dependencias distribuidas con enrutamiento a instancias sanas"
+          "Dos VM en el mismo conjunto de disponibilidad, con distintos dominios de actualización",
+          "Una réplica en cada una de dos zonas distintas dentro de la misma región",
+          "Dos VM en dominios de error distintos del mismo conjunto de disponibilidad"
         ],
+        "answer": 1,
         "feedback": [
-          "Comparten el mismo fallo.",
-          "No distribuye físicamente.",
-          "La continuidad exige poder servir peticiones completas."
-        ],
-        "answer": 2
+          "Los dominios de actualización separan operaciones de mantenimiento y no garantizan zonas distintas.",
+          "Si una zona deja de responder, la réplica desplegada en la otra puede seguir atendiendo tráfico.",
+          "Los dominios de error de un conjunto no constituyen una garantía de separación entre zonas."
+        ]
       }
     },
     {
@@ -277,18 +283,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "El conjunto alcanza su máximo configurado durante un pico. ¿Qué explica que la regla ya no añada VM?",
+        "id": "exam-104.08.07-v2",
+        "prompt": "Un VM Scale Set ya tiene seis instancias. La CPU supera el umbral durante toda la ventana, terminó el enfriamiento y el perfil activo fija mínimo dos y máximo seis. Hay cuota y capacidad para diez. ¿Qué cambiarías para permitir que la regla agregue la séptima?",
         "options": [
-          "Las sondas siempre detienen el autoscale",
-          "El tamaño del grupo de recursos",
-          "El límite de capacidad del perfil"
+          "Reducir el umbral de CPU del perfil activo",
+          "Acortar el enfriamiento entre operaciones",
+          "Elevar el máximo de instancias del perfil activo"
         ],
+        "answer": 2,
         "feedback": [
-          "No es la causa general.",
-          "No limita así la cantidad.",
-          "El umbral por sí solo no permite superar el máximo."
-        ],
-        "answer": 2
+          "La métrica ya satisface la condición. Un umbral menor no cambia el límite superior.",
+          "El enfriamiento ya terminó. Reducirlo tampoco permite exceder el máximo.",
+          "La regla solo puede aumentar el número de instancias hasta el máximo configurado."
+        ]
       }
     }
   ]

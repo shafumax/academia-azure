@@ -144,75 +144,75 @@
     ]
   },
   {
-    "id": "multi-104.07.04",
+    "id": "multi-104.07.04-v2",
     "lesson": "az104-07",
     "objective": "104.07.04",
-    "prompt": "Un despliegue va a usar una plantilla declarativa en un grupo compartido. ¿Qué revisarías antes de ejecutarlo?",
+    "prompt": "Debés estimar los cambios de una plantilla Bicep para rg-ventas con el archivo de parámetros de producción. Otra suscripción contiene un grupo homónimo y la ventana de ejecución aún no comenzó. ¿Qué dos acciones te permiten presentar la previsión del despliegue correcto?",
     "pick": 2,
     "options": [
-      "El grupo objetivo y los parámetros del entorno",
-      "Los cambios previstos mediante what-if",
-      "La cantidad de pestañas abiertas en el portal",
-      "La asignación automática de propietario a la plantilla"
+      "Confirmar la suscripción y el grupo que recibirá el despliegue",
+      "Compilar el Bicep localmente con el grupo de prueba seleccionado",
+      "Ejecutar what-if de grupo con los parámetros de producción",
+      "Ejecutar el despliegue de grupo y consultar sus operaciones"
     ],
     "answer": 0,
     "correctOptions": [
       0,
-      1
+      2
     ],
     "feedback": [
-      "Determinan qué recursos recibirán la configuración.",
-      "Ayuda a detectar modificaciones inesperadas antes del despliegue.",
-      "No cambia el alcance del despliegue.",
-      "Una plantilla no adquiere permisos por guardarse."
+      "El nombre del grupo no distingue dos suscripciones. El ámbito elegido debe corresponder a producción.",
+      "Compilar permite detectar problemas del archivo, pero no compara el estado de rg-ventas en producción.",
+      "La previsión usa la plantilla, los valores del entorno y el estado del ámbito antes de aplicar cambios.",
+      "Este camino obtiene un historial después de intentar aplicar los cambios. La ventana sigue cerrada."
     ]
   },
   {
-    "id": "multi-104.08.05",
+    "id": "multi-104.08.05-v2",
     "lesson": "az104-08",
     "objective": "104.08.05",
-    "prompt": "Se adjuntó un disco de datos nuevo y vacío a una VM Windows. ¿Qué pasos permiten a una aplicación empezar a escribir archivos?",
+    "prompt": "En Windows, un disco de datos que ya contiene el volumen D: quedó sin espacio. La aplicación debe conservar sus archivos y seguir usando D:. Hay copia verificada, el disco admite ampliación y el espacio nuevo será contiguo. ¿Qué dos operaciones forman la ampliación?",
     "pick": 2,
     "options": [
-      "Inicializarlo y crear un volumen utilizable en el huésped",
-      "Eliminar el disco del sistema operativo",
-      "Crear una zona DNS privada",
-      "Verificar que el huésped detecta el disco correcto"
+      "Crear un segundo volumen en el espacio adicional del disco",
+      "Aumentar la capacidad del disco administrado en Azure",
+      "Inicializar el disco de datos como si fuera un disco vacío",
+      "Extender el volumen D: en Windows tras detectar el nuevo tamaño"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      3
+    ],
+    "feedback": [
+      "Un segundo volumen no aumenta la capacidad del volumen D: que usa la aplicación.",
+      "Amplía el dispositivo que Azure presenta al invitado.",
+      "El disco contiene datos y ya está inicializado. Este procedimiento corresponde a un disco nuevo y puede causar pérdida de datos.",
+      "Extender el volumen existente incorpora el espacio adicional manteniendo la ruta de la aplicación."
+    ]
+  },
+  {
+    "id": "multi-104.10.08-v2",
+    "lesson": "az104-10",
+    "objective": "104.10.08",
+    "prompt": "Staging tiene una versión nueva y usa una base de pruebas. Querés verificar ese código antes de intercambiar las ranuras y conservar las bases respectivas después. ¿Qué dos comprobaciones satisfacen ambos requisitos?",
+    "pick": 2,
+    "options": [
+      "Verificar el identificador de versión en la URL de staging",
+      "Probar el hostname de producción antes del intercambio",
+      "Confirmar en ambas ranuras la conexión específica de cada entorno",
+      "Copiar la conexión de staging al valor que usa producción"
     ],
     "answer": 0,
     "correctOptions": [
       0,
-      3
+      2
     ],
     "feedback": [
-      "Adjuntarlo por sí solo no prepara un sistema de archivos.",
-      "Destruiría el entorno que ejecuta la aplicación.",
-      "La resolución de nombres no prepara almacenamiento local.",
-      "Evita actuar sobre un disco que ya contiene datos."
-    ]
-  },
-  {
-    "id": "multi-104.10.08",
-    "lesson": "az104-10",
-    "objective": "104.10.08",
-    "prompt": "Vas a intercambiar producción y preproducción en App Service. ¿Qué dos comprobaciones reducen el riesgo?",
-    "pick": 2,
-    "options": [
-      "Eliminar la ranura de producción antes de empezar",
-      "Convertir cada dominio en una subred",
-      "Validar la nueva versión en la ranura de origen",
-      "Identificar ajustes que deben permanecer asociados a su ranura"
-    ],
-    "answer": 2,
-    "correctOptions": [
-      2,
-      3
-    ],
-    "feedback": [
-      "Impediría el intercambio previsto.",
-      "Un dominio personalizado no controla el intercambio.",
-      "Permite detectar fallos antes del intercambio.",
-      "Las cadenas de conexión específicas del entorno pueden marcarse como ajustes de ranura."
+      "La URL de la ranura de origen permite comprobar que allí responde la compilación candidata.",
+      "Antes del swap, producción sirve el código anterior. Eso no valida qué compilación está lista en staging.",
+      "Revisá tanto los valores como la marca de configuración de ranura. Así cada entorno conserva su conexión.",
+      "Copiar ese valor enviaría la aplicación de producción a la base de pruebas."
     ]
   },
   {

@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Se borra una web app y siguen apareciendo cargos de hospedaje dedicado. ¿Qué revisar?",
+        "id": "exam-104.10.01-v2",
+        "prompt": "Dos aplicaciones comparten un plan dedicado de App Service. Los trabajos de informes saturan la CPU y el portal pierde rendimiento. Deben poder escalar por separado y dejar de competir por las mismas instancias. ¿Qué diseño elegís?",
         "options": [
-          "Si el plan sigue aprovisionado y qué otras apps aloja",
-          "Solo la caché del navegador",
-          "La identidad del visitante"
+          "Publicar los informes en una ranura del portal",
+          "Crear otra aplicación de informes dentro del plan actual",
+          "Hospedar los informes en otro plan dedicado"
         ],
+        "answer": 2,
         "feedback": [
-          "El plan tiene ciclo de vida y coste propios.",
-          "No genera el cargo.",
-          "No elimina el plan."
-        ],
-        "answer": 0
+          "Una ranura utiliza recursos del mismo plan y no proporciona el aislamiento solicitado.",
+          "Crear otra aplicación en el mismo plan mantiene el conjunto compartido de instancias.",
+          "Un plan dedicado distinto proporciona capacidad de cómputo independiente para los informes."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Tras agregar instancias, algunos usuarios pierden sesión. ¿Qué dependencia investigar?",
+        "id": "exam-104.10.02-v2",
+        "prompt": "Una aplicación sin estado necesita más capacidad agregada durante el día. Cada solicitud cabe en la instancia actual y el equipo exige conservar su tamaño. El plan admite varias instancias. ¿Qué cambio cumple el encargo?",
         "options": [
-          "Número de etiquetas",
-          "Estado almacenado únicamente en memoria de una instancia",
-          "Nombre del certificado solamente"
+          "Aumentar el número de instancias del plan",
+          "Aumentar la memoria de cada instancia del plan",
+          "Habilitar una ranura adicional en el mismo plan"
         ],
+        "answer": 0,
         "feedback": [
-          "No participa en el reparto.",
-          "Otra réplica puede recibir la solicitud siguiente.",
-          "No conserva estado de sesión."
-        ],
-        "answer": 1
+          "El escalado horizontal agrega instancias del tamaño actual para repartir la carga.",
+          "Es un cambio vertical. Modificaría la capacidad de cada instancia.",
+          "Una ranura sirve para otro despliegue y comparte los recursos del plan."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Una aplicación compilada para un runtime no compatible falla al arrancar. ¿Qué decisión evaluar?",
+        "id": "exam-104.10.03-v2",
+        "prompt": "El dominio de una web app responde con HTTP 200, pero un usuario asegura que sigue viendo la versión anterior. La versión nueva expone su identificador de compilación en /version. ¿Qué prueba demuestra que la publicación llegó a la aplicación esperada?",
         "options": [
-          "Elegir runtime compatible o empaquetar el propio en un contenedor admitido",
-          "Cambiar solo el nombre DNS",
-          "Subir la cuota de etiquetas"
+          "Verificar que el plan figura en estado disponible",
+          "Consultar /version en la URL de destino y cotejar el identificador",
+          "Comprobar que el registro DNS apunta al nombre de la aplicación"
         ],
+        "answer": 1,
         "feedback": [
-          "Alinea el entorno con la aplicación.",
-          "No instala dependencias.",
-          "No modifica el runtime."
-        ],
-        "answer": 0
+          "Un plan disponible puede alojar la versión anterior.",
+          "La respuesta demuestra qué compilación atiende solicitudes en ese destino. Comparala con la que se pretendía publicar.",
+          "DNS ayuda a verificar el encaminamiento, pero no identifica el código desplegado."
+        ]
       }
     },
     {
@@ -169,25 +172,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Activaste HTTPS Only y sigue fallando la validación de nombre. ¿Qué falta comprobar?",
+        "id": "exam-104.10.04-v2",
+        "prompt": "Un dominio personalizado ya apunta a App Service. El certificado nuevo cubre ese nombre y ya se importó con su clave privada. El enlace TLS del host sigue asociado al certificado que vence mañana. ¿Qué cambio completa la renovación?",
         "options": [
-          "La ubicación del cliente",
-          "Que el certificado asociado cubra ese nombre y sea válido",
-          "Que el plan tenga más CPU"
+          "Activar HTTPS Only para el dominio personalizado",
+          "Elevar la versión mínima de TLS de la aplicación",
+          "Actualizar la vinculación TLS con el certificado nuevo"
         ],
+        "answer": 2,
         "feedback": [
-          "No sustituye la vinculación.",
-          "Forzar HTTPS no corrige la identidad del certificado.",
-          "No soluciona una discrepancia de nombre."
-        ],
-        "answer": 1
+          "Redirige las solicitudes HTTP a HTTPS. La conexión HTTPS seguiría usando la vinculación existente.",
+          "La versión mínima regula qué protocolos se aceptan, no qué certificado presenta el host.",
+          "La vinculación determina el certificado utilizado para ese nombre. Comprobá luego la fecha de expiración desde un cliente."
+        ]
       }
     },
     {
       "id": "104.10.05",
       "title": "Dominio personalizado",
       "source": "https://learn.microsoft.com/es-es/azure/app-service/app-service-web-tutorial-custom-domain",
-      "theory": "Para incorporar un dominio personalizado se debe demostrar control del dominio con el registro de verificación indicado y configurar la resolución hacia la aplicación. Un subdominio suele usar CNAME y un dominio raíz puede requerir A u otra capacidad compatible del proveedor. Verificá registros exactos solicitados por el portal, TTL y propagación. La comprobación de propiedad y la vinculación TLS son pasos distintos.",
+      "theory": "Para incorporar un dominio personalizado se debe demostrar control del dominio con el registro de verificación indicado y configurar la resolución hacia la aplicación. Un subdominio suele usar CNAME y un dominio raíz puede requerir A u otra capacidad compatible del proveedor. Verificá registros exactos solicitados por el portal, TTL y propagación. La comprobación de propiedad y la vinculación TLS son pasos distintos. Para un subdominio como ventas, el registro CNAME puede apuntar al hostname predeterminado de la aplicación. El TXT de verificación acredita el control del dominio.",
       "task": "La validación de propiedad funciona, pero los visitantes llegan al sitio anterior. ¿Qué compararías?",
       "solution": "Consultaría los registros A o CNAME desde los resolutores de los clientes, la delegación y el TTL anterior. La prueba de propiedad no redirige por sí sola todo el tráfico.",
       "quiz": {
@@ -205,25 +209,26 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "El subdominio debe seguir el hostname predeterminado de una app. ¿Qué tipo de registro suele convenir?",
+        "id": "exam-104.10.05-v2",
+        "prompt": "Vas a añadir ventas.ejemplo.com a una web app. El registro TXT de verificación que indicó el portal ya existe, pero el subdominio sigue resolviendo al servidor anterior. El diseño usa un alias DNS. ¿Qué registro actualizás para dirigir las visitas a la web app?",
         "options": [
-          "CNAME para el subdominio",
-          "MX",
-          "NS hacia una VM web"
+          "El CNAME de ventas hacia el hostname de la aplicación",
+          "El TXT de verificación hacia la dirección IP de la aplicación",
+          "El CNAME del dominio raíz hacia el servidor de nombres de Azure"
         ],
+        "answer": 0,
         "feedback": [
-          "Crea un alias al nombre de destino.",
-          "Indica servidores de correo.",
-          "Delega autoridad DNS, no es un alias web."
-        ],
-        "answer": 0
+          "El alias del subdominio dirige las consultas hacia el nombre predeterminado de la aplicación.",
+          "El TXT aporta evidencia de control del dominio. Modificarlo no cambia el destino de las visitas.",
+          "Cambiar otro nombre no actualiza el registro que los clientes consultan para ventas."
+        ]
       }
     },
     {
       "id": "104.10.06",
       "title": "Copia de seguridad",
       "source": "https://learn.microsoft.com/es-es/azure/app-service/manage-backup",
-      "theory": "Comprobá si el nivel y sistema operativo admiten el mecanismo de backup elegido. Para una copia personalizada, configurá almacenamiento de destino y acceso autorizado con vigencia suficiente, frecuencia y retención. Revisá qué contenido y bases de datos incluye realmente el mecanismo usado. Restaurá en una aplicación o ranura de prueba y validá datos, configuración y disponibilidad de dependencias externas.",
+      "theory": "Comprobá si el nivel y sistema operativo admiten el mecanismo de backup elegido. Para una copia personalizada, configurá almacenamiento de destino y acceso autorizado con vigencia suficiente, frecuencia y retención. Revisá qué contenido y bases de datos incluye realmente el mecanismo usado. Restaurá en una aplicación o ranura de prueba y validá datos, configuración y disponibilidad de dependencias externas. Las copias personalizadas usan una firma de acceso compartido (SAS) para el almacenamiento de destino. Si vence, actualizá la configuración con una SAS válida y verificá un trabajo de copia.",
       "task": "La copia del sitio fue exitosa pero la base externa no se recuperó. ¿Qué revisarías?",
       "solution": "El alcance de la copia y la protección independiente de la base. Un éxito del trabajo del sitio no implica que todas sus dependencias quedaran incluidas.",
       "quiz": {
@@ -241,18 +246,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Las copias personalizadas dejan de escribirse en el destino. ¿Qué revisar además de la capacidad?",
+        "id": "exam-104.10.06-v2",
+        "prompt": "Las copias personalizadas de App Service funcionaban hasta ayer. El contenedor de destino y la conectividad siguen disponibles. El registro del trabajo indica que venció la firma de acceso compartido del destino. ¿Qué cambiás para recuperar la copia programada?",
         "options": [
-          "El alias del sitio público únicamente",
-          "El idioma del portal",
-          "Vigencia y permisos de la autorización al almacenamiento"
+          "La retención de las copias en ese contenedor",
+          "La autorización SAS del destino en la configuración de copia",
+          "El horario del trabajo dentro del mismo día"
         ],
+        "answer": 1,
         "feedback": [
-          "No determina permiso de escritura del backup.",
-          "No cambia la autorización.",
-          "La copia depende del acceso al destino."
-        ],
-        "answer": 2
+          "La retención determina cuánto se conservan las copias. No renueva el acceso al contenedor.",
+          "Actualizá el destino con una SAS vigente y los permisos necesarios. Ejecutá una copia de prueba para verificar la recuperación.",
+          "Reprogramar el trabajo con la misma firma vencida mantiene el fallo de autorización."
+        ]
       }
     },
     {
@@ -277,18 +283,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Después de habilitar integración con VNet, el sitio aún responde desde Internet. ¿Qué explica el resultado?",
+        "id": "exam-104.10.07-v2",
+        "prompt": "Una web app seguirá recibiendo clientes por su URL pública. Solo necesita llegar por red privada a una base de datos cuyo DNS y reglas ya están preparados. ¿Qué función de App Service configura el trayecto desde la aplicación hacia la VNet?",
         "options": [
-          "Toda integración necesita 24 horas para cerrar Internet",
-          "El nombre de la base debe ser igual al de la web",
-          "El ingreso y la integración saliente son controles distintos"
+          "Un Private Endpoint para la web app",
+          "Una restricción de acceso entrante en la web app",
+          "La integración de la web app con la VNet"
         ],
+        "answer": 2,
         "feedback": [
-          "No realiza ese cierre automáticamente.",
-          "No determina acceso público.",
-          "Hay que configurar y verificar las restricciones del ingreso."
-        ],
-        "answer": 2
+          "El endpoint privado de la aplicación sirve a clientes que entran a ella. No establece su salida hacia la base.",
+          "Una regla entrante decide qué clientes llegan a la web app. No aporta conectividad saliente.",
+          "La integración con VNet permite que el tráfico de salida de la aplicación alcance destinos en esa red."
+        ]
       }
     },
     {
@@ -313,18 +320,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Tras invertir el swap la aplicación antigua no puede leer la nueva base. ¿Qué faltó planificar?",
+        "id": "exam-104.10.08-v2",
+        "prompt": "Producción y staging tienen valores diferentes de una cadena de conexión en App Service. El código nuevo debe pasar a producción mediante swap y cada entorno debe conservar su propia base. ¿Cómo configurás la cadena antes del intercambio?",
         "options": [
-          "Una nueva suscripción por swap",
-          "Reducir el TTL a cero",
-          "Compatibilidad y recuperación de cambios de esquema externos"
+          "Como configuración específica de la ranura correspondiente",
+          "Como configuración intercambiable en ambas ranuras",
+          "Como la misma cadena de staging en las dos ranuras"
         ],
+        "answer": 0,
         "feedback": [
-          "No resuelve el esquema.",
-          "No corrige compatibilidad.",
-          "El swap intercambia aplicación y configuración según reglas, no deshace una migración externa."
-        ],
-        "answer": 2
+          "Marcala como específica de ranura y verificá el valor en cada entorno. El valor queda asociado a su ranura durante el intercambio.",
+          "El valor podría viajar con el contenido hacia la otra ranura.",
+          "Eso haría que producción apuntara a la base de staging, incluso si se conservara ese valor."
+        ]
       }
     }
   ]

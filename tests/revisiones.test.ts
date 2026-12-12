@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import archive from "../content/es/historico/redes-v3.json" with { type: "json" };
 import identityArchive from "../content/es/historico/identidad-gobernanza-v4.json" with { type: "json" };
+import computeArchive from "../content/es/historico/computo-v5.json" with { type: "json" };
 import { courseInfo } from "../packages/courses.ts";
 import { catalog, change, expire } from "../packages/learning/learning.ts";
 import { courses } from "../packages/learning/courses.ts";
 import { emptyProfile, type Exam } from "../packages/model.ts";
 
-test("elegir por longitud no resuelve la mayoría en redes ni en identidad y gobernanza", () => {
+test("elegir por longitud no resuelve la mayoría en los dominios revisados", () => {
   const course = courses["AZ-104"];
   const bank = new Map(
     [...course.questions, ...course.multiple].map((q) => [q.id, q]),
@@ -27,7 +28,7 @@ test("elegir por longitud no resuelve la mayoría en redes ni en identidad y gob
       return correct.every((i) => ranked.some((o) => o.index === i));
     }).length;
   }
-  for (const domain of [0, 3]) {
+  for (const domain of [0, 2, 3]) {
     const pool = course.finalPools[domain];
     const count = courseInfo["AZ-104"].distribution[domain];
     for (const direction of [1, -1]) {
@@ -42,6 +43,7 @@ test("elegir por longitud no resuelve la mayoría en redes ni en identidad y gob
 for (const [version, historical, domain, singles, hash] of [
   [3, archive, 3, 13, "4eba45cb10badd88cbd0ea6612365c4b78e220f021cfb70e5f4493b1dcd5d1e2"],
   [4, identityArchive, 0, 15, "3d109303f0a492f4ea27c0d2f5803caac8521bde0d01b83081ee894c8fd7d395"],
+  [5, computeArchive, 2, 24, "2c4be5923c0eaaff303093cc768f53de3f10414c03cfea045794f5b5c3954c95"],
 ] as const) {
   test(`un simulacro de revisión ${version} conserva sus opciones, plazo, corrección y enlaces`, () => {
     const digest = createHash("sha256")
