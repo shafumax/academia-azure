@@ -1,39 +1,39 @@
 [
   {
-    "id": "multi-104.01.04",
+    "id": "multi-104.01.04-v2",
     "lesson": "az104-01",
     "objective": "104.01.04",
-    "prompt": "Una consultora necesita colaborar durante un mes con sus propias credenciales. ¿Qué dos tareas separan la incorporación de la autorización?",
+    "prompt": "Una auditora externa usará su cuenta corporativa para consultar la configuración de una sola VM. Todavía no existe como invitada y no tiene permisos en Azure. Las políticas permiten colaboración B2B. ¿Qué dos acciones completan el alta y limitan su acceso a esa VM?",
     "pick": 2,
     "options": [
-      "Compartir la contraseña de administración",
-      "Transferirle la suscripción",
-      "Invitar su identidad externa",
-      "Asignar solo el acceso que exige la tarea"
+      "Invitar su cuenta mediante colaboración B2B y pedirle que canjee la invitación",
+      "Asignar Lector a la invitada en el grupo de recursos que contiene otras VM",
+      "Asignar Lector a la invitada en la VM",
+      "Asignar Colaborador a la invitada en la VM"
     ],
-    "answer": 2,
+    "answer": 0,
     "correctOptions": [
-      2,
-      3
+      0,
+      2
     ],
     "feedback": [
-      "Impide la atribución individual y concede privilegios innecesarios.",
-      "La colaboración no exige cambiar la titularidad.",
-      "El objeto invitado representa a la colaboradora en el directorio.",
-      "La invitación por sí sola no concede permisos sobre recursos."
+      "El canje permite usar su identidad externa en el inquilino anfitrión.",
+      "El rol también daría visibilidad sobre otros recursos del grupo.",
+      "Lector cubre la consulta de configuración y el ámbito limita ese acceso a la VM.",
+      "El ámbito es correcto, pero Colaborador también permite modificar la VM."
     ]
   },
   {
-    "id": "multi-104.02.03",
+    "id": "multi-104.02.03-v2",
     "lesson": "az104-02",
     "objective": "104.02.03",
-    "prompt": "Un usuario conserva acceso después de quitar una asignación en el recurso. ¿Qué dos fuentes de permisos revisarías?",
+    "prompt": "Le quitaste a Diego su único rol directo en una VM, pero aún puede editarla. Sabés que pertenece a varios grupos de seguridad. Querés identificar el grupo que le concede esa acción y el ámbito del que proviene. ¿Qué dos comprobaciones combinás?",
     "pick": 2,
     "options": [
-      "La zona de disponibilidad",
-      "Asignaciones heredadas del grupo de recursos o la suscripción",
-      "Roles asignados a grupos de los que es miembro",
-      "El nombre visible del recurso"
+      "Consultar las asignaciones de la identidad administrada de la VM",
+      "Identificar en Microsoft Entra los grupos de seguridad a los que pertenece Diego",
+      "Revisar en IAM de la VM el acceso de Diego y el ámbito de las asignaciones",
+      "Revisar en el registro de actividad qué usuario creó la VM"
     ],
     "answer": 1,
     "correctOptions": [
@@ -41,34 +41,34 @@
       2
     ],
     "feedback": [
-      "La ubicación no determina la herencia de roles.",
-      "Las asignaciones en ámbitos superiores pueden seguir siendo efectivas.",
-      "La pertenencia puede aportar permisos adicionales.",
-      "Cambiar un nombre no concede roles."
+      "La identidad de la VM es una entidad distinta del usuario que hizo la edición.",
+      "Permite relacionar a Diego con el grupo que aparece como beneficiario del rol.",
+      "Comprobar acceso muestra las asignaciones aplicables en ese recurso, incluidas las heredadas.",
+      "Conocer al creador no reconstruye los permisos actuales de Diego."
     ]
   },
   {
-    "id": "multi-104.03.06",
+    "id": "multi-104.03.06-v2",
     "lesson": "az104-03",
     "objective": "104.03.06",
-    "prompt": "Un equipo necesita anticipar desvíos presupuestarios y explicar el gasto por aplicación. ¿Qué configurarías?",
+    "prompt": "Tres aplicaciones comparten suscripción y grupo de recursos. Los cargos que analizás sí tienen la etiqueta Aplicación. Finanzas pide ver cuánto consumió cada aplicación y recibir un aviso si el gasto real total de la suscripción llega al 90 % de su presupuesto. ¿Qué dos configuraciones elegís?",
     "pick": 2,
     "options": [
-      "Un presupuesto con alertas",
-      "Etiquetas consistentes para analizar costos",
-      "Un bloqueo de eliminación",
-      "Un NSG por factura"
+      "Agrupar por Aplicación en Análisis de costos",
+      "Agrupar por grupo de recursos en Análisis de costos",
+      "Crear una alerta de costo previsto al 90 % en la suscripción",
+      "Crear una alerta de costo real al 90 % en el presupuesto de la suscripción"
     ],
     "answer": 0,
     "correctOptions": [
       0,
-      1
+      3
     ],
     "feedback": [
-      "Notifica al alcanzar umbrales configurados.",
-      "Permiten agrupar costos atribuibles por aplicación.",
-      "Protege recursos pero no analiza facturación.",
-      "Las reglas de red no clasifican cargos."
+      "La etiqueta distingue las aplicaciones aunque compartan ámbito.",
+      "El grupo es el mismo para las tres aplicaciones y sus gastos quedarían juntos.",
+      "La proyección puede cruzar el umbral antes de que lo haga el gasto observado.",
+      "La condición sobre el costo real y el ámbito de suscripción corresponden al total solicitado."
     ]
   },
   {

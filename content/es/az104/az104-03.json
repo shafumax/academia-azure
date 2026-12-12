@@ -43,7 +43,7 @@
       "id": "104.03.01",
       "title": "Directivas",
       "source": "https://learn.microsoft.com/es-es/azure/governance/policy/overview",
-      "theory": "Azure Policy evalúa recursos contra definiciones asignadas en un ámbito. Una iniciativa agrupa definiciones. Audit registra desviaciones y Deny puede impedir solicitudes que incumplen. Modify y DeployIfNotExists pueden requerir una identidad administrada con permisos y una tarea de remediación sobre recursos existentes. Una exención documenta una excepción. Revisá resultados de cumplimiento y probá una solicitud conforme y otra no conforme.",
+      "theory": "Azure Policy evalúa recursos contra definiciones asignadas en un ámbito. Una iniciativa agrupa definiciones. Audit registra desviaciones y Deny puede impedir solicitudes que incumplen. Modify y DeployIfNotExists pueden requerir una identidad administrada con permisos y una tarea de remediación sobre recursos existentes. Una exención documenta una excepción. Revisá resultados de cumplimiento y probá una solicitud conforme y otra no conforme. Un recurso existente puede quedar marcado como no conforme después de asignar Deny. El efecto no elimina ese recurso.",
       "task": "La empresa quiere imponer regiones permitidas a producción. ¿Cómo reducirías el riesgo de la implantación?",
       "solution": "Auditaría la rama, revisaría exclusiones justificadas y probaría Deny en un ámbito piloto. Confirmaría que el despliegue correcto funciona y el de región prohibida falla.",
       "quiz": {
@@ -61,18 +61,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Cambiar una política a Audit deja visibles recursos antiguos fuera de norma. ¿Qué significa?",
+        "id": "exam-104.03.01-v2",
+        "prompt": "Una directiva de regiones permitidas con efecto Audit ya marca despliegues fuera de región. Las VM existentes pueden seguir funcionando, pero el próximo intento de crear otra fuera de región debe fallar. ¿Qué efecto corresponde?",
         "options": [
-          "El informe registra desviaciones sin reparar su configuración",
-          "Todas las regiones se han permitido",
-          "Se eliminan en la próxima evaluación"
+          "Modify",
+          "Deny",
+          "AuditIfNotExists"
         ],
+        "answer": 1,
         "feedback": [
-          "Audit no migra recursos.",
-          "El informe puede seguir marcando incumplimientos.",
-          "Auditar no borra recursos."
-        ],
-        "answer": 0
+          "Modificar propiedades no equivale a rechazar la solicitud por una ubicación no permitida.",
+          "Deny bloquea la solicitud de creación que incumple. No elimina las VM que ya existen.",
+          "Evalúa la presencia de un recurso relacionado y registra incumplimiento. No bloquea esa creación."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Hay un bloqueo heredado del grupo de recursos. ¿Qué revisar antes de intentar quitarlo desde una VM?",
+        "id": "exam-104.03.02-v2",
+        "prompt": "En una cuenta de almacenamiento hay un bloqueo CanNotDelete. Una operadora conserva permisos para borrar blobs por el endpoint de datos. La cuenta sigue existiendo, pero falta un blob. ¿Qué explicación concuerda con el alcance del bloqueo?",
         "options": [
-          "El ámbito donde se creó y el permiso para retirarlo",
-          "Solo la zona de la VM",
-          "El propietario del disco físico"
+          "El bloqueo solo rige en la suscripción",
+          "El bloqueo se aplica tras renovar la sesión",
+          "El borrado del blob se autoriza en el plano de datos"
         ],
+        "answer": 2,
         "feedback": [
-          "La VM hereda la protección del ancestro.",
-          "No es un ámbito de herencia.",
-          "No administra bloqueos Azure."
-        ],
-        "answer": 0
+          "Un bloqueo aplicado directamente a la cuenta sí protege el recurso frente a su eliminación administrativa.",
+          "El alcance del bloqueo depende de la operación. Renovar la sesión no lo extiende a los datos.",
+          "CanNotDelete protege frente al borrado administrativo de la cuenta. El borrado por el endpoint de blobs se autoriza en otro plano."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Hay que corregir recursos ya existentes mediante una directiva Modify. ¿Qué paso evaluarías?",
+        "id": "exam-104.03.03-v2",
+        "prompt": "Finanzas etiquetó rg-app con Centro=42. Una exportación del inventario lee las etiquetas de cada recurso y encuentra recursos existentes sin Centro. Todos admiten etiquetas. ¿Qué opción escribe el valor faltante en esos recursos?",
         "options": [
-          "Conceder Reader al alumno",
-          "Una tarea de remediación con los permisos adecuados",
-          "Esperar a que cambie el nombre del grupo"
+          "Herencia de etiquetas en Cost Management",
+          "Directiva Modify con tarea de remediación",
+          "Directiva Audit y reevaluación del cumplimiento"
         ],
+        "answer": 1,
         "feedback": [
-          "No proporciona permisos de remediación.",
-          "La asignación no implica corregir retrospectivamente cada recurso.",
-          "El nombre no ejecuta la corrección."
-        ],
-        "answer": 1
+          "La herencia para costos cambia la atribución en datos de uso. El inventario consulta los metadatos del recurso.",
+          "Una directiva que herede Centro del grupo puede remediar los recursos existentes si su identidad tiene permisos.",
+          "Audit identifica desviaciones. Reevaluar el cumplimiento no escribe etiquetas."
+        ]
       }
     },
     {
@@ -169,25 +172,26 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se traslada un recurso a otro grupo. ¿Qué revisar en integraciones externas?",
+        "id": "exam-104.03.04-v2",
+        "prompt": "Moviste una cuenta de almacenamiento a otro grupo de recursos de la misma suscripción. La aplicación aún descarga blobs, pero un inventario que consulta por el identificador ARM anterior falla. ¿Qué entrada del inventario corregís?",
         "options": [
-          "Referencias al identificador completo",
-          "La necesidad automática de una nueva región",
-          "Que se hayan copiado todas las asignaciones personalizadas"
+          "El grupo de recursos en el identificador ARM",
+          "El nombre DNS del servicio de blobs",
+          "El identificador del inquilino en la conexión utilizada"
         ],
+        "answer": 0,
         "feedback": [
-          "La ruta ARM incluye el grupo de recursos.",
-          "Cambiar de grupo no mueve físicamente la carga.",
-          "La herencia y referencias deben verificarse."
-        ],
-        "answer": 0
+          "El identificador ARM incluye el segmento resourceGroups. Ahora debe apuntar al grupo de destino.",
+          "El caso confirma que la descarga funciona. Cambiar la URL de datos no actualiza la referencia administrativa.",
+          "El traslado queda en la misma suscripción y no cambia su directorio."
+        ]
       }
     },
     {
       "id": "104.03.05",
       "title": "Suscripciones",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/",
-      "theory": "La suscripción es un límite de administración, consumo y numerosas cuotas. Está vinculada a un directorio. Antes de desplegar comprobá inquilino, suscripción activa y permisos del operador. Cambiar la selección de suscripción cambia el destino de la herramienta. Transferir propiedad de facturación o cambiar el directorio asociado son operaciones diferentes con consecuencias propias sobre identidades y acceso.",
+      "theory": "La suscripción es un límite de administración, consumo y numerosas cuotas. Está vinculada a un directorio. Antes de desplegar comprobá inquilino, suscripción activa y permisos del operador. Cambiar la selección de suscripción cambia el destino de la herramienta. Transferir propiedad de facturación o cambiar el directorio asociado son operaciones diferentes con consecuencias propias sobre identidades y acceso. En Azure CLI, az account set --subscription selecciona el contexto predeterminado por nombre o identificador. Verificá el identificador activo con az account show.",
       "task": "Dos suscripciones tienen un grupo llamado pruebas. ¿Cómo evitás desplegar en la incorrecta?",
       "solution": "Verificaría el identificador de suscripción y el identificador completo del ámbito antes de validar y desplegar. Comprobaría luego la operación en ese ámbito.",
       "quiz": {
@@ -205,18 +209,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un operador tiene cuota disponible en desarrollo y el despliegue en producción falla por cuota. ¿Qué revisar?",
+        "id": "exam-104.03.05-v2",
+        "prompt": "Tenés acceso a Desarrollo y Producción en el mismo inquilino. En ambas existe rg-web. Antes de ejecutar un despliegue sin argumento de suscripción, la CLI muestra Producción como activa. ¿Qué acción dirige el despliegue a Desarrollo?",
         "options": [
-          "El texto del presupuesto",
-          "La cuota específica del servicio, región y suscripción de producción",
-          "El número de usuarios de desarrollo"
+          "Volver a iniciar sesión en el mismo inquilino",
+          "Seleccionar la suscripción Desarrollo con az account set",
+          "Indicar rg-web como grupo de destino"
         ],
+        "answer": 1,
         "feedback": [
-          "No aprovisiona cuota.",
-          "La disponible en otro ámbito puede no aplicar.",
-          "No transfiere cuota."
-        ],
-        "answer": 1
+          "Autenticarse en el mismo directorio no selecciona por sí mismo la suscripción requerida.",
+          "La CLI usará esa suscripción como contexto predeterminado. Podés comprobar el identificador con az account show.",
+          "El nombre existe en ambas suscripciones. Por sí solo no cambia el contexto."
+        ]
       }
     },
     {
@@ -241,18 +246,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Advisor propone reducir tamaño de una VM con cierre mensual. ¿Qué comprobación evita una degradación?",
+        "id": "exam-104.03.06-v2",
+        "prompt": "La suscripción tiene un presupuesto mensual. Finanzas quiere un correo cuando la proyección del mes supere el importe, aunque el gasto acumulado aún sea menor. ¿Qué condición configurás con su destinatario?",
         "options": [
-          "Medir el ciclo completo, incluido el pico",
-          "Aplicar todas las sugerencias a la vez",
-          "Reducir el presupuesto"
+          "Costo real al 100 % del presupuesto",
+          "Costo real al 80 % del presupuesto",
+          "Costo previsto al 100 % del presupuesto"
         ],
+        "answer": 2,
         "feedback": [
-          "Una media parcial puede ocultar demanda crítica.",
-          "Dificulta atribuir impacto.",
-          "No cambia el tamaño ni demuestra capacidad."
-        ],
-        "answer": 0
+          "Esta condición espera a que el gasto observado alcance el umbral.",
+          "Puede avisar antes, pero compara gasto acumulado, no la proyección que pidió Finanzas.",
+          "La condición compara el costo previsto con el umbral para el período. El aviso depende de la actualización de los datos."
+        ]
       }
     },
     {
@@ -277,18 +283,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Tras mover una suscripción cambian los recursos que puede crear su equipo. ¿Qué dato explica el cambio?",
+        "id": "exam-104.03.07-v2",
+        "prompt": "Una suscripción se mueve de la rama Pruebas a la rama Producción. Una directiva se asignó exclusivamente a Pruebas y otra exclusivamente a Producción. No hay exenciones. Tras la actualización de la jerarquía, ¿qué directiva hereda de esas dos?",
         "options": [
-          "Las asignaciones efectivas de su nueva rama",
-          "La región de las VM pasó a la del padre",
-          "Todas las licencias se reasignaron"
+          "La asignada a Producción",
+          "Las asignadas a ambas",
+          "La de Pruebas hasta retirarla en la suscripción"
         ],
+        "answer": 0,
         "feedback": [
-          "El movimiento cambia ancestros y controles heredados.",
-          "Los grupos de administración no tienen ese efecto.",
-          "El movimiento no concede licencias."
-        ],
-        "answer": 0
+          "Producción es ahora su grupo de administración ancestro.",
+          "La suscripción tiene un único padre y Pruebas ya no es su ancestro.",
+          "La directiva de Pruebas era heredada. No hay una asignación local que deba retirarse."
+        ]
       }
     }
   ]

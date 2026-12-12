@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "El directorio muestra dos personas con el mismo nombre visible. ¿Qué usarías para comprobar el alta correcta?",
+        "id": "exam-104.01.01-v2",
+        "prompt": "La jefa de guardia aprueba por nombre a dos operadores. Cada relevo requiere su aprobación, aunque ambos turnos tienen el mismo departamento y puesto. ¿Qué grupo permite mantener esa lista para asignarle un rol de Azure?",
         "options": [
-          "El identificador de objeto del usuario en el inquilino",
-          "Solo el nombre para mostrar",
-          "La ubicación de la suscripción"
+          "Seguridad con regla por puesto",
+          "Seguridad con miembros asignados",
+          "Seguridad con regla por departamento"
         ],
+        "answer": 1,
         "feedback": [
-          "Distingue los objetos aunque compartan nombre.",
-          "Puede repetirse.",
-          "No identifica al miembro del directorio."
-        ],
-        "answer": 0
+          "El puesto también incluiría a personas del otro turno.",
+          "La jefa puede incorporar o retirar exactamente a quienes aprueba. El rol se asigna después al grupo.",
+          "El atributo es compartido y no representa la aprobación individual."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un grupo debe reflejar automáticamente el departamento vigente. ¿Qué evidencia demuestra el cambio?",
+        "id": "exam-104.01.02-v2",
+        "prompt": "Un grupo dinámico incluye a quienes tengan Departamento igual a Ventas. El directorio de origen ya muestra que Luis pasó a Compras, pero en Entra todavía figura Ventas. El atributo se sincroniza desde el origen. ¿Qué revisarías primero?",
         "options": [
-          "Regla aplicable y pertenencia resultante tras su procesamiento",
-          "Una etiqueta con el nombre del departamento",
-          "Ser propietario del grupo"
+          "La sincronización del atributo Departamento entre ambos directorios",
+          "Las exclusiones en la regla de pertenencia del grupo",
+          "La asignación del propietario del grupo de Ventas"
         ],
+        "answer": 0,
         "feedback": [
-          "Comprueba tanto el criterio como su efecto.",
-          "Una etiqueta de Azure no modifica Entra.",
-          "Propiedad y pertenencia son relaciones distintas."
-        ],
-        "answer": 0
+          "La regla seguirá viendo Ventas hasta que llegue el cambio. Después deberá procesarse la pertenencia.",
+          "Una exclusión cambiaría la regla para tratar un caso individual. No corregiría la discrepancia del atributo entre directorios.",
+          "Cambiar el propietario modifica quién administra el grupo. El atributo de Luis seguiría desactualizado."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Un grupo concede un producto a treinta personas y solo una debe perderlo. ¿Qué investigarías antes de modificar la licencia del grupo?",
+        "id": "exam-104.01.03-v2",
+        "prompt": "Un producto llega a Julia por asignación directa y por el grupo Diseño. Debe conservar el producto y el grupo, pero todo el licenciamiento debe quedar administrado desde el grupo. Confirmaste que la asignación grupal está activa. ¿Qué retirás?",
         "options": [
-          "Cambiar el rol Azure de la persona",
-          "Otras asignaciones de esa persona y finalidad del grupo",
-          "Eliminar la licencia del grupo completo"
+          "La licencia del grupo Diseño",
+          "La pertenencia de Julia a Diseño",
+          "La licencia directa de Julia"
         ],
+        "answer": 2,
         "feedback": [
-          "RBAC de recursos no administra esa licencia.",
-          "Permite retirar la concesión correcta preservando a los demás.",
-          "Afectaría a los otros miembros."
-        ],
-        "answer": 1
+          "Afectaría a los demás miembros y dejaría a Julia dependiendo de la vía directa.",
+          "También perdería la pertenencia que debe conservar y seguiría licenciada directamente.",
+          "Al retirar la vía directa, la asignación grupal activa mantiene el producto."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se requiere acceso de una consultora a una única aplicación durante un contrato. ¿Qué diseño preserva la atribución?",
+        "id": "exam-104.01.04-v2",
+        "prompt": "Un proveedor recibió ayer una invitación B2B. Hoy aparece como invitado y ya tiene el rol Lector sobre el recurso correcto. El estado de la invitación sigue pendiente de aceptación. ¿Qué paso le pedís completar?",
         "options": [
-          "Usuario compartido de todo el equipo",
-          "Conceder acceso a toda la suscripción para canjear la invitación",
-          "Identidad B2B individual con acceso limitado y revisión al cierre"
+          "Canjear la invitación con la identidad externa que recibió el correo",
+          "Renovar la asignación de Lector",
+          "Cambiar el tipo de invitado a miembro"
         ],
+        "answer": 0,
         "feedback": [
-          "Dificulta identificar a cada operador.",
-          "El canje no exige ese alcance.",
-          "Vincula las acciones a la persona y permite retirar el acceso."
-        ],
-        "answer": 2
+          "El canje vincula la identidad externa con el objeto del inquilino anfitrión.",
+          "Ya verificaste el rol. Repetir esa asignación no cambia el estado del canje.",
+          "La colaboración B2B admite acceso a recursos con el tipo invitado."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "La contraseña nueva debe funcionar también en el directorio local sincronizado. ¿Qué requisito adicional revisarías?",
+        "id": "exam-104.01.05-v2",
+        "prompt": "El piloto de SSPR exige dos métodos de autenticación para restablecer la contraseña. Una empleada habilitada y con licencia puede iniciar sesión, pero solo registró un método válido para SSPR. Querés conservar la política del piloto. ¿Qué hacés mientras todavía puede iniciar sesión?",
         "options": [
-          "La escritura diferida de contraseñas y sus permisos",
-          "Un bloqueo ReadOnly en Azure",
-          "El tamaño del grupo piloto"
+          "Reasignar la licencia del piloto",
+          "Registrar otro método admitido",
+          "Habilitar la escritura diferida de contraseñas"
         ],
+        "answer": 1,
         "feedback": [
-          "Propaga el cambio hacia el origen local compatible.",
-          "Controla operaciones sobre recursos.",
-          "No proporciona el canal de escritura."
-        ],
-        "answer": 0
+          "La licencia ya cubre el servicio. Reasignarla no agrega un método registrado.",
+          "Con dos métodos válidos registrados tendrá los medios que exige la política.",
+          "La escritura diferida sirve para actualizar el directorio local en escenarios híbridos. No completa el registro."
+        ]
       }
     }
   ]

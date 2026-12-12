@@ -61,18 +61,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Un técnico debe desplegar recursos, pero no administrar quién recibe acceso. ¿Qué rol incorporado compararías primero?",
+        "id": "exam-104.02.01-v2",
+        "prompt": "Una aplicación ya conoce la URL de un contenedor. Usa Microsoft Entra para descargar blobs y debe quedar sin permisos de carga ni de borrado. La red ya permite el acceso. ¿Qué rol incorporado asignás en el contenedor?",
         "options": [
-          "Owner",
+          "Storage Blob Data Contributor",
           "Reader",
-          "Contributor"
+          "Storage Blob Data Reader"
         ],
+        "answer": 2,
         "feedback": [
-          "Incluye administración de acceso adicional.",
-          "No permite los despliegues.",
-          "Administra recursos sin conceder normalmente asignaciones de rol."
-        ],
-        "answer": 2
+          "Permite escribir y eliminar datos además de leerlos.",
+          "Reader permite consultar configuración en el plano de administración. La descarga exige acceso al contenido.",
+          "Este rol permite leer datos de blobs en el ámbito asignado."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Una persona tiene Contributor en la suscripción. Añadís Reader en un grupo. ¿Qué ocurre con sus permisos de escritura allí?",
+        "id": "exam-104.02.02-v2",
+        "prompt": "El grupo Soporte tiene Colaborador directamente en la suscripción. Debe administrar solo rg-a y conservar lectura en toda la suscripción. No tiene otras asignaciones. ¿Qué configuración final cumple ambos requisitos?",
         "options": [
-          "La concesión superior sigue alcanzando al grupo",
-          "Reader reemplaza al rol superior",
-          "Se requiere renovar la suscripción"
+          "Lector en la suscripción y Colaborador en rg-a",
+          "Colaborador en la suscripción y Lector en rg-b",
+          "Lector en rg-a y Colaborador en todos sus recursos"
         ],
+        "answer": 0,
         "feedback": [
-          "Los permisos permitidos se acumulan salvo restricciones aplicables.",
-          "Una asignación inferior no anula automáticamente otra.",
-          "No es un cambio comercial."
-        ],
-        "answer": 0
+          "Sustituir el rol amplio por Lector y asignar Colaborador en rg-a conserva la visibilidad y limita la escritura.",
+          "El rol más estrecho en rg-b no recorta los permisos heredados de la suscripción.",
+          "Fuera de rg-a seguiría faltando el acceso de lectura requerido."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Una política impide crear en una región aunque el usuario sea Contributor. ¿Qué permite distinguir la causa?",
+        "id": "exam-104.02.03-v2",
+        "prompt": "Ana aún puede editar una VM tras quitarle Colaborador directamente en la VM. Ya inició una sesión nueva. En «Comprobar acceso» aparece Colaborador para el grupo Operadores, heredado del grupo de recursos. Ana pertenece a Operadores. ¿Qué explica que la edición funcione?",
         "options": [
-          "El código y detalle del rechazo junto con la asignación de política",
-          "Añadir otro rol Contributor idéntico",
-          "Probar con otra VM ya existente"
+          "La sesión restableció el rol directo",
+          "El grupo aporta una asignación heredada",
+          "La VM retuvo una copia de la asignación quitada"
         ],
+        "answer": 1,
         "feedback": [
-          "La autorización del rol y la conformidad se evalúan separadamente.",
-          "No corrige la ubicación no conforme.",
-          "Leerla no reproduce la operación de creación."
-        ],
-        "answer": 0
+          "Iniciar sesión actualiza el contexto de autenticación. No vuelve a crear una asignación eliminada.",
+          "La asignación al grupo se aplica a sus miembros y alcanza a la VM por su ámbito.",
+          "La herencia proviene del ámbito superior. No se materializa como una copia del rol directo anterior."
+        ]
       }
     }
   ]

@@ -1,0 +1,329 @@
+[
+  {
+    "lesson": "az104-01",
+    "objective": "104.01.01",
+    "prompt": "El directorio muestra dos personas con el mismo nombre visible. ¿Qué usarías para comprobar el alta correcta?",
+    "options": [
+      "El identificador de objeto del usuario en el inquilino",
+      "Solo el nombre para mostrar",
+      "La ubicación de la suscripción"
+    ],
+    "feedback": [
+      "Distingue los objetos aunque compartan nombre.",
+      "Puede repetirse.",
+      "No identifica al miembro del directorio."
+    ],
+    "answer": 0,
+    "id": "exam-104.01.01"
+  },
+  {
+    "lesson": "az104-01",
+    "objective": "104.01.02",
+    "prompt": "Un grupo debe reflejar automáticamente el departamento vigente. ¿Qué evidencia demuestra el cambio?",
+    "options": [
+      "Regla aplicable y pertenencia resultante tras su procesamiento",
+      "Una etiqueta con el nombre del departamento",
+      "Ser propietario del grupo"
+    ],
+    "feedback": [
+      "Comprueba tanto el criterio como su efecto.",
+      "Una etiqueta de Azure no modifica Entra.",
+      "Propiedad y pertenencia son relaciones distintas."
+    ],
+    "answer": 0,
+    "id": "exam-104.01.02"
+  },
+  {
+    "lesson": "az104-01",
+    "objective": "104.01.03",
+    "prompt": "Un grupo concede un producto a treinta personas y solo una debe perderlo. ¿Qué investigarías antes de modificar la licencia del grupo?",
+    "options": [
+      "Cambiar el rol Azure de la persona",
+      "Otras asignaciones de esa persona y finalidad del grupo",
+      "Eliminar la licencia del grupo completo"
+    ],
+    "feedback": [
+      "RBAC de recursos no administra esa licencia.",
+      "Permite retirar la concesión correcta preservando a los demás.",
+      "Afectaría a los otros miembros."
+    ],
+    "answer": 1,
+    "id": "exam-104.01.03"
+  },
+  {
+    "lesson": "az104-01",
+    "objective": "104.01.04",
+    "prompt": "Se requiere acceso de una consultora a una única aplicación durante un contrato. ¿Qué diseño preserva la atribución?",
+    "options": [
+      "Usuario compartido de todo el equipo",
+      "Conceder acceso a toda la suscripción para canjear la invitación",
+      "Identidad B2B individual con acceso limitado y revisión al cierre"
+    ],
+    "feedback": [
+      "Dificulta identificar a cada operador.",
+      "El canje no exige ese alcance.",
+      "Vincula las acciones a la persona y permite retirar el acceso."
+    ],
+    "answer": 2,
+    "id": "exam-104.01.04"
+  },
+  {
+    "lesson": "az104-01",
+    "objective": "104.01.05",
+    "prompt": "La contraseña nueva debe funcionar también en el directorio local sincronizado. ¿Qué requisito adicional revisarías?",
+    "options": [
+      "La escritura diferida de contraseñas y sus permisos",
+      "Un bloqueo ReadOnly en Azure",
+      "El tamaño del grupo piloto"
+    ],
+    "feedback": [
+      "Propaga el cambio hacia el origen local compatible.",
+      "Controla operaciones sobre recursos.",
+      "No proporciona el canal de escritura."
+    ],
+    "answer": 0,
+    "id": "exam-104.01.05"
+  },
+  {
+    "lesson": "az104-02",
+    "objective": "104.02.01",
+    "prompt": "Un técnico debe desplegar recursos, pero no administrar quién recibe acceso. ¿Qué rol incorporado compararías primero?",
+    "options": [
+      "Owner",
+      "Reader",
+      "Contributor"
+    ],
+    "feedback": [
+      "Incluye administración de acceso adicional.",
+      "No permite los despliegues.",
+      "Administra recursos sin conceder normalmente asignaciones de rol."
+    ],
+    "answer": 2,
+    "id": "exam-104.02.01"
+  },
+  {
+    "lesson": "az104-02",
+    "objective": "104.02.02",
+    "prompt": "Una persona tiene Contributor en la suscripción. Añadís Reader en un grupo. ¿Qué ocurre con sus permisos de escritura allí?",
+    "options": [
+      "La concesión superior sigue alcanzando al grupo",
+      "Reader reemplaza al rol superior",
+      "Se requiere renovar la suscripción"
+    ],
+    "feedback": [
+      "Los permisos permitidos se acumulan salvo restricciones aplicables.",
+      "Una asignación inferior no anula automáticamente otra.",
+      "No es un cambio comercial."
+    ],
+    "answer": 0,
+    "id": "exam-104.02.02"
+  },
+  {
+    "lesson": "az104-02",
+    "objective": "104.02.03",
+    "prompt": "Una política impide crear en una región aunque el usuario sea Contributor. ¿Qué permite distinguir la causa?",
+    "options": [
+      "El código y detalle del rechazo junto con la asignación de política",
+      "Añadir otro rol Contributor idéntico",
+      "Probar con otra VM ya existente"
+    ],
+    "feedback": [
+      "La autorización del rol y la conformidad se evalúan separadamente.",
+      "No corrige la ubicación no conforme.",
+      "Leerla no reproduce la operación de creación."
+    ],
+    "answer": 0,
+    "id": "exam-104.02.03"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.01",
+    "prompt": "Cambiar una política a Audit deja visibles recursos antiguos fuera de norma. ¿Qué significa?",
+    "options": [
+      "El informe registra desviaciones sin reparar su configuración",
+      "Todas las regiones se han permitido",
+      "Se eliminan en la próxima evaluación"
+    ],
+    "feedback": [
+      "Audit no migra recursos.",
+      "El informe puede seguir marcando incumplimientos.",
+      "Auditar no borra recursos."
+    ],
+    "answer": 0,
+    "id": "exam-104.03.01"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.02",
+    "prompt": "Hay un bloqueo heredado del grupo de recursos. ¿Qué revisar antes de intentar quitarlo desde una VM?",
+    "options": [
+      "El ámbito donde se creó y el permiso para retirarlo",
+      "Solo la zona de la VM",
+      "El propietario del disco físico"
+    ],
+    "feedback": [
+      "La VM hereda la protección del ancestro.",
+      "No es un ámbito de herencia.",
+      "No administra bloqueos Azure."
+    ],
+    "answer": 0,
+    "id": "exam-104.03.02"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.03",
+    "prompt": "Hay que corregir recursos ya existentes mediante una directiva Modify. ¿Qué paso evaluarías?",
+    "options": [
+      "Conceder Reader al alumno",
+      "Una tarea de remediación con los permisos adecuados",
+      "Esperar a que cambie el nombre del grupo"
+    ],
+    "feedback": [
+      "No proporciona permisos de remediación.",
+      "La asignación no implica corregir retrospectivamente cada recurso.",
+      "El nombre no ejecuta la corrección."
+    ],
+    "answer": 1,
+    "id": "exam-104.03.03"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.04",
+    "prompt": "Se traslada un recurso a otro grupo. ¿Qué revisar en integraciones externas?",
+    "options": [
+      "Referencias al identificador completo",
+      "La necesidad automática de una nueva región",
+      "Que se hayan copiado todas las asignaciones personalizadas"
+    ],
+    "feedback": [
+      "La ruta ARM incluye el grupo de recursos.",
+      "Cambiar de grupo no mueve físicamente la carga.",
+      "La herencia y referencias deben verificarse."
+    ],
+    "answer": 0,
+    "id": "exam-104.03.04"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.05",
+    "prompt": "Un operador tiene cuota disponible en desarrollo y el despliegue en producción falla por cuota. ¿Qué revisar?",
+    "options": [
+      "El texto del presupuesto",
+      "La cuota específica del servicio, región y suscripción de producción",
+      "El número de usuarios de desarrollo"
+    ],
+    "feedback": [
+      "No aprovisiona cuota.",
+      "La disponible en otro ámbito puede no aplicar.",
+      "No transfiere cuota."
+    ],
+    "answer": 1,
+    "id": "exam-104.03.05"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.06",
+    "prompt": "Advisor propone reducir tamaño de una VM con cierre mensual. ¿Qué comprobación evita una degradación?",
+    "options": [
+      "Medir el ciclo completo, incluido el pico",
+      "Aplicar todas las sugerencias a la vez",
+      "Reducir el presupuesto"
+    ],
+    "feedback": [
+      "Una media parcial puede ocultar demanda crítica.",
+      "Dificulta atribuir impacto.",
+      "No cambia el tamaño ni demuestra capacidad."
+    ],
+    "answer": 0,
+    "id": "exam-104.03.06"
+  },
+  {
+    "lesson": "az104-03",
+    "objective": "104.03.07",
+    "prompt": "Tras mover una suscripción cambian los recursos que puede crear su equipo. ¿Qué dato explica el cambio?",
+    "options": [
+      "Las asignaciones efectivas de su nueva rama",
+      "La región de las VM pasó a la del padre",
+      "Todas las licencias se reasignaron"
+    ],
+    "feedback": [
+      "El movimiento cambia ancestros y controles heredados.",
+      "Los grupos de administración no tienen ese efecto.",
+      "El movimiento no concede licencias."
+    ],
+    "answer": 0,
+    "id": "exam-104.03.07"
+  },
+  {
+    "id": "multi-104.01.04",
+    "lesson": "az104-01",
+    "objective": "104.01.04",
+    "prompt": "Una consultora necesita colaborar durante un mes con sus propias credenciales. ¿Qué dos tareas separan la incorporación de la autorización?",
+    "pick": 2,
+    "options": [
+      "Compartir la contraseña de administración",
+      "Transferirle la suscripción",
+      "Invitar su identidad externa",
+      "Asignar solo el acceso que exige la tarea"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Impide la atribución individual y concede privilegios innecesarios.",
+      "La colaboración no exige cambiar la titularidad.",
+      "El objeto invitado representa a la colaboradora en el directorio.",
+      "La invitación por sí sola no concede permisos sobre recursos."
+    ]
+  },
+  {
+    "id": "multi-104.02.03",
+    "lesson": "az104-02",
+    "objective": "104.02.03",
+    "prompt": "Un usuario conserva acceso después de quitar una asignación en el recurso. ¿Qué dos fuentes de permisos revisarías?",
+    "pick": 2,
+    "options": [
+      "La zona de disponibilidad",
+      "Asignaciones heredadas del grupo de recursos o la suscripción",
+      "Roles asignados a grupos de los que es miembro",
+      "El nombre visible del recurso"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "La ubicación no determina la herencia de roles.",
+      "Las asignaciones en ámbitos superiores pueden seguir siendo efectivas.",
+      "La pertenencia puede aportar permisos adicionales.",
+      "Cambiar un nombre no concede roles."
+    ]
+  },
+  {
+    "id": "multi-104.03.06",
+    "lesson": "az104-03",
+    "objective": "104.03.06",
+    "prompt": "Un equipo necesita anticipar desvíos presupuestarios y explicar el gasto por aplicación. ¿Qué configurarías?",
+    "pick": 2,
+    "options": [
+      "Un presupuesto con alertas",
+      "Etiquetas consistentes para analizar costos",
+      "Un bloqueo de eliminación",
+      "Un NSG por factura"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Notifica al alcanzar umbrales configurados.",
+      "Permiten agrupar costos atribuibles por aplicación.",
+      "Protege recursos pero no analiza facturación.",
+      "Las reglas de red no clasifican cargos."
+    ]
+  }
+]
