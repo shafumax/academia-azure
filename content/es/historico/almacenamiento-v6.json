@@ -1,0 +1,363 @@
+[
+  {
+    "lesson": "az104-04",
+    "objective": "104.04.01",
+    "prompt": "Una identidad con permisos de datos lee desde una oficina y falla desde otra. ¿Qué investigar primero?",
+    "options": [
+      "Origen de la solicitud y reglas de red efectivas",
+      "Conceder otro rol de datos idéntico",
+      "Aumentar la retención de blobs"
+    ],
+    "feedback": [
+      "La identidad no ha cambiado, la ruta sí.",
+      "No corrige el filtro.",
+      "Es una protección de datos."
+    ],
+    "answer": 0,
+    "id": "exam-104.04.01"
+  },
+  {
+    "lesson": "az104-04",
+    "objective": "104.04.02",
+    "prompt": "Un enlace SAS permite listar pero falla al leer el contenido. ¿Qué compararías?",
+    "options": [
+      "La región del grupo de recursos",
+      "Permisos concedidos, tipo de recurso y vigencia",
+      "Solo la capacidad del contenedor"
+    ],
+    "feedback": [
+      "No amplía los permisos de la firma.",
+      "Listar y leer corresponden a operaciones diferentes.",
+      "No explica la autorización."
+    ],
+    "answer": 1,
+    "id": "exam-104.04.02"
+  },
+  {
+    "lesson": "az104-04",
+    "objective": "104.04.03",
+    "prompt": "Eliminaste una directiva y un enlace ad hoc sigue funcionando. ¿Por qué?",
+    "options": [
+      "El enlace no referenciaba la directiva",
+      "La directiva protege solo las VM",
+      "Todo enlace SAS es permanente"
+    ],
+    "feedback": [
+      "Su autorización se definió en la propia SAS.",
+      "Sí se aplica a SAS de servicio vinculadas.",
+      "Puede expirar o invalidarse por otros cambios."
+    ],
+    "answer": 0,
+    "id": "exam-104.04.03"
+  },
+  {
+    "lesson": "az104-04",
+    "objective": "104.04.04",
+    "prompt": "Un cliente falla inmediatamente después de regenerar la clave de firma de su SAS. ¿Qué revisar?",
+    "options": [
+      "La capacidad del disco del cliente",
+      "El idioma del navegador",
+      "Dependencia de ese token respecto de la clave anterior"
+    ],
+    "feedback": [
+      "No explica la invalidación de la firma.",
+      "No afecta la clave usada.",
+      "Puede requerir emitir una nueva credencial limitada."
+    ],
+    "answer": 2,
+    "id": "exam-104.04.04"
+  },
+  {
+    "lesson": "az104-04",
+    "objective": "104.04.05",
+    "prompt": "El equipo verifica con la clave de cuenta un acceso que falla al usuario. ¿Qué falta para validar la reparación?",
+    "options": [
+      "Renombrar el archivo sin comprobar permisos",
+      "Quitar todas las ACL",
+      "Repetir la lectura usando la identidad afectada"
+    ],
+    "feedback": [
+      "No demuestra la causa.",
+      "Viola el alcance necesario.",
+      "La prueba con clave no valida los mismos controles."
+    ],
+    "answer": 2,
+    "id": "exam-104.04.05"
+  },
+  {
+    "lesson": "az104-05",
+    "objective": "104.05.01",
+    "prompt": "Un nombre de cuenta válido ya pertenece a otro cliente. ¿Qué corrección harías?",
+    "options": [
+      "Cambiar el contenedor",
+      "Elegir otro nombre globalmente único",
+      "Cambiar solo de suscripción"
+    ],
+    "feedback": [
+      "La colisión se produce en la cuenta.",
+      "El nombre participa en el endpoint del servicio.",
+      "No libera el nombre global."
+    ],
+    "answer": 1,
+    "id": "exam-104.05.01"
+  },
+  {
+    "lesson": "az104-05",
+    "objective": "104.05.02",
+    "prompt": "Se debe recuperar una versión borrada hace una semana. ¿Por qué la redundancia geográfica sola resulta insuficiente?",
+    "options": [
+      "El tamaño de cuenta es fijo",
+      "Una eliminación válida también puede propagarse",
+      "La secundaria nunca recibe datos"
+    ],
+    "feedback": [
+      "No determina retención histórica.",
+      "Se necesita protección histórica apropiada.",
+      "Sí recibe copias asíncronas."
+    ],
+    "answer": 1,
+    "id": "exam-104.05.02"
+  },
+  {
+    "lesson": "az104-05",
+    "objective": "104.05.03",
+    "prompt": "Un administrador necesita que solo se copien objetos del prefijo facturas. ¿Qué configuración revisar?",
+    "options": [
+      "Una etiqueta del grupo de recursos",
+      "Una regla de escalado",
+      "Regla de replicación entre contenedores con filtro de prefijo"
+    ],
+    "feedback": [
+      "No selecciona blobs.",
+      "Controla capacidad de cómputo.",
+      "Permite acotar los objetos elegibles."
+    ],
+    "answer": 2,
+    "id": "exam-104.05.03"
+  },
+  {
+    "lesson": "az104-05",
+    "objective": "104.05.04",
+    "prompt": "¿Qué hay que preservar al rotar una clave que protege almacenamiento?",
+    "options": [
+      "Una nueva región por versión",
+      "Disponibilidad y permisos de la versión necesaria hasta verificar el cambio",
+      "Solo la etiqueta del almacén"
+    ],
+    "feedback": [
+      "La rotación no implica migración regional.",
+      "Evita interrumpir operaciones que aún dependan de ella.",
+      "No garantiza acceso criptográfico."
+    ],
+    "answer": 1,
+    "id": "exam-104.05.04"
+  },
+  {
+    "lesson": "az104-05",
+    "objective": "104.05.05",
+    "prompt": "Una copia lee correctamente del origen pero devuelve autorización denegada al crear el objeto. ¿Qué revisarías primero?",
+    "options": [
+      "Permisos de datos y red del destino",
+      "Solo la licencia del lector de origen",
+      "El nivel de soporte del grupo de recursos"
+    ],
+    "feedback": [
+      "La lectura del origen no demuestra escritura en destino.",
+      "No concede escritura remota.",
+      "No autoriza el plano de datos."
+    ],
+    "answer": 0,
+    "id": "exam-104.05.05"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.01",
+    "prompt": "Un cliente autorizado ni siquiera establece la conexión SMB. ¿Qué revisar antes de ampliar su rol?",
+    "options": [
+      "DNS y conectividad al endpoint por el puerto aplicable",
+      "El número de propietarios del grupo",
+      "El nivel Archive"
+    ],
+    "feedback": [
+      "Los permisos solo pueden evaluarse cuando el cliente llega al servicio.",
+      "No restablece el camino de red.",
+      "Pertenece a blobs."
+    ],
+    "answer": 0,
+    "id": "exam-104.06.01"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.02",
+    "prompt": "La cuenta prohíbe acceso anónimo. ¿Basta con configurar acceso público en un contenedor?",
+    "options": [
+      "Sí, el contenedor siempre prevalece",
+      "Sí, si el nombre se publica por DNS",
+      "No, la configuración de cuenta restringe esa posibilidad"
+    ],
+    "feedback": [
+      "El ajuste superior puede prohibirlo.",
+      "Resolver un nombre no concede acceso.",
+      "Deben ser compatibles ambos niveles."
+    ],
+    "answer": 2,
+    "id": "exam-104.06.02"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.03",
+    "prompt": "El coste sube al borrar pronto objetos en niveles fríos. ¿Qué partida investigar?",
+    "options": [
+      "Cargos por eliminación temprana según nivel y permanencia",
+      "El coste por cada grupo de recursos",
+      "La cantidad de usuarios invitados"
+    ],
+    "feedback": [
+      "Además del precio por capacidad existen otras partidas.",
+      "El grupo no mide retención.",
+      "No explica el cargo por transición o borrado."
+    ],
+    "answer": 0,
+    "id": "exam-104.06.03"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.04",
+    "prompt": "Se habilita borrado recuperable hoy y se pide recuperar un objeto eliminado antes de habilitarlo. ¿Qué cabe esperar?",
+    "options": [
+      "Duplicar el período restaura todo el pasado",
+      "Hace falta otra copia o mecanismo histórico válido",
+      "El objeto reaparece al cambiar de región"
+    ],
+    "feedback": [
+      "No recrea contenido que no estaba protegido.",
+      "La opción no es retroactiva.",
+      "La región no activa retención pasada."
+    ],
+    "answer": 1,
+    "id": "exam-104.06.04"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.05",
+    "prompt": "Se elimina toda la compartición. ¿Qué protección nativa consultar primero si fue configurada?",
+    "options": [
+      "Crear otra con el mismo nombre inmediatamente",
+      "Borrado recuperable de comparticiones y retención restante",
+      "Cambiar el protocolo SMB a NFS"
+    ],
+    "feedback": [
+      "No acredita recuperación de los datos antiguos.",
+      "Permite deshacer la eliminación dentro del plazo.",
+      "No recupera el recurso."
+    ],
+    "answer": 1,
+    "id": "exam-104.06.05"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.06",
+    "prompt": "Una regla recién guardada aún no cambió el nivel de un objeto elegible. ¿Qué verificar antes de concluir que falló?",
+    "options": [
+      "Solo actualizar el navegador varias veces",
+      "Eliminar y recrear el contenedor",
+      "Tiempo del procesamiento periódico, tipo de blob y condición temporal"
+    ],
+    "feedback": [
+      "No inicia la evaluación.",
+      "Puede destruir los datos protegidos.",
+      "La evaluación no se ejecuta al instante por guardar."
+    ],
+    "answer": 2,
+    "id": "exam-104.06.06"
+  },
+  {
+    "lesson": "az104-06",
+    "objective": "104.06.07",
+    "prompt": "Tras habilitar versionado crece el consumo de capacidad. ¿Qué evaluar en la política?",
+    "options": [
+      "Desactivar lecturas anónimas",
+      "Retención y eliminación de versiones antiguas conforme al requisito",
+      "Solo reducir el número de etiquetas"
+    ],
+    "feedback": [
+      "Protege acceso pero no reduce la historia.",
+      "La historia conserva datos facturables.",
+      "No elimina versiones."
+    ],
+    "answer": 1,
+    "id": "exam-104.06.07"
+  },
+  {
+    "id": "multi-104.04.02",
+    "lesson": "az104-04",
+    "objective": "104.04.02",
+    "prompt": "Entregás acceso temporal de lectura a un único blob mediante SAS. ¿Qué dos restricciones configurás?",
+    "pick": 2,
+    "options": [
+      "Acotar el recurso y la fecha de expiración",
+      "Incluir la clave de cuenta en la URL",
+      "Conceder eliminación para poder descargar",
+      "Limitar los permisos a lectura"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      3
+    ],
+    "feedback": [
+      "Reduce el alcance y el período de uso.",
+      "No forma parte del acceso delegado que recibe el usuario.",
+      "La descarga no requiere borrar.",
+      "El consumidor no necesita modificar el objeto."
+    ]
+  },
+  {
+    "id": "multi-104.05.02",
+    "lesson": "az104-05",
+    "objective": "104.05.02",
+    "prompt": "Comparás LRS y ZRS para una carga que debe tolerar la pérdida de una zona. ¿Qué dos afirmaciones sustentan tu decisión?",
+    "pick": 2,
+    "options": [
+      "LRS crea una réplica geográfica accesible",
+      "ZRS reemplaza el historial de versiones",
+      "ZRS distribuye réplicas entre zonas de la región",
+      "Comprobar que el tipo de cuenta y la región admitan ZRS"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Las copias LRS se mantienen en una ubicación física.",
+      "La redundancia también replica cambios lógicos.",
+      "La separación zonal está diseñada para ese incidente.",
+      "La disponibilidad del servicio condiciona el diseño."
+    ]
+  },
+  {
+    "id": "multi-104.06.06",
+    "lesson": "az104-06",
+    "objective": "104.06.06",
+    "prompt": "Revisás una política de ciclo de vida que archiva blobs. ¿Qué dos aspectos comprobarías antes de aplicarla?",
+    "pick": 2,
+    "options": [
+      "La prioridad de la ruta de red",
+      "El filtro que selecciona los blobs",
+      "La tolerancia de la aplicación al tiempo de rehidratación",
+      "El color del contenedor en el portal"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "No selecciona datos para la política.",
+      "Delimita a qué objetos se aplicará la acción.",
+      "El nivel de archivo requiere recuperar los datos antes del acceso en línea.",
+      "No interviene en la evaluación de reglas."
+    ]
+  }
+]

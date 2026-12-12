@@ -43,7 +43,7 @@
       "id": "104.15.01",
       "title": "Almacén de Recovery Services",
       "source": "https://learn.microsoft.com/es-es/azure/backup/backup-azure-recovery-services-vault-overview",
-      "theory": "Un Recovery Services vault admite cargas como copias de VM de Azure y determinados sistemas de archivos o bases según la matriz de soporte, además de escenarios de Site Recovery. Para una VM Azure verificá región y elegibilidad del almacén y configurá redundancia y acceso antes de empezar la protección. Definí quién puede cambiar políticas o retirar protección. Un almacén vacío no implica que ya exista una copia.",
+      "theory": "Un Recovery Services vault admite cargas como copias de VM de Azure y determinados sistemas de archivos o bases según la matriz de soporte, además de escenarios de Site Recovery. Para una VM Azure verificá región y elegibilidad del almacén y configurá redundancia y acceso antes de empezar la protección. Definí quién puede cambiar políticas o retirar protección. Un almacén vacío no implica que ya exista una copia.  El almacén de Recovery Services para la copia de seguridad de una VM de Azure debe estar en la misma región que esa VM.",
       "task": "La VM figura en inventario, pero no tiene punto de recuperación. ¿Qué comprobarías?",
       "solution": "Que esté protegida en el almacén compatible, tenga política asignada y haya terminado el primer trabajo. Verificaría la región de la VM y el almacén.",
       "quiz": {
@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Se crea un Recovery Services vault en otra región que la VM a proteger con Azure VM Backup. ¿Qué revisar?",
+        "id": "exam-104.15.01-v2",
+        "prompt": "Debés habilitar la copia de seguridad de una VM de Azure completa en Europa Occidental. Hay un almacén de Recovery Services en otra región y un Backup vault local para discos. ¿Dónde configurás la protección de la VM?",
         "options": [
-          "Solo el nombre del almacén",
-          "El tamaño de la fuente del portal",
-          "Requisito regional del par VM y almacén"
+          "En un almacén de Recovery Services en Europa Occidental",
+          "En el Backup vault local usado para discos administrados",
+          "En el almacén de Recovery Services existente en otra región"
         ],
+        "answer": 0,
         "feedback": [
-          "No cambia su región.",
-          "No afecta elegibilidad.",
-          "El diseño debe satisfacer la ubicación admitida."
-        ],
-        "answer": 2
+          "La copia de VM de Azure usa un almacén de Recovery Services en la región de la VM. Aún hay que habilitar la protección y comprobar el primer punto.",
+          "Azure Disk Backup puede proteger discos individuales en un Backup vault. No equivale al respaldo de la VM completa.",
+          "Que el tipo de almacén sea correcto no salva la diferencia de región para este alta."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "El Backup vault existe pero falla la protección del disco por autorización. ¿Qué revisar?",
+        "id": "exam-104.15.02-v2",
+        "prompt": "El encargo exige Azure Disk Backup para un disco administrado independiente. No se pide proteger una VM completa. ¿Qué tipo de almacén usás para configurar la instancia de copia?",
         "options": [
-          "Identidad administrada y permisos sobre el disco y destino de instantáneas",
-          "Solo la contraseña del invitado",
-          "Cambiar DNS de la VM"
+          "Recovery Services vault con una directiva para VM",
+          "Recovery Services vault con una directiva de Site Recovery",
+          "Backup vault con una directiva de Azure Disk Backup"
         ],
+        "answer": 2,
         "feedback": [
-          "La existencia del almacén no concede ese acceso.",
-          "No es la identidad del servicio de backup.",
-          "No otorga autorización."
-        ],
-        "answer": 0
+          "La directiva de VM protege otra clase de origen. No configura Azure Disk Backup para el disco independiente.",
+          "Site Recovery organiza replicación y conmutación de cargas. No crea una instancia de Azure Disk Backup.",
+          "Azure Disk Backup utiliza un Backup vault. Comprobá los permisos de su identidad y los requisitos regionales."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Una copia diaria retiene 90 días. ¿Cumple por ese motivo un RPO de cuatro horas?",
+        "id": "exam-104.15.03-v2",
+        "prompt": "Una carga necesita recuperar un punto de hace hasta 30 días y tolera perder como máximo cuatro horas de cambios. La directiva actual hace una copia diaria y retiene los puntos durante 30 días. El origen admite copias cada cuatro horas. ¿Qué modificás para atender el segundo requisito?",
         "options": [
-          "Sí, noventa días implican noventa puntos por hora",
-          "Solo depende de las etiquetas",
-          "No, la frecuencia diaria puede dejar cambios de hasta un día entre puntos"
+          "La retención de los puntos diarios a 90 días",
+          "La frecuencia de copia a intervalos de cuatro horas",
+          "La hora de la única copia diaria al final del turno"
         ],
+        "answer": 1,
         "feedback": [
-          "Confunde retención con frecuencia.",
-          "No determinan RPO.",
-          "La retención no reduce ese intervalo."
-        ],
-        "answer": 2
+          "Conservar más días de historia no crea más puntos dentro de un día.",
+          "Una mayor frecuencia reduce la separación prevista entre puntos. Para comprobar el RPO real hay que verificar que los trabajos los generan.",
+          "Mover el horario sigue dejando aproximadamente un día entre puntos programados."
+        ]
       }
     },
     {
@@ -169,25 +172,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "La restauración terminó pero el servicio nuevo no inicia. ¿Qué falta para aceptar la recuperación?",
+        "id": "exam-104.15.04-v2",
+        "prompt": "Una aplicación empezó a escribir datos corruptos a las 10:15. Hay puntos válidos de las 09:00 y las 11:00. Querés validar la recuperación sin sobrescribir producción y sin depender de cambios posteriores a las 10:15. ¿Qué restauración probás primero?",
         "options": [
-          "Validación de arranque y dependencias de aplicación y red",
-          "Marcar éxito por el estado del trabajo",
-          "Eliminar inmediatamente la fuente"
+          "El punto de las 11:00 en un destino separado",
+          "El punto de las 09:00 en un destino separado",
+          "El punto de las 09:00 reemplazando producción"
         ],
+        "answer": 1,
         "feedback": [
-          "El resultado operativo aún no está probado.",
-          "No demuestra que la aplicación funcione.",
-          "Podría perder opciones de recuperación."
-        ],
-        "answer": 0
+          "Ese punto ya puede contener las escrituras corruptas. Que sea más reciente no lo convierte en la mejor recuperación.",
+          "Precede a la corrupción y el destino aislado permite comprobar la coherencia antes del cambio de servicio.",
+          "El punto es anterior, pero reemplazar producción incumple la condición de validar primero sin afectarla."
+        ]
       }
     },
     {
       "id": "104.15.05",
       "title": "Azure Site Recovery",
       "source": "https://learn.microsoft.com/es-es/azure/site-recovery/azure-to-azure-tutorial-enable-replication",
-      "theory": "Azure Site Recovery replica cargas compatibles para recuperación ante desastre. Configurá región y recursos de destino, relaciones de red, política, almacenamiento de caché cuando aplique y supervisión de salud. Revisá RPO observado y puntos disponibles. Un test failover en red aislada comprueba el arranque sin desviar tráfico real. La replicación de cambios recientes no reemplaza copias históricas contra corrupción.",
+      "theory": "Azure Site Recovery replica cargas compatibles para recuperación ante desastre. Configurá región y recursos de destino, relaciones de red, política, almacenamiento de caché cuando aplique y supervisión de salud. Revisá RPO observado y puntos disponibles. Un test failover en red aislada comprueba el arranque sin desviar tráfico real. La replicación de cambios recientes no reemplaza copias históricas contra corrupción.  Al terminar el test failover, limpiá el ensayo desde Site Recovery para retirar las VM de prueba. Si se exige coherencia de aplicación, seleccioná un punto disponible de ese tipo. Un punto posterior coherente frente a bloqueos no acredita que se haya capturado el estado de la aplicación de la misma forma.",
       "task": "El equipo quiere probar el plan regional sin interrumpir producción. ¿Qué modalidad usarías?",
       "solution": "Test failover hacia una red de prueba aislada. Validaría aplicación y dependencias, recogería resultados y ejecutaría la limpieza de la prueba.",
       "quiz": {
@@ -205,18 +209,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "El último punto replicado ya contiene datos corruptos. ¿Qué debe decidir el administrador?",
+        "id": "exam-104.15.05-v2",
+        "prompt": "La replicación regional de una VM figura como correcta. Querés comprobar que la aplicación arranca en la región secundaria y conservar el tráfico de producción en la primaria. ¿Qué operación elegís?",
         "options": [
-          "Seleccionar un punto anterior válido o acudir a backup según retención",
-          "Conmutar siempre al último punto",
-          "Cambiar solo el tamaño de la VM"
+          "Conmutación de prueba en una red aislada",
+          "Conmutación regional con actualización de DNS",
+          "Reprotección de la réplica hacia la región de origen"
         ],
+        "answer": 0,
         "feedback": [
-          "La réplica puede reproducir la corrupción.",
-          "Podría trasladar el problema.",
-          "No corrige los datos."
-        ],
-        "answer": 0
+          "La conmutación de prueba permite arrancar la copia de ensayo sin redirigir a los usuarios. Después verificá la aplicación y limpiá la prueba.",
+          "Desviaría clientes a la secundaria y convertiría el ejercicio en una recuperación real.",
+          "La reprotección se usa después de una conmutación para replicar en sentido inverso. No comprueba por sí misma el arranque en una prueba."
+        ]
       }
     },
     {
@@ -241,18 +246,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Debés escoger entre dos puntos de recuperación. ¿Qué guía la decisión?",
+        "id": "exam-104.15.06-v2",
+        "prompt": "La VM ya atiende en la región secundaria después de una conmutación confirmada de Site Recovery. La región primaria vuelve a estar disponible y debe recibir los cambios nuevos antes del retorno. ¿Qué operación iniciás?",
         "options": [
-          "El número de etiquetas de destino",
-          "Consistencia necesaria, datos que pueden perderse y tiempo de recuperación",
-          "El nombre más corto"
+          "Una conmutación de prueba en la red de producción",
+          "Otra conmutación inmediata a la región primaria",
+          "La reprotección desde la secundaria hacia la primaria"
         ],
+        "answer": 2,
         "feedback": [
-          "No determina contenido.",
-          "El punto más reciente puede no ser el adecuado para el incidente.",
-          "No indica integridad."
-        ],
-        "answer": 1
+          "Un ensayo no establece la replicación de los cambios que ahora se escriben en la región secundaria.",
+          "El retorno inmediato no prepara una réplica actualizada de las escrituras recientes.",
+          "La reprotección establece la dirección inversa. Comprobá la sincronización y la salud antes de planificar la vuelta."
+        ]
       }
     },
     {
@@ -277,18 +283,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "El responsable necesita evolución mensual de trabajos y cobertura. ¿Qué preparar?",
+        "id": "exam-104.15.07-v2",
+        "prompt": "El informe mensual muestra todos los trabajos de copia ejecutados como correctos. Se incorporaron cinco VM críticas y querés comprobar que cada una tiene un punto reciente. ¿Qué comparación responde a esa pregunta?",
         "options": [
-          "Un aumento de CPU del vault",
-          "Datos de diagnóstico e informes de Backup en un destino compatible",
-          "Solo una captura de la última alerta"
+          "Inventario de VM críticas frente a elementos protegidos y último punto",
+          "Trabajos correctos frente a trabajos fallidos del mismo almacén",
+          "Cantidad total de puntos de este mes frente a la del mes anterior"
         ],
+        "answer": 0,
         "feedback": [
-          "No configura informes.",
-          "Permite consulta histórica según retención.",
-          "No contiene un historial representativo."
-        ],
-        "answer": 1
+          "Permite detectar tanto una VM ausente de la protección como una protegida cuyo último punto esté desactualizado.",
+          "Una VM que nunca se protegió puede no generar un trabajo fallido. El porcentaje de éxito la dejaría fuera.",
+          "Un aumento global puede provenir de máquinas ya protegidas y ocultar la ausencia de otras."
+        ]
       }
     }
   ]

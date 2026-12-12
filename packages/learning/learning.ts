@@ -4,6 +4,8 @@ import decisionsData from "../../content/es/decisiones.json" with { type: "json"
 import archivedNetworkQuestions from "../../content/es/historico/redes-v3.json" with { type: "json" };
 import archivedIdentityQuestions from "../../content/es/historico/identidad-gobernanza-v4.json" with { type: "json" };
 import archivedComputeQuestions from "../../content/es/historico/computo-v5.json" with { type: "json" };
+import archivedStorageQuestions from "../../content/es/historico/almacenamiento-v6.json" with { type: "json" };
+import archivedMonitoringQuestions from "../../content/es/historico/supervision-v6.json" with { type: "json" };
 import { apply, grade, initialCloud } from "../simulation.ts";
 import { runCommand } from "../commands.ts";
 import { courses, type BankItem } from "./courses.ts";
@@ -33,6 +35,8 @@ const bank: BankItem[] = [
   ...archivedNetworkQuestions,
   ...archivedIdentityQuestions,
   ...archivedComputeQuestions,
+  ...archivedStorageQuestions,
+  ...archivedMonitoringQuestions,
   ...legacyBank,
   ...questions,
   ...allCourses.flatMap((c) => c.multiple),

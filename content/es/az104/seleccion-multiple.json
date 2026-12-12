@@ -72,64 +72,40 @@
     ]
   },
   {
-    "id": "multi-104.04.02",
+    "id": "multi-104.04.02-v2",
     "lesson": "az104-04",
     "objective": "104.04.02",
-    "prompt": "Entregás acceso temporal de lectura a un único blob mediante SAS. ¿Qué dos restricciones configurás?",
+    "prompt": "Una contratista debe descargar un único blob mediante una SAS ya restringida a HTTPS. La ventana autorizada termina hoy a las 18:00 UTC y no necesita modificar datos. ¿Qué dos decisiones limitan la SAS a ese encargo?",
     "pick": 2,
     "options": [
-      "Acotar el recurso y la fecha de expiración",
-      "Incluir la clave de cuenta en la URL",
-      "Conceder eliminación para poder descargar",
-      "Limitar los permisos a lectura"
+      "Firmar el blob concreto con permiso de lectura",
+      "Firmar el contenedor con permiso de lectura y sin listado",
+      "Establecer la expiración de la SAS a las 18:00 UTC",
+      "Usar las 18:00 UTC como hora de inicio de la SAS"
     ],
     "answer": 0,
     "correctOptions": [
       0,
-      3
+      2
     ],
     "feedback": [
-      "Reduce el alcance y el período de uso.",
-      "No forma parte del acceso delegado que recibe el usuario.",
-      "La descarga no requiere borrar.",
-      "El consumidor no necesita modificar el objeto."
+      "El recurso firmado y el permiso coinciden con la única operación autorizada.",
+      "Sin listado todavía podría leer otros blobs si conoce sus nombres.",
+      "El vencimiento limita hasta cuándo puede usarse el acceso delegado.",
+      "El inicio controla desde cuándo funciona el token y no cierra la ventana a esa hora."
     ]
   },
   {
-    "id": "multi-104.05.02",
+    "id": "multi-104.05.02-v2",
     "lesson": "az104-05",
     "objective": "104.05.02",
-    "prompt": "Comparás LRS y ZRS para una carga que debe tolerar la pérdida de una zona. ¿Qué dos afirmaciones sustentan tu decisión?",
+    "prompt": "Un servicio Blob debe seguir operando si cae una zona. Los datos deben permanecer en la región y la cuenta y la región admiten ZRS. ¿Qué dos propiedades de ZRS justifican elegirla?",
     "pick": 2,
     "options": [
-      "LRS crea una réplica geográfica accesible",
-      "ZRS reemplaza el historial de versiones",
-      "ZRS distribuye réplicas entre zonas de la región",
-      "Comprobar que el tipo de cuenta y la región admitan ZRS"
-    ],
-    "answer": 2,
-    "correctOptions": [
-      2,
-      3
-    ],
-    "feedback": [
-      "Las copias LRS se mantienen en una ubicación física.",
-      "La redundancia también replica cambios lógicos.",
-      "La separación zonal está diseñada para ese incidente.",
-      "La disponibilidad del servicio condiciona el diseño."
-    ]
-  },
-  {
-    "id": "multi-104.06.06",
-    "lesson": "az104-06",
-    "objective": "104.06.06",
-    "prompt": "Revisás una política de ciclo de vida que archiva blobs. ¿Qué dos aspectos comprobarías antes de aplicarla?",
-    "pick": 2,
-    "options": [
-      "La prioridad de la ruta de red",
-      "El filtro que selecciona los blobs",
-      "La tolerancia de la aplicación al tiempo de rehidratación",
-      "El color del contenedor en el portal"
+      "La cuenta publica un endpoint secundario de lectura en otra región",
+      "Las copias se distribuyen entre zonas de la región primaria",
+      "Las escrituras se replican de forma síncrona entre esas zonas",
+      "Las copias se distribuyen entre racks de una sola ubicación"
     ],
     "answer": 1,
     "correctOptions": [
@@ -137,10 +113,34 @@
       2
     ],
     "feedback": [
-      "No selecciona datos para la política.",
-      "Delimita a qué objetos se aplicará la acción.",
-      "El nivel de archivo requiere recuperar los datos antes del acceso en línea.",
-      "No interviene en la evaluación de reglas."
+      "La lectura geográfica desde una secundaria pertenece a opciones de redundancia geográfica con acceso de lectura.",
+      "La distribución zonal elimina la dependencia de una sola zona para esas copias.",
+      "La replicación síncrona es parte del diseño que protege las escrituras en la región primaria.",
+      "Describir una sola ubicación corresponde a LRS y no satisface el requisito zonal."
+    ]
+  },
+  {
+    "id": "multi-104.06.06-v2",
+    "lesson": "az104-06",
+    "objective": "104.06.06",
+    "prompt": "Una cuenta compatible tiene habilitado el versionado. El encargo es pasar a Cool los blobs actuales de datos/facturas/ después de 90 días sin cambios. Las versiones anteriores deben conservar su nivel. ¿Qué dos elementos incluís en la regla?",
+    "pick": 2,
+    "options": [
+      "Una acción sobre versiones basada en días desde su creación",
+      "Una condición de acceso por última lectura para todo el contenedor",
+      "Un filtro de prefijo que incluya el contenedor datos y la ruta facturas/",
+      "Una acción sobre blobs base basada en días desde la última modificación"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "Actuar sobre versiones anteriores contradice el requisito de conservar su nivel.",
+      "El tiempo sin lecturas es distinto del tiempo sin modificaciones y abarcar todo el contenedor excede el alcance.",
+      "El prefijo limita la regla al conjunto solicitado por nombre de contenedor y comienzo del nombre de blob.",
+      "El objeto correcto es el blob actual y el reloj solicitado empieza en su última modificación."
     ]
   },
   {
@@ -288,75 +288,75 @@
     ]
   },
   {
-    "id": "multi-104.14.02",
+    "id": "multi-104.14.02-v2",
     "lesson": "az104-14",
     "objective": "104.14.02",
-    "prompt": "Un recurso compatible debe enviar registros de diagnóstico a Log Analytics. ¿Qué seleccionás?",
+    "prompt": "Un servicio Blob debe enviar registros de lecturas futuras a un área de Log Analytics concreta. La auditoría también quiere mantener los destinos actuales. ¿Qué dos selecciones hacés en una nueva configuración de diagnóstico del servicio Blob?",
     "pick": 2,
     "options": [
-      "Un conjunto de escalado de destino",
-      "Una regla DNS por evento",
-      "Las categorías de registro necesarias",
-      "El área de trabajo de destino"
-    ],
-    "answer": 2,
-    "correctOptions": [
-      2,
-      3
-    ],
-    "feedback": [
-      "No es un almacén de registros de Log Analytics.",
-      "Los eventos no se ingieren mediante registros DNS.",
-      "La configuración especifica qué datos emite el recurso.",
-      "Determina dónde estarán disponibles para consulta."
-    ]
-  },
-  {
-    "id": "multi-104.14.04",
-    "lesson": "az104-14",
-    "objective": "104.14.04",
-    "prompt": "La guardia pide una alerta por CPU sostenida y un aviso por correo. ¿Qué dos partes configurarías?",
-    "pick": 2,
-    "options": [
-      "Un nuevo grupo de administración",
-      "Condición de la regla sobre la métrica, con umbral e intervalo",
-      "Un grupo de acciones con el destinatario",
-      "Un bloqueo de solo lectura"
-    ],
-    "answer": 1,
-    "correctOptions": [
-      1,
-      2
-    ],
-    "feedback": [
-      "No es necesario para medir CPU o enviar el aviso.",
-      "Define cuándo se activa la alerta.",
-      "Conecta el estado de alerta con la notificación.",
-      "No establece un destinatario ni examina series temporales."
-    ]
-  },
-  {
-    "id": "multi-104.15.05",
-    "lesson": "az104-15",
-    "objective": "104.15.05",
-    "prompt": "Querés ensayar una recuperación regional con Site Recovery sin desviar los clientes de producción. ¿Qué dos acciones corresponden?",
-    "pick": 2,
-    "options": [
-      "Ejecutar una conmutación de prueba en una red aislada",
-      "Validar funcionalmente el arranque y limpiar la prueba",
-      "Detener indefinidamente la replicación como primer paso",
-      "Sobrescribir DNS de producción para toda la organización"
+      "La categoría de registros StorageRead",
+      "La categoría administrativa del registro de actividad",
+      "El grupo de acciones que notifica a auditoría",
+      "El área de Log Analytics requerida como destino"
     ],
     "answer": 0,
     "correctOptions": [
       0,
-      1
+      3
     ],
     "feedback": [
-      "Evita conflictos con los servicios activos.",
-      "Comprueba dependencias y libera los recursos del ensayo.",
-      "Interrumpe la protección y no es necesario para probar.",
-      "Desviaría clientes reales al entorno de prueba."
+      "Selecciona las lecturas de datos del servicio Blob para su recopilación.",
+      "El registro de actividad no contiene cada lectura de blobs.",
+      "Un grupo de acciones notifica alertas, pero no es el destino de estos registros.",
+      "Vincula las categorías seleccionadas al área donde se consultarán, sin retirar las configuraciones existentes."
+    ]
+  },
+  {
+    "id": "multi-104.14.04-v2",
+    "lesson": "az104-14",
+    "objective": "104.14.04",
+    "prompt": "Una alerta métrica se activa si la CPU media supera el umbral acordado durante la ventana definida. La guardia debe recibir correo cuando se active. Al crear la regla, ¿qué dos elementos necesitás para implementar esa condición y esa entrega?",
+    "pick": 2,
+    "options": [
+      "Una condición de CPU máxima para detectar cualquier pico de la ventana",
+      "Una condición sobre CPU media con el umbral y la ventana acordados",
+      "Una regla de procesamiento que suprima acciones fuera de horario",
+      "Un grupo de acciones asociado que incluya a la guardia por correo"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      3
+    ],
+    "feedback": [
+      "El máximo puede superar el umbral aunque la media de la ventana permanezca por debajo.",
+      "Define la señal y el criterio que deben cumplirse para activar la alerta.",
+      "Una supresión limita avisos. No configura la señal ni el destinatario requerido.",
+      "La regla dispara la condición y el grupo de acciones contiene el canal y el destinatario."
+    ]
+  },
+  {
+    "id": "multi-104.15.05-v2",
+    "lesson": "az104-15",
+    "objective": "104.15.05",
+    "prompt": "Para ensayar Site Recovery, una VM de base de datos tiene un punto reciente coherente con la aplicación y otro posterior que solo es coherente frente a bloqueos. Debés probar la copia coherente con la aplicación sin conectar la VM de ensayo a producción. ¿Qué dos opciones seleccionás en la conmutación de prueba?",
+    "pick": 2,
+    "options": [
+      "El último punto coherente con la aplicación",
+      "El punto más reciente sin filtrar por tipo",
+      "Una VNet de prueba aislada de producción",
+      "La VNet de producción de la región secundaria"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      2
+    ],
+    "feedback": [
+      "Selecciona el tipo de punto que se pidió comprobar aunque haya otro posterior.",
+      "El punto más reciente del caso solo es coherente frente a bloqueos. Su fecha no acredita la coherencia de aplicación solicitada.",
+      "El aislamiento permite arrancar la copia sin que compita con los servicios productivos.",
+      "La VM de prueba quedaría en una red de producción, en contra de la condición de aislamiento."
     ]
   }
 ]

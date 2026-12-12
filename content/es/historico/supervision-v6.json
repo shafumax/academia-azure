@@ -1,0 +1,295 @@
+[
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.01",
+    "prompt": "Una gráfica de transacciones usa Sum y otra Average. ¿Qué debes comparar antes de concluir que hay pérdida?",
+    "options": [
+      "El nombre del operador",
+      "Unidad, intervalo y agregación",
+      "Solo el color de ambas curvas"
+    ],
+    "feedback": [
+      "No altera la métrica.",
+      "Un total del período no equivale al promedio por muestra.",
+      "No informa la transformación."
+    ],
+    "answer": 1,
+    "id": "exam-104.14.01"
+  },
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.02",
+    "prompt": "La métrica de plataforma tiene datos pero faltan eventos del SO invitado de una VM. ¿Qué revisar?",
+    "options": [
+      "Agente y DCR asociados para esa fuente",
+      "Cambiar la IP pública",
+      "Recrear la gráfica de plataforma"
+    ],
+    "feedback": [
+      "Plataforma e invitado tienen mecanismos distintos.",
+      "No configura recopilación del SO.",
+      "No incorpora eventos del invitado."
+    ],
+    "answer": 0,
+    "id": "exam-104.14.02"
+  },
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.03",
+    "prompt": "Una consulta sobre cinco minutos no devuelve filas durante una incidencia de ayer. ¿Qué ajustar primero?",
+    "options": [
+      "Permisos de escritura del disco",
+      "Número de zonas de la VM",
+      "Ventana temporal y ámbito de la consulta"
+    ],
+    "feedback": [
+      "No modifican la ventana consultada.",
+      "No recupera datos fuera del filtro.",
+      "El evento buscado está fuera del intervalo."
+    ],
+    "answer": 2,
+    "id": "exam-104.14.03"
+  },
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.04",
+    "prompt": "La alerta se activó pero no llegó correo durante la ventana de mantenimiento. ¿Qué revisar?",
+    "options": [
+      "El nombre del grupo de recursos",
+      "Grupo de acciones y reglas de procesamiento aplicables",
+      "Solo el umbral de CPU"
+    ],
+    "feedback": [
+      "No identifica la supresión.",
+      "La activación y la notificación son etapas diferentes.",
+      "Ya se produjo la activación."
+    ],
+    "answer": 1,
+    "id": "exam-104.14.04"
+  },
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.05",
+    "prompt": "Se detectan picos de latencia de Storage para una sola operación. ¿Cómo investigarías?",
+    "options": [
+      "Filtrar por dimensiones y comparar en el mismo intervalo con errores y carga",
+      "Comparar un promedio mensual de otra cuenta",
+      "Cambiar de región antes de medir"
+    ],
+    "feedback": [
+      "Ayuda a identificar el origen de la degradación.",
+      "Mezcla tiempos y cargas diferentes.",
+      "No comprueba la causa."
+    ],
+    "answer": 0,
+    "id": "exam-104.14.05"
+  },
+  {
+    "lesson": "az104-14",
+    "objective": "104.14.06",
+    "prompt": "Hay que saber qué decisión de NSG explica un flujo concreto de una VM compatible. ¿Qué herramienta de Network Watcher evaluar?",
+    "options": [
+      "Una gráfica mensual de coste",
+      "Una consulta de CPU",
+      "Verificación de flujo IP con dirección y tupla del flujo"
+    ],
+    "feedback": [
+      "No evalúa reglas.",
+      "No explica una decisión NSG.",
+      "Ayuda a identificar regla y acción aplicables."
+    ],
+    "answer": 2,
+    "id": "exam-104.14.06"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.01",
+    "prompt": "Se crea un Recovery Services vault en otra región que la VM a proteger con Azure VM Backup. ¿Qué revisar?",
+    "options": [
+      "Solo el nombre del almacén",
+      "El tamaño de la fuente del portal",
+      "Requisito regional del par VM y almacén"
+    ],
+    "feedback": [
+      "No cambia su región.",
+      "No afecta elegibilidad.",
+      "El diseño debe satisfacer la ubicación admitida."
+    ],
+    "answer": 2,
+    "id": "exam-104.15.01"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.02",
+    "prompt": "El Backup vault existe pero falla la protección del disco por autorización. ¿Qué revisar?",
+    "options": [
+      "Identidad administrada y permisos sobre el disco y destino de instantáneas",
+      "Solo la contraseña del invitado",
+      "Cambiar DNS de la VM"
+    ],
+    "feedback": [
+      "La existencia del almacén no concede ese acceso.",
+      "No es la identidad del servicio de backup.",
+      "No otorga autorización."
+    ],
+    "answer": 0,
+    "id": "exam-104.15.02"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.03",
+    "prompt": "Una copia diaria retiene 90 días. ¿Cumple por ese motivo un RPO de cuatro horas?",
+    "options": [
+      "Sí, noventa días implican noventa puntos por hora",
+      "Solo depende de las etiquetas",
+      "No, la frecuencia diaria puede dejar cambios de hasta un día entre puntos"
+    ],
+    "feedback": [
+      "Confunde retención con frecuencia.",
+      "No determinan RPO.",
+      "La retención no reduce ese intervalo."
+    ],
+    "answer": 2,
+    "id": "exam-104.15.03"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.04",
+    "prompt": "La restauración terminó pero el servicio nuevo no inicia. ¿Qué falta para aceptar la recuperación?",
+    "options": [
+      "Validación de arranque y dependencias de aplicación y red",
+      "Marcar éxito por el estado del trabajo",
+      "Eliminar inmediatamente la fuente"
+    ],
+    "feedback": [
+      "El resultado operativo aún no está probado.",
+      "No demuestra que la aplicación funcione.",
+      "Podría perder opciones de recuperación."
+    ],
+    "answer": 0,
+    "id": "exam-104.15.04"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.05",
+    "prompt": "El último punto replicado ya contiene datos corruptos. ¿Qué debe decidir el administrador?",
+    "options": [
+      "Seleccionar un punto anterior válido o acudir a backup según retención",
+      "Conmutar siempre al último punto",
+      "Cambiar solo el tamaño de la VM"
+    ],
+    "feedback": [
+      "La réplica puede reproducir la corrupción.",
+      "Podría trasladar el problema.",
+      "No corrige los datos."
+    ],
+    "answer": 0,
+    "id": "exam-104.15.05"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.06",
+    "prompt": "Debés escoger entre dos puntos de recuperación. ¿Qué guía la decisión?",
+    "options": [
+      "El número de etiquetas de destino",
+      "Consistencia necesaria, datos que pueden perderse y tiempo de recuperación",
+      "El nombre más corto"
+    ],
+    "feedback": [
+      "No determina contenido.",
+      "El punto más reciente puede no ser el adecuado para el incidente.",
+      "No indica integridad."
+    ],
+    "answer": 1,
+    "id": "exam-104.15.06"
+  },
+  {
+    "lesson": "az104-15",
+    "objective": "104.15.07",
+    "prompt": "El responsable necesita evolución mensual de trabajos y cobertura. ¿Qué preparar?",
+    "options": [
+      "Un aumento de CPU del vault",
+      "Datos de diagnóstico e informes de Backup en un destino compatible",
+      "Solo una captura de la última alerta"
+    ],
+    "feedback": [
+      "No configura informes.",
+      "Permite consulta histórica según retención.",
+      "No contiene un historial representativo."
+    ],
+    "answer": 1,
+    "id": "exam-104.15.07"
+  },
+  {
+    "id": "multi-104.14.02",
+    "lesson": "az104-14",
+    "objective": "104.14.02",
+    "prompt": "Un recurso compatible debe enviar registros de diagnóstico a Log Analytics. ¿Qué seleccionás?",
+    "pick": 2,
+    "options": [
+      "Un conjunto de escalado de destino",
+      "Una regla DNS por evento",
+      "Las categorías de registro necesarias",
+      "El área de trabajo de destino"
+    ],
+    "answer": 2,
+    "correctOptions": [
+      2,
+      3
+    ],
+    "feedback": [
+      "No es un almacén de registros de Log Analytics.",
+      "Los eventos no se ingieren mediante registros DNS.",
+      "La configuración especifica qué datos emite el recurso.",
+      "Determina dónde estarán disponibles para consulta."
+    ]
+  },
+  {
+    "id": "multi-104.14.04",
+    "lesson": "az104-14",
+    "objective": "104.14.04",
+    "prompt": "La guardia pide una alerta por CPU sostenida y un aviso por correo. ¿Qué dos partes configurarías?",
+    "pick": 2,
+    "options": [
+      "Un nuevo grupo de administración",
+      "Condición de la regla sobre la métrica, con umbral e intervalo",
+      "Un grupo de acciones con el destinatario",
+      "Un bloqueo de solo lectura"
+    ],
+    "answer": 1,
+    "correctOptions": [
+      1,
+      2
+    ],
+    "feedback": [
+      "No es necesario para medir CPU o enviar el aviso.",
+      "Define cuándo se activa la alerta.",
+      "Conecta el estado de alerta con la notificación.",
+      "No establece un destinatario ni examina series temporales."
+    ]
+  },
+  {
+    "id": "multi-104.15.05",
+    "lesson": "az104-15",
+    "objective": "104.15.05",
+    "prompt": "Querés ensayar una recuperación regional con Site Recovery sin desviar los clientes de producción. ¿Qué dos acciones corresponden?",
+    "pick": 2,
+    "options": [
+      "Ejecutar una conmutación de prueba en una red aislada",
+      "Validar funcionalmente el arranque y limpiar la prueba",
+      "Detener indefinidamente la replicación como primer paso",
+      "Sobrescribir DNS de producción para toda la organización"
+    ],
+    "answer": 0,
+    "correctOptions": [
+      0,
+      1
+    ],
+    "feedback": [
+      "Evita conflictos con los servicios activos.",
+      "Comprueba dependencias y libera los recursos del ensayo.",
+      "Interrumpe la protección y no es necesario para probar.",
+      "Desviaría clientes reales al entorno de prueba."
+    ]
+  }
+]

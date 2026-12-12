@@ -43,7 +43,7 @@
       "id": "104.05.01",
       "title": "Aprovisionar una cuenta",
       "source": "https://learn.microsoft.com/es-es/training/modules/configure-storage-accounts/",
-      "theory": "Una cuenta de almacenamiento define un espacio de nombres, ubicación, redundancia y prestaciones. Para usos mixtos suele convenir una cuenta estándar de uso general v2. Las cuentas premium especializadas ofrecen tipos de servicio concretos. Verificá disponibilidad regional, nombre global único, requisitos de red, transferencia segura y acceso público antes de crearla. Inspeccioná el endpoint que corresponde al servicio utilizado.",
+      "theory": "Una cuenta de almacenamiento define un espacio de nombres, ubicación, redundancia y prestaciones. Para usos mixtos suele convenir una cuenta estándar de uso general v2. Las cuentas premium especializadas ofrecen tipos de servicio concretos. Verificá disponibilidad regional, nombre global único, requisitos de red, transferencia segura y acceso público antes de crearla. Inspeccioná el endpoint que corresponde al servicio utilizado.  Una cuenta estándar de uso general v2 admite Blob, File, Queue y Table; las cuentas premium para blobs en bloques o para archivos se especializan en su respectivo servicio.",
       "task": "Un proyecto utiliza colas, blobs y tablas estándar. ¿Qué compararías al seleccionar el tipo de cuenta?",
       "solution": "Verificaría que la cuenta admita los tres servicios, la redundancia y la región requeridas. Una cuenta premium especializada podría no incluirlos todos.",
       "quiz": {
@@ -61,18 +61,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Un nombre de cuenta válido ya pertenece a otro cliente. ¿Qué corrección harías?",
+        "id": "exam-104.05.01-v2",
+        "prompt": "Un equipo quiere una sola cuenta para colas, tablas y blobs de bloques. Acepta rendimiento estándar. ¿Qué tipo de cuenta admite los tres servicios?",
         "options": [
-          "Cambiar el contenedor",
-          "Elegir otro nombre globalmente único",
-          "Cambiar solo de suscripción"
+          "Estándar de uso general v2",
+          "Premium para recursos compartidos de archivos",
+          "Premium para blobs en bloques"
         ],
+        "answer": 0,
         "feedback": [
-          "La colisión se produce en la cuenta.",
-          "El nombre participa en el endpoint del servicio.",
-          "No libera el nombre global."
-        ],
-        "answer": 1
+          "La cuenta estándar de uso general v2 admite Blob, Queue y Table, además de Files.",
+          "La cuenta premium de archivos no ofrece colas ni tablas.",
+          "La cuenta premium de blobs en bloques está especializada en Blob Storage."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Se debe recuperar una versión borrada hace una semana. ¿Por qué la redundancia geográfica sola resulta insuficiente?",
+        "id": "exam-104.05.02-v2",
+        "prompt": "Una carga exige copias síncronas entre zonas de la región primaria y poder leer desde la región secundaria incluso antes de una conmutación. El servicio y ambas regiones admiten las opciones propuestas. ¿Qué redundancia elegís?",
         "options": [
-          "El tamaño de cuenta es fijo",
-          "Una eliminación válida también puede propagarse",
-          "La secundaria nunca recibe datos"
+          "RA-GRS",
+          "GZRS",
+          "RA-GZRS"
         ],
+        "answer": 2,
         "feedback": [
-          "No determina retención histórica.",
-          "Se necesita protección histórica apropiada.",
-          "Sí recibe copias asíncronas."
-        ],
-        "answer": 1
+          "Ofrece lectura secundaria, pero usa replicación local en una sola ubicación primaria.",
+          "Tiene las copias zonales y geográficas, pero no habilita esa lectura antes de la conmutación.",
+          "Combina redundancia zonal primaria, réplica geográfica asíncrona y acceso de lectura al endpoint secundario."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Un administrador necesita que solo se copien objetos del prefijo facturas. ¿Qué configuración revisar?",
+        "id": "exam-104.05.03-v2",
+        "prompt": "Una regla de replicación ya copia blobs nuevos de bloques entre dos contenedores. Ahora solo deben replicarse los que empiecen por facturas/. Hay blobs de otros prefijos que también se escriben hoy. ¿Qué modificás en la regla?",
         "options": [
-          "Una etiqueta del grupo de recursos",
-          "Una regla de escalado",
-          "Regla de replicación entre contenedores con filtro de prefijo"
+          "El filtro de prefijo de los nombres de blob",
+          "La fecha mínima de creación de objetos",
+          "El período de retención del registro de cambios"
         ],
+        "answer": 0,
         "feedback": [
-          "No selecciona blobs.",
-          "Controla capacidad de cómputo.",
-          "Permite acotar los objetos elegibles."
-        ],
-        "answer": 2
+          "El filtro selecciona por el comienzo del nombre dentro del contenedor de origen.",
+          "La fecha puede acotar la antigüedad, pero ambos grupos de blobs se crean hoy.",
+          "El registro de cambios permite seguir las modificaciones. Su retención no identifica ese conjunto de nombres."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "¿Qué hay que preservar al rotar una clave que protege almacenamiento?",
+        "id": "exam-104.05.04-v2",
+        "prompt": "Una cuenta usa una clave administrada por el cliente. Tras modificar los permisos de Key Vault, Storage pierde acceso a la clave activa. La red y la versión de clave se mantienen. ¿A qué identidad debés restituir las operaciones de clave necesarias?",
         "options": [
-          "Una nueva región por versión",
-          "Disponibilidad y permisos de la versión necesaria hasta verificar el cambio",
-          "Solo la etiqueta del almacén"
+          "Al usuario que descarga los blobs con Entra",
+          "A la identidad administrada configurada para el cifrado de Storage",
+          "A la identidad de la VM que ejecuta AzCopy"
         ],
+        "answer": 1,
         "feedback": [
-          "La rotación no implica migración regional.",
-          "Evita interrumpir operaciones que aún dependan de ella.",
-          "No garantiza acceso criptográfico."
-        ],
-        "answer": 1
+          "Los permisos del lector de blobs no son los que usa el servicio para acceder a la clave.",
+          "La cuenta usa esa identidad para sus operaciones con la clave. Concedé el acceso necesario en el almacén correspondiente.",
+          "AzCopy actúa como cliente de datos. Su identidad no sustituye a la que Storage usa para cifrado."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una copia lee correctamente del origen pero devuelve autorización denegada al crear el objeto. ¿Qué revisarías primero?",
+        "id": "exam-104.05.05-v2",
+        "prompt": "AzCopy copiará blobs nuevos desde una cuenta a otra usando una SAS diferente en cada extremo. La SAS de origen ya permite enumerar y leer los blobs. El registro muestra que falla la escritura en el destino. ¿Qué revisás primero?",
         "options": [
-          "Permisos de datos y red del destino",
-          "Solo la licencia del lector de origen",
-          "El nivel de soporte del grupo de recursos"
+          "La expiración de la SAS usada para enumerar el origen",
+          "Los permisos de creación o escritura de la SAS de destino",
+          "El permiso de eliminación de la SAS del contenedor de origen"
         ],
+        "answer": 1,
         "feedback": [
-          "La lectura del origen no demuestra escritura en destino.",
-          "No concede escritura remota.",
-          "No autoriza el plano de datos."
-        ],
-        "answer": 0
+          "La enumeración y la lectura de origen ya funcionan. El fallo registrado corresponde a otra cuenta.",
+          "La autorización en la cuenta receptora debe cubrir la operación que falla. Verificá también que el recurso firmado sea el destino previsto.",
+          "La copia no necesita borrar el original. Ese permiso no habilitaría la escritura en el destino."
+        ]
       }
     }
   ]

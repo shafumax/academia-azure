@@ -61,25 +61,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una gráfica de transacciones usa Sum y otra Average. ¿Qué debes comparar antes de concluir que hay pérdida?",
+        "id": "exam-104.14.01-v2",
+        "prompt": "Una métrica de latencia admite agregaciones Media y Máximo y granularidad de un minuto. Los usuarios informan picos breves, pero el gráfico con medias de una hora parece normal. ¿Qué vista permite investigar los peores valores registrados?",
         "options": [
-          "El nombre del operador",
-          "Unidad, intervalo y agregación",
-          "Solo el color de ambas curvas"
+          "Mínimo con intervalos de un minuto",
+          "Media con intervalos de una hora por región",
+          "Máximo con intervalos de un minuto"
         ],
+        "answer": 2,
         "feedback": [
-          "No altera la métrica.",
-          "Un total del período no equivale al promedio por muestra.",
-          "No informa la transformación."
-        ],
-        "answer": 1
+          "El mínimo destaca el mejor valor del intervalo y puede ocultar el episodio de latencia.",
+          "Separar regiones puede aportar contexto, pero la media horaria sigue diluyendo los picos.",
+          "Muestra el mayor valor de cada intervalo corto. Un pico será visible si quedó registrado en la métrica."
+        ]
       }
     },
     {
       "id": "104.14.02",
       "title": "Configuración de registros",
       "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/essentials/diagnostic-settings",
-      "theory": "El registro de actividad describe operaciones del plano de administración. Los registros de recursos requieren configurar las categorías y el destino apropiados para su recopilación. Una configuración de diagnóstico puede enviar datos a Log Analytics, Storage o Event Hubs según el servicio. Para telemetría del SO invitado pueden necesitarse Azure Monitor Agent y reglas de recopilación de datos (DCR). Definí retención y permisos del destino.",
+      "theory": "El registro de actividad describe operaciones del plano de administración. Los registros de recursos requieren configurar las categorías y el destino apropiados para su recopilación. Una configuración de diagnóstico puede enviar datos a Log Analytics, Storage o Event Hubs según el servicio. Para telemetría del SO invitado pueden necesitarse Azure Monitor Agent y reglas de recopilación de datos (DCR). Definí retención y permisos del destino.  Para auditar lecturas de blobs, creá la configuración de diagnóstico en el servicio Blob, seleccioná la categoría StorageRead y el área de destino. Una configuración nueva permite conservar los otros destinos.",
       "task": "Se creó el workspace pero no aparecen registros de un servicio. ¿Qué verificar además de permisos de consulta?",
       "solution": "Comprobaría configuración de diagnóstico del recurso, categorías, destino, generación de eventos y retardo de ingesta. Un workspace vacío por sí solo no recolecta todos los registros.",
       "quiz": {
@@ -97,18 +98,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "La métrica de plataforma tiene datos pero faltan eventos del SO invitado de una VM. ¿Qué revisar?",
+        "id": "exam-104.14.02-v2",
+        "prompt": "Necesitás investigar lecturas de blobs mediante consultas en Log Analytics. El área de trabajo solo recibe el registro de actividad de la suscripción. ¿Qué recopilación configurás para las próximas lecturas?",
         "options": [
-          "Agente y DCR asociados para esa fuente",
-          "Cambiar la IP pública",
-          "Recrear la gráfica de plataforma"
+          "Exportar los eventos administrativos de la cuenta",
+          "Activar los diagnósticos de lectura del servicio Blob hacia el área",
+          "Recopilar los contadores del invitado con Azure Monitor Agent"
         ],
+        "answer": 1,
         "feedback": [
-          "Plataforma e invitado tienen mecanismos distintos.",
-          "No configura recopilación del SO.",
-          "No incorpora eventos del invitado."
-        ],
-        "answer": 0
+          "El registro de actividad cubre operaciones administrativas y no registra cada lectura de datos.",
+          "Seleccioná el recurso del servicio Blob, la categoría StorageRead y el área de destino. Comprobá la llegada de una lectura de prueba.",
+          "Un agente en una VM recopila señales de esa máquina. No configura la emisión de los registros del servicio Blob."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una consulta sobre cinco minutos no devuelve filas durante una incidencia de ayer. ¿Qué ajustar primero?",
+        "id": "exam-104.14.03-v2",
+        "prompt": "En la tabla Heartbeat hay muchas filas por VM. Querés obtener, para cada Computer observado en la última hora, el instante de su latido más reciente. Después de filtrar esa hora, ¿qué expresión KQL aplicás?",
         "options": [
-          "Permisos de escritura del disco",
-          "Número de zonas de la VM",
-          "Ventana temporal y ámbito de la consulta"
+          "summarize max(TimeGenerated) by Computer",
+          "summarize max(TimeGenerated)",
+          "summarize count() by Computer"
         ],
+        "answer": 0,
         "feedback": [
-          "No modifican la ventana consultada.",
-          "No recupera datos fuera del filtro.",
-          "El evento buscado está fuera del intervalo."
-        ],
-        "answer": 2
+          "La agrupación produce una fila por equipo observado y el máximo corresponde a su registro más reciente.",
+          "Sin agrupar, devuelve un solo instante para todos los equipos.",
+          "El conteo devuelve cuántas filas tuvo cada equipo, pero no la fecha del último latido."
+        ]
       },
       "example": {
         "title": "KQL · último latido por equipo observado",
@@ -174,18 +177,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "La alerta se activó pero no llegó correo durante la ventana de mantenimiento. ¿Qué revisar?",
+        "id": "exam-104.14.04-v2",
+        "prompt": "Durante el mantenimiento nocturno deben seguir generándose alertas para conservar el historial, pero la guardia no debe recibir sus avisos en esa ventana. Fuera de ese horario todo debe funcionar igual. ¿Qué configurás?",
         "options": [
-          "El nombre del grupo de recursos",
-          "Grupo de acciones y reglas de procesamiento aplicables",
-          "Solo el umbral de CPU"
+          "La deshabilitación de las reglas de alerta durante la ventana",
+          "Una regla de procesamiento con supresión de acciones por horario",
+          "La eliminación de los destinatarios del grupo de acciones"
         ],
+        "answer": 1,
         "feedback": [
-          "No identifica la supresión.",
-          "La activación y la notificación son etapas diferentes.",
-          "Ya se produjo la activación."
-        ],
-        "answer": 1
+          "Al deshabilitar la regla también se pierde la generación de alertas que el encargo exige conservar.",
+          "La regla de procesamiento puede suprimir los grupos de acciones de alertas coincidentes durante el horario indicado.",
+          "Modificar el grupo altera su comportamiento para otros horarios o reglas y exige una reposición manual."
+        ]
       }
     },
     {
@@ -210,18 +214,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Se detectan picos de latencia de Storage para una sola operación. ¿Cómo investigarías?",
+        "id": "exam-104.14.05-v2",
+        "prompt": "Los clientes notifican lentitud al leer blobs de varias cuentas. Antes de revisar cada cliente querés comparar transacciones y latencia del servicio entre las cuentas. ¿Qué experiencia de Azure Monitor abrís primero?",
         "options": [
-          "Filtrar por dimensiones y comparar en el mismo intervalo con errores y carga",
-          "Comparar un promedio mensual de otra cuenta",
-          "Cambiar de región antes de medir"
+          "Storage insights para comparar las cuentas afectadas",
+          "VM insights para comparar procesos de los clientes",
+          "Network insights para comparar las topologías de las VNet"
         ],
+        "answer": 0,
         "feedback": [
-          "Ayuda a identificar el origen de la degradación.",
-          "Mezcla tiempos y cargas diferentes.",
-          "No comprueba la causa."
-        ],
-        "answer": 0
+          "Storage insights agrupa señales de las cuentas y permite profundizar en las métricas de una cuenta concreta.",
+          "Ofrece señales de máquinas supervisadas. No es la vista de métricas de las cuentas solicitadas.",
+          "La topología puede servir en otra etapa, pero no sustituye la comparación de operaciones del servicio de almacenamiento."
+        ]
       }
     },
     {
@@ -246,18 +251,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Hay que saber qué decisión de NSG explica un flujo concreto de una VM compatible. ¿Qué herramienta de Network Watcher evaluar?",
+        "id": "exam-104.14.06-v2",
+        "prompt": "Desde una VM hay desconexiones intermitentes hacia una API por TCP 443. Necesitás observar durante una semana cuándo falla ese trayecto y cómo evoluciona su latencia. ¿Qué herramienta configurás?",
         "options": [
-          "Una gráfica mensual de coste",
-          "Una consulta de CPU",
-          "Verificación de flujo IP con dirección y tupla del flujo"
+          "Siguiente salto para la IP de la API",
+          "Verificación de flujo IP para una conexión saliente",
+          "Connection Monitor entre la VM y la API"
         ],
+        "answer": 2,
         "feedback": [
-          "No evalúa reglas.",
-          "No explica una decisión NSG.",
-          "Ayuda a identificar regla y acción aplicables."
-        ],
-        "answer": 2
+          "Siguiente salto ayuda a diagnosticar el enrutamiento de un destino, pero no crea esa serie temporal de pruebas.",
+          "Una verificación de flujo ayuda a evaluar reglas en un momento concreto. No genera mediciones continuas de latencia extremo a extremo.",
+          "Connection Monitor ejecuta pruebas periódicas con el protocolo y puerto configurados y conserva resultados del trayecto."
+        ]
       }
     }
   ]

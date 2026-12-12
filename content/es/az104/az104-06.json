@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un cliente autorizado ni siquiera establece la conexión SMB. ¿Qué revisar antes de ampliar su rol?",
+        "id": "exam-104.06.01-v2",
+        "prompt": "Un servidor Windows debe montar una compartición Azure Files por SMB. Resuelve el hostname a la IP privada prevista, pero la conexión TCP 445 caduca antes de autenticar. Desde otro servidor sí funciona. ¿Qué revisás en el cliente afectado?",
         "options": [
-          "DNS y conectividad al endpoint por el puerto aplicable",
-          "El número de propietarios del grupo",
-          "El nivel Archive"
+          "La ruta y los filtros de red hacia el puerto de SMB",
+          "La asignación de permisos en la ACL de la carpeta raíz",
+          "La vigencia de las credenciales para acceder a la compartición"
         ],
+        "answer": 0,
         "feedback": [
-          "Los permisos solo pueden evaluarse cuando el cliente llega al servicio.",
-          "No restablece el camino de red.",
-          "Pertenece a blobs."
-        ],
-        "answer": 0
+          "La conexión TCP debe establecerse antes de presentar credenciales. Comprobá ruta, firewall y reglas del trayecto desde ese cliente.",
+          "Las ACL se evalúan después de establecer la conexión y autenticar.",
+          "Un rechazo de credenciales ocurre en otra fase y no explica el timeout de TCP."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "La cuenta prohíbe acceso anónimo. ¿Basta con configurar acceso público en un contenedor?",
+        "id": "exam-104.06.02-v2",
+        "prompt": "Una cuenta permite acceso anónimo para un catálogo público. Un nuevo contenedor interno debe seguir siendo privado y sus analistas ya tienen roles de datos. ¿Qué ajuste conserva ambos usos?",
         "options": [
-          "Sí, el contenedor siempre prevalece",
-          "Sí, si el nombre se publica por DNS",
-          "No, la configuración de cuenta restringe esa posibilidad"
+          "Deshabilitar el acceso anónimo en toda la cuenta",
+          "Dar al contenedor interno acceso anónimo de nivel Blob",
+          "Mantener privado el contenedor interno"
         ],
+        "answer": 2,
         "feedback": [
-          "El ajuste superior puede prohibirlo.",
-          "Resolver un nombre no concede acceso.",
-          "Deben ser compatibles ambos niveles."
-        ],
-        "answer": 2
+          "Bloquearía también el acceso anónimo previsto para el catálogo público.",
+          "El nivel Blob permite leer un objeto de forma anónima si se conoce su URL.",
+          "La habilitación en la cuenta es un requisito previo. Cada contenedor puede conservar el acceso privado."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "El coste sube al borrar pronto objetos en niveles fríos. ¿Qué partida investigar?",
+        "id": "exam-104.06.03-v2",
+        "prompt": "Un blob de bloques ya está en Archive. Mañana se usará para una consulta que necesita leerlo desde el primer minuto. La rehidratación puede llevar horas. ¿Qué preparás hoy?",
         "options": [
-          "Cargos por eliminación temprana según nivel y permanencia",
-          "El coste por cada grupo de recursos",
-          "La cantidad de usuarios invitados"
+          "Rehidratarlo a un nivel en línea y comprobar su estado",
+          "Solicitar prioridad alta al iniciar la consulta mañana",
+          "Configurar Hot como nivel predeterminado de la cuenta"
         ],
+        "answer": 0,
         "feedback": [
-          "Además del precio por capacidad existen otras partidas.",
-          "El grupo no mide retención.",
-          "No explica el cargo por transición o borrado."
-        ],
-        "answer": 0
+          "Prepararlo con antelación y confirmar que ya está en línea permite leerlo cuando empiece la consulta.",
+          "La prioridad puede reducir la espera, pero no garantiza disponibilidad en el primer minuto.",
+          "Cambiar el valor predeterminado no rehidrata un blob con Archive asignado explícitamente."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Se habilita borrado recuperable hoy y se pide recuperar un objeto eliminado antes de habilitarlo. ¿Qué cabe esperar?",
+        "id": "exam-104.06.04-v2",
+        "prompt": "Ayer se eliminó un contenedor completo. La eliminación temporal de contenedores ya estaba activa con siete días de retención y nadie reutilizó su nombre. ¿Qué operación recupera el contenedor con sus blobs?",
         "options": [
-          "Duplicar el período restaura todo el pasado",
-          "Hace falta otra copia o mecanismo histórico válido",
-          "El objeto reaparece al cambiar de región"
+          "Crear un contenedor vacío con el nombre anterior",
+          "Restaurar el contenedor eliminado durante la retención",
+          "Restaurar cada blob antes de recuperar el contenedor"
         ],
+        "answer": 1,
         "feedback": [
-          "No recrea contenido que no estaba protegido.",
-          "La opción no es retroactiva.",
-          "La región no activa retención pasada."
-        ],
-        "answer": 1
+          "Un contenedor recién creado no contiene los datos eliminados y ocuparía el nombre necesario.",
+          "La protección del contenedor permite recuperarlo con su contenido dentro del período aplicable.",
+          "Para recuperar el conjunto hay que restaurar primero el contenedor. El borrado temporal individual de blobs es otra protección."
+        ]
       }
     },
     {
@@ -205,25 +209,26 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Se elimina toda la compartición. ¿Qué protección nativa consultar primero si fue configurada?",
+        "id": "exam-104.06.05-v2",
+        "prompt": "Una usuaria sobrescribió un archivo en una compartición que sigue activa. Existe una instantánea de ayer con el archivo correcto. El resto de la compartición debe conservar los cambios de hoy. ¿Qué recuperás?",
         "options": [
-          "Crear otra con el mismo nombre inmediatamente",
-          "Borrado recuperable de comparticiones y retención restante",
-          "Cambiar el protocolo SMB a NFS"
+          "El recurso compartido desde su eliminación temporal",
+          "Toda la compartición a partir de la instantánea",
+          "Solo el archivo desde la instantánea anterior"
         ],
+        "answer": 2,
         "feedback": [
-          "No acredita recuperación de los datos antiguos.",
-          "Permite deshacer la eliminación dentro del plazo.",
-          "No recupera el recurso."
-        ],
-        "answer": 1
+          "La compartición sigue existiendo. Su eliminación temporal protege frente al borrado de la compartición.",
+          "Una restauración completa excede el alcance y podría afectar cambios válidos de otros archivos.",
+          "La instantánea contiene el archivo en el estado anterior. Copiar solo ese archivo preserva los demás cambios."
+        ]
       }
     },
     {
       "id": "104.06.06",
       "title": "Ciclo de vida de blobs",
       "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/lifecycle-management-overview",
-      "theory": "La administración del ciclo de vida aplica reglas a blobs compatibles. Acotá por contenedor, prefijo o etiquetas de índice compatibles y elegí condiciones temporales y acciones para bases, versiones o instantáneas. El procesamiento es periódico, no inmediato. La fecha pertinente depende de la regla. Revisá versiones antiguas y costes antes de definir eliminación.",
+      "theory": "La administración del ciclo de vida aplica reglas a blobs compatibles. Acotá por contenedor, prefijo o etiquetas de índice compatibles y elegí condiciones temporales y acciones para bases, versiones o instantáneas. El procesamiento es periódico, no inmediato. La fecha pertinente depende de la regla. Revisá versiones antiguas y costes antes de definir eliminación.  En un filtro prefixMatch, el prefijo comienza con el nombre del contenedor, por ejemplo datos/facturas/. Para el blob actual se evalúa la condición de modificación en baseBlob; las versiones tienen acciones propias.",
       "task": "Solo se deben enfriar facturas antiguas, sin tocar borradores. ¿Cómo probarías el alcance?",
       "solution": "Definiría prefijo y condición de edad y prepararía muestras de ambos prefijos y edades. Tras el ciclo de ejecución validaría el nivel de cada objeto.",
       "quiz": {
@@ -241,18 +246,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Una regla recién guardada aún no cambió el nivel de un objeto elegible. ¿Qué verificar antes de concluir que falló?",
+        "id": "exam-104.06.06-v2",
+        "prompt": "Una regla debe mover a Cool únicamente los blobs base del prefijo informes/ que lleven 30 días sin modificarse. Los blobs se pueden haber creado mucho antes de la última edición. ¿Qué condición temporal elegís?",
         "options": [
-          "Solo actualizar el navegador varias veces",
-          "Eliminar y recrear el contenedor",
-          "Tiempo del procesamiento periódico, tipo de blob y condición temporal"
+          "Días desde el último acceso de lectura al blob",
+          "Días desde la creación de la versión anterior",
+          "Días desde la última modificación del blob base"
         ],
+        "answer": 2,
         "feedback": [
-          "No inicia la evaluación.",
-          "Puede destruir los datos protegidos.",
-          "La evaluación no se ejecuta al instante por guardar."
-        ],
-        "answer": 2
+          "Leer no equivale a modificar. Un blob editado hace meses podría haberse leído hoy.",
+          "Se refiere a otro objeto y a otra fecha. No mide la antigüedad de la última edición del blob actual.",
+          "Con el filtro de prefijo aplicado, la antigüedad se evalúa desde la edición más reciente del blob base."
+        ]
       }
     },
     {
@@ -277,18 +283,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Tras habilitar versionado crece el consumo de capacidad. ¿Qué evaluar en la política?",
+        "id": "exam-104.06.07-v2",
+        "prompt": "Con versionado activo, un proceso reemplazó el contenido de un blob por un archivo incorrecto. El blob actual sigue existiendo y conocés el identificador de la versión buena. ¿Cómo recuperás el contenido bajo el mismo nombre?",
         "options": [
-          "Desactivar lecturas anónimas",
-          "Retención y eliminación de versiones antiguas conforme al requisito",
-          "Solo reducir el número de etiquetas"
+          "Restaurar el contenedor desde su eliminación temporal",
+          "Copiar la versión buena sobre el blob actual",
+          "Rehidratar el blob actual a un nivel de acceso frecuente"
         ],
+        "answer": 1,
         "feedback": [
-          "Protege acceso pero no reduce la historia.",
-          "La historia conserva datos facturables.",
-          "No elimina versiones."
-        ],
-        "answer": 1
+          "El contenedor no se eliminó. Esta protección no selecciona una versión histórica de un blob.",
+          "Copiar la versión elegida al blob base crea una versión actual con el contenido recuperado.",
+          "El nivel de acceso afecta disponibilidad y coste. No cambia qué versión contiene los datos correctos."
+        ]
       }
     }
   ]

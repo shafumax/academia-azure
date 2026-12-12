@@ -43,7 +43,7 @@
       "id": "104.04.01",
       "title": "Firewall y redes permitidas",
       "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-network-security",
-      "theory": "El firewall de Storage limita las solicitudes que alcanzan el endpoint público. Podés autorizar redes virtuales con un endpoint de servicio compatible o rangos IP admitidos. Un Private Endpoint usa una interfaz con IP privada y requiere DNS y ruta correctos. Verificá acceso de red pública y excepciones configuradas. Superar el filtro de red no concede permisos sobre los datos.",
+      "theory": "El firewall de Storage limita las solicitudes que alcanzan el endpoint público. Podés autorizar redes virtuales con un endpoint de servicio compatible o rangos IP admitidos. Un Private Endpoint usa una interfaz con IP privada y requiere DNS y ruta correctos. Verificá acceso de red pública y excepciones configuradas. Superar el filtro de red no concede permisos sobre los datos.  Para una VM que usa un endpoint de servicio, autorizá la subred en las reglas de red virtual. Las reglas IP del firewall admiten direcciones públicas, no el intervalo privado de la NIC. Para un cliente local que llega por Internet, la regla IP debe autorizar la dirección pública de salida que ve Storage después de la traducción de direcciones (NAT).",
       "task": "Dos subredes usan la misma identidad con lectura de blobs. Solo una debe entrar por el endpoint público. ¿Qué ensayo harías?",
       "solution": "Configuraría el endpoint de servicio y la regla para la subred autorizada. Probaría lectura desde ambas con el mismo objeto e identidad para aislar la variable de red.",
       "quiz": {
@@ -61,18 +61,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Una identidad con permisos de datos lee desde una oficina y falla desde otra. ¿Qué investigar primero?",
+        "id": "exam-104.04.01-v2",
+        "prompt": "Una sucursal llega al endpoint público de Blob por Internet. Sus equipos usan direcciones privadas y comparten una IP pública fija de salida. Con la misma identidad, la aplicación funciona desde una sede ya autorizada. ¿Qué origen agregás al firewall de la cuenta para admitir la sucursal?",
         "options": [
-          "Origen de la solicitud y reglas de red efectivas",
-          "Conceder otro rol de datos idéntico",
-          "Aumentar la retención de blobs"
+          "El prefijo privado de los equipos de la sucursal",
+          "La IP pública de salida de la sucursal",
+          "La IP pública a la que resuelve el endpoint de Blob"
         ],
+        "answer": 1,
         "feedback": [
-          "La identidad no ha cambiado, la ruta sí.",
-          "No corrige el filtro.",
-          "Es una protección de datos."
-        ],
-        "answer": 0
+          "Ese prefijo es interno y no es el origen público de las solicitudes que recibe Storage.",
+          "Tras la traducción de direcciones, Storage recibe la solicitud con ese origen. La identidad todavía necesita permisos sobre los blobs.",
+          "Esa dirección identifica al servicio de destino. La regla IP debe identificar al cliente por su salida pública."
+        ]
       }
     },
     {
@@ -97,18 +98,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "Un enlace SAS permite listar pero falla al leer el contenido. ¿Qué compararías?",
+        "id": "exam-104.04.02-v2",
+        "prompt": "Un proveedor debe descargar informe.csv durante una hora mediante su URL. El contenedor incluye otros informes privados. ¿Qué recurso y permiso elegís al emitir la SAS?",
         "options": [
-          "La región del grupo de recursos",
-          "Permisos concedidos, tipo de recurso y vigencia",
-          "Solo la capacidad del contenedor"
+          "Blob informe.csv con permiso de lectura",
+          "Contenedor de informes con lectura y listado",
+          "Contenedor de informes con permiso de lectura"
         ],
+        "answer": 0,
         "feedback": [
-          "No amplía los permisos de la firma.",
-          "Listar y leer corresponden a operaciones diferentes.",
-          "No explica la autorización."
-        ],
-        "answer": 1
+          "El ámbito queda limitado al blob requerido. Configurá también el vencimiento solicitado.",
+          "Podría enumerar y leer otros informes durante esa hora.",
+          "Aunque no pueda listar, podría leer otro blob del contenedor si conoce su nombre."
+        ]
       }
     },
     {
@@ -133,18 +135,19 @@
         "answer": 1
       },
       "exam": {
-        "prompt": "Eliminaste una directiva y un enlace ad hoc sigue funcionando. ¿Por qué?",
+        "id": "exam-104.04.03-v2",
+        "prompt": "Varios clientes usan SAS de servicio vinculadas a la directiva entregas. Otros clientes usan SAS ad hoc firmadas con la misma clave de cuenta. Debés retirar únicamente el acceso delegado por entregas. ¿Qué cambio hacés?",
         "options": [
-          "El enlace no referenciaba la directiva",
-          "La directiva protege solo las VM",
-          "Todo enlace SAS es permanente"
+          "Regenerar la clave que firmó las SAS de servicio",
+          "Crear una directiva nueva con menos permisos",
+          "Eliminar la directiva almacenada entregas"
         ],
+        "answer": 2,
         "feedback": [
-          "Su autorización se definió en la propia SAS.",
-          "Sí se aplica a SAS de servicio vinculadas.",
-          "Puede expirar o invalidarse por otros cambios."
-        ],
-        "answer": 0
+          "También invalidaría las SAS ad hoc firmadas con esa clave.",
+          "Los tokens emitidos siguen nombrando la directiva anterior. Crear otra no cambia esa relación.",
+          "Las SAS que referencian ese identificador pierden validez tras la propagación. Las ad hoc no dependen de él."
+        ]
       }
     },
     {
@@ -169,18 +172,19 @@
         "answer": 2
       },
       "exam": {
-        "prompt": "Un cliente falla inmediatamente después de regenerar la clave de firma de su SAS. ¿Qué revisar?",
+        "id": "exam-104.04.04-v2",
+        "prompt": "Todas las aplicaciones inventariadas usan key1. key2 es válida y ningún cliente depende de ella. Querés regenerar key1 manteniendo el servicio. ¿Qué hacés antes de regenerarla?",
         "options": [
-          "La capacidad del disco del cliente",
-          "El idioma del navegador",
-          "Dependencia de ese token respecto de la clave anterior"
+          "Regenerar key1 y publicar su valor en los clientes",
+          "Cambiar los clientes a key2 y comprobar su conexión",
+          "Cambiar los clientes a una SAS recién firmada con key1"
         ],
+        "answer": 1,
         "feedback": [
-          "No explica la invalidación de la firma.",
-          "No afecta la clave usada.",
-          "Puede requerir emitir una nueva credencial limitada."
-        ],
-        "answer": 2
+          "Durante la distribución, los clientes que aún usen el valor anterior perderían acceso.",
+          "Deja de haber consumidores de key1 antes de invalidar su valor anterior.",
+          "Una SAS firmada con key1 también depende de que esa clave siga siendo válida."
+        ]
       }
     },
     {
@@ -205,18 +209,19 @@
         "answer": 0
       },
       "exam": {
-        "prompt": "El equipo verifica con la clave de cuenta un acceso que falla al usuario. ¿Qué falta para validar la reparación?",
+        "id": "exam-104.04.05-v2",
+        "prompt": "Una usuaria accede por SMB con su identidad a Azure Files y abre otras carpetas del mismo recurso compartido. Tiene permiso de lectura a nivel de compartición, pero recibe acceso denegado en Nómina. ¿Qué revisás primero?",
         "options": [
-          "Renombrar el archivo sin comprobar permisos",
-          "Quitar todas las ACL",
-          "Repetir la lectura usando la identidad afectada"
+          "El ámbito del rol Lector en el grupo de recursos",
+          "La resolución del nombre del endpoint de archivos",
+          "Las ACL efectivas de Nómina para esa usuaria"
         ],
+        "answer": 2,
         "feedback": [
-          "No demuestra la causa.",
-          "Viola el alcance necesario.",
-          "La prueba con clave no valida los mismos controles."
-        ],
-        "answer": 2
+          "El rol Lector del plano de administración no define acceso al contenido de la carpeta.",
+          "Ya usa el mismo endpoint y lee otras carpetas. DNS no explica ese límite dentro de la compartición.",
+          "El permiso en la compartición permite llegar a ella. La ACL puede seguir impidiendo recorrer o leer Nómina."
+        ]
       }
     }
   ]

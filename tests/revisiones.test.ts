@@ -4,38 +4,40 @@ import { createHash } from "node:crypto";
 import archive from "../content/es/historico/redes-v3.json" with { type: "json" };
 import identityArchive from "../content/es/historico/identidad-gobernanza-v4.json" with { type: "json" };
 import computeArchive from "../content/es/historico/computo-v5.json" with { type: "json" };
+import storageArchive from "../content/es/historico/almacenamiento-v6.json" with { type: "json" };
+import monitoringArchive from "../content/es/historico/supervision-v6.json" with { type: "json" };
 import { courseInfo } from "../packages/courses.ts";
 import { catalog, change, expire } from "../packages/learning/learning.ts";
 import { courses } from "../packages/learning/courses.ts";
 import { emptyProfile, type Exam } from "../packages/model.ts";
 
-test("elegir por longitud no resuelve la mayoría en los dominios revisados", () => {
+test("la longitud y las posiciones extremas no resuelven la mayoría en ningún dominio del simulacro AZ-104", () => {
   const course = courses["AZ-104"];
   const bank = new Map(
     [...course.questions, ...course.multiple].map((q) => [q.id, q]),
   );
-  function hits(ids: string[], direction: number) {
+  function hits(ids: string[], strategy: "largas" | "cortas" | "primeras" | "últimas") {
     return ids.filter((id) => {
       const q = bank.get(id)!;
       const correct =
         "correctOptions" in q && q.correctOptions
           ? q.correctOptions
           : [q.answer];
-      const ranked = q.options
-        .map((option, index) => ({ index, size: option.length }))
-        .sort((a, b) => direction * (b.size - a.size))
-        .slice(0, correct.length);
-      return correct.every((i) => ranked.some((o) => o.index === i));
+      const order = q.options.map((_, index) => index);
+      if (strategy === "largas") order.sort((a, b) => q.options[b].length - q.options[a].length);
+      if (strategy === "cortas") order.sort((a, b) => q.options[a].length - q.options[b].length);
+      if (strategy === "últimas") order.reverse();
+      const chosen = order.slice(0, correct.length);
+      return correct.every((i) => chosen.includes(i));
     }).length;
   }
-  for (const domain of [0, 2, 3]) {
-    const pool = course.finalPools[domain];
+  for (const [domain, pool] of course.finalPools.entries()) {
     const count = courseInfo["AZ-104"].distribution[domain];
-    for (const direction of [1, -1]) {
+    for (const strategy of ["largas", "cortas", "primeras", "últimas"] as const) {
       const expected =
-        ((count - 2) * hits(pool.single, direction)) / pool.single.length +
-        (2 * hits(pool.multiple, direction)) / pool.multiple.length;
-      assert.ok(expected < count / 2, `Revisar longitudes del dominio ${domain + 1}`);
+        ((count - 2) * hits(pool.single, strategy)) / pool.single.length +
+        (2 * hits(pool.multiple, strategy)) / pool.multiple.length;
+      assert.ok(expected < count / 2, `Revisar opciones ${strategy} del dominio ${domain + 1}`);
     }
   }
 });
@@ -44,8 +46,10 @@ for (const [version, historical, domain, singles, hash] of [
   [3, archive, 3, 13, "4eba45cb10badd88cbd0ea6612365c4b78e220f021cfb70e5f4493b1dcd5d1e2"],
   [4, identityArchive, 0, 15, "3d109303f0a492f4ea27c0d2f5803caac8521bde0d01b83081ee894c8fd7d395"],
   [5, computeArchive, 2, 24, "2c4be5923c0eaaff303093cc768f53de3f10414c03cfea045794f5b5c3954c95"],
+  [6, storageArchive, 1, 17, "ea151d2fa109b93eb59404ad5584c07705a699a25122c36d8deb736f888ade06"],
+  [6, monitoringArchive, 4, 13, "3ccb0947270f2fb2c7bdf2bd90376443e7cfdfcfe583b0cc1e897b99e9a07c17"],
 ] as const) {
-  test(`un simulacro de revisión ${version} conserva sus opciones, plazo, corrección y enlaces`, () => {
+  test(`revisión ${version}, dominio ${domain + 1}: se conservan opciones, plazo, corrección y enlaces`, () => {
     const digest = createHash("sha256")
       .update(JSON.stringify(historical))
       .digest("hex");
