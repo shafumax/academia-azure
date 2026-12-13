@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { MachinePortal } from "./MachinePortal";
+import { StoragePortal } from "./StoragePortal";
 import {
   ArrowRight,
   CheckCircle2,
@@ -9,7 +10,7 @@ import {
   Monitor,
   Lightbulb,
   RotateCcw,
-  Users, Server, ShieldCheck, Boxes,
+  Users, Server, ShieldCheck, Boxes, Database,
 } from "lucide-react";
 import type { Attempt, Lab as LabInfo, Transcript } from "../../packages/model";
 import {
@@ -31,7 +32,7 @@ export function LabView({
   send: Send;
 }) {
   const [tab, setTab] = useState("portal"),
-    [panel, setPanel] = useState(t.cloud.fleet ? "Máquinas virtuales" : "Directorio"),
+    [panel, setPanel] = useState(t.cloud.storage ? "Almacenamiento" : t.cloud.fleet ? "Máquinas virtuales" : "Directorio"),
     [groupName, setGroupName] = useState(""),
     [resourceName, setResourceName] = useState(""),
     [who, setWho] = useState("ana"),
@@ -105,16 +106,19 @@ export function LabView({
             <div className="work-body" hidden={tab !== "portal"}>
               <div className="portal-nav" role="group" aria-label="Vista del portal">
                 {([
+                  ["Almacenamiento", Database],
                   ["Máquinas virtuales", Server], ["Directorio", Users],
                   ["Control de acceso", ShieldCheck], ["Recursos", Boxes],
                 ] as const).map(([label, Icon]) =>
-                  (label !== "Máquinas virtuales" || t.cloud.fleet) && (
+                  (label !== "Máquinas virtuales" || t.cloud.fleet) && (label !== "Almacenamiento" || t.cloud.storage) && (
                     <button key={label} aria-pressed={panel === label} onClick={() => setPanel(label)}>
                       <Icon size={16} />{label}
                     </button>
                   ))}
               </div>
-              {panel === "Máquinas virtuales" ? (
+              {panel === "Almacenamiento" ? (
+                <StoragePortal key={t.id} t={t} operate={op} />
+              ) : panel === "Máquinas virtuales" ? (
                 <MachinePortal t={t} operate={op} />
               ) : panel === "Directorio" ? (
                 <>
@@ -374,7 +378,7 @@ export function LabView({
                   </fieldset>
                 </>
               )}
-              {last && panel !== "Máquinas virtuales" && (
+              {last && panel !== "Máquinas virtuales" && panel !== "Almacenamiento" && (
                 <pre className="output" aria-live="polite">
                   {last.output}
                 </pre>
@@ -391,6 +395,9 @@ export function LabView({
                   "Intento resuelto. Podés consultar el estado final con la identidad que usaste. "}
                 Escribí <b>ayuda</b> para ver los comandos disponibles.
               </p>
+              {t.cloud.storage && <p>Archivos ficticios del aula · informe.csv, guia.txt y reserva.csv.
+                {shell === "ps" && " Los contextos $ctx (blobs) y $ctxFiles (archivos) ya están preparados."}
+                {" "}Restaurar, probar-sas y avanzar son instrucciones locales. El reloj avanza en minutos.</p>}
               {t.cloud.fleet && (
                 <p>La instrucción <b>probar vm-pedidos</b> comprueba el servicio solo en el simulador.
                   Los comandos de cambio de tamaño se escriben en una sola línea.</p>

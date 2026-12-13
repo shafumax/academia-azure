@@ -112,7 +112,13 @@ La verificación combina pruebas de reglas de dominio y permisos con casos de eq
 
 Los módulos, diagramas, casos y bancos de autoría propia se cargan desde `content/es/az104/`. La API conserva las claves de corrección. Cada simulacro persiste la muestra por dominio, sus respuestas, la revisión de contenido y el vencimiento en el perfil de PostgreSQL. Las claves anteriores de ambas rutas siguen disponibles.
 
-Los seis diagnósticos de herencia de roles, Blob, App Service, NSG, acceso a pedidos y restauración modelan un conjunto finito de configuraciones y resultados. En herencia y acceso a pedidos, el motor exige reproducir el fallo antes de aplicar cambios. Un cambio efectivo invalida la evidencia anterior. El motor acredita el ensayo cuando todas las sondas observan el resultado previsto, incluidos los accesos que deben seguir denegados. Los tres laboratorios de identidad y acceso y los dos de máquinas virtuales utilizan el motor compartido del portal y las terminales. Los once escenarios funcionan sin suscripción.
+Los seis diagnósticos de herencia de roles, Blob, App Service, NSG, acceso a pedidos y restauración modelan un conjunto finito de configuraciones y resultados. En herencia y acceso a pedidos, el motor exige reproducir el fallo antes de aplicar cambios. Un cambio efectivo invalida la evidencia anterior. El motor acredita el ensayo cuando todas las sondas observan el resultado previsto, incluidos los accesos que deben seguir denegados. Los tres laboratorios de identidad y acceso, los dos de máquinas virtuales y los tres de almacenamiento utilizan el motor compartido del portal y las terminales. Los catorce escenarios funcionan sin suscripción.
+
+### Azure Storage en la revisión 12
+
+`content/es/almacenamiento.json` define archivos ficticios, ubicaciones, redundancias y calendario. El portal y los adaptadores de `packages/storage-commands.ts` envían operaciones a `apply`. El motor de `packages/storage.ts` separa acceso administrativo, permisos de datos y pruebas con SAS. El corrector distingue el objeto original de una carga posterior y comprueba las lecturas de la identidad solicitada.
+
+El campo opcional `cloud.storage` se crea por intento de almacenamiento. Conserva el inventario, el reloj, la firma simulada y las comprobaciones. La importación valida el escenario, los nombres, los plazos y las referencias. El formato de traslado sigue siendo `academia-azure/1`. Los intentos anteriores conservan su revisión y funcionan sin migración. [Alcance y fuentes de Storage](docs/SIMULADOR-STORAGE.md)
 
 ### Máquinas virtuales en la revisión 11
 

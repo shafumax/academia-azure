@@ -1,0 +1,22 @@
+{
+  "account": "stacademia01",
+  "group": "rg-soporte",
+  "region": "eastus",
+  "container": "informes",
+  "share": "oficina",
+  "report": "informe.csv",
+  "guide": "guia.txt",
+  "start": "2030-04-10T10:00:00Z",
+  "retentionDays": 7,
+  "elapsedDays": 2,
+  "files": {
+    "informe.csv": "pedido,estado,total\nP-204,entregado,380",
+    "guia.txt": "Guía de oficina · Versión 3 · Revisar los pedidos antes del cierre.",
+    "reserva.csv": "pedido,estado,total\nP-205,pendiente,120"
+  },
+  "redundancy": {
+    "Standard_LRS": "LRS · Una ubicación de la región",
+    "Standard_ZRS": "ZRS · Varias zonas de la misma región",
+    "Standard_GRS": "GRS · Copia adicional en otra región"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "lessons": [
     {
       "id": "nube",
@@ -123,7 +123,46 @@
           "Con la configuración aplicada, iniciá la VM. Volvé a Ana y comprobá que el servicio devuelve HTTP 200."
         ],
         "objective": "104.08.04"
-    }
+      },
+      {
+        "id": "almacenamiento",
+        "kind": "Guiado",
+        "title": "Organizar documentos en Azure Storage",
+        "minutes": 12,
+        "brief": "Creá una cuenta estándar que sobreviva a la caída de una zona sin sacar los datos de la región. Guardá informe.csv como blob privado en informes y guia.txt en un recurso compartido llamado oficina. Leé ambos archivos para comprobar el resultado.",
+        "steps": [
+          "En Almacenamiento, elegí un nombre de cuenta disponible y compará las opciones de redundancia. ZRS distribuye las copias entre zonas de la región.",
+          "En Contenedores, creá informes y cargá informe.csv del equipo ficticio. Abrí el blob para comprobar su contenido.",
+          "En Azure Files, creá oficina, cargá guia.txt y leé el archivo. Compará la ruta compartida con el contenedor de objetos."
+        ],
+        "objective": "900.06.01"
+      },
+      {
+        "id": "entrega",
+        "kind": "Autónomo",
+        "title": "Compartir un informe con acceso limitado",
+        "minutes": 16,
+        "brief": "Ana debe leer los blobs de informes sin poder modificarlos. Verificá la lectura como Ana. Un proveedor distinto solo puede leer informe.csv por HTTPS hasta las 11:00 UTC. Emití una SAS de delegación de usuario y probá lectura y escritura antes del vencimiento y lectura después. Conservá los permisos administrativos.",
+        "steps": [
+          "Ana ya puede ver la cuenta. En Permisos, asignale un rol de datos de lectura limitado al contenedor informes y abrí informe.csv como Ana.",
+          "Volvé a Administrador. En SAS, elegí el archivo, permiso de lectura, solo HTTPS y vencimiento a las 11:00 UTC.",
+          "Antes de avanzar el reloj, probá la lectura y el intento de escritura con la SAS. Avanzá hasta las 11:00 y repetí la lectura. El reloj del intento solo avanza."
+        ],
+        "objective": "104.04.02"
+      },
+      {
+        "id": "restauracion",
+        "kind": "Incidente",
+        "title": "Recuperar un informe eliminado",
+        "minutes": 10,
+        "brief": "Falta informe.csv en el contenedor informes. La eliminación temporal estaba habilitada durante siete días y el versionado está desactivado. Localizá el objeto eliminado, recuperalo dentro del plazo y comprobá como Ana que contiene el pedido P-204. Conservá los demás blobs y permisos.",
+        "steps": [
+          "Como Administrador, abrí Contenedores y consultá la lista con los eliminados incluidos. Revisá cuánto tiempo de retención queda.",
+          "Restaurá el objeto original sin cargar otro archivo con el mismo nombre.",
+          "Cambiá a Ana y leé el informe recuperado. Verificá su contenido y que el resto del contenedor siga intacto."
+        ],
+        "objective": "104.06.04"
+      }
   ],
   "questions": [
     {

@@ -34,6 +34,12 @@ En [AZ-900 · Una VM apagada que sigue generando cargos](https://shafumax.github
 
 Podés empezar en el portal y verificar el resultado desde la terminal. Escribí `ayuda` para consultar la sintaxis local. La [guía del simulador de VM](docs/SIMULADOR-VM.md) explica los comandos, las simplificaciones y las fuentes oficiales de esta revisión.
 
+### Administrar Azure Storage
+
+En [AZ-900 · Organizar documentos](https://shafumax.github.io/academia-azure/#lab/almacenamiento), elegí la redundancia de una cuenta y usá Blob Storage y Azure Files. En AZ-104, [limitá el acceso de un proveedor](https://shafumax.github.io/academia-azure/#lab/entrega) y [recuperá un informe eliminado](https://shafumax.github.io/academia-azure/#lab/restauracion). El reloj simulado permite comprobar en segundos qué pasa al vencer una firma de acceso compartido.
+
+La [guía de Azure Storage](docs/SIMULADOR-STORAGE.md) incluye la captura del incidente, los comandos, los límites del simulador y las fuentes de Microsoft Learn.
+
 ## Arranque local
 
 Desde la carpeta del repositorio, en Ubuntu sobre WSL2 con Docker Engine y Compose, o en PowerShell con Docker Desktop en ejecución:
@@ -96,6 +102,7 @@ Los simulacros priorizan los casos que menos veces te tocaron dentro de cada dom
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
 | Laboratorios de acceso | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
 | Laboratorios de máquinas virtuales | Inventario, estado de energía, cómputo facturable, cambio de tamaño y verificación del servicio con la identidad afectada. |
+| Laboratorios de Azure Storage | Redundancia, blobs privados, recursos compartidos, roles de datos, SAS de delegación de usuario y recuperación dentro de la retención. |
 | Diagnósticos de administración | Seis ensayos sobre permisos heredados, acceso a blobs, intercambio de ranuras, reglas de entrada, diagnóstico de un error 403 y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
 | Evaluación | AZ-900 reúne 114 preguntas para la lectura y los finales de sus 57 objetivos. AZ-104 reúne 164 para sus 82 objetivos. Sus simulacros usan bancos independientes de 69 y 97 preguntas, respectivamente. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |

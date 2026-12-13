@@ -695,6 +695,24 @@ main {
   box-shadow: 0 1px 3px #162b4910;
 }
 .vm-pane { margin-top: 18px; overflow-wrap: anywhere; }
+.storage-pane :is(fieldset, label, select, input) { min-width: 0; max-width: 100%; }
+.storage-pane > :is(label, .vm-response, button, .st-create, .actions) { margin-block: 12px; }
+.storage-pane .vm-response { white-space: pre-wrap; }
+.storage-pane button { padding: 9px 12px; font-size: 13px; }
+.st-clock, .st-item, .st-fields, .storage-pane .st-create {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.st-clock { font-size: 13px; color: var(--muted); }
+.st-item { border-top: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
+.st-item span { flex: 1 1 130px; }
+.st-item svg { color: var(--blue); }
+.st-path { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.storage-pane .st-create { align-items: end; }
+.st-fields label, .st-create label { flex: 1 1 155px; }
+.st-views button[aria-pressed="true"] { color: var(--blue); background: var(--pale); border-color: var(--blue); }
 .vm-pane header, .vm-row, .vm-specs, .vm-specs span, .vm-response span {
   display: flex;
   gap: 8px;

@@ -1,4 +1,5 @@
 import { initialFleet, operateVm, vmChecks, type Fleet, type VmCase } from "./machines.ts";
+import { initialStorage, isStorageCase, operateStorage, storageChecks, storageScope, type Storage, type StorageCase } from "./storage.ts";
 export const support = "rg-soporte";
 export const finance = "rg-finanzas";
 export const team = "Equipo-Soporte";
@@ -7,7 +8,7 @@ export const resourceScope = (name: string) =>
   subscription + "/resourceGroups/" + name;
 export type Actor = "admin" | "ana" | "luis";
 export type Role = "Reader" | "Contributor";
-export type Scenario = "alta" | "delegacion" | "incidente" | VmCase;
+export type Scenario = "alta" | "delegacion" | "incidente" | VmCase | StorageCase;
 type Grant = { group: string; role: Role; scope: string };
 type Observation = {
   actor: Actor;
@@ -17,6 +18,7 @@ type Observation = {
   revision: number;
 };
 export type Cloud = {
+  storage?: Storage;
   fleet?: Fleet;
   resources: Record<string, string>;
   groups: Record<string, string[]>;
@@ -26,6 +28,13 @@ export type Cloud = {
   observations: Observation[];
 };
 export type Operation = {
+  account?: string;
+  accountKind?: string;
+  file?: string;
+  sku?: string;
+  mode?: string;
+  https?: boolean;
+  expiry?: string;
   size?: string;
   kind: string;
   name?: string;
@@ -46,8 +55,10 @@ export function initialCloud(scenario: Scenario): Cloud {
   if (scenario === "incidente")
     grants.push({ group: team, role: "Reader", scope: resourceScope(finance) });
   const fleet = scenario === "ahorro" || scenario === "capacidad" ? initialFleet(scenario) : undefined;
-  if (fleet) grants.push({ group: team, role: "Reader", scope: resourceScope(support) });
+  const storage = isStorageCase(scenario) ? initialStorage(scenario) : undefined;
+  if (fleet || storage) grants.push({ group: team, role: "Reader", scope: resourceScope(support) });
   return {
+    ...(storage && { storage }),
     ...(fleet && { fleet }),
     resources: { [support]: "eastus", [finance]: "eastus" },
     groups,
@@ -88,6 +99,12 @@ export function findGroup(c: Cloud, input: string): string | undefined {
   );
 }
 export function apply(c: Cloud, actor: Actor, op: Operation): string {
+  if ((op.kind === "assign" || op.kind === "revoke") && op.scope?.includes("/providers/Microsoft.Storage/"))
+    op = { ...op, kind: op.kind === "assign" ? "st-grant" : "st-revoke", member: op.name };
+  if (op.kind.startsWith("st-")) {
+    if (!c.storage) return "Abrí un laboratorio de almacenamiento para usar esta operación.";
+    return operateStorage(c.storage, actor, op, canAccess(c, actor, support));
+  }
   if (op.kind.startsWith("vm-")) {
     if (!c.fleet) return "Abrí un laboratorio de máquinas virtuales para usar esta operación.";
     return operateVm(c.fleet, actor, op, (group, write) => canAccess(c, actor, group, write));
@@ -149,7 +166,11 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     throw Error(
       "Esta operación del laboratorio requiere el perfil administrador.",
     );
-  if (op.kind === "grants") return JSON.stringify(c.grants, null, 2);
+  if (op.kind === "grants") {
+    const { grant, account } = c.storage ?? {};
+    const extra = grant && account ? [{ user: "ana", role: grant.role, scope: storageScope(account.name, grant.container) }] : [];
+    return JSON.stringify([...c.grants, ...extra], null, 2);
+  }
   if (op.kind === "create-group") {
     const displayName = validName(name.trim());
     if (group !== undefined) return "El grupo ya existe.";
@@ -200,12 +221,13 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
 }
 export type Check = { label: string; ok: boolean };
 export function grade(c: Cloud, s: Scenario, revision = 9): Check[] {
-  if (s === "ahorro" || s === "capacidad") {
-    if (c.fleet?.scenario !== s) throw Error("Falta el inventario del escenario.");
+  if (s === "ahorro" || s === "capacidad" || isStorageCase(s)) {
     const original = initialCloud(s);
     const same = c.grants.length === original.grants.length &&
       original.grants.every((g) => c.grants.some((item) => grantKey(item) === grantKey(g)) &&
         c.groups[g.group]?.length === 1 && c.groups[g.group][0] === original.groups[g.group][0]);
+    if (isStorageCase(s) && c.storage?.scenario === s) return storageChecks(c.storage, same);
+    if (c.fleet?.scenario !== s) throw Error("Falta el inventario del escenario.");
     return vmChecks(c.fleet, same);
   }
   const supportGroups = Object.keys(c.groups).filter(

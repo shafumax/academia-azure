@@ -492,7 +492,7 @@ function App() {
         <div className="kicker">AZ-900 y AZ-104 · Simulador local</div>
         <h1>Laboratorios</h1>
         <p className="lead">
-          Administrá máquinas virtuales, identidades y permisos con el portal, Azure CLI y PowerShell. En
+          Administrá almacenamiento, máquinas virtuales, identidades y permisos con el portal, Azure CLI y PowerShell. En
           los diagnósticos podés aplicar cambios y comprobar el servicio con
           sondas.
         </p>

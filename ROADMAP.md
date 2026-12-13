@@ -58,6 +58,10 @@ Antes de publicar cualquiera de las dos rutas completas, se cotejará su matriz 
 6. Repite el recorrido crítico con teclado y en una pantalla móvil, cambia de tema y recupera el foco al cerrar el panel del recurso. Se verifica la instalación desde Windows y WSL2.
 7. Revisa en ambos temas la lección, el laboratorio y la devolución a 360 y 1280 píxeles de ancho. Puede leer los rótulos o ampliar el diagrama, identificar al usuario activo y encontrar la siguiente acción. Para la presentación en GitHub se seleccionarán capturas de este mismo recorrido tomadas de la versión entregada e identificadas con su versión.
 
+## Azure Storage · revisión 12 entregada
+
+La [práctica guiada de AZ-900 y los dos casos de AZ-104](docs/SIMULADOR-STORAGE.md) incorporan las operaciones de cuenta, Blob Storage, Azure Files, permisos, SAS y recuperación al motor del portal y las terminales. Se mantienen los 139 objetivos y las claves de preguntas anteriores. El uso de Azurite sigue como opción de investigación independiente.
+
 ## Próxima validación con estudiantes
 
 - La [revisión editorial de los 139 objetivos](docs/teoria/AUDITORIA-PEDAGOGICA.md) relaciona teoría, caso y preguntas con una decisión concreta. El próximo paso es contrastar con docentes y estudiantes cuáles de esas explicaciones permiten descartar las alternativas sin pistas.

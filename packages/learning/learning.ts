@@ -11,6 +11,7 @@ import controls from "../../content/es/controles.json" with { type: "json" };
 import { apply, grade, initialCloud } from "../simulation.ts";
 import { runCommand } from "../commands.ts";
 import { vmActions } from "../machines.ts";
+import { storageActions } from "../storage.ts";
 import { courses, type BankItem } from "./courses.ts";
 import { courseInfo } from "../courses.ts";
 import type {
@@ -23,6 +24,7 @@ import type {
   Track,
 } from "../model.ts";
 
+const portalActions = { ...vmActions, ...storageActions };
 const content = baseCatalog as unknown as Catalog & {
   questions: (Question & { answer: number; feedback: string[] })[];
 };
@@ -402,8 +404,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       shell: t.shell,
       actor: t.actor,
       at: now,
-      command: "Portal · " + (Object.hasOwn(vmActions, a.op.kind)
-        ? vmActions[a.op.kind as keyof typeof vmActions] + (a.op.name ? " · " + a.op.name : "")
+      command: "Portal · " + (Object.hasOwn(portalActions, a.op.kind)
+        ? [portalActions[a.op.kind as keyof typeof portalActions], a.op.name, a.op.file, a.op.mode].filter(Boolean).join(" · ")
         : a.op.kind),
       output: result,
     });

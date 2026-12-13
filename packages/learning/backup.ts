@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Catalog, Profile } from "../model.ts";
 import { initialFleet, sizes, type Size } from "../machines.ts";
+import { dataRoles, isStorageCase, storageCases, storageConfig, type Sample, type Sku } from "../storage.ts";
 
 const text = z.string();
 const index = z.number().int().nonnegative();
@@ -20,12 +21,43 @@ const exam = z.object({
   answers: z.record(ids, z.union([index, numbers])),
   deadline: index.nullable(), finished: flag, results: z.array(result),
 });
+const sample = z.enum(Object.keys(storageConfig.files) as [Sample, ...Sample[]]);
+const uniqueNames = (items: {name: string}[]) => new Set(items.map((item) => item.name)).size === items.length;
+const folders = z.array(z.object({
+  name: text.regex(/^(?!.*--)[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/),
+  files: z.array(z.object({
+    name: sample, readBy: z.array(actor), restored: flag.optional(), original: flag.optional(),
+    deletedAt: z.number().int().min(-storageConfig.elapsedDays * 1440).optional(),
+  })).refine(uniqueNames),
+})).refine(uniqueNames);
+const storage = z.object({
+  scenario: z.enum(storageCases), minutes: index.max(30 * 1440),
+  account: z.object({
+    name: text.regex(/^[a-z0-9]{3,24}$/),
+    sku: z.enum(Object.keys(storageConfig.redundancy) as [Sku, ...Sku[]]),
+  }).optional(),
+  containers: folders, shares: folders, diagnosed: flag.optional(),
+  grant: z.object({ role: z.enum(dataRoles), container: ids.optional() }).optional(),
+  sas: z.object({
+    container: ids, blob: sample, permissions: z.enum(["r", "rw"]), https: flag,
+    expires: index.max(37 * 1440), read: flag, deniedWrite: flag, expiredRead: flag,
+  }).optional(),
+}).refine((s) => {
+  if (!s.account) return s.scenario === "almacenamiento" && !s.containers.length && !s.shares.length && !s.grant && !s.sas;
+  if (s.scenario !== "almacenamiento" && (s.account.name !== storageConfig.account ||
+    s.account.sku !== "Standard_ZRS" || !s.containers.some((f) => f.name === storageConfig.container))) return false;
+  if (s.grant?.container && !s.containers.some((f) => f.name === s.grant?.container)) return false;
+  if (s.sas && !s.containers.some((f) => f.name === s.sas?.container)) return false;
+  return s.containers.every((f) => f.files.every((item) => item.deletedAt === undefined ||
+    (item.deletedAt <= s.minutes && s.minutes - item.deletedAt < storageConfig.retentionDays * 1440)));
+});
 const attempt = z.object({
-  id: ids, contentVersion: index, scenario: z.enum(["alta", "delegacion", "incidente", "ahorro", "capacidad"]),
+  id: ids, contentVersion: index, scenario: z.enum(["alta", "delegacion", "incidente", "ahorro", "capacidad", ...storageCases]),
   actor, shell, hints: index, done: flag, started: index,
   history: z.array(z.object({ shell, command: text, output: text, actor: actor.optional(), at: index.optional() })),
   checks: z.array(z.object({ label: text, ok: flag })),
   cloud: z.object({
+    storage: storage.optional(),
     fleet: z.object({
       scenario: z.enum(["ahorro", "capacidad"]),
       items: z.array(z.object({
@@ -72,6 +104,7 @@ export function readBackup(input: string, catalog: Catalog): Profile {
   if (!parsed.success || parsed.data.revision > catalog.version) throw invalid;
   const p = parsed.data.profile;
   for (const { scenario, cloud } of p.attempts) {
+    if (isStorageCase(scenario) ? cloud.storage?.scenario !== scenario : !!cloud.storage) throw invalid;
     const fleet = cloud.fleet;
     if (scenario !== "ahorro" && scenario !== "capacidad") {
       if (fleet) throw invalid;
