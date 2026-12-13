@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Catalog, Profile } from "../model.ts";
+import { initialFleet, sizes, type Size } from "../machines.ts";
 
 const text = z.string();
 const index = z.number().int().nonnegative();
@@ -20,11 +21,19 @@ const exam = z.object({
   deadline: index.nullable(), finished: flag, results: z.array(result),
 });
 const attempt = z.object({
-  id: ids, contentVersion: index, scenario: z.enum(["alta", "delegacion", "incidente"]),
+  id: ids, contentVersion: index, scenario: z.enum(["alta", "delegacion", "incidente", "ahorro", "capacidad"]),
   actor, shell, hints: index, done: flag, started: index,
-  history: z.array(z.object({ shell, command: text, output: text })),
+  history: z.array(z.object({ shell, command: text, output: text, actor: actor.optional(), at: index.optional() })),
   checks: z.array(z.object({ label: text, ok: flag })),
   cloud: z.object({
+    fleet: z.object({
+      scenario: z.enum(["ahorro", "capacidad"]),
+      items: z.array(z.object({
+        name: ids, group: ids, power: z.enum(["running", "stopped", "deallocated"]),
+        size: z.enum(Object.keys(sizes) as [Size, ...Size[]]), disk: index, changes: index,
+        diagnosed: flag.optional(), verified: index.optional(),
+      })),
+    }).optional(),
     resources: z.record(ids, text), groups: z.record(ids, list), verifiedGroups: list.optional(),
     grants: z.array(z.object({ group: ids, role: z.enum(["Reader", "Contributor"]), scope: text })),
     revision: index,
@@ -62,6 +71,18 @@ export function readBackup(input: string, catalog: Catalog): Profile {
   const parsed = backup.safeParse(value);
   if (!parsed.success || parsed.data.revision > catalog.version) throw invalid;
   const p = parsed.data.profile;
+  for (const { scenario, cloud } of p.attempts) {
+    const fleet = cloud.fleet;
+    if (scenario !== "ahorro" && scenario !== "capacidad") {
+      if (fleet) throw invalid;
+      continue;
+    }
+    const initial = initialFleet(scenario);
+    if (!fleet || fleet.scenario !== scenario || fleet.items.length !== initial.items.length ||
+      !initial.items.every((orig) => fleet.items.some((vm) => vm.name === orig.name &&
+        vm.group === orig.group && vm.disk === orig.disk && Object.hasOwn(cloud.resources, vm.group) &&
+        (vm.verified === undefined || vm.verified === vm.changes)))) throw invalid;
+  }
   const lessons = new Map(catalog.lessons.map((lesson) => [lesson.id, lesson]));
   const questions = new Map(catalog.questions.map((q) => [q.id, q]));
   if (p.read.some((id) => !lessons.has(id)) || (p.lastLesson && !lessons.has(p.lastLesson))) throw invalid;

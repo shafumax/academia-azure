@@ -10,6 +10,7 @@ import archivedFundamentals from "../../content/es/historico/az900-v8.json" with
 import controls from "../../content/es/controles.json" with { type: "json" };
 import { apply, grade, initialCloud } from "../simulation.ts";
 import { runCommand } from "../commands.ts";
+import { vmActions } from "../machines.ts";
 import { courses, type BankItem } from "./courses.ts";
 import { courseInfo } from "../courses.ts";
 import type {
@@ -399,7 +400,11 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     t.checks = [];
     t.history.push({
       shell: t.shell,
-      command: "Portal · " + a.op.kind,
+      actor: t.actor,
+      at: now,
+      command: "Portal · " + (Object.hasOwn(vmActions, a.op.kind)
+        ? vmActions[a.op.kind as keyof typeof vmActions] + (a.op.name ? " · " + a.op.name : "")
+        : a.op.kind),
       output: result,
     });
     return;
@@ -410,6 +415,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     t.checks = [];
     t.history.push({
       shell: t.shell,
+      actor: t.actor,
+      at: now,
       command: cmd.slice(0, 1000),
       output: result,
     });

@@ -26,6 +26,14 @@ El traslado es manual. Los plazos de examen siguen corriendo. Borrar los datos d
 2. Pulsá **Comprobar miembros del grupo** o ejecutá `az ad group member list --group Equipo-Soporte` en la CLI simulada. Verificá que aparezca Ana y elegí **Evaluar mi trabajo**. La tarea solo pide membresía, así que no asignes roles de Azure.
 3. Para practicar diagnóstico, probá [La aplicación dejó de leer pedidos](https://shafumax.github.io/academia-azure/#clase/az104-14/diagnostico). Reproducí el error 403 y recuperá la lectura sin permitir escrituras ni dar acceso al operador.
 
+### Administrar máquinas virtuales
+
+En [AZ-900 · Una VM apagada que sigue generando cargos](https://shafumax.github.io/academia-azure/#lab/ahorro), consultá la máquina de pruebas y compará qué ocurre con el cómputo y el disco al desasignarla. En [AZ-104 · Recuperar el servicio de pedidos](https://shafumax.github.io/academia-azure/#lab/capacidad), empezá como Ana. Abrí `vm-pedidos` y pulsá **Probar servicio** para investigar el fallo.
+
+![El portal simulado muestra una VM en ejecución con 8 GiB de memoria. La prueba de Ana devuelve HTTP 503 y su perfil de lectura impide cambiar la máquina.](docs/imagenes/simulador-vm-r11.png)
+
+Podés empezar en el portal y verificar el resultado desde la terminal. Escribí `ayuda` para consultar la sintaxis local. La [guía del simulador de VM](docs/SIMULADOR-VM.md) explica los comandos, las simplificaciones y las fuentes oficiales de esta revisión.
+
 ## Arranque local
 
 Desde la carpeta del repositorio, en Ubuntu sobre WSL2 con Docker Engine y Compose, o en PowerShell con Docker Desktop en ejecución:
@@ -87,6 +95,7 @@ Los simulacros priorizan los casos que menos veces te tocaron dentro de cada dom
 | Ruta en español | AZ-900 cuenta con sus once módulos y dos clases introductorias. AZ-104 ofrece quince módulos y dos clases introductorias. |
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
 | Laboratorios de acceso | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
+| Laboratorios de máquinas virtuales | Inventario, estado de energía, cómputo facturable, cambio de tamaño y verificación del servicio con la identidad afectada. |
 | Diagnósticos de administración | Seis ensayos sobre permisos heredados, acceso a blobs, intercambio de ranuras, reglas de entrada, diagnóstico de un error 403 y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
 | Evaluación | AZ-900 reúne 114 preguntas para la lectura y los finales de sus 57 objetivos. AZ-104 reúne 164 para sus 82 objetivos. Sus simulacros usan bancos independientes de 69 y 97 preguntas, respectivamente. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |

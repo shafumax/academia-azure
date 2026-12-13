@@ -92,9 +92,8 @@ export function CourseRoute({
   const next = modules.find(
     (l) => !p.read.includes(l.id) || !solved(l.id) || !passed(l.id),
   );
-  const pendingLab =
-    track === "AZ-104" &&
-    c.labs.find((l) => !p.attempts.some((a) => a.scenario === l.id && a.done));
+  const routeLabs = c.labs.filter((l) => l.objective.startsWith(track.slice(3) + "."));
+  const pendingLab = routeLabs.find((l) => !p.attempts.some((a) => a.scenario === l.id && a.done));
   const weakest = scores.filter((s) => s.complete >= 2).sort(
     (a, b) => a.hits / a.complete - b.hits / b.complete,
   )[0];
@@ -122,11 +121,11 @@ export function CourseRoute({
                 {l.title}
               </button>
             ))}
-          {track === "AZ-104" && (
-            <button onClick={() => go("labs")}>
-              Practicar permisos en el simulador
+          {routeLabs.map((lab) => (
+            <button key={lab.id} onClick={() => go("lab/" + lab.id)}>
+              {lab.title}
             </button>
-          )}
+          ))}
           {track === "AZ-104" && <button onClick={() => openControl(send, track, "diagnostico")}>
             {diagnostic?.finished ? "Revisar diagnóstico de entrada" : "Diagnóstico de entrada · 5 preguntas"}
           </button>}
@@ -221,8 +220,8 @@ export function CourseRoute({
           <p>En el último simulacro quedaron preguntas sin completar. Volvé a practicar esos objetivos antes de valorar tu preparación.</p>
         ) : pendingLab ? (
           <p>
-            Para completar la práctica de acceso, abrí{" "}
-            <button className="link" onClick={() => go("labs")}>
+              Para completar la práctica, abrí{" "}
+              <button className="link" onClick={() => go("lab/" + pendingLab.id)}>
               {pendingLab.title}
             </button>
             .
@@ -293,6 +292,7 @@ export function CourseRoute({
   );
 }
 export function UnitReading({
+  labs,
   unit,
   track,
   target,
@@ -300,6 +300,7 @@ export function UnitReading({
 }: {
   track: Track;
   unit: Unit;
+  labs: Catalog["labs"];
   target?: string;
   checkpoint: (topic: string) => React.ReactNode;
 }) {
@@ -375,6 +376,11 @@ export function UnitReading({
           <a href={s.source} target="_blank" rel="noreferrer">
             Profundizar en Microsoft Learn ↗
           </a>
+            {labs.filter((lab) => lab.objective === s.id).map((lab) => (
+              <div className="actions" key={lab.id}>
+                <button onClick={() => go("lab/" + lab.id)}>Laboratorio · {lab.title}</button>
+              </div>
+            ))}
           {checkpoint(s.id)}
         </section>
       ))}

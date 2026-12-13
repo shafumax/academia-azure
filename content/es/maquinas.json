@@ -1,0 +1,15 @@
+{
+  "sizes": {
+    "Standard_D2s_v5": { "cpu": 2, "ram": 8 },
+    "Standard_E2s_v5": { "cpu": 2, "ram": 16 },
+    "Standard_D4s_v5": { "cpu": 4, "ram": 16 },
+    "Standard_D8s_v5": { "cpu": 8, "ram": 32 }
+  },
+  "inventory": [
+    { "name": "vm-pruebas", "group": "rg-soporte", "power": "stopped", "size": "Standard_D2s_v5", "disk": 64 },
+    { "name": "vm-pedidos", "group": "rg-soporte", "power": "running", "size": "Standard_D2s_v5", "disk": 128 },
+    { "name": "vm-contable", "group": "rg-finanzas", "power": "running", "size": "Standard_D4s_v5", "disk": 256 }
+  ],
+  "ahorro": { "target": "vm-pruebas", "actor": "admin" },
+  "capacidad": { "target": "vm-pedidos", "actor": "ana", "minRam": 12, "maxCpu": 4 }
+}

@@ -316,7 +316,7 @@ hr {
 .workspace {
   margin-left: 222px;
 }
-.workspace header {
+.workspace > header {
   height: 65px;
   border-bottom: 1px solid var(--line);
   padding: 0 clamp(20px, 4vw, 62px);
@@ -670,6 +670,101 @@ main {
 .lab-work {
   padding: 0;
   overflow: hidden;
+  min-width: 0;
+}
+.portal-nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 5px;
+  background: var(--ground);
+  border-radius: 10px;
+}
+.portal-nav button {
+  flex: 1 1 auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 9px 8px;
+}
+.portal-nav button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--blue);
+  box-shadow: 0 1px 3px #162b4910;
+}
+.vm-pane { margin-top: 18px; overflow-wrap: anywhere; }
+.vm-pane header, .vm-row, .vm-specs, .vm-specs span, .vm-response span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vm-pane header { color: var(--blue); margin-block: 18px 6px; }
+.vm-count { background: var(--pale); padding: 3px 8px; border-radius: 6px; font-size: 13px; font-weight: 650; }
+.vm-pane h2 { color: var(--text); margin: 0; font-size: 19px; }
+.vm-pane p { margin: 4px 0 12px; font-size: 14px; }
+.vm-search { position: relative; }
+.vm-search svg { position: absolute; top: 13px; left: 12px; }
+.vm-search input[type="search"] { padding-left: 36px; min-width: 0; min-height: 44px; }
+.vm-pane small, .panel-top small { display: block; color: var(--muted); line-height: 1.5; margin-block: 4px; }
+.vm-row {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 15px 5px;
+  color: var(--blue);
+}
+.vm-row:hover { background: var(--pale); }
+.vm-row small { font-weight: 500; }
+.vm-badge {
+  margin-left: auto;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--ground);
+  font-size: 12px;
+  font-weight: 650;
+}
+.vm-badge.running { color: var(--green); background: var(--mint); }
+.vm-badge.stopped { color: #824009; background: #ffedcc; }
+.vm-specs { margin-block: 18px; font-size: 13px; gap: 14px; }
+.vm-specs svg { color: var(--blue); }
+.vm-billing, .vm-response:not(:empty) {
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: var(--pale);
+  color: var(--text);
+  font-size: 14px;
+}
+.vm-response:not(:empty) { border-inline-start: 3px solid var(--blue); }
+.vm-toolbar button { padding: 9px; font-size: 13px; }
+.vm-sizes, .lab-activity { border-top: 1px solid var(--line); padding-top: 14px; }
+.vm-sizes fieldset { min-width: 0; }
+.vm-sizes label { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+.vm-sizes label:has(:checked) { color: var(--blue); }
+.lab-activity { padding: 16px; font-size: 13px; overflow-wrap: anywhere; }
+.lab-activity div { padding-top: 12px; }
+.lab-activity pre { margin-block: 4px; color: var(--muted); }
+@media (max-width: 600px) {
+  .vm-row .vm-badge { margin: 0 0 0 28px; }
+  .vm-pane header .vm-badge { margin-left: 0; }
+  .panel-top { flex-wrap: wrap; }
+  .panel-top > span { flex: 1 1 110px; font-size: 13px; }
+  .panel-top > label { flex: 0 1 142px; }
+  .lab-work .tabs { flex-wrap: nowrap; gap: 3px; padding-inline: 8px; }
+  .lab-work .tabs button { flex: auto; padding: 9px 3px; gap: 4px; }
+  .portal-nav button { flex: 1 1 45%; }
+  .vm-toolbar button { min-height: 42px; }
+  .vm-observe button { flex: 1; }
+  .panel.lab-work { padding: 0; }
+}
+@media (max-width: 390px) {
+  .lab-work .tabs button svg { display: none; }
 }
 .panel-top,
 .tabs,
@@ -717,6 +812,13 @@ main {
 }
 .lab-guide small {
   margin-top: 9px;
+}
+.lab-guide > a {
+  display: block;
+  width: fit-content;
+  color: var(--blue);
+  margin-bottom: 12px;
+  font-size: 14px;
 }
 .lab-guide > button {
   margin: 4px 0;
@@ -854,7 +956,7 @@ pre {
   .workspace {
     margin: 0;
   }
-  .workspace header {
+  .workspace > header {
     height: 54px;
     justify-content: flex-start;
     gap: 12px;

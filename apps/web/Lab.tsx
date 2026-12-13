@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { MachinePortal } from "./MachinePortal";
 import {
   ArrowRight,
   CheckCircle2,
@@ -8,6 +9,7 @@ import {
   Monitor,
   Lightbulb,
   RotateCcw,
+  Users, Server, ShieldCheck, Boxes,
 } from "lucide-react";
 import type { Attempt, Lab as LabInfo, Transcript } from "../../packages/model";
 import {
@@ -17,7 +19,7 @@ import {
   team,
 } from "../../packages/simulation";
 import type { Operation } from "../../packages/simulation";
-import { examples, runCommand } from "../../packages/commands";
+import { runCommand } from "../../packages/commands";
 import type { Send } from "./ui";
 export function LabView({
   lab,
@@ -29,7 +31,7 @@ export function LabView({
   send: Send;
 }) {
   const [tab, setTab] = useState("portal"),
-    [panel, setPanel] = useState("Directorio"),
+    [panel, setPanel] = useState(t.cloud.fleet ? "Máquinas virtuales" : "Directorio"),
     [groupName, setGroupName] = useState(""),
     [resourceName, setResourceName] = useState(""),
     [who, setWho] = useState("ana"),
@@ -61,7 +63,7 @@ export function LabView({
       <div className="lab-layout">
         <section className="panel lab-work">
           <div className="panel-top">
-            <b>Entorno local</b>
+            <span><b>Suscripción academia</b><small>Simulación sin cargos reales</small></span>
             <label>
               Identidad activa{" "}
               <select
@@ -100,20 +102,21 @@ export function LabView({
               </button>
             ))}
           </div>
-          {tab === "portal" ? (
-            <div className="work-body">
-              <label>
-                Vista del portal
-                <select
-                  value={panel}
-                  onChange={(e) => setPanel(e.target.value)}
-                >
-                  {["Directorio", "Control de acceso", "Recursos"].map((x) => (
-                    <option key={x}>{x}</option>
+            <div className="work-body" hidden={tab !== "portal"}>
+              <div className="portal-nav" role="group" aria-label="Vista del portal">
+                {([
+                  ["Máquinas virtuales", Server], ["Directorio", Users],
+                  ["Control de acceso", ShieldCheck], ["Recursos", Boxes],
+                ] as const).map(([label, Icon]) =>
+                  (label !== "Máquinas virtuales" || t.cloud.fleet) && (
+                    <button key={label} aria-pressed={panel === label} onClick={() => setPanel(label)}>
+                      <Icon size={16} />{label}
+                    </button>
                   ))}
-                </select>
-              </label>
-              {panel === "Directorio" ? (
+              </div>
+              {panel === "Máquinas virtuales" ? (
+                <MachinePortal t={t} operate={op} />
+              ) : panel === "Directorio" ? (
                 <>
                   <h3>Grupos de seguridad</h3>
                   {groups.map((g) => (
@@ -371,13 +374,13 @@ export function LabView({
                   </fieldset>
                 </>
               )}
-              {last && (
+              {last && panel !== "Máquinas virtuales" && (
                 <pre className="output" aria-live="polite">
                   {last.output}
                 </pre>
               )}
             </div>
-          ) : (
+          {tab !== "portal" && (
             <section className="terminal">
               <p>
                 {tab === "cli" ? "Azure CLI" : "Azure PowerShell"} · intérprete
@@ -388,13 +391,17 @@ export function LabView({
                   "Intento resuelto. Podés consultar el estado final con la identidad que usaste. "}
                 Escribí <b>ayuda</b> para ver los comandos disponibles.
               </p>
+              {t.cloud.fleet && (
+                <p>La instrucción <b>probar vm-pedidos</b> comprueba el servicio solo en el simulador.
+                  Los comandos de cambio de tamaño se escriben en una sola línea.</p>
+              )}
               <button
                 aria-expanded={showHelp}
                 onClick={() => setHelp(!showHelp)}
               >
                 Comandos disponibles
               </button>
-              {showHelp && <pre>{examples(shell, t.done).join("\n")}</pre>}
+              {showHelp && <pre>{runCommand(t.cloud, t.actor, shell, "ayuda", t.done)}</pre>}
               {[...t.history.slice(-12), ...reviewHistory]
                 .slice(-12)
                 .map((h, i) => (
@@ -442,10 +449,28 @@ export function LabView({
               </form>
             </section>
           )}
+          {t.history.length > 0 && (
+            <details className="lab-activity">
+              <summary>Historial del intento · {t.history.length}</summary>
+              {t.history.slice().reverse().map((entry, i) => (
+                <div key={i}>
+                  {entry.actor && entry.at !== undefined && (
+                    <small>
+                      {new Date(entry.at).toLocaleString("es-AR")} · {entry.actor}
+                      {!entry.command.startsWith("Portal ·") && (entry.shell === "ps" ? " · PowerShell" : " · Azure CLI")}
+                    </small>
+                  )}
+                  <b>{entry.command}</b><pre>{entry.output}</pre>
+                </div>
+              ))}
+            </details>
+          )}
         </section>
         <aside className="panel lab-guide">
-          <h3>Tu encargo</h3>
-          <p>{lab.brief}</p>
+          <h3>{lab.kind === "Guiado" ? "Paso a paso" : "Pistas y evaluación"}</h3>
+          <a href={"#clase/az" + lab.objective.slice(0, 3) + "-" + lab.objective.slice(4, 6) + "/" + lab.objective}>
+            Repasar la clase · {lab.objective}
+          </a>
           {(lab.kind === "Guiado"
             ? lab.steps
             : lab.steps.slice(0, t.hints)

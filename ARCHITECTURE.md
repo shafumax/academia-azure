@@ -112,7 +112,13 @@ La verificación combina pruebas de reglas de dominio y permisos con casos de eq
 
 Los módulos, diagramas, casos y bancos de autoría propia se cargan desde `content/es/az104/`. La API conserva las claves de corrección. Cada simulacro persiste la muestra por dominio, sus respuestas, la revisión de contenido y el vencimiento en el perfil de PostgreSQL. Las claves anteriores de ambas rutas siguen disponibles.
 
-Los seis diagnósticos de herencia de roles, Blob, App Service, NSG, acceso a pedidos y restauración modelan un conjunto finito de configuraciones y resultados. En herencia y acceso a pedidos, el motor exige reproducir el fallo antes de aplicar cambios. Un cambio efectivo invalida la evidencia anterior. El motor acredita el ensayo cuando todas las sondas observan el resultado previsto, incluidos los accesos que deben seguir denegados. Los tres laboratorios de identidad y acceso utilizan el motor compartido del portal y las terminales. Los nueve escenarios funcionan sin suscripción.
+Los seis diagnósticos de herencia de roles, Blob, App Service, NSG, acceso a pedidos y restauración modelan un conjunto finito de configuraciones y resultados. En herencia y acceso a pedidos, el motor exige reproducir el fallo antes de aplicar cambios. Un cambio efectivo invalida la evidencia anterior. El motor acredita el ensayo cuando todas las sondas observan el resultado previsto, incluidos los accesos que deben seguir denegados. Los tres laboratorios de identidad y acceso y los dos de máquinas virtuales utilizan el motor compartido del portal y las terminales. Los once escenarios funcionan sin suscripción.
+
+### Máquinas virtuales en la revisión 11
+
+`content/es/maquinas.json` define inventario, tamaños y restricciones. En los dos escenarios de VM, `initialCloud` inicializa un inventario por intento. `apply` delega en `packages/machines.ts` y comprueba los permisos efectivos en el grupo antes de leer o cambiar cada máquina. El corrector exige diagnóstico, configuración válida, comprobación posterior y conservación de los demás recursos y permisos. Un cambio de máquina o de permisos invalida la comprobación afectada.
+
+El campo `fleet` solo se necesita en los escenarios nuevos. Las entradas de historial anteriores siguen siendo válidas sin hora ni identidad. Los perfiles de PostgreSQL no requieren migración. El importador de Pages valida el inventario de la copia contra el escenario. [Operaciones y límites de la simulación](docs/SIMULADOR-VM.md)
 
 ## Persistencia de los talleres y evidencia de evaluación
 

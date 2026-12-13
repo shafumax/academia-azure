@@ -81,15 +81,38 @@ for (const [verb, kind] of [
     "-ObjectId Equipo-Soporte -RoleDefinitionName Reader -Scope " + scope,
   );
 export type Shell = "cli" | "ps";
-const queries = new Set(["resources", "read", "grants", "groups", "members"]);
-export function examples(shell: Shell, review = false) {
-  return table
+const queries = new Set(["resources", "read", "grants", "groups", "members", "vm-list", "vm-show", "vm-test"]);
+const cliTarget = { "--resource-group": "target", "--name": "name" };
+const psTarget = { "-ResourceGroupName": "target", "-Name": "name" };
+const cliVm = "-g rg-soporte -n vm-pruebas";
+const psVm = "-ResourceGroupName rg-soporte -Name vm-pruebas";
+register("az vm list", { "--show-details": "switch" }, "vm-list", "-d");
+register("az vm show", { ...cliTarget, "--show-details": "switch" }, "vm-show", cliVm + " -d");
+for (const verb of ["start", "stop", "deallocate"])
+  register("az vm " + verb, cliTarget, "vm-" + verb, cliVm);
+register("az vm resize", { ...cliTarget, "--size": "size" }, "vm-resize", cliVm + " --size Standard_D4s_v5");
+register("Get-AzVM", { "-Status": "switch" }, "vm-list", "-Status");
+register("Get-AzVM", { ...psTarget, "-Status": "switch" }, "vm-show", psVm + " -Status");
+register("Start-AzVM", psTarget, "vm-start", psVm);
+register("Stop-AzVM", { ...psTarget, "-Force": "switch" }, "vm-deallocate", psVm + " -Force");
+register("Stop-AzVM", { ...psTarget, "-Force": "switch", "-StayProvisioned": "switch" }, "vm-stop", psVm + " -StayProvisioned -Force");
+
+export function examples(shell: Shell, review = false, vm?: string) {
+  const lines = table
     .filter(
       (x) =>
         (shell === "cli") === x.cmd.startsWith("az ") &&
+        (vm || !x.kind.startsWith("vm-")) &&
         (!review || queries.has(x.kind)),
     )
-    .map((x) => (x.cmd + " " + x.example).trim());
+    .map((x) => (x.cmd + " " + x.example).trim().replace("vm-pruebas", vm ?? "vm-pruebas"));
+  if (vm) {
+    lines.unshift("Prueba local del aula: probar " + vm);
+    if (shell === "ps" && !review)
+      lines.push('$vm = Get-AzVM -ResourceGroupName rg-soporte -Name ' + vm +
+        '; $vm.HardwareProfile.VmSize = "Standard_D4s_v5"; Update-AzVM -ResourceGroupName rg-soporte -VM $vm');
+  }
+  return lines;
 }
 export function runCommand(
   cloud: Cloud,
@@ -100,7 +123,7 @@ export function runCommand(
 ): string {
   const command = input.trim();
   if (["ayuda", "help"].includes(command.toLowerCase()))
-    return examples(shell, review).join("\n");
+    return examples(shell, review, cloud.fleet && (cloud.fleet.scenario === "ahorro" ? "vm-pruebas" : "vm-pedidos")).join("\n");
   try {
     const operation = parse(command, shell);
     if (review && !queries.has(operation.kind))
@@ -114,6 +137,13 @@ export function runCommand(
 export function parse(input: string, shell: Shell): Operation {
   if (input.length > 1000)
     throw Error("El comando supera el límite del simulador.");
+  const probe = /^probar ([a-z0-9-]+)$/i.exec(input.trim());
+  if (probe) return { kind: "vm-test", name: probe[1], target: "rg-soporte" };
+  if (shell === "ps") {
+    // Una sola expresión admitida como datos. Nunca se evalúa PowerShell.
+    const resize = /^\$vm\s*=\s*Get-AzVM\s+-ResourceGroupName\s+([\w-]+)\s+-Name\s+([\w-]+)\s*;\s*\$vm\.HardwareProfile\.VmSize\s*=\s*(["'])([\w-]+)\3\s*;\s*Update-AzVM\s+-ResourceGroupName\s+\1\s+-VM\s+\$vm$/i.exec(input.trim());
+    if (resize) return { kind: "vm-resize", target: resize[1], name: resize[2], size: resize[4] };
+  }
   const words =
     input
       .trim()
@@ -129,14 +159,21 @@ export function parse(input: string, shell: Shell): Operation {
       continue;
     const args = words.slice(cmd.length),
       flags = Object.entries(spec.flags);
-    if (args.length !== flags.length * 2) continue;
+    if (args.length !== flags.reduce((n, [, key]) => n + (key === "switch" ? 1 : 2), 0)) continue;
     const values: Record<string, string> = {};
-    for (let i = 0; i < args.length; i += 2) {
-      const key = flags.find(([f]) => norm(f) === norm(args[i]))?.[1];
-      if (key && args[i + 1] && !args[i + 1].startsWith("-"))
-        values[key] = args[i + 1];
+    const remaining = new Map(flags.map(([flag, key]) => [norm(flag), key]));
+    const aliases = new Map([["-g", "--resource-group"], ["-n", "--name"], ["-d", "--show-details"]]);
+    for (let i = 0; i < args.length; i++) {
+      const flag = norm(spec.cmd.startsWith("az vm ") ? aliases.get(args[i]) ?? args[i] : args[i]);
+      const key = remaining.get(flag);
+      if (!key) break;
+      if (key !== "switch") {
+        if (!args[i + 1] || args[i + 1].startsWith("-")) break;
+        values[key] = args[++i];
+      }
+      remaining.delete(flag);
     }
-    if (Object.keys(values).length === flags.length)
+    if (remaining.size === 0)
       return { kind: spec.kind, ...values };
   }
   throw Error(

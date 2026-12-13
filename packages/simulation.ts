@@ -1,3 +1,4 @@
+import { initialFleet, operateVm, vmChecks, type Fleet, type VmCase } from "./machines.ts";
 export const support = "rg-soporte";
 export const finance = "rg-finanzas";
 export const team = "Equipo-Soporte";
@@ -6,7 +7,7 @@ export const resourceScope = (name: string) =>
   subscription + "/resourceGroups/" + name;
 export type Actor = "admin" | "ana" | "luis";
 export type Role = "Reader" | "Contributor";
-export type Scenario = "alta" | "delegacion" | "incidente";
+export type Scenario = "alta" | "delegacion" | "incidente" | VmCase;
 type Grant = { group: string; role: Role; scope: string };
 type Observation = {
   actor: Actor;
@@ -16,6 +17,7 @@ type Observation = {
   revision: number;
 };
 export type Cloud = {
+  fleet?: Fleet;
   resources: Record<string, string>;
   groups: Record<string, string[]>;
   verifiedGroups?: string[];
@@ -24,6 +26,7 @@ export type Cloud = {
   observations: Observation[];
 };
 export type Operation = {
+  size?: string;
   kind: string;
   name?: string;
   member?: string;
@@ -42,7 +45,10 @@ export function initialCloud(scenario: Scenario): Cloud {
   if (scenario !== "alta") groups[team] = ["ana"];
   if (scenario === "incidente")
     grants.push({ group: team, role: "Reader", scope: resourceScope(finance) });
+  const fleet = scenario === "ahorro" || scenario === "capacidad" ? initialFleet(scenario) : undefined;
+  if (fleet) grants.push({ group: team, role: "Reader", scope: resourceScope(support) });
   return {
+    ...(fleet && { fleet }),
     resources: { [support]: "eastus", [finance]: "eastus" },
     groups,
     grants,
@@ -82,6 +88,10 @@ export function findGroup(c: Cloud, input: string): string | undefined {
   );
 }
 export function apply(c: Cloud, actor: Actor, op: Operation): string {
+  if (op.kind.startsWith("vm-")) {
+    if (!c.fleet) return "Abrí un laboratorio de máquinas virtuales para usar esta operación.";
+    return operateVm(c.fleet, actor, op, (group, write) => canAccess(c, actor, group, write));
+  }
   const name = op.name ?? "";
   const group = findGroup(c, name);
   if (op.kind === "groups")
@@ -183,11 +193,21 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     if (op.kind === "assign") c.grants.push(item);
     else c.grants.splice(i, 1);
   } else throw Error("Operación fuera del simulador.");
+  if (op.kind === "assign" || op.kind === "revoke" || op.kind === "member")
+    c.fleet?.items.forEach((vm) => { delete vm.verified; });
   c.revision++;
   return "Cambio guardado.";
 }
 export type Check = { label: string; ok: boolean };
 export function grade(c: Cloud, s: Scenario, revision = 9): Check[] {
+  if (s === "ahorro" || s === "capacidad") {
+    if (c.fleet?.scenario !== s) throw Error("Falta el inventario del escenario.");
+    const original = initialCloud(s);
+    const same = c.grants.length === original.grants.length &&
+      original.grants.every((g) => c.grants.some((item) => grantKey(item) === grantKey(g)) &&
+        c.groups[g.group]?.length === 1 && c.groups[g.group][0] === original.groups[g.group][0]);
+    return vmChecks(c.fleet, same);
+  }
   const supportGroups = Object.keys(c.groups).filter(
     (name) => name.toLowerCase() === team.toLowerCase(),
   );

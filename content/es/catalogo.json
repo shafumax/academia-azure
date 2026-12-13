@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "lessons": [
     {
       "id": "nube",
@@ -97,6 +97,32 @@
         "Repetí las lecturas en ambos grupos como Ana."
       ],
       "objective": "104.02.03"
+      },
+      {
+        "id": "ahorro",
+        "kind": "Guiado",
+        "title": "Una VM apagada que sigue generando cargos",
+        "minutes": 8,
+        "brief": "En rg-soporte, vm-pruebas quedó apagada desde el sistema operativo. Consultá su estado, eliminá el cargo de cómputo bajo demanda sin perder los discos y consultá el resultado. Mantené las demás VM y los permisos originales.",
+        "steps": [
+          "Abrí vm-pruebas y elegí Consultar estado. Compará el estado de energía con el indicador de cómputo facturable.",
+          "Como Administrador, elegí Desasignar. Apagar el sistema operativo conserva la asignación de capacidad.",
+          "Consultá el estado de nuevo. El disco administrado sigue aprovisionado y puede generar cargos. Evaluá tu trabajo."
+        ],
+        "objective": "900.01.05"
+      },
+      {
+        "id": "capacidad",
+        "kind": "Incidente",
+        "title": "Recuperar el servicio de pedidos",
+        "minutes": 15,
+        "brief": "El servicio de vm-pedidos exige al menos 12 GiB de RAM y admite hasta 4 vCPU. Como Ana, reproducí el fallo con una prueba del servicio. Hay una ventana de mantenimiento autorizada. Ajustá la VM como Administrador y repetí la prueba como Ana. Conservá su acceso de solo lectura, los permisos de Finanzas y el estado de las otras VM.",
+        "steps": [
+          "Seleccioná Ana, abrí vm-pedidos y usá Probar servicio. Que la VM esté en ejecución no garantiza que la aplicación responda.",
+          "El tamaño requerido está fuera del clúster actual. Como Administrador, desasigná la máquina y compará los tamaños por memoria y vCPU.",
+          "Con la configuración aplicada, iniciá la VM. Volvé a Ana y comprobá que el servicio devuelve HTTP 200."
+        ],
+        "objective": "104.08.04"
     }
   ],
   "questions": [

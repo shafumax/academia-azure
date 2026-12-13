@@ -28,12 +28,12 @@ import "./style.css";
 import type { Action, Catalog, Profile, Track } from "../../packages/model";
 import { go, percent } from "./ui";
 import { Topology, Mark, Figure } from "./Art";
-import { LabView } from "./Lab";
 import { Theory } from "./Theory";
 import { CourseRoute, UnitReading, UnitWorkshop, startCourse } from "./Course";
 import { PageCheck } from "./PageCheck";
 import { Assessments, ExamView, Progress } from "./Study";
 const onPages = import.meta.env.MODE === "pages";
+const LabView = React.lazy(() => import("./Lab").then((m) => ({ default: m.LabView })));
 const Transfer = onPages ? React.lazy(() => import("./Transfer").then((m) => ({ default: m.Transfer }))) : null;
 const nav = [
   ["aula", "Mi aula", LayoutDashboard],
@@ -231,7 +231,7 @@ function App() {
             </span>
             <span className="row-title">
               <strong>{l.title}</strong>
-              <small>AZ-104 · {l.kind}</small>
+              <small>AZ-{l.objective.split(".")[0]} · {l.kind}{prof.attempts.some((a) => a.scenario === l.id && a.done) ? " · Resuelto" : ""}</small>
             </span>
             <span className="duration">
               <Clock3 size={14} /> {l.minutes} min
@@ -392,6 +392,7 @@ function App() {
         {lesson.unit ? (
           <>
             <UnitReading
+              labs={c.labs}
               unit={lesson.unit}
               track={lesson.track}
               target={objective}
@@ -488,10 +489,10 @@ function App() {
   } else if (section === "labs")
     content = (
       <>
-        <div className="kicker">AZ-104 · Simulador local</div>
+        <div className="kicker">AZ-900 y AZ-104 · Simulador local</div>
         <h1>Laboratorios</h1>
         <p className="lead">
-          Practicá identidad y acceso con el portal, Azure CLI y PowerShell. En
+          Administrá máquinas virtuales, identidades y permisos con el portal, Azure CLI y PowerShell. En
           los diagnósticos podés aplicar cambios y comprobar el servicio con
           sondas.
         </p>
@@ -499,7 +500,9 @@ function App() {
       </>
     );
   else if (section === "lab" && lab && attempt)
-    content = <LabView key={attempt.id} lab={lab} t={attempt} send={send} />;
+    content = <React.Suspense fallback={<p>Abriendo el simulador…</p>}>
+      <LabView key={attempt.id} lab={lab} t={attempt} send={send} />
+    </React.Suspense>;
   else if (section === "lab" && lab)
     content = (
       <section className="panel">

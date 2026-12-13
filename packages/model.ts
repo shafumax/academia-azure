@@ -101,7 +101,7 @@ export type Catalog = {
   labs: Lab[];
   questions: Question[];
 };
-export type Transcript = { shell: Shell; command: string; output: string };
+export type Transcript = { shell: Shell; command: string; output: string; actor?: Actor; at?: number };
 export type Attempt = {
   contentVersion: number;
   id: string;
