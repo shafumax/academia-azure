@@ -1,0 +1,971 @@
+[
+  {
+    "id": "caso-900.01.01-v1",
+    "objective": "900.01.01",
+    "lesson": "az900-01",
+    "prompt": "El cierre contable necesita capacidad de cálculo solo esta tarde. ¿Qué acción aprovecha el aprovisionamiento bajo demanda?",
+    "options": [
+      "Comprar servidores para todo el trimestre",
+      "Reservar un edificio para el pico anual",
+      "Solicitar capacidad ahora y liberarla al terminar"
+    ],
+    "answer": 2,
+    "feedback": [
+      "La compra obliga a dimensionar la infraestructura por adelantado.",
+      "La obra no entrega capacidad bajo demanda.",
+      "La capacidad se obtiene cuando la tarea la necesita."
+    ]
+  },
+  {
+    "id": "caso-900.01.02-v1",
+    "objective": "900.01.02",
+    "lesson": "az900-01",
+    "prompt": "Una empresa contrata correo SaaS y una persona cambia de puesto. ¿Quién debe revisar el acceso a sus mensajes corporativos?",
+    "options": [
+      "El equipo que repara los hosts físicos",
+      "El fabricante del sistema operativo",
+      "La organización que asigna los accesos"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Mantener el hardware no incluye decidir quién lee el correo del cliente.",
+      "Actualizar el sistema no sustituye las decisiones de acceso.",
+      "El cliente sigue gobernando identidades y datos."
+    ]
+  },
+  {
+    "id": "caso-900.01.03-v1",
+    "objective": "900.01.03",
+    "lesson": "az900-01",
+    "prompt": "Una fábrica conecta su nube privada con servicios de nube pública y mantiene cargas en ambas. ¿Cómo se clasifica el entorno combinado?",
+    "options": [
+      "Nube exclusivamente privada",
+      "Nube exclusivamente pública",
+      "Nube híbrida"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Parte de la carga usa la nube pública.",
+      "La fábrica conserva su propia nube privada.",
+      "Integra entornos públicos y privados conectados."
+    ]
+  },
+  {
+    "id": "caso-900.01.04-v1",
+    "objective": "900.01.04",
+    "lesson": "az900-01",
+    "prompt": "Un hospital debe procesar historias clínicas en su nube privada, pero puede procesar imágenes anonimizadas en Azure cuando se satura. ¿Qué diseño satisface ambas condiciones?",
+    "options": [
+      "Trasladar todas las cargas a la nube pública",
+      "Dimensionar únicamente la nube privada para el pico",
+      "Conectar la nube privada con la nube pública"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Las historias clínicas deben permanecer en el entorno privado.",
+      "No usa la capacidad pública solicitada para los picos.",
+      "El diseño híbrido conserva la ubicación exigida y permite ampliar capacidad."
+    ]
+  },
+  {
+    "id": "caso-900.01.05-v1",
+    "objective": "900.01.05",
+    "lesson": "az900-01",
+    "prompt": "Se elimina una VM de prueba y se decide conservar su disco administrado. ¿Qué revisarías en la siguiente estimación?",
+    "options": [
+      "Solo las lecturas que se hagan del disco",
+      "El coste del disco que sigue aprovisionado",
+      "Las horas futuras de CPU de la VM eliminada"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Conservar la capacidad del disco también puede generar coste.",
+      "El disco tiene un ciclo de facturación distinto del cómputo eliminado.",
+      "El recurso de cómputo dejó de existir."
+    ]
+  },
+  {
+    "id": "caso-900.01.06-v1",
+    "objective": "900.01.06",
+    "lesson": "az900-01",
+    "prompt": "Un equipo probará durante dos días un servicio cuyo uso futuro desconoce. ¿Qué modalidad evita comprometer consumo a largo plazo?",
+    "options": [
+      "Reserva de capacidad facturada a largo plazo",
+      "Compromiso de gasto por varios años",
+      "Pago por uso"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Un compromiso temporal exige prever demanda futura.",
+      "El plazo excede la duración conocida de la prueba.",
+      "Se paga según el uso y las condiciones del recurso."
+    ]
+  },
+  {
+    "id": "caso-900.01.07-v1",
+    "objective": "900.01.07",
+    "lesson": "az900-01",
+    "prompt": "Una función procesa un archivo cuando llega al almacenamiento. ¿Qué responsabilidad conserva el equipo que la publica?",
+    "options": [
+      "Actualizar el hipervisor del host",
+      "Asignar físicamente el servidor a cada evento",
+      "Definir el código y configurar el desencadenador"
+    ],
+    "answer": 2,
+    "feedback": [
+      "La infraestructura subyacente la administra el proveedor.",
+      "El servicio abstrae la asignación de infraestructura.",
+      "El equipo especifica qué evento inicia su lógica."
+    ]
+  },
+  {
+    "id": "caso-900.02.01-v1",
+    "objective": "900.02.01",
+    "lesson": "az900-02",
+    "prompt": "Una aplicación añade tres instancias idénticas para atender más solicitudes simultáneas. ¿Qué cambio hizo?",
+    "options": [
+      "Escalado horizontal",
+      "Escalado vertical",
+      "Recuperación de una copia"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Aumentó la cantidad de instancias.",
+      "El escalado vertical cambia la capacidad de una instancia.",
+      "No se restauraron datos ni una versión anterior."
+    ]
+  },
+  {
+    "id": "caso-900.02.02-v1",
+    "objective": "900.02.02",
+    "lesson": "az900-02",
+    "prompt": "Un servicio recupera operaciones dentro del tiempo acordado después de una avería. ¿Qué aspecto demuestra esa prueba?",
+    "options": [
+      "Previsibilidad de latencia bajo carga",
+      "Fiabilidad de la recuperación",
+      "Previsibilidad del coste mensual"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Para medirla se necesitan observaciones de rendimiento.",
+      "La prueba observa si el servicio se recupera bajo las condiciones previstas.",
+      "El tiempo de recuperación no mide gasto."
+    ]
+  },
+  {
+    "id": "caso-900.02.03-v1",
+    "objective": "900.02.03",
+    "lesson": "az900-02",
+    "prompt": "Una organización quiere detectar recursos que incumplen su norma de ubicación. ¿Qué control corresponde?",
+    "options": [
+      "Evaluar el cumplimiento con una directiva",
+      "Aumentar el tamaño de las VM",
+      "Duplicar las cuentas de usuario"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Una directiva compara los recursos con un criterio común.",
+      "Cambiar capacidad no evalúa la ubicación permitida.",
+      "Crear identidades no comprueba el cumplimiento de los recursos."
+    ]
+  },
+  {
+    "id": "caso-900.02.04-v1",
+    "objective": "900.02.04",
+    "lesson": "az900-02",
+    "prompt": "Un operador repite manualmente el mismo cambio en veinte recursos. ¿Qué práctica facilita la administración repetible?",
+    "options": [
+      "Abrir una pestaña del portal por recurso",
+      "Cambiar el tamaño de los recursos",
+      "Automatizar la operación con un script revisado"
+    ],
+    "answer": 2,
+    "feedback": [
+      "La operación sigue dependiendo de veinte ediciones manuales.",
+      "El tamaño no automatiza la administración.",
+      "Se pueden repetir los pasos y reducir diferencias manuales."
+    ]
+  },
+  {
+    "id": "caso-900.03.01-v1",
+    "objective": "900.03.01",
+    "lesson": "az900-03",
+    "prompt": "En una VM propia sobre Azure hay una actualización pendiente dentro de Linux. ¿Quién debe gestionar su aplicación?",
+    "options": [
+      "El equipo que cambia discos físicos del host",
+      "Los usuarios que consumen el sitio web",
+      "El equipo responsable de la VM"
+    ],
+    "answer": 2,
+    "feedback": [
+      "La infraestructura física pertenece al proveedor.",
+      "Consumir el sitio no concede administración del invitado.",
+      "En IaaS el cliente conserva la gestión del sistema invitado."
+    ]
+  },
+  {
+    "id": "caso-900.03.02-v1",
+    "objective": "900.03.02",
+    "lesson": "az900-03",
+    "prompt": "Una aplicación en una plataforma administrada falla por un error en su código. ¿Qué tarea corresponde al cliente?",
+    "options": [
+      "Reemplazar el host físico",
+      "Actualizar manualmente el hipervisor",
+      "Corregir y publicar la aplicación"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Ese mantenimiento corresponde al proveedor.",
+      "La plataforma administra la infraestructura subyacente.",
+      "El cliente conserva la responsabilidad sobre su código."
+    ]
+  },
+  {
+    "id": "caso-900.03.03-v1",
+    "objective": "900.03.03",
+    "lesson": "az900-03",
+    "prompt": "Una consultora adopta un sistema de correo SaaS. ¿Qué tarea sigue en manos de su administrador?",
+    "options": [
+      "Instalar el sistema operativo del servicio",
+      "Retirar el acceso de una persona que deja la empresa",
+      "Reparar los servidores físicos del correo"
+    ],
+    "answer": 1,
+    "feedback": [
+      "El proveedor entrega la aplicación ya operativa.",
+      "El cliente administra sus identidades y accesos.",
+      "El proveedor opera la infraestructura."
+    ]
+  },
+  {
+    "id": "caso-900.03.04-v1",
+    "objective": "900.03.04",
+    "lesson": "az900-03",
+    "prompt": "Un ERP antiguo exige instalar una extensión en el sistema invitado. ¿Qué modalidad ofrece ese control?",
+    "options": [
+      "Una VM en IaaS",
+      "Una aplicación SaaS terminada",
+      "Una plataforma de aplicaciones con sistema administrado"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El cliente administra el sistema invitado.",
+      "El cliente configura el servicio dentro de las opciones disponibles.",
+      "El proveedor controla el sistema subyacente."
+    ]
+  },
+  {
+    "id": "caso-900.04.01-v1",
+    "objective": "900.04.01",
+    "lesson": "az900-04",
+    "prompt": "Antes de desplegar información sujeta a residencia geográfica, ¿qué decisión revisarías primero?",
+    "options": [
+      "El color del panel de la suscripción",
+      "La región de almacenamiento y las ubicaciones de sus réplicas",
+      "El nombre lógico del grupo de recursos"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La configuración visual no cambia la ubicación.",
+      "La ubicación física de los datos importa para el requisito.",
+      "El nombre no determina dónde se almacenan los datos."
+    ]
+  },
+  {
+    "id": "caso-900.04.02-v1",
+    "objective": "900.04.02",
+    "lesson": "az900-04",
+    "prompt": "Dos instancias deben permanecer en la misma región y tolerar la caída de una zona. ¿Dónde las ubicarías si el servicio lo admite?",
+    "options": [
+      "En zonas de disponibilidad diferentes",
+      "En la misma zona con dos etiquetas distintas",
+      "En un único host con discos distintos"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Las zonas ofrecen aislamiento físico dentro de la región.",
+      "Las etiquetas no aíslan fallos físicos.",
+      "Comparten el punto de fallo del host."
+    ]
+  },
+  {
+    "id": "caso-900.04.03-v1",
+    "objective": "900.04.03",
+    "lesson": "az900-04",
+    "prompt": "Un técnico reemplaza un servidor físico en una instalación de Azure. ¿Qué componente describe esa instalación?",
+    "options": [
+      "Centro de datos",
+      "Grupo de recursos",
+      "Suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Es la instalación física que aloja equipos.",
+      "Es una agrupación lógica de recursos.",
+      "Es un límite de administración y facturación."
+    ]
+  },
+  {
+    "id": "caso-900.04.04-v1",
+    "objective": "900.04.04",
+    "lesson": "az900-04",
+    "prompt": "Un proyecto administra conjuntamente una VM y su red. ¿Qué recurso lógico permite agruparlas para su ciclo de vida?",
+    "options": [
+      "Grupo de recursos",
+      "Zona de disponibilidad",
+      "Cuenta de almacenamiento"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Reúne recursos relacionados para administrarlos.",
+      "Es un límite físico de aislamiento.",
+      "Contiene servicios de almacenamiento, no la VM y su red."
+    ]
+  },
+  {
+    "id": "caso-900.04.05-v1",
+    "objective": "900.04.05",
+    "lesson": "az900-04",
+    "prompt": "Una empresa quiere separar dos conjuntos de recursos con límites administrativos y de facturación propios dentro del mismo directorio. ¿Qué usaría?",
+    "options": [
+      "Suscripciones distintas",
+      "Dos subredes",
+      "Dos regiones"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La suscripción proporciona ese ámbito de administración y facturación.",
+      "Separan rangos de direcciones, no ámbitos de facturación.",
+      "Ubican recursos, pero no crean suscripciones."
+    ]
+  },
+  {
+    "id": "caso-900.04.06-v1",
+    "objective": "900.04.06",
+    "lesson": "az900-04",
+    "prompt": "Se incorporan tres suscripciones a una política corporativa común. ¿Dónde conviene reunirlas para heredar la asignación?",
+    "options": [
+      "En un grupo de administración",
+      "En un único grupo de recursos",
+      "En una zona de disponibilidad"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El grupo puede contener suscripciones y transmitir asignaciones.",
+      "Un grupo de recursos pertenece a una suscripción.",
+      "Agrupa infraestructura física, no suscripciones."
+    ]
+  },
+  {
+    "id": "caso-900.04.07-v1",
+    "objective": "900.04.07",
+    "lesson": "az900-04",
+    "prompt": "Una asignación Reader se aplica solo al grupo Ventas. ¿Qué recurso recibe ese acceso por herencia?",
+    "options": [
+      "La suscripción que contiene Ventas",
+      "Una VM dentro de Ventas",
+      "Una VM en el grupo Compras"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La asignación no asciende al ámbito superior.",
+      "La VM desciende del ámbito de la asignación.",
+      "Es otra rama de la jerarquía."
+    ]
+  },
+  {
+    "id": "caso-900.05.01-v1",
+    "objective": "900.05.01",
+    "lesson": "az900-05",
+    "prompt": "Un proceso debe ejecutarse al llegar un mensaje y el equipo quiere desplegar únicamente su función. ¿Qué opción encaja mejor?",
+    "options": [
+      "Azure Functions",
+      "Una VM administrada por el equipo",
+      "Un escritorio virtual personal"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite ejecutar código mediante un desencadenador.",
+      "Exige operar el sistema invitado.",
+      "Su finalidad es una sesión de escritorio."
+    ]
+  },
+  {
+    "id": "caso-900.05.02-v1",
+    "objective": "900.05.02",
+    "lesson": "az900-05",
+    "prompt": "Una aplicación necesita aumentar o reducir un grupo de VM similares al variar la demanda. ¿Qué opción está diseñada para ese patrón?",
+    "options": [
+      "Virtual Machine Scale Sets",
+      "Una VM individual con disco mayor",
+      "Un conjunto de disponibilidad por sí solo"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite administrar un conjunto de instancias y su capacidad.",
+      "Aumentar almacenamiento no agrega instancias.",
+      "Distribuye instancias entre dominios de fallo, sin definir por sí solo el escalado."
+    ]
+  },
+  {
+    "id": "caso-900.05.03-v1",
+    "objective": "900.05.03",
+    "lesson": "az900-05",
+    "prompt": "Una VM debe conectarse a una subred existente. ¿Qué elemento de la VM se asocia a esa red?",
+    "options": [
+      "El disco del sistema",
+      "La imagen de origen",
+      "La interfaz de red"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Almacena el sistema operativo.",
+      "Define la base del sistema, no la conexión a esa subred.",
+      "La configuración IP de la interfaz utiliza la subred."
+    ]
+  },
+  {
+    "id": "caso-900.05.04-v1",
+    "objective": "900.05.04",
+    "lesson": "az900-05",
+    "prompt": "Un equipo quiere publicar una aplicación web con un runtime admitido sin parchear el sistema invitado. ¿Qué opción elegirías?",
+    "options": [
+      "Azure App Service",
+      "Una VM con servidor web propio",
+      "Un escritorio de Azure Virtual Desktop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Proporciona hospedaje administrado para aplicaciones web.",
+      "El equipo mantiene el sistema invitado.",
+      "Está orientado a escritorios y aplicaciones remotas."
+    ]
+  },
+  {
+    "id": "caso-900.05.05-v1",
+    "objective": "900.05.05",
+    "lesson": "az900-05",
+    "prompt": "Una sucursal necesita un túnel cifrado entre su red y Azure a través de Internet. ¿Qué servicio corresponde?",
+    "options": [
+      "Azure DNS",
+      "Emparejamiento de dos VNet",
+      "VPN Gateway"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Resuelve nombres, sin crear el túnel.",
+      "Conecta redes virtuales de Azure, no crea la VPN de la sucursal.",
+      "Admite conexiones VPN entre sitios."
+    ]
+  },
+  {
+    "id": "caso-900.05.06-v1",
+    "objective": "900.05.06",
+    "lesson": "az900-05",
+    "prompt": "Un servicio debe ser alcanzable mediante una dirección privada de la VNet. ¿Qué componente asigna esa presencia privada al servicio compatible?",
+    "options": [
+      "Una dirección pública de la VM cliente",
+      "Una etiqueta de recurso",
+      "Un punto de conexión privado"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Es una dirección pública del cliente.",
+      "Sirve para clasificar recursos y no cambia su conectividad.",
+      "Proporciona una interfaz con IP privada para el acceso al servicio."
+    ]
+  },
+  {
+    "id": "caso-900.06.01-v1",
+    "objective": "900.06.01",
+    "lesson": "az900-06",
+    "prompt": "Un proceso de facturación entrega trabajos pendientes a consumidores que los retiran de forma asíncrona. ¿Dónde guardarías los mensajes?",
+    "options": [
+      "Azure Files",
+      "Disco administrado",
+      "Queue Storage"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Ofrece archivos compartidos, no una cola de trabajo.",
+      "Proporciona almacenamiento en bloques para una VM.",
+      "La cola desacopla productor y consumidor."
+    ]
+  },
+  {
+    "id": "caso-900.06.02-v1",
+    "objective": "900.06.02",
+    "lesson": "az900-06",
+    "prompt": "Un archivo debe poder leerse inmediatamente después de meses de inactividad. ¿Qué opción descartarías por su necesidad de rehidratación?",
+    "options": [
+      "Hot",
+      "Archive",
+      "Cool"
+    ],
+    "answer": 1,
+    "feedback": [
+      "También es un nivel en línea.",
+      "Los blobs archivados deben rehidratarse para leer su contenido.",
+      "Es un nivel en línea aunque recuperar datos puede costar más."
+    ]
+  },
+  {
+    "id": "caso-900.06.03-v1",
+    "objective": "900.06.03",
+    "lesson": "az900-06",
+    "prompt": "Se exige replicación síncrona entre zonas de la región primaria, sin requisito de segunda región. ¿Qué redundancia elegirías?",
+    "options": [
+      "GRS",
+      "ZRS",
+      "LRS"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La copia secundaria es regional y la primaria usa redundancia local.",
+      "Replica entre zonas dentro de la región.",
+      "Mantiene las copias en una ubicación primaria."
+    ]
+  },
+  {
+    "id": "caso-900.06.04-v1",
+    "objective": "900.06.04",
+    "lesson": "az900-06",
+    "prompt": "Un equipo necesita alojar blobs y archivos compartidos dentro de una cuenta estándar apta para ambos. ¿Qué tipo evaluaría?",
+    "options": [
+      "Una cuenta premium exclusiva para archivos",
+      "Una cuenta premium exclusiva para blobs en bloques",
+      "Uso general v2"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Está especializada en archivos.",
+      "Está especializada en ese tipo de blob.",
+      "Permite combinar varios servicios de almacenamiento."
+    ]
+  },
+  {
+    "id": "caso-900.06.05-v1",
+    "objective": "900.06.05",
+    "lesson": "az900-06",
+    "prompt": "Un administrador quiere explorar contenedores y copiar unos objetos puntuales mediante una interfaz gráfica. ¿Qué herramienta encaja?",
+    "options": [
+      "AzCopy",
+      "Azure File Sync",
+      "Azure Storage Explorer"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Está orientada a transferencias desde la línea de comandos.",
+      "Sincroniza recursos compartidos y servidores Windows.",
+      "Ofrece navegación y operaciones gráficas sobre almacenamiento."
+    ]
+  },
+  {
+    "id": "caso-900.06.06-v1",
+    "objective": "900.06.06",
+    "lesson": "az900-06",
+    "prompt": "Antes de trasladar servidores se necesitan inventario, dependencias y una estimación de tamaño. ¿Con qué empezarías?",
+    "options": [
+      "AzCopy",
+      "Azure Migrate",
+      "Azure Data Box"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Copia datos y no evalúa servidores para migración.",
+      "Ayuda a descubrir y evaluar las cargas.",
+      "Se usa para transferir grandes volúmenes físicamente."
+    ]
+  },
+  {
+    "id": "caso-900.07.01-v1",
+    "objective": "900.07.01",
+    "lesson": "az900-07",
+    "prompt": "Una aplicación heredada necesita LDAP y unión a dominio mediante un servicio administrado. ¿Qué alternativa evaluarías?",
+    "options": [
+      "Solo Microsoft Entra ID",
+      "Azure RBAC",
+      "Microsoft Entra Domain Services"
+    ],
+    "answer": 2,
+    "feedback": [
+      "El directorio por sí solo no sustituye esos servicios de dominio.",
+      "Autoriza operaciones en recursos de Azure.",
+      "Aporta capacidades de dominio administrado para esas dependencias."
+    ]
+  },
+  {
+    "id": "caso-900.07.02-v1",
+    "objective": "900.07.02",
+    "lesson": "az900-07",
+    "prompt": "Una persona debe aportar dos factores de categorías independientes al iniciar sesión. ¿Qué control se está exigiendo?",
+    "options": [
+      "Inicio de sesión único",
+      "Asignación de rol",
+      "Autenticación multifactor"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Permite reutilizar una autenticación entre aplicaciones.",
+      "Define autorización, no factores de autenticación.",
+      "Combina factores independientes para verificar la identidad."
+    ]
+  },
+  {
+    "id": "caso-900.07.03-v1",
+    "objective": "900.07.03",
+    "lesson": "az900-07",
+    "prompt": "Una socia de otra organización debe colaborar con su propia identidad corporativa. ¿Qué mecanismo usarías?",
+    "options": [
+      "Una cuenta interna compartida por el equipo",
+      "Un grupo de recursos dedicado",
+      "Colaboración B2B con una invitación"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Se pierde la identificación individual y no usa su identidad corporativa.",
+      "Organiza recursos, no identidades externas.",
+      "Permite incorporar la identidad externa como invitada."
+    ]
+  },
+  {
+    "id": "caso-900.07.04-v1",
+    "objective": "900.07.04",
+    "lesson": "az900-07",
+    "prompt": "Se quiere exigir MFA cuando alguien accede desde una ubicación no habitual. ¿Dónde relacionarías la señal con el control?",
+    "options": [
+      "En una etiqueta de la suscripción",
+      "En una directiva de acceso condicional",
+      "En una asignación Reader"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Clasifica el recurso y no evalúa inicios de sesión.",
+      "Evalúa señales de acceso y exige controles.",
+      "Autoriza lectura sobre recursos."
+    ]
+  },
+  {
+    "id": "caso-900.07.05-v1",
+    "objective": "900.07.05",
+    "lesson": "az900-07",
+    "prompt": "Ana necesita consultar la configuración de un único grupo de recursos. ¿Qué asignación se ajusta al mínimo privilegio?",
+    "options": [
+      "Reader en ese grupo",
+      "Reader en toda la suscripción",
+      "Contributor en ese grupo"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Concede lectura en el ámbito solicitado.",
+      "Extiende el acceso a otros grupos.",
+      "Incluye operaciones de modificación."
+    ]
+  },
+  {
+    "id": "caso-900.07.06-v1",
+    "objective": "900.07.06",
+    "lesson": "az900-07",
+    "prompt": "Un equipo pide privilegios de administrador permanentes para una tarea puntual de lectura. ¿Qué decisión aplica confianza cero?",
+    "options": [
+      "Autorizar toda la suscripción por estar en la oficina",
+      "Compartir la cuenta del administrador",
+      "Conceder solo lectura en el ámbito y durante el tiempo necesarios"
+    ],
+    "answer": 2,
+    "feedback": [
+      "La ubicación por sí sola no justifica acceso amplio.",
+      "Dificulta verificar la identidad individual.",
+      "Limita los permisos al trabajo autorizado."
+    ]
+  },
+  {
+    "id": "caso-900.07.07-v1",
+    "objective": "900.07.07",
+    "lesson": "az900-07",
+    "prompt": "Una credencial queda comprometida. ¿Qué diseño ofrece otras barreras para proteger los datos?",
+    "options": [
+      "Publicar otra copia con el mismo acceso amplio",
+      "Combinar autorización, filtrado de red y controles de datos",
+      "Depender únicamente de la contraseña inicial"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La copia aumenta la exposición sin añadir protección.",
+      "Las capas independientes pueden limitar el impacto de un fallo.",
+      "Al fallar ese único control faltan otras barreras."
+    ]
+  },
+  {
+    "id": "caso-900.07.08-v1",
+    "objective": "900.07.08",
+    "lesson": "az900-07",
+    "prompt": "La responsable de seguridad pide recomendaciones para mejorar la postura de las cargas de Azure. ¿Qué servicio consultaría?",
+    "options": [
+      "Azure Service Health",
+      "Microsoft Defender for Cloud",
+      "Azure Cost Management"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Comunica incidentes y avisos del servicio.",
+      "Evalúa la postura de seguridad y propone mejoras.",
+      "Se centra en análisis y control del gasto."
+    ]
+  },
+  {
+    "id": "caso-900.08.01-v1",
+    "objective": "900.08.01",
+    "lesson": "az900-08",
+    "prompt": "Dos despliegues usan el mismo producto durante el mismo tiempo en regiones distintas. ¿Qué dato falta antes de asumir que cuestan igual?",
+    "options": [
+      "La tarifa aplicable en cada región",
+      "El nombre de cada grupo de recursos",
+      "El orden en que se crearon las etiquetas"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La ubicación puede cambiar el precio del servicio.",
+      "El nombre lógico no fija la tarifa.",
+      "El orden no determina el precio."
+    ]
+  },
+  {
+    "id": "caso-900.08.02-v1",
+    "objective": "900.08.02",
+    "lesson": "az900-08",
+    "prompt": "Se quiere comparar una VM durante 100 horas con la misma VM durante 200 antes de crearla. ¿Qué usarías?",
+    "options": [
+      "La factura del próximo mes",
+      "Una alerta de presupuesto ya superado",
+      "Dos escenarios de la calculadora de precios"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Todavía no hay consumo facturado de esos escenarios.",
+      "Avisa sobre gasto relacionado con un umbral, sin modelar los dos diseños.",
+      "Permiten estimar manteniendo constantes las demás hipótesis."
+    ]
+  },
+  {
+    "id": "caso-900.08.03-v1",
+    "objective": "900.08.03",
+    "lesson": "az900-08",
+    "prompt": "Finanzas necesita saber qué servicio explica el aumento del gasto ya registrado este mes. ¿Qué abrirías primero?",
+    "options": [
+      "Calculadora de precios",
+      "Un bloqueo de eliminación",
+      "Análisis de costes"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Modela estimaciones según hipótesis.",
+      "Protege operaciones y no desglosa gasto.",
+      "Permite agrupar y explorar gasto registrado."
+    ]
+  },
+  {
+    "id": "caso-900.08.04-v1",
+    "objective": "900.08.04",
+    "lesson": "az900-08",
+    "prompt": "Se quiere agrupar el gasto atribuible a dos productos que comparten suscripción. ¿Qué dato conviene mantener en los recursos compatibles?",
+    "options": [
+      "Un nombre de usuario igual en ambos equipos",
+      "Una zona de disponibilidad por producto",
+      "Una etiqueta de producto coherente"
+    ],
+    "answer": 2,
+    "feedback": [
+      "El nombre del usuario no identifica el producto en el gasto.",
+      "La zona responde a disponibilidad, no a clasificación financiera.",
+      "Permite agrupar por producto los costes que exponen esa etiqueta."
+    ]
+  },
+  {
+    "id": "caso-900.09.01-v1",
+    "objective": "900.09.01",
+    "lesson": "az900-09",
+    "prompt": "Gobierno de datos pide descubrir activos y clasificarlos por sensibilidad. ¿Qué servicio evaluarías?",
+    "options": [
+      "Azure Policy",
+      "Azure Advisor",
+      "Microsoft Purview"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Evalúa requisitos sobre recursos, sin sustituir el catálogo de datos.",
+      "Recomienda mejoras sobre recursos de Azure.",
+      "Ofrece capacidades de descubrimiento y gobierno de datos."
+    ]
+  },
+  {
+    "id": "caso-900.09.02-v1",
+    "objective": "900.09.02",
+    "lesson": "az900-09",
+    "prompt": "Una norma exige impedir la creación de recursos en regiones no autorizadas. ¿Qué mecanismo corresponde?",
+    "options": [
+      "Un presupuesto regional",
+      "Una directiva con efecto de denegación",
+      "Una etiqueta con la región recomendada"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Sirve para controlar gasto, no para denegar la ubicación.",
+      "Puede evaluar y bloquear solicitudes incompatibles dentro de su ámbito.",
+      "La etiqueta por sí sola no impide crear el recurso."
+    ]
+  },
+  {
+    "id": "caso-900.09.03-v1",
+    "objective": "900.09.03",
+    "lesson": "az900-09",
+    "prompt": "Una VM debe admitir cambios de tamaño, pero quedar protegida frente a eliminación accidental. ¿Qué bloqueo es adecuado?",
+    "options": [
+      "CanNotDelete",
+      "ReadOnly",
+      "Un rol Reader para un observador"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite modificaciones y bloquea la eliminación administrativa.",
+      "También restringe las modificaciones necesarias.",
+      "Solo limita a esa identidad y no protege de otros operadores."
+    ]
+  },
+  {
+    "id": "caso-900.10.01-v1",
+    "objective": "900.10.01",
+    "lesson": "az900-10",
+    "prompt": "En el portal aparecen dos recursos con el mismo nombre en suscripciones diferentes. ¿Qué comprobarías antes de editar?",
+    "options": [
+      "Solo el nombre visible del recurso",
+      "El orden de los favoritos del portal",
+      "El directorio, la suscripción y el grupo del recurso"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Es ambiguo en este caso.",
+      "No identifica la suscripción del recurso.",
+      "Ese contexto identifica el destino administrativo."
+    ]
+  },
+  {
+    "id": "caso-900.10.02-v1",
+    "objective": "900.10.02",
+    "lesson": "az900-10",
+    "prompt": "En una guía aparece el cmdlet Get-AzResourceGroup. ¿Qué herramienta interpreta esa sintaxis?",
+    "options": [
+      "Azure Resource Manager como terminal",
+      "Azure PowerShell",
+      "Azure CLI"
+    ],
+    "answer": 1,
+    "feedback": [
+      "ARM es el plano de administración, no un intérprete de cmdlets.",
+      "Get-AzResourceGroup pertenece al módulo Az.",
+      "Sus comandos comienzan con az y usan otra sintaxis."
+    ]
+  },
+  {
+    "id": "caso-900.10.03-v1",
+    "objective": "900.10.03",
+    "lesson": "az900-10",
+    "prompt": "Una empresa quiere inventariar servidores externos desde Azure sin trasladarlos. ¿Qué servicio permite incorporarlos a la administración?",
+    "options": [
+      "Azure Arc",
+      "Azure Migrate como traslado obligatorio",
+      "Azure DNS"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Extiende capacidades de administración a recursos fuera de Azure.",
+      "El objetivo es administrarlos en su ubicación actual.",
+      "Resuelve nombres y no incorpora servidores a la administración."
+    ]
+  },
+  {
+    "id": "caso-900.10.04-v1",
+    "objective": "900.10.04",
+    "lesson": "az900-10",
+    "prompt": "Dos equipos deben crear entornos de prueba equivalentes y revisar los cambios antes del despliegue. ¿Qué artefacto facilita ese trabajo?",
+    "options": [
+      "Una captura del portal después del cambio",
+      "Un listado de precios",
+      "Una definición declarativa versionada"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Documenta la apariencia sin poder desplegarla.",
+      "Estima costes pero no describe la configuración.",
+      "Permite revisar y repetir el estado deseado."
+    ]
+  },
+  {
+    "id": "caso-900.10.05-v1",
+    "objective": "900.10.05",
+    "lesson": "az900-10",
+    "prompt": "La misma plantilla ARM debe desplegarse en pruebas y producción con nombres distintos. ¿Qué elemento permite reutilizarla?",
+    "options": [
+      "Salidas del despliegue",
+      "Etiquetas del portal de administración",
+      "Parámetros del despliegue"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Devuelven resultados tras ejecutarlo.",
+      "No sustituyen las entradas de la plantilla.",
+      "Proporcionan valores diferentes a la misma definición."
+    ]
+  },
+  {
+    "id": "caso-900.11.01-v1",
+    "objective": "900.11.01",
+    "lesson": "az900-11",
+    "prompt": "Un equipo quiere localizar mejoras de coste y fiabilidad para recursos que ya existen. ¿Dónde empezaría?",
+    "options": [
+      "Azure Service Health",
+      "Azure DNS",
+      "Azure Advisor"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Informa sobre incidencias y mantenimiento del proveedor.",
+      "Administra la resolución de nombres.",
+      "Analiza recursos y sugiere optimizaciones."
+    ]
+  },
+  {
+    "id": "caso-900.11.02-v1",
+    "objective": "900.11.02",
+    "lesson": "az900-11",
+    "prompt": "Una aplicación falla y necesitás saber si Azure notificó una incidencia que afecta a servicios usados por tu suscripción. ¿Qué consultarías?",
+    "options": [
+      "Azure Service Health",
+      "Calculadora de precios",
+      "La lista de etiquetas del recurso"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Ofrece avisos personalizados sobre los servicios afectados.",
+      "Estima gasto y no muestra incidentes.",
+      "No refleja el estado operativo del proveedor."
+    ]
+  },
+  {
+    "id": "caso-900.11.03-v1",
+    "objective": "900.11.03",
+    "lesson": "az900-11",
+    "prompt": "Un equipo necesita consultar registros mediante KQL para investigar errores. ¿Qué herramienta de Azure Monitor usaría?",
+    "options": [
+      "Log Analytics",
+      "Azure Advisor",
+      "Una calculadora de costes"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite consultar los registros del área de trabajo.",
+      "Ofrece recomendaciones, no un editor de consultas de registros.",
+      "No almacena ni consulta telemetría."
+    ]
+  }
+]

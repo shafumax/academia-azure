@@ -19,7 +19,7 @@ import { courseInfo } from "../../packages/courses";
 import { answerState } from "../../packages/learning/evidence";
 export function examTitle(e: Exam) {
   if (e.mode === "integral") return "Simulacro integral " + e.track;
-  if (e.mode === "unidad") return "Evaluación de módulo";
+  if (e.mode === "unidad") return "Evaluación final del tema";
   return e.mode === "ensayo" ? "Miniensayo" : "Prueba de módulo inicial";
 }
 export async function startCourse(send: Send, track: Track, lesson?: string) {
@@ -100,8 +100,8 @@ export function CourseRoute({
         <h2>Antes de empezar</h2>
         <p>
           {info.prereq} Hacé los casos con tus propias palabras antes de
-          consultar la solución. Cada módulo termina con un taller, un reto sin
-          guía y una evaluación.
+          consultar la solución. Cada apartado tiene una pregunta de lectura.
+          El final del tema incluye otro caso por objetivo.
         </p>
         <div className="actions">
           {c.lessons
@@ -274,10 +274,12 @@ export function UnitReading({
   unit,
   track,
   target,
+  checkpoint,
 }: {
   track: Track;
   unit: Unit;
   target?: string;
+  checkpoint: (topic: string) => React.ReactNode;
 }) {
   useEffect(() => {
     if (target) document.getElementById("tema-" + target)?.scrollIntoView();
@@ -341,6 +343,7 @@ export function UnitReading({
           <a href={s.source} target="_blank" rel="noreferrer">
             Profundizar en Microsoft Learn ↗
           </a>
+          {checkpoint(s.id)}
         </section>
       ))}
       <section className="panel curriculum-domain">

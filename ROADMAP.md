@@ -22,7 +22,9 @@ La versión 0.1.0 entrega las cuatro clases ilustradas del MVP, las prácticas d
 
 **AZ-900** abre el recorrido del alumno con conceptos de nube, arquitectura y servicios, y administración y gobernanza. Cada familia ya tiene una práctica propuesta en el [plan curricular](docs/PLAN-CURRICULAR.md). La matriz de AZ-900 enlaza con cada sección del curso publicado.
 
-**AZ-104** cubre los cinco dominios con 82 casos por objetivo, quince talleres, quince retos, 82 preguntas de módulo y un banco independiente de 97 preguntas de simulacro. **AZ-900** ya ofrece los tres dominios, 57 casos por objetivo, once talleres y retos, 57 preguntas de evaluación de módulo y un banco independiente de 69 para simulacros.
+**AZ-104** cubre los cinco dominios con un caso guiado por cada uno de sus 82 objetivos, quince talleres, quince retos y un banco de simulacro de 97 preguntas. **AZ-900** cubre los tres dominios con un caso guiado por cada uno de sus 57 objetivos, once talleres y retos y 69 preguntas de simulacro.
+
+Desde la revisión 8, cada uno de los 139 objetivos dispone de dos preguntas para la lectura y el final del tema. El perfil reserva una para cada uso y guarda la primera respuesta de lectura por separado. Los intentos anteriores conservan sus identificadores y su corrección. Las cuatro páginas introductorias sortean sus preguntas de la clase con la misma separación.
 
 El temario oficial consultado el 9 de diciembre de 2026 identifica los objetivos vigentes desde el 17 de abril de 2026. La tabla organiza los cinco dominios para planificación. Cada objetivo ya tiene un identificador, un resultado esperado y una lectura oficial en la matriz fechada. Cada fila abre la clase local con su caso práctico. Las preguntas remiten a esa sección mediante el mismo identificador. [Guía oficial de AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
 

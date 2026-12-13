@@ -908,3 +908,13 @@ pre {
     font-size: 12px;
   }
 }
+.page-check {
+  margin-top: 1.25rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+}
+.page-check .actions button {
+  white-space: normal;
+  text-align: start;
+  height: auto;
+}

@@ -39,6 +39,7 @@ function loadCourse(track: Track) {
     lesson: string;
   })[];
   const multiple = read("seleccion-multiple.json") as BankItem[];
+  const variants = read("variantes.json") as BankItem[];
   const sources: UnitSource[] = Object.keys(files)
     .filter((name) => /^az(?:900|104)-\d\d\.json$/.test(name))
     .sort()
@@ -100,7 +101,7 @@ function loadCourse(track: Track) {
     };
   });
 
-  return { units, questions, workshops, multiple, finalPools, practice };
+  return { units, questions, variants, workshops, multiple, finalPools, practice };
 }
 export const courses = {
   "AZ-900": loadCourse("AZ-900"),

@@ -130,6 +130,10 @@ export type Exam = {
   }[];
 };
 export type Profile = {
+  pageChecks?: Record<string, {
+    questionId: string;
+    result?: { selected: number; correct: number; feedback: string[] };
+  }>;
   workshopDrafts?: Record<string, { order: number[][]; values: number[]; guided: boolean }>;
   exercises?: ExerciseAttempt[];
   workshops?: Record<
@@ -154,6 +158,7 @@ export const emptyProfile = (): Profile => ({
 });
 export type Action = {
   type:
+    | "pageCheck"
     | "exerciseStart"
     | "exerciseApply"
     | "exerciseProbe"

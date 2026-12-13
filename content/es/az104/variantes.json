@@ -1,0 +1,1396 @@
+[
+  {
+    "id": "caso-104.01.01-v1",
+    "objective": "104.01.01",
+    "lesson": "az104-01",
+    "prompt": "Un grupo de seguridad ya tiene Reader. Antes de crear otra asignación para una nueva operadora, ¿qué comprobarías?",
+    "options": [
+      "La región del grupo de recursos",
+      "El tamaño de la VM que quiere consultar",
+      "Su pertenencia al grupo autorizado"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No determina si la persona integra el grupo.",
+      "No concede ni explica permisos.",
+      "Podría obtener lectura mediante la asignación existente."
+    ]
+  },
+  {
+    "id": "caso-104.01.02-v1",
+    "objective": "104.01.02",
+    "lesson": "az104-01",
+    "prompt": "Un grupo dinámico selecciona usuarios por departamento. Un traslado interno dejó a Marta en el grupo anterior. ¿Qué revisarías primero?",
+    "options": [
+      "El departamento y la regla dinámica",
+      "El nombre del grupo de recursos",
+      "El rol Reader de la VM"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La regla evalúa el valor del atributo para decidir la inclusión.",
+      "No alimenta la regla de pertenencia indicada.",
+      "Autoriza operaciones en Azure y no cambia el departamento."
+    ]
+  },
+  {
+    "id": "caso-104.01.03-v1",
+    "objective": "104.01.03",
+    "lesson": "az104-01",
+    "prompt": "Tras asignar licencias mediante un grupo, varios miembros muestran errores y el inventario indica cero unidades disponibles. ¿Qué comprobarías primero?",
+    "options": [
+      "Las unidades de licencia libres",
+      "La región de los grupos de recursos",
+      "Si los miembros tienen Contributor en la suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La pertenencia al grupo no crea unidades de licencia.",
+      "El problema indicado es de capacidad de licencias.",
+      "Ese rol de Azure no aumenta las licencias disponibles."
+    ]
+  },
+  {
+    "id": "caso-104.01.04-v1",
+    "objective": "104.01.04",
+    "lesson": "az104-01",
+    "prompt": "Una invitada ya canjeó su invitación, pero no puede leer el recurso del proyecto. ¿Qué falta revisar?",
+    "options": [
+      "La autorización de su identidad en el recurso",
+      "Volver a crear la invitación cada vez que lea",
+      "Trasladar el recurso al directorio de la invitada"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El canje incorpora la identidad, pero la lectura depende del acceso asignado.",
+      "El canje ya terminó y no sustituye una asignación.",
+      "La colaboración permite autorizarla en el directorio anfitrión."
+    ]
+  },
+  {
+    "id": "caso-104.01.05-v1",
+    "objective": "104.01.05",
+    "lesson": "az104-01",
+    "prompt": "SSPR está habilitado para un grupo piloto. Una integrante tiene licencia compatible pero nunca registró los métodos exigidos. ¿Qué acción falta?",
+    "options": [
+      "Completar el registro de métodos",
+      "Asignarle Contributor en una suscripción",
+      "Agregar una etiqueta al grupo piloto"
+    ],
+    "answer": 0,
+    "feedback": [
+      "SSPR necesita que el usuario pueda satisfacer la comprobación configurada.",
+      "Ese rol no registra métodos para SSPR.",
+      "Los metadatos no completan el registro."
+    ]
+  },
+  {
+    "id": "caso-104.02.01-v1",
+    "objective": "104.02.01",
+    "lesson": "az104-02",
+    "prompt": "Una aplicación solo debe descargar blobs con su identidad de Microsoft Entra. ¿Qué rol incorporado se ajusta a la tarea?",
+    "options": [
+      "Storage Blob Data Contributor",
+      "Storage Blob Data Reader",
+      "Reader"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Añade operaciones de escritura innecesarias.",
+      "Concede lectura en el plano de datos de blobs.",
+      "Permite consultar configuración sin conceder por sí solo lectura de blobs."
+    ]
+  },
+  {
+    "id": "caso-104.02.02-v1",
+    "objective": "104.02.02",
+    "lesson": "az104-02",
+    "prompt": "Un equipo debe inspeccionar una única VM sin ver las otras del grupo. ¿Dónde asignarías Reader?",
+    "options": [
+      "En esa VM",
+      "En el grupo de recursos",
+      "En la suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Es el ámbito más estrecho que satisface la tarea descrita.",
+      "Incluye las demás máquinas del grupo.",
+      "Amplía el acceso a muchos más recursos."
+    ]
+  },
+  {
+    "id": "caso-104.02.03-v1",
+    "objective": "104.02.03",
+    "lesson": "az104-02",
+    "prompt": "Se eliminó la asignación Reader directa de una usuaria, pero continúa leyendo. Su grupo tiene Reader en la suscripción. ¿Qué explica el resultado?",
+    "options": [
+      "La eliminación directa se convierte en una denegación",
+      "La VM guarda su propio usuario Reader local",
+      "La asignación heredada a través del grupo"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Quitar una asignación no crea una denegación.",
+      "La consulta al plano de administración se autoriza mediante Azure RBAC.",
+      "Los permisos efectivos pueden provenir de varias asignaciones."
+    ]
+  },
+  {
+    "id": "caso-104.03.01-v1",
+    "objective": "104.03.01",
+    "lesson": "az104-03",
+    "prompt": "Antes de bloquear despliegues, una organización quiere medir cuántos recursos incumplen una regla. ¿Qué efecto elegirías?",
+    "options": [
+      "Deny",
+      "Un bloqueo ReadOnly",
+      "Audit"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Puede bloquear solicitudes incompatibles.",
+      "Restringe operaciones, sin evaluar las condiciones de la directiva.",
+      "Permite evaluar incumplimientos sin denegar la solicitud."
+    ]
+  },
+  {
+    "id": "caso-104.03.02-v1",
+    "objective": "104.03.02",
+    "lesson": "az104-03",
+    "prompt": "Un operador puede modificar una VM, pero no borrarla. El grupo superior tiene un bloqueo CanNotDelete. ¿Dónde buscarías la causa?",
+    "options": [
+      "En el tamaño de la VM",
+      "En el nombre de la suscripción",
+      "En el bloqueo del grupo"
+    ],
+    "answer": 2,
+    "feedback": [
+      "El tamaño no impone ese bloqueo de administración.",
+      "El nombre no determina la autorización para borrar.",
+      "Su protección alcanza los recursos descendientes."
+    ]
+  },
+  {
+    "id": "caso-104.03.03-v1",
+    "objective": "104.03.03",
+    "lesson": "az104-03",
+    "prompt": "Etiquetaste un grupo con CentroCoste y querés comprobar que sus VM también tienen esa etiqueta. ¿Qué deberías hacer?",
+    "options": [
+      "Dar por etiquetadas todas las VM del grupo",
+      "Renombrar cada VM con el centro de coste",
+      "Consultar las etiquetas de cada VM"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Confunde jerarquía administrativa con herencia de etiquetas.",
+      "El nombre no añade la etiqueta solicitada.",
+      "La etiqueta del grupo no se copia automáticamente a sus recursos."
+    ]
+  },
+  {
+    "id": "caso-104.03.04-v1",
+    "objective": "104.03.04",
+    "lesson": "az104-03",
+    "prompt": "Dos componentes se eliminan juntos al retirar una prueba. ¿Qué criterio ayuda a elegir su grupo de recursos?",
+    "options": [
+      "Tener obligatoriamente la misma región",
+      "Tener que compartir la misma dirección IP",
+      "El ciclo de vida compartido"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Un grupo puede contener recursos de regiones distintas.",
+      "No es un requisito para pertenecer al grupo.",
+      "Permite gestionar y retirar como conjunto los recursos previstos."
+    ]
+  },
+  {
+    "id": "caso-104.03.05-v1",
+    "objective": "104.03.05",
+    "lesson": "az104-03",
+    "prompt": "La consola muestra otro identificador de suscripción que el autorizado para un despliegue. ¿Qué harías antes de crear recursos?",
+    "options": [
+      "Añadir una etiqueta después de desplegar",
+      "Corregir el contexto activo",
+      "Cambiar solamente el nombre local del script"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No evita crear el recurso en la suscripción equivocada.",
+      "El contexto determina dónde se ejecuta la operación.",
+      "No cambia el contexto activo."
+    ]
+  },
+  {
+    "id": "caso-104.03.06-v1",
+    "objective": "104.03.06",
+    "lesson": "az104-03",
+    "prompt": "Una alerta de presupuesto llegó al responsable, pero las VM siguen ejecutándose. ¿Qué conclusión es correcta?",
+    "options": [
+      "El presupuesto detuvo automáticamente las VM",
+      "La alerta demuestra que la factura es incorrecta",
+      "El presupuesto notificó el umbral"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Recibir una alerta no ejecuta ese cambio.",
+      "Señala una condición de gasto, no necesariamente un error.",
+      "Un presupuesto no apaga las cargas por sí solo."
+    ]
+  },
+  {
+    "id": "caso-104.03.07-v1",
+    "objective": "104.03.07",
+    "lesson": "az104-03",
+    "prompt": "Tres suscripciones de una división deben recibir las mismas asignaciones de gobierno, incluidas las que se añadan a la división. ¿Qué ámbito usarías?",
+    "options": [
+      "Un grupo de recursos de la primera suscripción",
+      "Una red emparejada entre las suscripciones",
+      "El grupo de administración de la división"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No contiene otras suscripciones.",
+      "La conectividad no crea una jerarquía de gobierno.",
+      "Permite aplicar gobierno a sus suscripciones descendientes."
+    ]
+  },
+  {
+    "id": "caso-104.04.01-v1",
+    "objective": "104.04.01",
+    "lesson": "az104-04",
+    "prompt": "Una identidad con permiso de lectura solo accede desde una de dos subredes. La cuenta usa redes seleccionadas y ambas subredes tienen endpoint de servicio. ¿Qué compararías?",
+    "options": [
+      "Las reglas de red de la cuenta",
+      "El nombre visible de la identidad en cada petición",
+      "La etiqueta de coste de cada subred"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La autorización de datos y las reglas de red se deben cumplir.",
+      "La identidad es la misma y la diferencia observada es la red.",
+      "La etiqueta no abre acceso a Storage."
+    ]
+  },
+  {
+    "id": "caso-104.04.02-v1",
+    "objective": "104.04.02",
+    "lesson": "az104-04",
+    "prompt": "Un colaborador debe descargar un blob durante una hora sin modificarlo. ¿Cómo limitarías su SAS?",
+    "options": [
+      "Al contenedor con lectura y escritura durante una semana",
+      "A toda la cuenta sin indicar un fin adecuado",
+      "Al blob, con lectura y vencimiento ajustado"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Excede los tres límites solicitados.",
+      "Amplía el alcance y la vigencia.",
+      "Acota recurso, operación y duración."
+    ]
+  },
+  {
+    "id": "caso-104.04.03-v1",
+    "objective": "104.04.03",
+    "lesson": "az104-04",
+    "prompt": "Se necesita modificar de forma central la vigencia de varias SAS de servicio para un contenedor. ¿Qué deberían referenciar al emitirlas?",
+    "options": [
+      "Una directiva de acceso almacenada del contenedor",
+      "Solo una etiqueta del contenedor",
+      "Un presupuesto de cuenta"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Las SAS de servicio vinculadas dependen de esa directiva.",
+      "Una etiqueta no define la vigencia de las SAS.",
+      "No controla tokens de acceso."
+    ]
+  },
+  {
+    "id": "caso-104.04.04-v1",
+    "objective": "104.04.04",
+    "lesson": "az104-04",
+    "prompt": "Una aplicación todavía utiliza la primera clave de una cuenta. Debés regenerarla conservando el acceso. ¿Qué harías antes?",
+    "options": [
+      "Probar la aplicación con la otra clave",
+      "Regenerar ambas claves juntas",
+      "Quitar el acceso de red antes de probar"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Así la regeneración de la primera no invalida la credencial que está en uso.",
+      "Se invalidarían ambas credenciales existentes.",
+      "La prueba quedaría bloqueada y no validaría la sustitución."
+    ]
+  },
+  {
+    "id": "caso-104.04.05-v1",
+    "objective": "104.04.05",
+    "lesson": "az104-04",
+    "prompt": "Un usuario llega al recurso compartido SMB con su identidad y tiene el rol adecuado sobre el recurso compartido, pero una carpeta le deniega lectura. ¿Qué capa revisarías?",
+    "options": [
+      "La suscripción seleccionada en el portal al leer el archivo",
+      "Los permisos del sistema de archivos de esa carpeta",
+      "La región de la cuenta en el nombre del archivo"
+    ],
+    "answer": 1,
+    "feedback": [
+      "El acceso SMB del usuario se evalúa en el plano de datos.",
+      "El acceso debe estar permitido tanto en el recurso compartido como en la carpeta.",
+      "No concede permiso sobre la carpeta."
+    ]
+  },
+  {
+    "id": "caso-104.05.01-v1",
+    "objective": "104.05.01",
+    "lesson": "az104-05",
+    "prompt": "El nombre propuesto para una cuenta de almacenamiento ya lo usa otra organización. ¿Qué debes cambiar para crearla?",
+    "options": [
+      "Crear un grupo de recursos con otro nombre",
+      "Usar el mismo nombre en otra región pública de Azure",
+      "Elegir otro nombre de cuenta disponible globalmente"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No libera el nombre global de la cuenta.",
+      "Cambiar de región no elimina la colisión del nombre.",
+      "El nombre forma parte del punto de conexión del servicio."
+    ]
+  },
+  {
+    "id": "caso-104.05.02-v1",
+    "objective": "104.05.02",
+    "lesson": "az104-05",
+    "prompt": "La aplicación debe leer la réplica secundaria de una cuenta con redundancia geográfica antes de una conmutación. ¿Qué propiedad debería ofrecer la opción elegida?",
+    "options": [
+      "Acceso de lectura a la región secundaria",
+      "Únicamente redundancia local",
+      "Solo copias entre zonas de la región primaria"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Las variantes con acceso de lectura permiten usar el endpoint secundario.",
+      "No proporciona la réplica regional solicitada.",
+      "La protección zonal no equivale a lectura en otra región."
+    ]
+  },
+  {
+    "id": "caso-104.05.03-v1",
+    "objective": "104.05.03",
+    "lesson": "az104-05",
+    "prompt": "Solo los blobs de bloques del prefijo facturas/ deben replicarse entre dos contenedores compatibles. ¿Dónde expresarías esa selección?",
+    "options": [
+      "En una etiqueta del grupo de recursos",
+      "En el nombre de la suscripción de destino",
+      "En el filtro de la regla de replicación"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Las etiquetas de gestión no filtran la replicación de objetos.",
+      "No selecciona blobs del origen.",
+      "La regla vincula contenedores y selecciona los objetos de ese prefijo."
+    ]
+  },
+  {
+    "id": "caso-104.05.04-v1",
+    "objective": "104.05.04",
+    "lesson": "az104-05",
+    "prompt": "Una cuenta usa una clave administrada por el cliente y perdió el acceso a esa clave. ¿Qué dependencia revisarías?",
+    "options": [
+      "La frecuencia de copia de los archivos",
+      "La clave y los permisos de Storage",
+      "El rol Reader del usuario que mira las métricas"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La programación de copias no restituye acceso a la clave.",
+      "El servicio necesita poder usar la clave configurada.",
+      "No autoriza a la identidad de Storage a usar la clave."
+    ]
+  },
+  {
+    "id": "caso-104.05.05-v1",
+    "objective": "104.05.05",
+    "lesson": "az104-05",
+    "prompt": "Vas a copiar objetos con AzCopy. Podés ver la cuenta en el portal, pero la subida con Entra recibe una denegación. ¿Qué permiso comprobarías?",
+    "options": [
+      "La posibilidad de editar etiquetas del grupo",
+      "Escritura en el plano de datos del destino",
+      "Solo lectura de la configuración de la cuenta"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Los metadatos de administración no conceden escritura de blobs.",
+      "Listar la cuenta en administración no otorga permiso para subir blobs.",
+      "Esa lectura no autoriza la escritura de datos."
+    ]
+  },
+  {
+    "id": "caso-104.06.01-v1",
+    "objective": "104.06.01",
+    "lesson": "az104-06",
+    "prompt": "Una aplicación exige montar una ruta SMB compartida desde varios equipos. ¿Qué objeto crearías en una cuenta compatible?",
+    "options": [
+      "Un contenedor Blob privado",
+      "Una cola de mensajes",
+      "Un recurso compartido de Files"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Almacena objetos y no es el recurso compartido SMB solicitado.",
+      "Sirve para comunicación asíncrona.",
+      "Expone un sistema de archivos compartido."
+    ]
+  },
+  {
+    "id": "caso-104.06.02-v1",
+    "objective": "104.06.02",
+    "lesson": "az104-06",
+    "prompt": "Un conjunto de blobs debe admitir acceso autenticado sin habilitar lectura anónima del contenedor. ¿Qué configurarías?",
+    "options": [
+      "Permitir lectura pública de cada blob",
+      "Acceso privado con autorización",
+      "Acceso anónimo a todo el contenedor"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Permitiría leer objetos sin la autenticación exigida.",
+      "Se exige autorización para los datos.",
+      "Contradice el requisito de autenticación."
+    ]
+  },
+  {
+    "id": "caso-104.06.03-v1",
+    "objective": "104.06.03",
+    "lesson": "az104-06",
+    "prompt": "Un blob archivado se necesita para una investigación. ¿Qué paso permite volver a leer el contenido?",
+    "options": [
+      "Rehidratarlo a un nivel en línea",
+      "Asignar otra etiqueta de coste",
+      "Cambiar únicamente el nombre mostrado del contenedor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Archive requiere recuperación antes de leer el contenido.",
+      "No cambia el nivel ni la disponibilidad.",
+      "El nombre no rehidrata el blob."
+    ]
+  },
+  {
+    "id": "caso-104.06.04-v1",
+    "objective": "104.06.04",
+    "lesson": "az104-06",
+    "prompt": "Se borró un contenedor completo y el borrado recuperable de contenedores estaba activo. ¿Qué dato comprobarías antes de intentar recuperarlo?",
+    "options": [
+      "Solo la fecha en que se creó la suscripción",
+      "El vencimiento de la retención",
+      "Solo si los blobs actuales tienen acceso público"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No determina el vencimiento de la retención.",
+      "La recuperación depende de que la protección siga vigente para esa eliminación.",
+      "El acceso anónimo no conserva contenedores eliminados."
+    ]
+  },
+  {
+    "id": "caso-104.06.05-v1",
+    "objective": "104.06.05",
+    "lesson": "az104-06",
+    "prompt": "Alguien sobrescribió un archivo de Azure Files. El recurso compartido sigue existiendo y hay una instantánea anterior. ¿Qué usarías?",
+    "options": [
+      "La copia del archivo en la instantánea",
+      "El borrado recuperable del recurso compartido completo",
+      "La papelera de la suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite recuperar el contenido anterior del archivo.",
+      "Ese mecanismo protege la eliminación del recurso compartido.",
+      "No es el mecanismo de recuperación descrito para el archivo."
+    ]
+  },
+  {
+    "id": "caso-104.06.06-v1",
+    "objective": "104.06.06",
+    "lesson": "az104-06",
+    "prompt": "Solo los blobs bajo exportaciones/ deben cambiar de nivel al alcanzar una antigüedad definida. ¿Qué combina la regla de ciclo de vida?",
+    "options": [
+      "Una etiqueta de suscripción y un presupuesto",
+      "Un bloqueo de eliminación sobre toda la cuenta",
+      "Filtro de prefijo, condición temporal y acción de cambio de nivel"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Controlan clasificación y gasto, sin ejecutar la transición.",
+      "No selecciona esos objetos ni cambia su nivel.",
+      "Los tres componentes delimitan objetos, momento y operación."
+    ]
+  },
+  {
+    "id": "caso-104.06.07-v1",
+    "objective": "104.06.07",
+    "lesson": "az104-06",
+    "prompt": "El versionado ya estaba habilitado cuando se sobrescribió un blob. ¿Qué buscarías para recuperar el contenido anterior?",
+    "options": [
+      "El ID de la versión previa",
+      "El nombre del grupo de administración",
+      "Una SAS con mayor duración"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Permite seleccionar y recuperar el estado anterior del blob.",
+      "No representa las revisiones de un objeto.",
+      "Amplía acceso, sin generar una versión anterior."
+    ]
+  },
+  {
+    "id": "caso-104.07.01-v1",
+    "objective": "104.07.01",
+    "lesson": "az104-07",
+    "prompt": "Un segundo recurso necesita el identificador del primero. ¿Qué relación debes interpretar en una plantilla?",
+    "options": [
+      "El nombre del archivo local",
+      "La referencia al recurso y la dependencia de despliegue",
+      "Solo el orden visual de los bloques de texto"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No expresa dependencias entre recursos.",
+      "Determinan de dónde proviene el valor y qué debe existir antes.",
+      "El orden de escritura por sí solo no garantiza el orden de aprovisionamiento."
+    ]
+  },
+  {
+    "id": "caso-104.07.02-v1",
+    "objective": "104.07.02",
+    "lesson": "az104-07",
+    "prompt": "Una plantilla ARM usa un parámetro de tamaño y el equipo quiere desplegar otra capacidad sin cambiar la definición del recurso. ¿Qué ajustarías?",
+    "options": [
+      "El nombre del parámetro solo en su declaración",
+      "El texto descriptivo de una salida",
+      "El valor suministrado al parámetro de tamaño"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Rompería las referencias al nombre original.",
+      "No cambia el tamaño desplegado.",
+      "La plantilla ya conecta esa entrada con la propiedad del recurso."
+    ]
+  },
+  {
+    "id": "caso-104.07.03-v1",
+    "objective": "104.07.03",
+    "lesson": "az104-07",
+    "prompt": "Un archivo Bicep declara una cuenta con un nombre simbólico. Otro recurso necesita su identificador. ¿Qué referencia mantiene la relación declarativa?",
+    "options": [
+      "El nombre del archivo local como identificador",
+      "La propiedad id del recurso simbólico",
+      "Una cadena fija con el ID de producción"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No identifica un recurso de Azure.",
+      "Se usa el recurso declarado para obtener su identificador.",
+      "Puede apuntar al entorno equivocado al reutilizar el archivo."
+    ]
+  },
+  {
+    "id": "caso-104.07.04-v1",
+    "objective": "104.07.04",
+    "lesson": "az104-07",
+    "prompt": "Un despliegue terminó con error después de crear parte de los recursos. ¿Qué inspeccionarías antes de repetirlo?",
+    "options": [
+      "Las etiquetas de todos los usuarios",
+      "El historial de operaciones",
+      "Solo el nombre de la suscripción"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No describen el estado de las operaciones.",
+      "Revelan qué operación falló y qué recursos se aprovisionaron.",
+      "No muestra el detalle del fallo."
+    ]
+  },
+  {
+    "id": "caso-104.07.05-v1",
+    "objective": "104.07.05",
+    "lesson": "az104-07",
+    "prompt": "Acabás de convertir una plantilla ARM exportada a Bicep. ¿Qué harías antes de reutilizarla en otro entorno?",
+    "options": [
+      "Desplegar directamente conservando todos los identificadores",
+      "Eliminar sin revisar todas las dependencias",
+      "Revisar referencias, parámetros y valores específicos del origen"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Puede mantener referencias del entorno original.",
+      "Podría romper el orden y las relaciones necesarias.",
+      "La conversión requiere validar el resultado para el nuevo destino."
+    ]
+  },
+  {
+    "id": "caso-104.08.01-v1",
+    "objective": "104.08.01",
+    "lesson": "az104-08",
+    "prompt": "Una VM nueva arrancará desde una imagen de Linux, pero también debe conectarse a la subred Aplicaciones. ¿Qué dependencia comprobarías?",
+    "options": [
+      "Una segunda copia de la imagen",
+      "Una etiqueta con el nombre Aplicaciones",
+      "La NIC asociada a Aplicaciones"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No conecta la VM a la subred.",
+      "No configura la interfaz.",
+      "La imagen no establece la conexión de red."
+    ]
+  },
+  {
+    "id": "caso-104.08.02-v1",
+    "objective": "104.08.02",
+    "lesson": "az104-08",
+    "prompt": "Una política exige cifrado en el host para una VM nueva. ¿Qué revisarías antes de elegir el tamaño?",
+    "options": [
+      "Solo que el disco tenga un nombre corporativo",
+      "Solo la pertenencia al grupo de recursos",
+      "El soporte de cifrado del tamaño"
+    ],
+    "answer": 2,
+    "feedback": [
+      "El nombre no habilita cifrado en el host.",
+      "El grupo no demuestra compatibilidad del tamaño.",
+      "Es necesario elegir una combinación compatible y activar la opción."
+    ]
+  },
+  {
+    "id": "caso-104.08.03-v1",
+    "objective": "104.08.03",
+    "lesson": "az104-08",
+    "prompt": "Dos suscripciones activas tienen cuotas suficientes y permisos adecuados, pero pertenecen a directorios Entra distintos. ¿Admiten un traslado administrativo directo de la VM entre ellas mediante ARM?",
+    "options": [
+      "Sí, si la VM conserva su región",
+      "No, el traslado entre suscripciones exige el mismo inquilino",
+      "Sí, basta con agregar la NIC al traslado"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Mantener la región tampoco elimina el requisito de directorio.",
+      "Los permisos y las cuotas no eliminan ese prerrequisito.",
+      "Las dependencias son otro requisito, no sustituyen el de inquilino."
+    ]
+  },
+  {
+    "id": "caso-104.08.04-v1",
+    "objective": "104.08.04",
+    "lesson": "az104-08",
+    "prompt": "Una VM debe pasar a un tamaño que no está disponible en su clúster actual. ¿Qué posible impacto planificarías?",
+    "options": [
+      "Una posible desasignación",
+      "Únicamente un cambio de etiqueta",
+      "Un cambio siempre transparente sin reinicio"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Puede ser necesario reasignar capacidad para usar el otro tamaño.",
+      "El tamaño modifica recursos de cómputo.",
+      "La operación de tamaño puede interrumpir la VM."
+    ]
+  },
+  {
+    "id": "caso-104.08.05-v1",
+    "objective": "104.08.05",
+    "lesson": "az104-08",
+    "prompt": "Una aplicación necesita un volumen adicional que sobreviva a la reasignación de la VM. ¿Qué opción usarías?",
+    "options": [
+      "Añadir memoria RAM a la VM",
+      "Adjuntar un disco de datos persistente",
+      "Guardar todo en el disco temporal local"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No proporciona almacenamiento persistente.",
+      "El disco de datos permanece separado del almacenamiento temporal del host.",
+      "Su contenido puede perderse cuando cambia el host."
+    ]
+  },
+  {
+    "id": "caso-104.08.06-v1",
+    "objective": "104.08.06",
+    "lesson": "az104-08",
+    "prompt": "Una aplicación con varias VM debe tolerar la caída completa de una zona. ¿Cómo las distribuirías en una región compatible?",
+    "options": [
+      "Todas en una única zona con nombres diferentes",
+      "Todas dentro de una VM con más CPU",
+      "En zonas de disponibilidad diferentes"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Los nombres no aíslan el fallo zonal.",
+      "Una sola instancia sigue siendo un punto de fallo.",
+      "La distribución separa las instancias entre zonas físicas."
+    ]
+  },
+  {
+    "id": "caso-104.08.07-v1",
+    "objective": "104.08.07",
+    "lesson": "az104-08",
+    "prompt": "Se espera que un conjunto de escalado agregue instancias cuando aumente la demanda. ¿Qué comprobarías después de la prueba de carga?",
+    "options": [
+      "Solo el tamaño del disco del sistema",
+      "Solo el nombre del conjunto",
+      "La regla y el recuento de instancias"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No demuestra que aumentó el número de instancias.",
+      "No refleja su capacidad efectiva.",
+      "Hay que contrastar la condición configurada con el cambio observado."
+    ]
+  },
+  {
+    "id": "caso-104.09.01-v1",
+    "objective": "104.09.01",
+    "lesson": "az104-09",
+    "prompt": "Un servicio debe descargar imágenes privadas desde ACR sin poder publicar otras. ¿Qué concederías en la configuración de permisos correspondiente?",
+    "options": [
+      "Permiso de extracción para la identidad de la carga",
+      "Credenciales de administración del registro",
+      "Permiso exclusivo para editar etiquetas de la suscripción"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La carga necesita leer imágenes y no necesita publicarlas.",
+      "Permiten operaciones más amplias que la extracción necesaria.",
+      "No autoriza la descarga de imágenes."
+    ]
+  },
+  {
+    "id": "caso-104.09.02-v1",
+    "objective": "104.09.02",
+    "lesson": "az104-09",
+    "prompt": "Un contenedor de Azure Container Instances no arranca al usar una imagen privada. ¿Qué comprobarías antes de aumentar memoria?",
+    "options": [
+      "La existencia de una ranura de App Service",
+      "El número de zonas DNS públicas de la suscripción",
+      "La referencia de imagen y las credenciales de extracción"
+    ],
+    "answer": 2,
+    "feedback": [
+      "ACI no necesita una ranura de App Service.",
+      "No demuestra que ACI pueda descargar esa imagen.",
+      "La plataforma debe localizar y descargar la imagen para iniciarlo."
+    ]
+  },
+  {
+    "id": "caso-104.09.03-v1",
+    "objective": "104.09.03",
+    "lesson": "az104-09",
+    "prompt": "Después de publicar una nueva imagen en Container Apps continúa llegando tráfico a una versión anterior. ¿Qué revisarías?",
+    "options": [
+      "Solo las etiquetas del grupo de recursos",
+      "El número de cuentas de almacenamiento",
+      "El tráfico asignado a cada revisión"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No controlan el reparto entre revisiones.",
+      "No identifica la revisión que atiende las solicitudes.",
+      "Una revisión publicada puede recibir solo parte del tráfico o ninguno."
+    ]
+  },
+  {
+    "id": "caso-104.09.04-v1",
+    "objective": "104.09.04",
+    "lesson": "az104-09",
+    "prompt": "Un servicio HTTP en Container Apps debe ajustar el número de réplicas con la demanda. ¿Qué configurarías?",
+    "options": [
+      "Solo más memoria en una réplica fija",
+      "Reglas de escalado y límites de réplicas",
+      "Solo una etiqueta con el valor máximo"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Cambia capacidad individual sin ajustar la cantidad de réplicas.",
+      "Controlan cuándo escalar y hasta qué capacidad.",
+      "Una etiqueta no actúa como regla."
+    ]
+  },
+  {
+    "id": "caso-104.10.01-v1",
+    "objective": "104.10.01",
+    "lesson": "az104-10",
+    "prompt": "Dos aplicaciones deben hospedarse en regiones distintas. ¿Qué restricción del plan de App Service es relevante?",
+    "options": [
+      "Cada plan se crea en una región",
+      "Cada aplicación debe estar en otra suscripción",
+      "El dominio DNS determina la región del plan"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Se necesitan planes en las regiones correspondientes.",
+      "La separación regional no exige suscripciones diferentes.",
+      "El nombre público no traslada el plan."
+    ]
+  },
+  {
+    "id": "caso-104.10.02-v1",
+    "objective": "104.10.02",
+    "lesson": "az104-10",
+    "prompt": "Todas las instancias de un plan tienen poca memoria para ejecutar un único proceso. ¿Qué cambio aumenta memoria por instancia?",
+    "options": [
+      "Añadir instancias del mismo tamaño",
+      "Agregar un dominio personalizado",
+      "Escalar verticalmente"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Distribuye carga pero no amplía la memoria de ese único proceso.",
+      "No modifica la capacidad.",
+      "Cambia la capacidad de cada instancia."
+    ]
+  },
+  {
+    "id": "caso-104.10.03-v1",
+    "objective": "104.10.03",
+    "lesson": "az104-10",
+    "prompt": "Una aplicación recién publicada en App Service no inicia con su runtime previsto. ¿Qué verificarías primero?",
+    "options": [
+      "La lista de grupos de administración",
+      "Solo el precio del certificado TLS",
+      "El runtime y el log de inicio"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No indica qué runtime ejecuta la aplicación.",
+      "No sirve para diagnosticar su arranque.",
+      "Permiten contrastar el entorno de ejecución con lo que necesita la aplicación."
+    ]
+  },
+  {
+    "id": "caso-104.10.04-v1",
+    "objective": "104.10.04",
+    "lesson": "az104-10",
+    "prompt": "El dominio personalizado ya apunta a la aplicación, pero el certificado presentado no corresponde al nombre. ¿Qué revisarías?",
+    "options": [
+      "La vinculación TLS del host",
+      "Solo el escalado automático del plan",
+      "La etiqueta de propietario del recurso"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El dominio necesita una vinculación con un certificado válido para él.",
+      "El número de instancias no asocia el certificado al host.",
+      "No interviene en la negociación TLS."
+    ]
+  },
+  {
+    "id": "caso-104.10.05-v1",
+    "objective": "104.10.05",
+    "lesson": "az104-10",
+    "prompt": "Antes de asociar tienda.ejemplo.com a App Service, ¿qué control corresponde al propietario del dominio?",
+    "options": [
+      "Crear un segundo nombre de grupo de recursos",
+      "Publicar los registros DNS que exige la validación",
+      "Cambiar el tamaño del plan"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No modifica los registros del dominio.",
+      "Acreditan el control del dominio y permiten configurar el nombre.",
+      "El tamaño por sí solo no acredita la propiedad del dominio."
+    ]
+  },
+  {
+    "id": "caso-104.10.06-v1",
+    "objective": "104.10.06",
+    "lesson": "az104-10",
+    "prompt": "Una copia programada de App Service aparece configurada. ¿Qué evidencia aporta confianza en que podrá usarse?",
+    "options": [
+      "Una restauración funcional de prueba",
+      "Solo la presencia del botón de copia",
+      "La fecha de creación del plan"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Comprueba que los datos de la copia permiten recuperar el servicio esperado.",
+      "No demuestra que la copia sea utilizable.",
+      "No indica el estado del respaldo ni de la restauración."
+    ]
+  },
+  {
+    "id": "caso-104.10.07-v1",
+    "objective": "104.10.07",
+    "lesson": "az104-10",
+    "prompt": "Una aplicación necesita iniciar conexiones hacia una base privada en la VNet. ¿Qué característica de App Service examinarías?",
+    "options": [
+      "Solo un endpoint privado entrante de la aplicación",
+      "Solo un nombre de dominio personalizado",
+      "La integración de salida con la red virtual"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Facilita conexiones hacia la aplicación y no configura esa salida.",
+      "No crea conectividad privada de salida.",
+      "La conexión parte de la aplicación hacia la red."
+    ]
+  },
+  {
+    "id": "caso-104.10.08-v1",
+    "objective": "104.10.08",
+    "lesson": "az104-10",
+    "prompt": "Una cadena de conexión debe quedar vinculada al entorno de pruebas durante un intercambio de ranuras. ¿Qué harías?",
+    "options": [
+      "Cambiar solo el nombre de la ranura",
+      "Fijarla como ajuste de ranura",
+      "Almacenarla como ajuste intercambiable común"
+    ],
+    "answer": 1,
+    "feedback": [
+      "El nombre no fija el comportamiento de esa configuración.",
+      "Así el valor permanece asociado a esa ranura.",
+      "Podría viajar con el intercambio y apuntar al destino equivocado."
+    ]
+  },
+  {
+    "id": "caso-104.11.01-v1",
+    "objective": "104.11.01",
+    "lesson": "az104-11",
+    "prompt": "Una subred IPv4 convencional /28 debe alojar doce interfaces con una IP por interfaz. ¿Alcanza?",
+    "options": [
+      "No, quedan once direcciones utilizables",
+      "Sí, quedan catorce direcciones utilizables",
+      "Sí, quedan dieciséis direcciones utilizables"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Hay 16 direcciones totales y Azure reserva cinco.",
+      "Restar solo red y difusión omite las otras reservas de Azure.",
+      "Cuenta como utilizables las direcciones reservadas."
+    ]
+  },
+  {
+    "id": "caso-104.11.02-v1",
+    "objective": "104.11.02",
+    "lesson": "az104-11",
+    "prompt": "Dos VNet de proyectos distintos usan exactamente 10.8.0.0/16 y quieren emparejarse directamente. ¿Qué requisito deben resolver?",
+    "options": [
+      "Eliminar el solapamiento de rangos",
+      "Las dos redes deben llevar la misma etiqueta",
+      "Basta con añadir una regla NSG permisiva"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El prefijo idéntico impide ese emparejamiento directo.",
+      "La etiqueta no corrige el solapamiento.",
+      "La regla no modifica los espacios de direcciones."
+    ]
+  },
+  {
+    "id": "caso-104.11.03-v1",
+    "objective": "104.11.03",
+    "lesson": "az104-11",
+    "prompt": "Se creó una IP pública para el frontend de un balanceador, pero los clientes siguen usando la IP anterior. ¿Qué verificarías?",
+    "options": [
+      "La IP asociada al frontend",
+      "El grupo de administración del cliente",
+      "El tamaño del disco de cada backend"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Crear el recurso IP no lo conecta automáticamente al frontend deseado.",
+      "No identifica la asociación del frontend.",
+      "No asigna la dirección pública."
+    ]
+  },
+  {
+    "id": "caso-104.11.04-v1",
+    "objective": "104.11.04",
+    "lesson": "az104-11",
+    "prompt": "Una tabla de rutas contiene el siguiente salto correcto, pero la subred origen sigue usando la ruta anterior. ¿Qué comprobarías?",
+    "options": [
+      "El nombre del usuario de la VM destino",
+      "Solo los registros DNS del destino",
+      "La asociación de la tabla a la subred y las rutas efectivas"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No determina el siguiente salto.",
+      "Resuelven nombres, pero no aplican la tabla a la subred.",
+      "La definición debe aplicarse en el origen y prevalecer para el destino."
+    ]
+  },
+  {
+    "id": "caso-104.11.05-v1",
+    "objective": "104.11.05",
+    "lesson": "az104-11",
+    "prompt": "Una VM conecta por IP al servicio previsto, pero falla por nombre. ¿Qué probarías primero desde esa VM?",
+    "options": [
+      "Aumentar la capacidad de CPU del destino",
+      "Cambiar todas las rutas antes de consultar DNS",
+      "La respuesta DNS desde la VM"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No explica por sí sola el fallo exclusivo por nombre.",
+      "La conexión por la IP prevista ya funciona.",
+      "La diferencia entre las dos pruebas aísla la resolución como primera hipótesis."
+    ]
+  },
+  {
+    "id": "caso-104.12.01-v1",
+    "objective": "104.12.01",
+    "lesson": "az104-12",
+    "prompt": "Las IP de los servidores web cambian, pero las reglas NSG deben seguir identificando a ese conjunto de interfaces. ¿Qué usarías?",
+    "options": [
+      "Una etiqueta contable del grupo de recursos",
+      "Una zona de disponibilidad como rol RBAC",
+      "Un grupo de seguridad de aplicaciones como origen o destino"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No funciona como grupo de interfaces en una regla NSG.",
+      "No representa un conjunto de interfaces en el filtrado.",
+      "El ASG representa el conjunto de interfaces en reglas compatibles."
+    ]
+  },
+  {
+    "id": "caso-104.12.02-v1",
+    "objective": "104.12.02",
+    "lesson": "az104-12",
+    "prompt": "La subred permite una conexión entrante y el NSG de la interfaz la deniega. ¿Qué resultado esperarías para una conexión nueva?",
+    "options": [
+      "Siempre se permite por la regla de subred",
+      "Se decide por orden alfabético de los NSG",
+      "La interfaz bloquea la conexión"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Permitir en un ámbito no anula la denegación en el otro.",
+      "Los nombres no fijan el resultado.",
+      "El tráfico debe superar los NSG de ambos ámbitos."
+    ]
+  },
+  {
+    "id": "caso-104.12.03-v1",
+    "objective": "104.12.03",
+    "lesson": "az104-12",
+    "prompt": "El equipo debe administrar una VM por RDP sin asignarle IP pública propia. ¿Qué servicio evaluarías?",
+    "options": [
+      "Solo una zona DNS pública",
+      "Azure Bastion con conectividad hacia la VM",
+      "Una IP pública directamente asociada a la VM"
+    ],
+    "answer": 1,
+    "feedback": [
+      "DNS no establece una sesión administrativa.",
+      "Permite llegar administrativamente a la VM por su IP privada.",
+      "Contradice el requisito."
+    ]
+  },
+  {
+    "id": "caso-104.12.04-v1",
+    "objective": "104.12.04",
+    "lesson": "az104-12",
+    "prompt": "Se habilitó el endpoint de servicio de Storage en una subred. La cuenta usa redes seleccionadas y todavía deniega acceso. ¿Qué falta comprobar?",
+    "options": [
+      "Que todos los clientes tengan IP pública individual",
+      "La subred admitida por la cuenta",
+      "Que la subred tenga el mismo nombre que la cuenta"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No es el requisito del endpoint de servicio.",
+      "El endpoint de la subred y la autorización de red del servicio deben corresponderse.",
+      "La coincidencia de nombres no autoriza el acceso."
+    ]
+  },
+  {
+    "id": "caso-104.12.05-v1",
+    "objective": "104.12.05",
+    "lesson": "az104-12",
+    "prompt": "Un endpoint privado ya está aprobado, pero una VM resuelve el nombre del servicio a una dirección pública. ¿Qué revisarías?",
+    "options": [
+      "Solo el tamaño de la interfaz del cliente",
+      "Solo un rol Reader en la cuenta",
+      "La zona DNS privada, su registro y la resolución desde la VNet"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No modifica la resolución del nombre.",
+      "Autoriza consultas de administración y no configura DNS.",
+      "El cliente debe resolver el nombre hacia la IP privada prevista."
+    ]
+  },
+  {
+    "id": "caso-104.13.01-v1",
+    "objective": "104.13.01",
+    "lesson": "az104-13",
+    "prompt": "Una zona pública ya tiene un registro correcto en Azure DNS, pero los resolutores externos consultan otros servidores. ¿Qué revisarías?",
+    "options": [
+      "Solo el tamaño de la VM que recibe tráfico",
+      "La delegación de la zona",
+      "Solo el nombre del grupo de recursos"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No cambia la delegación DNS.",
+      "Debe dirigir las consultas a los servidores autoritativos de Azure DNS.",
+      "No determina qué servidores son autoritativos."
+    ]
+  },
+  {
+    "id": "caso-104.13.02-v1",
+    "objective": "104.13.02",
+    "lesson": "az104-13",
+    "prompt": "Una API debe distribuir tráfico entre varias VM y ser accesible únicamente desde redes privadas conectadas. ¿Qué frontend elegirías?",
+    "options": [
+      "Una sonda sin frontend",
+      "Una IP privada de un balanceador interno",
+      "Una IP pública de un balanceador público"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La sonda evalúa salud y no recibe conexiones de clientes.",
+      "El frontend interno recibe conexiones en la red privada.",
+      "Publica un frontend externo innecesario."
+    ]
+  },
+  {
+    "id": "caso-104.13.03-v1",
+    "objective": "104.13.03",
+    "lesson": "az104-13",
+    "prompt": "Solo una VM del backend deja de recibir tráfico. El balanceador la marca no saludable. ¿Qué probarías primero?",
+    "options": [
+      "La respuesta local a la sonda",
+      "Cambiar el DNS público de toda la aplicación",
+      "Añadir etiquetas al balanceador"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Una sonda fallida puede retirar ese backend del reparto.",
+      "No explica que solo un backend falle su comprobación.",
+      "No restablece la respuesta de la sonda."
+    ]
+  },
+  {
+    "id": "caso-104.14.01-v1",
+    "objective": "104.14.01",
+    "lesson": "az104-14",
+    "prompt": "La CPU media de todas las instancias parece normal, pero una se satura. ¿Cómo estudiarías esa hipótesis?",
+    "options": [
+      "Desglosar la CPU por instancia",
+      "Agrupar más instancias en un único promedio",
+      "Cambiar únicamente la etiqueta del gráfico"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La agregación global puede ocultar una instancia saturada.",
+      "Oculta aún más la diferencia.",
+      "No cambia las series ni la agregación."
+    ]
+  },
+  {
+    "id": "caso-104.14.02-v1",
+    "objective": "104.14.02",
+    "lesson": "az104-14",
+    "prompt": "Un recurso genera eventos, pero la categoría necesaria no llega a Log Analytics. ¿Qué configurarías?",
+    "options": [
+      "Únicamente una etiqueta con el nombre del área",
+      "Una configuración de diagnóstico con esa categoría y el área de trabajo correcta",
+      "Solo un grupo de acciones"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La etiqueta no envía datos.",
+      "La categoría seleccionada y el destino determinan el envío.",
+      "Notifica cuando se activa una alerta, sin enrutar esos registros."
+    ]
+  },
+  {
+    "id": "caso-104.14.03-v1",
+    "objective": "104.14.03",
+    "lesson": "az104-14",
+    "prompt": "Se investiga un intervalo de quince minutos, pero la consulta de registros solo mira la última hora actual y el incidente fue ayer. ¿Qué ajustarías primero?",
+    "options": [
+      "Los permisos de edición de la VM antes de consultar",
+      "El nombre de la regla de alerta",
+      "El rango temporal de la consulta"
+    ],
+    "answer": 2,
+    "feedback": [
+      "No corrigen una ventana temporal equivocada.",
+      "No determina qué registros incluye la consulta.",
+      "Debe incluir el período en que ocurrió el incidente."
+    ]
+  },
+  {
+    "id": "caso-104.14.04-v1",
+    "objective": "104.14.04",
+    "lesson": "az104-14",
+    "prompt": "Una alerta se activa correctamente pero el correo llega al equipo equivocado. ¿Qué revisarías primero?",
+    "options": [
+      "El tamaño de la VM supervisada",
+      "El grupo de acciones",
+      "El umbral de la métrica"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No define el destino de la notificación.",
+      "El grupo define a quién y cómo notificar.",
+      "El disparo ya funciona y cambiar el umbral no corrige destinatarios."
+    ]
+  },
+  {
+    "id": "caso-104.14.05-v1",
+    "objective": "104.14.05",
+    "lesson": "az104-14",
+    "prompt": "Un operador necesita una vista de rendimiento de varias VM y faltan datos de una de ellas. ¿Qué verificarías?",
+    "options": [
+      "Que la VM esté incorporada a la supervisión y envíe la telemetría requerida",
+      "Que todas tengan el mismo nombre",
+      "Que se haya aumentado el disco del sistema"
+    ],
+    "answer": 0,
+    "feedback": [
+      "La vista depende de la recopilación de datos de esa máquina.",
+      "Los nombres no habilitan la recopilación.",
+      "No demuestra que se envíe telemetría."
+    ]
+  },
+  {
+    "id": "caso-104.14.06-v1",
+    "objective": "104.14.06",
+    "lesson": "az104-14",
+    "prompt": "Se necesita observar la latencia TCP entre dos extremos durante varias jornadas. ¿Qué mecanismo encaja?",
+    "options": [
+      "Un cambio de prioridad NSG sin medición posterior",
+      "Connection Monitor con pruebas periódicas",
+      "Una única consulta de siguiente salto"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Modifica filtrado sin generar la serie de latencias.",
+      "Conserva observaciones de disponibilidad y latencia a lo largo del tiempo.",
+      "Describe la ruta en un momento puntual."
+    ]
+  },
+  {
+    "id": "caso-104.15.01-v1",
+    "objective": "104.15.01",
+    "lesson": "az104-15",
+    "prompt": "Se quiere respaldar una VM de Azure en un almacén de Recovery Services. ¿Qué comprobarías antes de asociar la protección?",
+    "options": [
+      "La compatibilidad de la carga y la región del almacén con la VM",
+      "Que el nombre del almacén sea idéntico al de la VM",
+      "Solo la región del navegador del administrador"
+    ],
+    "answer": 0,
+    "feedback": [
+      "El almacén debe ser válido para el tipo y ubicación de la carga.",
+      "No es un requisito de protección.",
+      "La ubicación del navegador no determina la del respaldo."
+    ]
+  },
+  {
+    "id": "caso-104.15.02-v1",
+    "objective": "104.15.02",
+    "lesson": "az104-15",
+    "prompt": "Se va a proteger una carga con Azure Backup. Antes de crear un Backup vault en lugar de un almacén de Recovery Services, ¿qué hay que confirmar?",
+    "options": [
+      "Que ese tipo de carga admite Backup vault",
+      "Que ambos almacenes tengan el mismo nombre",
+      "Que haya un NSG en cada subred"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Los dos tipos de almacén tienen matrices de compatibilidad diferentes.",
+      "Los nombres no hacen compatibles los tipos de carga.",
+      "No determina el tipo de almacén admitido."
+    ]
+  },
+  {
+    "id": "caso-104.15.03-v1",
+    "objective": "104.15.03",
+    "lesson": "az104-15",
+    "prompt": "Auditoría exige recuperar datos de hace treinta días. Hoy se crea un punto diario, pero cada punto se elimina a los siete días. ¿Qué ajustarías?",
+    "options": [
+      "Solo aumentar la frecuencia dentro de esos siete días",
+      "Cambiar el nombre de la directiva",
+      "El plazo de retención"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Más puntos recientes no amplían el historial disponible.",
+      "No cambia cuándo expiran los puntos.",
+      "Una copia diaria no sirve a los treinta días si ya venció."
+    ]
+  },
+  {
+    "id": "caso-104.15.04-v1",
+    "objective": "104.15.04",
+    "lesson": "az104-15",
+    "prompt": "Una restauración figura como completada, pero el objetivo era recuperar una factura concreta anterior a una sobrescritura. ¿Qué falta verificar?",
+    "options": [
+      "Crear inmediatamente otra política de copias",
+      "Validar la versión de la factura",
+      "Solo que exista el almacén"
+    ],
+    "answer": 1,
+    "feedback": [
+      "No valida el resultado del intento.",
+      "El estado del trabajo no demuestra que se eligió el contenido correcto.",
+      "No verifica el dato recuperado."
+    ]
+  },
+  {
+    "id": "caso-104.15.05-v1",
+    "objective": "104.15.05",
+    "lesson": "az104-15",
+    "prompt": "El objetivo es preparar la continuidad de una aplicación ante un fallo regional usando Azure Site Recovery. ¿Qué configurarías?",
+    "options": [
+      "Solo una etiqueta con el nombre de la región secundaria",
+      "Replicación al destino y un plan de recuperación comprobable",
+      "Solo un informe de coste del entorno"
+    ],
+    "answer": 1,
+    "feedback": [
+      "La etiqueta no replica cargas.",
+      "Prepara recursos y pasos para ejecutar la recuperación.",
+      "No mantiene un destino de recuperación."
+    ]
+  },
+  {
+    "id": "caso-104.15.06-v1",
+    "objective": "104.15.06",
+    "lesson": "az104-15",
+    "prompt": "Tras una conmutación a la región secundaria, las VM arrancaron. ¿Qué comprobarías antes de declarar el servicio recuperado?",
+    "options": [
+      "Solo que el recurso conserve sus etiquetas",
+      "Conectividad, dependencias y una operación funcional de la aplicación",
+      "Únicamente el nombre de la región"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Los metadatos no validan la carga.",
+      "El arranque de una VM no demuestra por sí solo la continuidad del servicio.",
+      "La ubicación no prueba el funcionamiento."
+    ]
+  },
+  {
+    "id": "caso-104.15.07-v1",
+    "objective": "104.15.07",
+    "lesson": "az104-15",
+    "prompt": "El panel muestra un trabajo de copia fallido para una carga crítica. ¿Qué evidencia buscarías después de corregir la causa?",
+    "options": [
+      "Solo que el incidente se marcó como leído",
+      "Una nueva etiqueta de seguimiento",
+      "Un trabajo satisfactorio y un nuevo punto de recuperación de esa carga"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Leer el aviso no ejecuta una copia.",
+      "No prueba que exista un punto reciente.",
+      "Demuestran que la protección volvió a producir un punto utilizable para restauración."
+    ]
+  }
+]

@@ -39,6 +39,7 @@ const bank: BankItem[] = [
   ...archivedMonitoringQuestions,
   ...legacyBank,
   ...questions,
+  ...allCourses.flatMap((c) => c.variants),
   ...allCourses.flatMap((c) => c.multiple),
 ];
 const legacyDecisions = decisionsData as (Catalog["cases"][number] & {
@@ -95,8 +96,49 @@ function shuffle<T>(items: T[]) {
   }
   return items;
 }
+// Cada objetivo tiene casos equivalentes. La introducción usa su propia clave.
+const topicItems = new Map<string, BankItem[]>();
+for (const q of [
+  ...legacyBank,
+  ...questions.filter((q) => q.id.startsWith("quiz-")),
+  ...allCourses.flatMap((course) => course.variants),
+]) {
+  const key = q.objective ?? q.lesson;
+  const items = topicItems.get(key) ?? [];
+  items.push(q);
+  topicItems.set(key, items);
+}
+
+function pageCheck(p: Profile, key: string, items: BankItem[]) {
+  p.pageChecks ??= {};
+  if (!p.pageChecks[key]) {
+    // Los finales anteriores a la revisión 8 ya podían contener el quiz original.
+    const previous = new Set(p.exams.flatMap((exam) => exam.ids));
+    const unseen = items.filter((q) => !previous.has(q.id));
+    const pool = unseen.length ? unseen : items;
+    p.pageChecks[key] = { questionId: pool[Math.floor(Math.random() * pool.length)].id };
+  }
+  return p.pageChecks[key];
+}
+
 export function change(p: Profile, a: Action, now = Date.now()) {
   const v = a.value ?? "";
+  if (a.type === "pageCheck") {
+    const key = a.id ?? "";
+    const items = topicItems.get(key);
+    if (!items) throw Error("Objetivo de lectura desconocido.");
+    if (a.index === undefined) {
+      pageCheck(p, key, items);
+      return;
+    }
+    const check = p.pageChecks?.[key];
+    const q = items.find((item) => item.id === check?.questionId);
+    if (!check || !q || q.id !== v || !Number.isInteger(a.index) ||
+        a.index < 0 || a.index >= q.options.length)
+      throw Error("Elegí una respuesta de la comprobación abierta.");
+    check.result ??= { selected: a.index, correct: q.answer, feedback: q.feedback };
+    return;
+  }
   if (
     a.type === "exerciseStart" ||
     a.type === "exerciseApply" ||
@@ -218,7 +260,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       !["AZ-900", "AZ-104"].includes(v) ||
       !["ensayo", "modulo", "unidad", "integral"].includes(a.mode ?? "") ||
       (a.mode === "unidad" &&
-        !units.some((l) => l.id === a.id && l.track === v))
+        !catalog.lessons.some((l) => l.id === a.id && l.track === v))
     )
       throw Error("Elegí una evaluación válida.");
     const lesson = a.mode === "unidad" ? a.id : undefined;
@@ -243,11 +285,13 @@ export function change(p: Profile, a: Action, now = Date.now()) {
         ]),
       );
     } else if (a.mode === "unidad") {
-      ids = shuffle(
-        questions
-          .filter((q) => q.lesson === lesson && q.id.startsWith("quiz-"))
-          .map((q) => q.id),
-      );
+      const unit = catalog.lessons.find((l) => l.id === lesson)!;
+      const keys = unit.unit?.sections.map((s) => s.id) ?? [unit.id];
+      ids = shuffle(keys.map((key) => {
+        const items = topicItems.get(key)!;
+        const check = pageCheck(p, key, items);
+        return shuffle(items.filter((q) => q.id !== check.questionId))[0].id;
+      }));
     } else {
       ids = shuffle(
         legacyBank

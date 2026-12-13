@@ -31,6 +31,7 @@ import { Topology, Mark, Figure } from "./Art";
 import { LabView } from "./Lab";
 import { Theory } from "./Theory";
 import { CourseRoute, UnitReading, UnitWorkshop, startCourse } from "./Course";
+import { PageCheck } from "./PageCheck";
 import { Assessments, ExamView, Progress } from "./Study";
 const onPages = import.meta.env.MODE === "pages";
 const nav = [
@@ -377,6 +378,9 @@ function App() {
   else if (section === "clase" && lesson) {
     const siblings = c.lessons.filter((l) => l.track === lesson.track);
     const following = siblings[siblings.indexOf(lesson) + 1];
+    const checkpoint = (topic: string) => (
+      <PageCheck topic={topic} questions={c.questions} profile={prof} send={send} />
+    );
     content = (
       <article className="lesson">
         <div className="kicker">
@@ -390,6 +394,7 @@ function App() {
               unit={lesson.unit}
               track={lesson.track}
               target={objective}
+              checkpoint={checkpoint}
             />
             <UnitWorkshop key={lesson.id} l={lesson} p={prof} send={send} />
             {c.exercises
@@ -419,6 +424,7 @@ function App() {
             <a href={lesson.source} target="_blank" rel="noreferrer">
               Lectura oficial en Microsoft Learn ↗
             </a>
+            {checkpoint(lesson.id)}
           </div>
         )}
         {c.cases
@@ -471,13 +477,9 @@ function App() {
             <ArrowRight size={16} />
           </button>
           <button
-            onClick={() =>
-              lesson.unit
-                ? startCourse(send, lesson.track, lesson.id)
-                : go("evaluaciones")
-            }
+            onClick={() => startCourse(send, lesson.track, lesson.id)}
           >
-            {lesson.unit ? "Evaluar este módulo" : "Ir a evaluación"}
+            Evaluación final del tema
           </button>
         </div>
       </article>

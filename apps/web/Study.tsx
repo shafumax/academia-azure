@@ -328,6 +328,8 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
           const { complete, hits, omitted, partial } = evidence.get(l.id) ??
             { complete: 0, hits: 0, omitted: 0, partial: 0 };
           const decisions = c.cases.filter((task) => task.lesson === l.id);
+          const topics = l.unit?.sections.map((s) => s.id) ?? [l.id];
+          const checks = topics.map((key) => p.pageChecks?.[key]?.result).filter((r) => !!r);
           const solved = decisions.filter((task) => p.decisions?.[task.id]?.ok);
           return (
             <div className="data-row" key={l.id}>
@@ -348,6 +350,9 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
                 </small>
                 {partial > 0 && <small>{partial} {partial === 1 ? "selección incompleta" : "selecciones incompletas"}</small>}
                 {omitted > 0 && <small>{omitted} {omitted === 1 ? "pregunta omitida" : "preguntas omitidas"}</small>}
+                {checks.length > 0 && (
+                  <small>Lectura: {checks.length}/{topics.length} comprobaciones respondidas · {checks.filter((r) => r.selected === r.correct).length} aciertos</small>
+                )}
                 {p.workshops?.[l.id] && (
                   <small>
                     Taller{" "}

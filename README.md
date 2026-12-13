@@ -55,6 +55,10 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 
 ## Cómo se estudia cada módulo
 
+Al terminar cada apartado de teoría, abrí **Comprobá lo aprendido** y respondé la pregunta de lectura. Verás la explicación de cada opción. Al pie de la clase, **Evaluación final del tema** reúne un caso distinto por objetivo. Las cuatro clases introductorias también incluyen una comprobación breve y su final.
+
+La selección es aleatoria por perfil. Entre dos alumnos pueden coincidir preguntas. Dentro de cada perfil, lectura y final mantienen casos separados aunque se abra primero el final. Con las dos variantes actuales por objetivo, un reintento del final conserva los mismos casos de ese perfil y puede cambiar su orden. El simulacro integral utiliza su propio banco.
+
 | Momento | Qué hace el estudiante |
 |---|---|
 | Clase teórica ilustrada | Interpreta un diagrama, una secuencia visual o una captura anotada en español y predice el resultado de una decisión. Cada clase incluye una figura explicativa. |
@@ -70,7 +74,7 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
 | Laboratorios de acceso | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
 | Diagnósticos de administración | Cuatro ensayos de configuración con pruebas de lectura y escritura de blobs, intercambio de ranuras, reglas de entrada y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
-| Evaluación | Ambas rutas tienen evaluación por módulo y simulacro con resultados por dominio. AZ-104 reúne 82 preguntas de módulo y un banco independiente de 97 para simulacros de 40 preguntas en 100 minutos. |
+| Evaluación | AZ-900 reúne 114 preguntas para la lectura y los finales de sus 57 objetivos. AZ-104 reúne 164 para sus 82 objetivos. Sus simulacros usan bancos independientes de 69 y 97 preguntas, respectivamente. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |
 | Experiencia | Tema claro y oscuro, uso por teclado, lectura en móvil y terminal accesible. Entorno local con Docker Compose, datos en volumen y acceso desde el navegador de Windows. |
 

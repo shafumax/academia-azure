@@ -8,6 +8,7 @@ import { emptyProfile } from "../packages/model.ts";
 
 for (const track of ["AZ-900", "AZ-104"] as const) {
   const { units, questions, multiple, workshops, practice } = courses[track];
+  const moduleBank = [...questions.filter((q) => q.id.startsWith("quiz-")), ...courses[track].variants];
   const count = track === "AZ-900" ? 57 : 82;
   test(
     track +
@@ -52,6 +53,15 @@ for (const track of ["AZ-900", "AZ-104"] as const) {
         }
       }
       assert.equal(prompts.size, count * 2);
+      assert.equal(courses[track].variants.length, count);
+      for (const variant of courses[track].variants) {
+        assert.ok(!prompts.has(variant.prompt));
+        prompts.add(variant.prompt);
+        assert.equal(variant.options.length, variant.feedback.length);
+        assert.ok(variant.options[variant.answer] && variant.feedback.every(Boolean));
+        const original = questions.find((q) => q.id === "quiz-" + variant.objective);
+        assert.equal(original?.lesson, variant.lesson);
+      }
       for (const item of multiple) {
         const lesson = units.find((l) => l.id === item.lesson);
         assert.ok(lesson?.unit?.sections.some((s) => s.id === item.objective));
@@ -109,15 +119,19 @@ for (const track of ["AZ-900", "AZ-104"] as const) {
         change(p, { type: "exam", value: track, mode: "unidad", id: l.id });
         const e = p.exams.at(-1)!;
         assert.deepEqual(
-          [...e.ids].sort(),
-          l.unit!.sections.map((s) => "quiz-" + s.id).sort(),
+          e.ids.map((id) => moduleBank.find((q) => q.id === id)!.objective).sort(),
+          l.unit!.sections.map((s) => s.id).sort(),
         );
+        for (const s of l.unit!.sections) {
+          assert.ok(!e.ids.includes(p.pageChecks![s.id].questionId));
+          assert.equal(moduleBank.filter((q) => q.objective === s.id).length, 2);
+        }
         for (const id of e.ids)
           change(p, {
             type: "answer",
             id: e.id,
             value: id,
-            index: questions.find((q) => q.id === id)!.answer,
+            index: moduleBank.find((q) => q.id === id)!.answer,
           });
         change(p, { type: "submit", id: e.id });
         assert.ok(e.results.every((r) => r.hit));
