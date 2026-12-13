@@ -4,6 +4,8 @@ import { catalog, change } from "../packages/learning/learning.ts";
 import { emptyProfile } from "../packages/model.ts";
 
 for (const [lesson, insufficient, unsafe, solution, alternative] of [
+  ["az104-02", [1, 0], [0, 2], [1, 1], [1, 1]],
+  ["az104-14", [1, 0, 1], [2, 2, 2], [1, 1, 1], [1, 1, 1]],
   ["az104-04", [1, 0], [2, 2], [1, 1], [1, 1]],
   ["az104-10", [1, 0], [0, 1], [1, 1], [1, 1]],
   ["az104-12", [0, 1, 1], [1, 0, 0], [1, 1, 1], [2, 1, 1]],
@@ -35,6 +37,11 @@ for (const [lesson, insufficient, unsafe, solution, alternative] of [
         });
       assert.throws(() => apply([99]));
       assert.throws(() => probe(99));
+      if (exercise.diagnosis !== undefined) {
+        assert.throws(() => apply(solution), /reproducí/);
+        probe(exercise.diagnosis);
+        assert.ok(attempt.diagnosed);
+      }
       for (const settings of [insufficient, unsafe]) {
         apply(settings);
         exercise.probes.forEach((_, i) => probe(i));
@@ -55,6 +62,8 @@ for (const [lesson, insufficient, unsafe, solution, alternative] of [
       assert.equal(next.contentVersion, catalog.version);
       assert.deepEqual(next.observations, {});
       assert.throws(() => apply(unsafe));
+      if (exercise.diagnosis !== undefined)
+        change(p, { type: "exerciseProbe", id: next.id, value: lesson, index: exercise.diagnosis });
       change(p, {
         type: "exerciseApply",
         id: next.id,

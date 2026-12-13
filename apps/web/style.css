@@ -31,6 +31,27 @@
   margin: 0 auto 16px;
   height: auto;
 }
+.concept {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.concept figcaption { font-weight: 700; margin-bottom: 12px; }
+.concept button[aria-pressed="true"] { border-color: var(--blue); background: var(--pale); color: var(--blue); }
+.address-map { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+.address-map span { height: 16px; border-radius: 2px; }
+.map-key, .replica-set { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.map-key span { padding: 3px 6px; border-radius: 4px; font-size: 13px; }
+.concept .occupied { background: #475569; color: white; }
+.concept .reserved { background: repeating-linear-gradient(135deg, #884211, #884211 4px, #73360c 4px, #73360c 8px); color: white; }
+.concept .usable { background: #11685b; color: white; }
+.concept .free { border: 1px dashed var(--muted); }
+.curriculum-domain input[type="file"], .curriculum-domain .actions label { min-width: 0; max-width: 100%; }
+.replica-map { display: grid; text-align: center; gap: 12px; }
+.replica-map > div { padding: 14px; background: var(--pale); border-radius: 10px; }
+.replica-set { justify-content: center; }
+.replica-set span { padding: 8px; border-radius: 6px; background: var(--surface); }
 .theory {
   margin-top: 22px;
 }

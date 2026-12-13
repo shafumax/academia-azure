@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una aplicación necesita más memoria en su única VM. ¿Qué cambio aumenta capacidad verticalmente?",
+        "prompt": "Un proceso único necesita 14 GB de RAM y la VM tiene 8 GB. El proceso no se puede repartir. ¿Qué cambio lo ayuda?",
         "options": [
-          "Añadir tres VM del mismo tamaño",
-          "Distribuir las mismas VM entre zonas",
-          "Elegir un tamaño con más RAM"
+          "Agregar otra VM de 8 GB",
+          "Distribuir dos VM entre zonas",
+          "Cambiar a una VM con más RAM"
         ],
         "answer": 2,
         "feedback": [
-          "Aumenta capacidad horizontal y no la memoria de una única instancia.",
-          "Mejora el aislamiento de fallos sin añadir memoria al invitado.",
-          "Cambia las características de la instancia."
-        ]
+          "Las memorias de dos instancias no se suman para el proceso.",
+          "Mejora el aislamiento frente a fallos sin ampliar la RAM individual.",
+          "El escalado vertical aumenta la memoria disponible en esa instancia."
+        ],
+        "id": "exam-900.02.01-v2"
       }
     },
     {
@@ -97,25 +98,26 @@
         ]
       },
       "exam": {
-        "prompt": "Antes de una campaña se duplican pedidos de prueba y se mide la latencia. ¿Qué beneficio se intenta mejorar?",
+        "prompt": "Antes de abrir inscripciones se ensayan dos niveles de concurrencia y se registra cuánto tarda cada solicitud. ¿Qué se quiere anticipar?",
         "options": [
-          "Recuperación ante desastres",
-          "Previsibilidad del rendimiento",
-          "Cálculo del coste real de la campaña"
+          "El tiempo de restauración",
+          "El rendimiento bajo carga",
+          "La disponibilidad ante un fallo zonal"
         ],
         "answer": 1,
         "feedback": [
-          "En el ensayo no se pierde ni se restaura una carga.",
-          "Las mediciones ayudan a estimar capacidad para la campaña.",
-          "La medida observada es latencia bajo carga, no la facturación."
-        ]
+          "No se ha restaurado ningún dato.",
+          "La prueba relaciona demanda y latencia.",
+          "No se ha probado una pérdida de zona."
+        ],
+        "id": "exam-900.02.02-v2"
       }
     },
     {
       "id": "900.02.03",
       "title": "Seguridad y gobernanza",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud",
-      "theory": "La seguridad protege identidades, recursos y datos con controles como acceso mínimo y cifrado. La gobernanza define las reglas de la organización, quién decide y cómo verificar su cumplimiento a escala. Una política puede auditar recursos fuera de norma o impedir nuevas configuraciones. El registro de eventos permite investigar cambios. Migrar a la nube conserva la obligación del cliente de configurar controles adecuados.",
+      "theory": "La seguridad protege identidades, recursos y datos con controles como acceso mínimo y cifrado. La gobernanza define las reglas de la organización, quién decide y cómo verificar su cumplimiento a escala. Una política puede auditar recursos fuera de norma o impedir nuevas configuraciones. El registro de eventos permite investigar cambios. Migrar a la nube conserva la obligación del cliente de configurar controles adecuados. Para averiguar quién editó una VM y cuándo, abrí el registro de actividad de Azure y filtrá por recurso y hora. Buscá la operación de administración, el estado y la identidad que la inició. El inventario actual describe lo que existe hoy.",
       "task": "Un usuario autorizado crea recursos en una región prohibida por la empresa. ¿Qué aspectos revisarías?",
       "solution": "Revisaría su rol y aplicaría una política de ubicaciones permitidas. Una identidad válida con permisos puede intentar una configuración que incumpla la norma.",
       "quiz": {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una organización necesita conocer quién cambió la configuración y cuándo. ¿Qué evidencia buscarías?",
+        "prompt": "Ayer cambió la configuración de una VM. Hoy aparece conforme. ¿Dónde buscarías quién efectuó aquel cambio administrativo?",
         "options": [
-          "Inventario actual de tipos y ubicaciones de recursos",
-          "Eventos de actividad de administración",
-          "Informe de recursos no conformes"
+          "En el inventario actual",
+          "En el informe de cumplimiento",
+          "En el registro de actividad"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Un inventario del presente no acredita quién realizó una operación pasada.",
-          "Registran operaciones que pueden atribuirse a una identidad y un momento.",
-          "Detecta desviaciones, pero no sustituye el historial de operaciones administrativas."
-        ]
+          "Muestra configuración presente sin atribuir por sí mismo la edición.",
+          "El estado conforme no identifica quién cambió el recurso.",
+          "Registra operaciones administrativas, momento e identidad del llamante."
+        ],
+        "id": "exam-900.02.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un operador quiere inspeccionar un recurso visualmente y otro consultar cien desde un script. ¿Qué beneficio se observa?",
+        "prompt": "Una operadora configura una VM desde el portal y otra repite el cambio en varias VM mediante CLI. ¿Qué ventaja ilustran?",
         "options": [
-          "Alta disponibilidad de la aplicación",
-          "Elasticidad por demanda",
-          "Diversas interfaces de administración"
+          "Escalado horizontal de la aplicación",
+          "Administración visual y automatizable",
+          "Recuperación automática de recursos"
         ],
-        "answer": 2,
+        "answer": 1,
         "feedback": [
-          "Cambiar de consola no aporta una instancia redundante a la aplicación.",
-          "En el caso se cambia de herramienta, no la capacidad de la carga.",
-          "El portal y las herramientas programables sirven a tareas distintas."
-        ]
+          "Ejecutar comandos en varias VM no incrementa sus instancias.",
+          "La misma tarea admite interacción gráfica y automatización.",
+          "Repetir una configuración no demuestra recuperación tras un fallo."
+        ],
+        "id": "exam-900.02.04-v2"
       }
     }
   ]

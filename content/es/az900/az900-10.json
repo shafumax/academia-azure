@@ -43,7 +43,7 @@
       "id": "900.10.01",
       "title": "Portal de Azure",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure",
-      "theory": "El portal de Azure es una consola web para descubrir recursos, revisar configuración, crear servicios y consultar actividad. La vista depende de directorio, suscripción, filtros y permisos. Antes de modificar recursos verificá el contexto y el nombre completo. Un panel personal organiza vistas; modificarlo no cambia por sí mismo los recursos que muestra. Portal, CLI y plantillas utilizan interfaces de administración comunes para muchas tareas.",
+      "theory": "El portal de Azure es una consola web para descubrir recursos, revisar configuración, crear servicios y consultar actividad. La vista depende de directorio, suscripción, filtros y permisos. Antes de modificar recursos verificá el contexto y el nombre completo. Un panel personal organiza vistas; modificarlo no cambia por sí mismo los recursos que muestra. Portal, CLI y plantillas utilizan interfaces de administración comunes para muchas tareas. Si dos VM tienen el mismo nombre, compará el identificador completo de Azure Resource Manager (ARM). La ruta incluye el identificador de la suscripción, el grupo de recursos, el proveedor, el tipo y el nombre del recurso.",
       "task": "Con el mismo usuario una VM aparece en un directorio pero no en otro. ¿Qué comprobarías antes de crear una nueva?",
       "solution": "Directorio activo, filtro de suscripciones, grupo de recursos y permisos. También comprobaría el identificador completo para evitar operar sobre otra VM del mismo nombre.",
       "quiz": {
@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Dos suscripciones tienen una VM con el mismo nombre. ¿Qué dato identifica de forma inequívoca el destino de un cambio?",
+        "prompt": "Hay dos VM con igual nombre en suscripciones distintas. ¿Con qué dato confirmarías el destino antes de aplicar el cambio?",
         "options": [
-          "Solo el nombre corto",
-          "El título del panel personal",
-          "Identificador de recurso con suscripción y grupo"
+          "El identificador ARM completo",
+          "El nombre de la región de ambas VM",
+          "El nombre visible de la VM"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Coincide en ambos casos.",
-          "Es una preferencia de visualización.",
-          "Incluye el ámbito exacto."
-        ]
+          "Incluye la suscripción, el grupo y el recurso de destino.",
+          "Dos VM pueden compartir región y nombre en ámbitos distintos.",
+          "Es ambiguo en el escenario planteado."
+        ],
+        "id": "exam-900.10.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "¿Qué usarías en el navegador para ejecutar herramientas de administración preinstaladas?",
+        "prompt": "Una operadora quiere ejecutar comandos az en el navegador sin instalar herramientas en su equipo. ¿Qué abriría?",
         "options": [
-          "Azure Cloud Shell",
-          "La aplicación local de Azure CLI como único entorno posible",
-          "Una plantilla ARM abierta en un editor web"
+          "Una sesión local de PowerShell",
+          "El editor de plantillas ARM",
+          "Azure Cloud Shell"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Proporciona un entorno de consola administrado.",
-          "CLI puede instalarse localmente, pero el requisito pide la consola administrada en el navegador.",
-          "Es un documento de despliegue y no una consola con herramientas."
-        ]
+          "Es una consola del equipo y no implica que incluya Azure CLI.",
+          "Permite editar despliegues declarativos y no es una terminal CLI.",
+          "Ofrece un entorno administrado con herramientas de Azure."
+        ],
+        "id": "exam-900.10.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un servidor incorporado a Arc sigue necesitando energía en el centro de datos propio. ¿Por qué?",
+        "prompt": "Un servidor conectado a Azure Arc pierde alimentación en el edificio donde se ejecuta. ¿Por qué deja de prestar servicio?",
         "options": [
-          "La incorporación administra el recurso sin mover su ejecución",
-          "Arc ya trasladó el invitado y la facturación de su hardware a Azure",
-          "La representación en Azure es una réplica ejecutable del servidor"
+          "La ejecución sigue en el servidor original",
+          "Arc crea una VM que espera la conmutación",
+          "Arc replica el sistema al grupo de recursos"
         ],
         "answer": 0,
         "feedback": [
-          "Su hardware y ubicación siguen en origen.",
-          "La incorporación establece administración y no migra esa carga.",
-          "El recurso representado sigue dependiendo del equipo de origen."
-        ]
+          "Arc extiende la administración sin trasladar la carga.",
+          "La incorporación por sí sola no aprovisiona ese respaldo.",
+          "La representación administrativa no es una réplica ejecutable."
+        ],
+        "id": "exam-900.10.03-v2"
       }
     },
     {
@@ -169,25 +172,26 @@
         ]
       },
       "exam": {
-        "prompt": "¿Cuál es una declaración de estado deseado?",
+        "prompt": "Un equipo revisa tres documentos antes de desplegar. ¿Cuál expresa el estado deseado de infraestructura?",
         "options": [
-          "Hacer clic en cuatro pantallas en este orden",
-          "Recordar manualmente lo creado",
-          "Debe existir esta cuenta con esta redundancia"
+          "Un registro cronológico de comandos ya ejecutados",
+          "Un procedimiento de clics en el portal",
+          "Una definición de red, subredes y prefijos requeridos"
         ],
         "answer": 2,
         "feedback": [
-          "Describe pasos imperativos.",
-          "No deja una definición ejecutable.",
-          "Describe la configuración objetivo."
-        ]
+          "Describe acciones pasadas, no un modelo declarativo del destino.",
+          "Expresa pasos operativos en lugar del estado a alcanzar.",
+          "Describe recursos y propiedades que deben existir."
+        ],
+        "id": "exam-900.10.04-v2"
       }
     },
     {
       "id": "900.10.05",
       "title": "ARM y sus plantillas",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates",
-      "theory": "Azure Resource Manager (ARM) es la capa de administración que recibe solicitudes, aplica controles y coordina proveedores. Una plantilla ARM en JSON declara tipos de recurso, nombres, propiedades, parámetros y dependencias. Bicep ofrece una sintaxis declarativa que se transpila a plantillas ARM. Con los mismos identificadores y propiedades un despliegue declarativo busca converger al estado definido. Datos de la aplicación y control de infraestructura pueden usar endpoints diferentes.",
+      "theory": "Azure Resource Manager (ARM) es la capa de administración que recibe solicitudes, aplica controles y coordina proveedores. Una plantilla ARM en JSON declara tipos de recurso, nombres, propiedades, parámetros y dependencias. Bicep ofrece una sintaxis declarativa que se transpila a plantillas ARM. Con los mismos identificadores y propiedades un despliegue declarativo busca converger al estado definido. Datos de la aplicación y control de infraestructura pueden usar endpoints diferentes. Un parámetro aporta un valor al iniciar el despliegue. Una salida (output) devuelve un resultado, como el identificador de la cuenta creada. Una dependencia indica que otro recurso debe estar disponible antes de continuar.",
       "task": "Una plantilla incluye una NIC y una VM que usa esa NIC. ¿Quién coordina el orden de la dependencia en el despliegue?",
       "solution": "ARM coordina la dependencia declarada. Se deben verificar permisos, parámetros y disponibilidad regional antes de aplicar.",
       "quiz": {
@@ -205,18 +209,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una plantilla será usada en dos regiones. ¿Dónde colocarías la diferencia de ubicación para reutilizarla?",
+        "prompt": "La misma plantilla debe crear una cuenta en dos regiones según el entorno. ¿Qué usarías como entrada?",
         "options": [
-          "Duplicar la plantilla completa y recordar sincronizarla manualmente",
-          "Un nombre distinto de grupo sin variar la propiedad de ubicación del recurso",
-          "En un parámetro de la plantilla"
+          "Una salida con la región creada",
+          "Un parámetro de ubicación",
+          "Una dependencia entre dos recursos"
         ],
-        "answer": 2,
+        "answer": 1,
         "feedback": [
-          "Permite mantener dos copias pero no reutiliza una misma definición parametrizada.",
-          "El nombre del grupo no sustituye esa propiedad.",
-          "Permite variar el valor manteniendo una definición."
-        ]
+          "Una salida devuelve un valor después del despliegue.",
+          "Permite suministrar una región en cada despliegue.",
+          "Expresa relaciones, no el valor variable de la región."
+        ],
+        "id": "exam-900.10.05-v2"
       }
     }
   ]

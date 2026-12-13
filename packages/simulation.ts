@@ -18,6 +18,7 @@ type Observation = {
 export type Cloud = {
   resources: Record<string, string>;
   groups: Record<string, string[]>;
+  verifiedGroups?: string[];
   grants: Grant[];
   revision: number;
   observations: Observation[];
@@ -87,6 +88,8 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     return Object.keys(c.groups).join(", ") || "Directorio vacío.";
   if (op.kind === "members") {
     if (group === undefined) throw Error("El grupo indicado no existe.");
+    c.verifiedGroups ??= [];
+    if (!c.verifiedGroups.includes(group)) c.verifiedGroups.push(group);
     return c.groups[group].join(", ") || "Sin miembros.";
   }
   if (op.kind === "resources")
@@ -147,6 +150,7 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
     if (c.groups[group].includes(op.member!))
       return "El usuario ya pertenece al grupo.";
     c.groups[group].push(op.member!);
+    c.verifiedGroups = c.verifiedGroups?.filter((name) => name !== group);
   } else if (op.kind === "create-resource") {
     const target = validName(name),
       location = op.location ?? "";
@@ -183,7 +187,7 @@ export function apply(c: Cloud, actor: Actor, op: Operation): string {
   return "Cambio guardado.";
 }
 export type Check = { label: string; ok: boolean };
-export function grade(c: Cloud, s: Scenario): Check[] {
+export function grade(c: Cloud, s: Scenario, revision = 9): Check[] {
   const supportGroups = Object.keys(c.groups).filter(
     (name) => name.toLowerCase() === team.toLowerCase(),
   );
@@ -200,7 +204,18 @@ export function grade(c: Cloud, s: Scenario): Check[] {
       ok: correctMembers.length > 0,
     },
   ];
-  if (s === "alta") return checks;
+  if (s === "alta") {
+    if (revision >= 9) {
+      checks.push({
+        label: "Miembros de Equipo-Soporte consultados después del último cambio",
+        ok: correctMembers.some((name) => c.verifiedGroups?.includes(name)),
+      }, {
+        label: "El alta del grupo conserva a Ana sin permisos sobre recursos",
+        ok: Object.keys(c.resources).every((name) => !canAccess(c, "ana", name)),
+      });
+    }
+    return checks;
+  }
   checks.push(
     {
       label: "El grupo recibe Reader en rg-soporte",

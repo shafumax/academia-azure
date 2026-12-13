@@ -34,6 +34,7 @@ import { CourseRoute, UnitReading, UnitWorkshop, startCourse } from "./Course";
 import { PageCheck } from "./PageCheck";
 import { Assessments, ExamView, Progress } from "./Study";
 const onPages = import.meta.env.MODE === "pages";
+const Transfer = onPages ? React.lazy(() => import("./Transfer").then((m) => ({ default: m.Transfer }))) : null;
 const nav = [
   ["aula", "Mi aula", LayoutDashboard],
   ["rutas", "Rutas de aprendizaje", Route],
@@ -134,7 +135,7 @@ function App() {
       void send({ type: "lab", value: id });
     if (section === "clase" && p) {
       const lesson = catalog?.lessons.find((l) => l.id === id);
-      const needsDraft = lesson?.track === "AZ-900" && lesson.unit && !p.workshopDrafts?.[id];
+      const needsDraft = lesson?.unit && !p.workshopDrafts?.[id];
       if (lesson && (p.lastLesson !== id || needsDraft)) void send({ type: "open", id });
     }
   }, [page, !!p]);
@@ -325,7 +326,7 @@ function App() {
               {prof.read.length === c.lessons.length
                 ? "Aplicá lo aprendido en un entorno de administración local."
                 : !prof.lastLesson
-                  ? "Comprendé la nube y aprendé a administrar sus recursos, una práctica a la vez."
+                  ? "En 6 minutos, descubrí quién administra cada capa de la nube y comprobá tu primera decisión."
                   : next.summary}
             </p>
             <button onClick={startNext}>
@@ -516,7 +517,13 @@ function App() {
     content = <Assessments p={prof} send={send} catalog={c} />;
   else if (section === "intento" && exam)
     content = <ExamView key={exam.id} exam={exam} catalog={c} send={send} />;
-  else if (section === "progreso") content = <Progress p={prof} c={c} />;
+  else if (section === "progreso") content = (
+    <Progress p={prof} c={c}>
+      {Transfer && <React.Suspense fallback={<p>Abriendo opciones de progreso…</p>}>
+        <Transfer profile={prof} revision={c.version} busy={busy} />
+      </React.Suspense>}
+    </Progress>
+  );
   else
     content = (
       <div className="panel">

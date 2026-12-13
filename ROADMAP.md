@@ -40,6 +40,8 @@ El miniensayo repasa las clases introductorias. El simulacro AZ-104 selecciona 9
 
 ## Criterio de cobertura por módulo
 
+La revisión 9 renueva los 69 casos de AZ-900. Los simulacros de ambas rutas priorizan las preguntas menos usadas por tipo y dominio. El diagnóstico de entrada de AZ-104 orienta el repaso de fundamentos. La comprobación de cierre reserva un caso por dominio fuera del banco de simulacros. [Resultados de la revisión de AZ-900](docs/teoria/SIMULACRO-AZ-900.md)
+
 El simulacro AZ-104 tiene sus 97 casos revisados. La revisión 7 incorpora 20 de almacenamiento y 16 de supervisión y mantenimiento, que se suman a los 16 de redes, 18 de identidad y gobernanza y 27 de cómputo. Los intentos iniciados conservan las preguntas de su revisión. La calibración con alumnos sigue pendiente. [Cobertura de los cinco dominios, medición y fuentes](docs/teoria/SIMULACRO-AZ-104.md)
 
 Para publicar un módulo, cada objetivo y subobjetivo de su alcance deberá tener una fila en la matriz editorial que enlace la fuente oficial fechada, la sección de teoría ilustrada, una tarea práctica y una evaluación con explicación. Una misma actividad podrá cubrir varios subobjetivos si permite observar cada resultado por separado. Para un objetivo conceptual, la práctica puede consistir en interpretar un diagrama, elegir una configuración y justificar la decisión.
@@ -55,3 +57,10 @@ Antes de publicar cualquiera de las dos rutas completas, se cotejará su matriz 
 5. Comprueba que resolver la pregunta conceptual de AZ-900 registra evidencia de fundamentos y que la tarea de delegación registra evidencia de AZ-104. Interrumpe la práctica y un miniensayo, reinicia Compose y retoma el estado persistido. Otro intento conserva su propio escenario. El informe distingue aciertos, errores y habilidades pendientes y justifica la próxima actividad.
 6. Repite el recorrido crítico con teclado y en una pantalla móvil, cambia de tema y recupera el foco al cerrar el panel del recurso. Se verifica la instalación desde Windows y WSL2.
 7. Revisa en ambos temas la lección, el laboratorio y la devolución a 360 y 1280 píxeles de ancho. Puede leer los rótulos o ampliar el diagrama, identificar al usuario activo y encontrar la siguiente acción. Para la presentación en GitHub se seleccionarán capturas de este mismo recorrido tomadas de la versión entregada e identificadas con su versión.
+
+## Próxima validación con estudiantes
+
+- Comprobar, objetivo por objetivo, si la teoría permite justificar cada respuesta y descartar las alternativas. Registrar lagunas con el identificador de la pregunta y la lectura que requiere ajuste.
+- Observar una primera sesión de principiantes de AZ-900 y otra de estudiantes de AZ-104. Registrar bloqueos, uso de pistas y si pueden justificar la solución de un caso reservado. Separar las respuestas a casos nuevos de los aciertos por repetición.
+- Probar el recorrido de lectura, terminal, evaluación y traslado de historial en un celular físico y con lector de pantalla. Los controles automáticos de accesibilidad cubren una parte del recorrido.
+- Ampliar los casos de cierre y estudiar su dificultad con datos voluntarios y anónimos. Una pregunta por dominio es una señal de repaso demasiado limitada para acreditar dominio profesional.

@@ -78,6 +78,7 @@
     },
     {
       "id": "104.02.02",
+      "figure": "scope",
       "title": "Asignaciones por ámbito",
       "source": "https://learn.microsoft.com/es-es/training/modules/secure-azure-resources-with-rbac/",
       "theory": "Una asignación RBAC vincula la identidad, el rol y el ámbito. Se puede asignar en grupo de administración, suscripción, grupo de recursos o recurso compatible. Las asignaciones de los ancestros alcanzan a sus descendientes. Una asignación restringida adicional no recorta otra más amplia. Para crear la asignación, el operador necesita autorización para escribir asignaciones de roles en ese ámbito.",

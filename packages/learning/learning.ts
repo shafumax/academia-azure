@@ -6,6 +6,8 @@ import archivedIdentityQuestions from "../../content/es/historico/identidad-gobe
 import archivedComputeQuestions from "../../content/es/historico/computo-v5.json" with { type: "json" };
 import archivedStorageQuestions from "../../content/es/historico/almacenamiento-v6.json" with { type: "json" };
 import archivedMonitoringQuestions from "../../content/es/historico/supervision-v6.json" with { type: "json" };
+import archivedFundamentals from "../../content/es/historico/az900-v8.json" with { type: "json" };
+import controls from "../../content/es/controles.json" with { type: "json" };
 import { apply, grade, initialCloud } from "../simulation.ts";
 import { runCommand } from "../commands.ts";
 import { courses, type BankItem } from "./courses.ts";
@@ -28,10 +30,11 @@ const legacyBank = content.questions as (Question & {
   feedback: string[];
 })[];
 const allCourses = Object.values(courses);
-const units = allCourses.flatMap((c) => c.units);
 const questions = allCourses.flatMap((c) => c.questions);
 const workshops = allCourses.flatMap((c) => c.workshops);
 const bank: BankItem[] = [
+  ...controls,
+  ...archivedFundamentals,
   ...archivedNetworkQuestions,
   ...archivedIdentityQuestions,
   ...archivedComputeQuestions,
@@ -216,7 +219,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
   if (a.type === "read" || a.type === "open") {
     const lesson = catalog.lessons.find((l) => l.id === a.id);
     if (!lesson) throw Error("Clase desconocida.");
-    if (a.type === "open" && lesson.track === "AZ-900" && lesson.unit &&
+    if (a.type === "open" && lesson.unit &&
       !p.workshopDrafts?.[lesson.id]) {
       const previous = p.workshops?.[lesson.id];
       const fields = lesson.unit.workshop.fields;
@@ -258,7 +261,8 @@ export function change(p: Profile, a: Action, now = Date.now()) {
   if (a.type === "exam") {
     if (
       !["AZ-900", "AZ-104"].includes(v) ||
-      !["ensayo", "modulo", "unidad", "integral"].includes(a.mode ?? "") ||
+      !["ensayo", "modulo", "unidad", "integral", "diagnostico", "validacion"].includes(a.mode ?? "") ||
+      (a.mode === "diagnostico" && v !== "AZ-104") ||
       (a.mode === "unidad" &&
         !catalog.lessons.some((l) => l.id === a.id && l.track === v))
     )
@@ -270,20 +274,35 @@ export function change(p: Profile, a: Action, now = Date.now()) {
           e.track === v &&
           e.mode === a.mode &&
           e.lesson === lesson &&
-          !e.finished,
+          (!e.finished || a.mode === "validacion" || a.mode === "diagnostico"),
       )
     )
       return;
     let ids: string[];
-    if (a.mode === "integral") {
+    let firstSeen: string[] | undefined;
+    if (a.mode === "diagnostico" || a.mode === "validacion") {
+      const prefix = a.mode === "diagnostico" ? "entrada-" : "cierre-" + v.slice(3) + "-";
+      ids = shuffle(controls.filter((q) => q.id.startsWith(prefix)).map((q) => q.id));
+    } else if (a.mode === "integral") {
       const counts = courseInfo[v as Track].distribution;
       const { finalPools } = courses[v as Track];
+      const usage = new Map<string, number>();
+      for (const previous of p.exams) {
+        if (previous.track !== v || previous.mode !== "integral") continue;
+        for (const id of previous.ids) usage.set(id, (usage.get(id) ?? 0) + 1);
+      }
+      // El sorteo previo resuelve los empates entre preguntas igual de usadas.
+      const draw = (pool: string[], count: number) =>
+        shuffle([...pool])
+          .sort((a, b) => (usage.get(a) ?? 0) - (usage.get(b) ?? 0))
+          .slice(0, count);
       ids = shuffle(
         finalPools.flatMap((pool, i) => [
-          ...shuffle([...pool.single]).slice(0, counts[i] - 2),
-          ...shuffle([...pool.multiple]).slice(0, 2),
+          ...draw(pool.single, counts[i] - 2),
+          ...draw(pool.multiple, 2),
         ]),
       );
+      firstSeen = ids.filter((id) => !usage.has(id));
     } else if (a.mode === "unidad") {
       const unit = catalog.lessons.find((l) => l.id === lesson)!;
       const keys = unit.unit?.sections.map((s) => s.id) ?? [unit.id];
@@ -309,6 +328,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
       mode: a.mode as Exam["mode"],
       lesson,
       ids,
+      firstSeen,
       answers: {},
       deadline:
         a.mode === "integral"
@@ -370,12 +390,13 @@ export function change(p: Profile, a: Action, now = Date.now()) {
     return;
   }
   if (a.type === "grade") {
-    t.checks = grade(t.cloud, t.scenario);
+    t.checks = grade(t.cloud, t.scenario, t.contentVersion ?? 1);
     t.done = t.checks.every((x) => x.ok);
     return;
   }
   if (a.type === "operation" && a.op) {
     const result = apply(t.cloud, t.actor, a.op);
+    t.checks = [];
     t.history.push({
       shell: t.shell,
       command: "Portal · " + a.op.kind,
@@ -386,6 +407,7 @@ export function change(p: Profile, a: Action, now = Date.now()) {
   if (a.type === "command") {
     const cmd = v.trim();
     const result = runCommand(t.cloud, t.actor, t.shell, cmd);
+    t.checks = [];
     t.history.push({
       shell: t.shell,
       command: cmd.slice(0, 1000),

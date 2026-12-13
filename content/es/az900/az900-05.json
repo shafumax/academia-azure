@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una integración corta debe responder a un temporizador sin mantener un proceso propio. ¿Qué servicio evaluarías?",
+        "prompt": "Una tarea C# se ejecuta durante segundos al vencer un temporizador. El equipo solo quiere publicar la función. ¿Qué servicio encaja?",
         "options": [
-          "Azure Functions",
-          "Un conjunto de disponibilidad",
-          "Un contenedor ejecutado permanentemente sin programador configurado"
+          "Azure Virtual Machines",
+          "Azure Virtual Desktop",
+          "Azure Functions"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Un desencadenador puede invocar la función programada.",
-          "Distribuye VM entre dominios de fallo y actualización; no invoca código por horario.",
-          "Por sí solo no aporta el disparador ni evita mantener el proceso."
-        ]
+          "Exige mantener el sistema y el mecanismo de ejecución.",
+          "Entrega escritorios o aplicaciones remotas a usuarios interactivos.",
+          "El desencadenador de temporizador inicia el código en un entorno administrado."
+        ],
+        "id": "exam-900.05.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una empresa quiere entregar aplicaciones Windows remotas a sus empleados. ¿Qué servicio corresponde?",
+        "prompt": "Una clínica necesita entregar una aplicación Windows remota a usuarios con sesiones de escritorio administradas. ¿Qué servicio estudiarías?",
         "options": [
+          "Virtual Machine Scale Sets",
           "Azure Virtual Desktop",
-          "Un conjunto de escalado de VM sin servicio de escritorio",
-          "Un conjunto de disponibilidad"
+          "Azure App Service"
         ],
-        "answer": 0,
+        "answer": 1,
         "feedback": [
-          "Publica escritorios y aplicaciones remotos.",
-          "Facilita operar instancias equivalentes, pero no entrega por sí solo una experiencia administrada de escritorio remoto.",
-          "Protege frente a ciertos fallos y actualizaciones, sin publicar aplicaciones a usuarios."
-        ]
+          "Gestiona capacidad de un conjunto de VM sin entregar por sí solo sesiones de escritorio.",
+          "Proporciona escritorios y aplicaciones remotas.",
+          "Hospeda aplicaciones web y no una sesión de escritorio Windows."
+        ],
+        "id": "exam-900.05.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Necesitás más memoria para una VM, conservando datos persistentes. ¿Qué propiedad compararías primero?",
+        "prompt": "Una aplicación en una sola VM agota la RAM pero le sobra disco. ¿Qué propiedad revisarías antes de redimensionar?",
         "options": [
-          "El tamaño de la VM",
-          "El nivel de rendimiento del disco de datos",
-          "La cantidad de instancias de la capa web"
+          "El tamaño del disco de datos",
+          "El número de interfaces de red",
+          "El tamaño de la VM"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Define combinaciones de CPU y memoria.",
-          "Influye en el rendimiento de almacenamiento, no en la RAM del invitado.",
-          "Reparte carga, pero no aumenta la memoria de esa VM."
-        ]
+          "Modificarlo altera la capacidad de almacenamiento.",
+          "No aumenta la memoria del proceso.",
+          "Determina, entre otros recursos, la memoria asignada."
+        ],
+        "id": "exam-900.05.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un equipo exige administrar despliegues mediante las API de Kubernetes. ¿Qué servicio se ajusta?",
+        "prompt": "Una plataforma existente despliega manifiestos mediante la API de Kubernetes. ¿Qué alojamiento ofrece esa API al equipo?",
         "options": [
           "Azure Container Instances",
           "Azure Kubernetes Service",
-          "App Service para contenedores"
+          "Azure App Service"
         ],
         "answer": 1,
         "feedback": [
-          "Ejecuta contenedores sin ofrecer al equipo una API de clúster Kubernetes administrado.",
-          "Ofrece un clúster Kubernetes administrado.",
-          "Aloja aplicaciones en contenedores, pero no es un clúster Kubernetes del cliente."
-        ]
+          "Ejecuta contenedores sin ofrecer el clúster Kubernetes pedido.",
+          "Expone un clúster Kubernetes administrado.",
+          "Hospeda aplicaciones, pero no ofrece esa API de orquestación."
+        ],
+        "id": "exam-900.05.04-v2"
       }
     },
     {
@@ -205,18 +209,19 @@
         ]
       },
       "exam": {
-        "prompt": "Las VNet A y B están emparejadas y B y C también. ¿Qué podés asumir sobre A y C?",
+        "prompt": "Las redes A y B están emparejadas, y B y C también. Sin tránsito configurado, ¿qué falta para comunicar A con C?",
         "options": [
-          "Hace falta diseñar una ruta entre ellas",
-          "Sí, ambos enlaces forman un emparejamiento transitivo por defecto",
-          "Sí, basta con que no se solapen los rangos IP"
+          "Diseñar conectividad explícita entre A y C",
+          "Esperar a que B propague sus dos emparejamientos",
+          "Asignar a A y C el mismo prefijo de red"
         ],
         "answer": 0,
         "feedback": [
-          "Los emparejamientos no son transitivos por defecto.",
-          "Cada emparejamiento conecta las dos redes configuradas.",
-          "El direccionamiento compatible es un requisito de diseño, no crea la ruta."
-        ]
+          "El emparejamiento no es transitivo por defecto.",
+          "La espera no establece transitividad.",
+          "El solapamiento obstaculiza la conectividad."
+        ],
+        "id": "exam-900.05.05-v2"
       }
     },
     {
@@ -241,18 +246,19 @@
         ]
       },
       "exam": {
-        "prompt": "El servicio ya tiene un Private Endpoint. Para exigir acceso exclusivamente privado, ¿qué más revisarías?",
+        "prompt": "Una cuenta tiene un endpoint privado aprobado, pero el cliente obtiene la IP pública al consultar su nombre. ¿Qué revisarías primero desde ese cliente?",
         "options": [
-          "Solo la pertenencia de los usuarios al grupo correcto de Entra",
-          "Acceso público del servicio, DNS y rutas de los clientes",
-          "Solo que la VM cliente esté en una subred denominada Privada"
+          "El rol de lectura sobre los blobs",
+          "La resolución DNS del nombre del servicio",
+          "La pertenencia de la cuenta a un grupo de recursos"
         ],
         "answer": 1,
         "feedback": [
-          "Revisa autorización, pero deja sin verificar cómo se alcanza el servicio.",
-          "Son configuraciones que también determinan el acceso.",
-          "El nombre de la subred no configura el endpoint público ni el DNS."
-        ]
+          "Los permisos de datos no alteran la resolución DNS.",
+          "Debe resolver hacia la dirección privada prevista.",
+          "La agrupación administrativa no asigna la respuesta DNS."
+        ],
+        "id": "exam-900.05.06-v2"
       }
     }
   ]

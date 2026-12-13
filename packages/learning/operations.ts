@@ -43,6 +43,8 @@ export function runExercise(
   );
   if (!attempt || attempt.done) throw Error("Abrí un ensayo activo.");
   if (action.type === "exerciseApply") {
+    if (scenario.diagnosis !== undefined && !attempt.diagnosed)
+      throw Error("Primero reproducí el incidente con la prueba inicial.");
     const values = action.values;
     if (
       !values ||
@@ -79,5 +81,7 @@ export function runExercise(
     result: outcome ? probe.yes : probe.no,
     ok: outcome === probe.expected,
   };
+  if (scenario.diagnosis === index && outcome !== probe.expected)
+    attempt.diagnosed = true;
   attempt.done = scenario.probes.every((_, i) => attempt.observations[i]?.ok);
 }

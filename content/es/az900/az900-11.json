@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una recomendación propone reducir el tamaño de una VM. ¿Qué evidencia usarías antes de actuar?",
+        "prompt": "Advisor recomienda reducir una VM que procesa nóminas a fin de mes. ¿Qué dato usarías para decidir?",
         "options": [
-          "Solo la utilización media del último instante",
-          "Métricas representativas de sus ciclos de carga",
-          "Solo el coste estimado del tamaño inferior"
+          "La última lectura de CPU del domingo",
+          "La diferencia de tarifa entre tamaños",
+          "Utilización y memoria durante el ciclo completo"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Puede ocultar picos de cierre o procesos periódicos.",
-          "Evitan degradar el servicio durante picos.",
-          "Mide ahorro potencial sin verificar capacidad."
-        ]
+          "Una muestra aislada puede omitir el pico de nóminas.",
+          "Informa del ahorro posible y no de si la carga cabe.",
+          "Debe incluirse el pico periódico antes de reducir capacidad."
+        ],
+        "id": "exam-900.11.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Se quiere saber si una VM concreta está afectada por un problema de plataforma. ¿Qué vista es la más específica?",
+        "prompt": "Azure Status no muestra una interrupción general. Necesitás conocer el estado de plataforma de una única VM. ¿Qué vista abrirías?",
         "options": [
-          "La vista pública Azure Status",
-          "Resource Health",
-          "Azure Advisor y sus sugerencias de fiabilidad"
+          "Azure Status por región",
+          "Resource Health de la VM",
+          "Advisor de la suscripción"
         ],
         "answer": 1,
         "feedback": [
-          "Su alcance amplio no es tan específico como el estado de la VM afectada.",
-          "Informa sobre el estado del recurso individual.",
-          "Recomienda mejoras y no sustituye el historial de salud del recurso."
-        ]
+          "La vista pública agrega información que puede omitir el caso de esa VM.",
+          "Ofrece estado e historial del recurso particular.",
+          "Emite recomendaciones y no informa de la disponibilidad puntual de la VM."
+        ],
+        "id": "exam-900.11.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Hay que consultar registros con KQL y avisar al equipo si se cumple una condición. ¿Qué combinación usarías?",
+        "prompt": "La aplicación ya envía registros al área de trabajo. Debés buscar errores con KQL y avisar al equipo si vuelven a aparecer. ¿Qué configurarías?",
         "options": [
-          "Una recomendación de Advisor y un presupuesto",
-          "Service Health con avisos de mantenimiento",
-          "Log Analytics y una alerta con grupo de acciones"
+          "Una consulta y una alerta con grupo de acciones",
+          "Un gráfico de métricas con su agregación temporal",
+          "Un aviso de mantenimiento en Service Health"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "No ejecutan la consulta de registros ni notifican sobre esa señal de la web.",
-          "Notifica eventos de plataforma y no evalúa la condición KQL de la aplicación.",
-          "La consulta analiza registros y la alerta inicia la notificación."
-        ]
+          "La consulta identifica errores y la regla dirige la notificación.",
+          "No ejecuta la consulta solicitada ni configura el aviso.",
+          "Notifica incidencias del proveedor, no los registros de la aplicación."
+        ],
+        "id": "exam-900.11.03-v2"
       }
     }
   ]

@@ -56,6 +56,7 @@ for (const [verb, kind] of [
     "--assignee Equipo-Soporte --role Reader --scope " + scope,
   );
 register("Get-AzResourceGroup", {}, "resources");
+register("Get-AzADGroupMember", { "-GroupDisplayName": "name" }, "members", "-GroupDisplayName Equipo-Soporte");
 register(
   "Get-AzResourceGroup",
   { "-Name": "target" },

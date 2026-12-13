@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { AxeBuilder } from "@axe-core/playwright";
+
+const local = process.env.AULA_TEST_URL;
+const server = local ? null : await preview({
+  configFile: false,
+  base: "/academia-azure/",
+  build: { outDir: "dist-pages" },
+  preview: { host: "127.0.0.1", port: 0 },
+});
+const url = local ?? server.resolvedUrls.local[0];
+const browser = await chromium.launch({ channel: process.env.AULA_BROWSER || "chrome" });
+const errors = [];
+async function openPage(width) {
+  const context = await browser.newContext({ viewport: { width, height: 900 } });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror", (error) => errors.push(error.message));
+  return page;
+}
+const button = (page, name) => page.getByRole("button", { name, exact: true });
+const idle = (page) => page.locator('main[aria-busy="false"]').waitFor();
+async function room(page, hash) {
+  await page.goto(url + "#" + hash);
+  await page.locator("main h1").waitFor();
+  await idle(page);
+}
+async function checkLayout(page) {
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, page.url());
+  const report = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  for (const violation of report.violations) {
+    errors.push([page.url(), violation.id, violation.nodes[0].target, violation.nodes[0].failureSummary]);
+  }
+}
+
+try {
+  const page = await openPage(360);
+  await room(page, "clase/az104-11/104.11.01");
+  const subnet = page.locator(".concept");
+  await button(subnet, "/26").press("Enter");
+  await subnet.getByText(/59 utilizables/).waitFor();
+  await checkLayout(page);
+  await button(page, "Activar tema oscuro").click();
+  await page.locator('html[data-theme="dark"]').waitFor();
+  await button(subnet, "/28").click();
+  await subnet.getByText(/11 utilizables/).waitFor();
+  await checkLayout(page);
+  await room(page, "clase/az104-02/104.02.02");
+  await page.locator(".concept img").waitFor();
+  await checkLayout(page);
+  await room(page, "clase/az900-06/900.06.03");
+  await button(page, "ZRS").click();
+  await page.getByText(/conserva todas las copias/).waitFor();
+  await checkLayout(page);
+  const reading = page.locator('[id="tema-900.06.03"] .page-check');
+  await button(reading, "Abrir pregunta de lectura").click();
+  const prompt = await reading.locator(":scope > p").innerText();
+  await reading.locator(".actions button").first().click();
+  await reading.getByRole("status").locator("b").first().waitFor();
+  await button(page, "Evaluación final del tema").click();
+  const items = page.locator(".exam-item");
+  await items.first().waitFor();
+  assert.ok(!(await items.locator("h3").allTextContents()).includes(prompt));
+  await items.first().getByRole("radio").first().click();
+  await items.first().locator("input:checked").waitFor();
+  await page.reload();
+  await items.first().locator("input:checked").waitFor();
+  await button(page, "Entregar evaluación").click();
+  await button(page, "Entregar con preguntas sin responder").click();
+  await page.getByRole("heading", { name: "Resultados del intento" }).waitFor();
+  console.log("Lectura, mapas, teclado, ambos temas y reanudación a 360 px.");
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await room(page, "lab/alta");
+  await page.getByLabel("Nuevo grupo", { exact: true }).fill("equipo-soporte");
+  await button(page, "Crear grupo").click();
+  await page.locator('select option[value="equipo-soporte"], select option:text-is("equipo-soporte")').first().waitFor({ state: "attached" });
+  await button(page, "Agregar miembro").click();
+  await idle(page);
+  await button(page, "Evaluar mi trabajo").click();
+  await page.getByText(/último cambio · Pendiente/).waitFor();
+  for (const [shell, command] of [
+    ["Azure CLI", "az ad group member list --group Equipo-Soporte"],
+    ["PowerShell", "Get-AzADGroupMember -GroupDisplayName Equipo-Soporte"],
+  ]) {
+    await button(page, shell).click();
+    const input = page.getByRole("textbox", { name: "Comando", exact: true });
+    await input.fill(command);
+    await input.press("Enter");
+    await page.locator("pre").filter({ hasText: command }).filter({ hasText: "ana" }).waitFor();
+  }
+  await button(page, "Portal").click();
+  await button(page, "Comprobar miembros del grupo").click();
+  await page.locator("pre.output").filter({ hasText: /^ana$/ }).waitFor();
+  await button(page, "Evaluar mi trabajo").click();
+  await button(page, "Laboratorio resuelto").waitFor();
+  await page.reload();
+  await button(page, "Laboratorio resuelto").waitFor();
+  console.log("Alta verificada en portal, CLI y PowerShell.");
+
+  await room(page, "clase/az104-14/diagnostico");
+  await button(page, "Iniciar diagnóstico").click();
+  await page.getByRole("button", { name: /^Diagnóstico inicial/ }).click();
+  const incident = page.locator("#tema-diagnostico");
+  for (const field of await incident.locator("select").all()) await field.selectOption("1");
+  await button(incident, "Aplicar configuración").click();
+  await idle(page);
+  for (const probe of await incident.getByRole("button", { name: /^Probar:/ }).all()) {
+    await probe.click();
+    await idle(page);
+  }
+  await incident.getByText("Servicio validado con todas las sondas.").waitFor();
+  console.log("Incidente integrador diagnosticado, reparado y verificado.");
+  await room(page, "ruta/AZ-104");
+  await button(page, "Diagnóstico de entrada · 5 preguntas").click();
+  await items.first().waitFor();
+  assert.equal(await items.count(), 5);
+  await room(page, "ruta/AZ-900");
+  await button(page, "Abrir simulacro integral").click();
+  await page.getByText(/Tiempo restante/).waitFor();
+  const first = await items.first().locator("h3").innerText();
+  await page.reload();
+  assert.equal(await items.first().locator("h3").innerText(), first);
+  await button(page, "Entregar evaluación").click();
+  await button(page, "Entregar con preguntas sin responder").click();
+  await page.getByText(/0 aciertos de 40/).waitFor();
+  await room(page, "progreso");
+  const transfer = page.getByText("Continuar en otro dispositivo", { exact: true });
+  if (new URL(url).pathname.includes("/academia-azure/")) {
+    await transfer.click();
+    const downloading = page.waitForEvent("download");
+    await button(page, "Exportar progreso").click();
+    const download = await downloading;
+    const mobile = await openPage(360);
+    await room(mobile, "progreso");
+    await mobile.getByText("Continuar en otro dispositivo", { exact: true }).click();
+    await checkLayout(mobile);
+    await mobile.getByLabel("Importar progreso").setInputFiles({
+      name: "incompleto.json", mimeType: "application/json", buffer: Buffer.from("{}"),
+    });
+    await mobile.getByText(/Copia incompleta o incompatible/).waitFor();
+    mobile.once("dialog", (dialog) => dialog.dismiss());
+    await mobile.getByLabel("Importar progreso").setInputFiles(await download.path());
+    await button(mobile, "Exportar progreso").click({ trial: true });
+    assert.equal(await mobile.getByText(/Resuelto · 0 pistas/).count(), 0);
+    mobile.once("dialog", (dialog) => dialog.accept());
+    await mobile.getByLabel("Importar progreso").setInputFiles(await download.path());
+    await mobile.getByText(/Resuelto · 0 pistas/).waitFor();
+    await room(mobile, "lab/alta");
+    await button(mobile, "Laboratorio resuelto").waitFor();
+    console.log("Progreso restaurado en un navegador independiente.");
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  await server?.close();
+}

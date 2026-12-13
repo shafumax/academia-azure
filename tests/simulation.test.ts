@@ -86,8 +86,19 @@ test("alta guiada, acceso mínimo y ámbito excesivo", () => {
   const c = initialCloud("alta");
   assert.ok(!grade(c, "alta").every((x) => x.ok));
   apply(c, "admin", { kind: "create-group", name: team });
+  runCommand(c, "admin", "cli", "az ad group member list --group Equipo-Soporte");
   apply(c, "admin", { kind: "member", name: team, member: "ana" });
+  assert.ok(!grade(c, "alta").every((x) => x.ok));
+  assert.ok(grade(c, "alta", 8).every((x) => x.ok));
+  runCommand(c, "admin", "ps", "Get-AzADGroupMember -GroupDisplayName Equipo-Soporte");
   assert.ok(grade(c, "alta").every((x) => x.ok));
+  apply(c, "admin", { kind: "assign", name: team, role: "Reader", scope: subscription });
+  assert.ok(!grade(c, "alta").every((x) => x.ok));
+  apply(c, "admin", { kind: "revoke", name: team, role: "Reader", scope: subscription });
+  assert.ok(grade(c, "alta").every((x) => x.ok));
+  apply(c, "admin", { kind: "member", name: team, member: "luis" });
+  assert.ok(!c.verifiedGroups?.includes(team));
+  assert.ok(!grade(c, "alta").every((x) => x.ok));
   const d = initialCloud("delegacion");
   apply(d, "admin", {
     kind: "assign",

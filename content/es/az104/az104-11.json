@@ -41,9 +41,10 @@
   "sections": [
     {
       "id": "104.11.01",
+      "figure": "cidr",
       "title": "Redes y subredes",
       "source": "https://learn.microsoft.com/es-es/training/modules/configure-virtual-networks/",
-      "theory": "Diseñá espacios CIDR sin solapamiento entre redes que deban conectarse. Cada subred debe estar contenida en el espacio de la VNet y separada de las demás. Azure reserva cinco direcciones IPv4 por subred. Una /27 contiene 32 direcciones en total y deja 27 utilizables en una subred convencional. Prevé crecimiento y requisitos de subredes dedicadas o delegadas.",
+      "theory": "Diseñá espacios CIDR sin solapamiento entre redes que deban conectarse. Cada subred debe estar contenida en el espacio de la VNet y separada de las demás. Azure reserva cinco direcciones IPv4 por subred. Una /27 contiene 32 direcciones en total y deja 27 utilizables en una subred convencional. Prevé crecimiento y requisitos de subredes dedicadas o delegadas. En IPv4, restá el prefijo a 32 y elevá 2 al resultado para obtener el tamaño del bloque. Para /26 son 2⁶ = 64 direcciones. En estas subredes convencionales Azure reserva las cuatro primeras y la última. Para saber si hay solapamiento compará la dirección de inicio y la de fin de ambos rangos.",
       "task": "La aplicación necesita 28 direcciones utilizables en una subred convencional. ¿Sirve una /27?",
       "solution": "No. Sus 32 direcciones menos cinco reservadas dejan 27. Evaluaría una /26 dentro de un bloque libre y comprobaría que no se superpone con otra subred.",
       "quiz": {

@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Dos procesos producen y consumen tareas a ritmos distintos. ¿Dónde pondrías los mensajes pendientes?",
+        "prompt": "Un proceso publica trabajos y otro los retira al quedar libre. ¿Qué servicio conserva los mensajes pendientes?",
         "options": [
-          "Zona DNS",
-          "Queue Storage",
-          "Disco del sistema de una VM cualquiera"
+          "Azure Table Storage",
+          "Azure Files",
+          "Azure Queue Storage"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Almacena registros de nombres.",
-          "Desacopla el envío y el procesamiento.",
-          "No ofrece por sí solo el patrón de cola."
-        ]
+          "Almacena entidades por claves sin proporcionar la cola solicitada.",
+          "Proporciona archivos compartidos.",
+          "La cola desacopla productores y consumidores."
+        ],
+        "id": "exam-900.06.01-v2"
       }
     },
     {
@@ -97,22 +98,24 @@
         ]
       },
       "exam": {
-        "prompt": "Un dataset se lee a diario y se borra pronto. ¿Qué aspecto puede volver caro un nivel frío?",
+        "prompt": "Se guardan blobs por pocos días con lecturas frecuentes. ¿Qué compararías además del precio por GB al elegir Hot o Cool?",
         "options": [
-          "Rehidratación obligatoria de todos los niveles, incluido Cool",
-          "Únicamente el precio mensual por GB",
-          "Operaciones, lectura y cargos por eliminación temprana"
+          "Lecturas y eliminación temprana",
+          "Solo la latencia de rehidratación",
+          "Solo la capacidad del contenedor"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Cool y Cold son en línea. La rehidratación corresponde a Archive.",
-          "Con lecturas diarias y borrado próximo importan otros componentes del coste.",
-          "El precio por GB almacenado es solo una parte del coste."
-        ]
+          "Los cargos de acceso y posibles cargos por retirada temprana pueden cambiar el resultado.",
+          "Cool es un nivel en línea y no necesita rehidratación.",
+          "La capacidad omite frecuencia de lectura y duración."
+        ],
+        "id": "exam-900.06.02-v2"
       }
     },
     {
       "id": "900.06.03",
+      "figure": "replication",
       "title": "Redundancia",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-storage-services/3-redundancy",
       "theory": "LRS replica en una ubicación de la región primaria. ZRS replica de forma síncrona entre zonas de la primaria. GRS replica localmente y además de forma asíncrona a una región secundaria. GZRS combina zonas en la primaria con réplica regional. Las variantes RA permiten leer la réplica secundaria disponible antes de una conmutación. La replicación asíncrona admite desfase y no sustituye una copia histórica frente al borrado.",
@@ -133,18 +136,19 @@
         ]
       },
       "exam": {
-        "prompt": "¿Por qué una copia georredundante puede carecer de la última escritura tras un fallo regional?",
+        "prompt": "Se pierde una región justo después de confirmar una escritura en una cuenta GRS. ¿Por qué la secundaria puede carecer de ese cambio?",
         "options": [
-          "La réplica a la secundaria es asíncrona",
-          "Porque la primaria carece de redundancia local",
-          "Porque habilitar lectura de secundaria detiene la réplica"
+          "La réplica primaria usa un único disco",
+          "La réplica solo se inicia durante el failover",
+          "La réplica entre regiones es asíncrona"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Hay un intervalo hasta propagar el cambio.",
-          "La copia local y la geográfica atienden riesgos distintos.",
-          "El acceso de lectura y el retraso asíncrono son propiedades diferentes."
-        ]
+          "GRS incluye redundancia en la ubicación primaria.",
+          "La replicación se realiza antes de la conmutación.",
+          "La confirmación en la primaria puede preceder a la copia en la secundaria."
+        ],
+        "id": "exam-900.06.03-v2"
       }
     },
     {
@@ -169,18 +173,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un prototipo combina colas, tablas y blobs estándar. ¿Qué tipo de cuenta considerarías primero?",
+        "prompt": "Un prototipo necesita blobs, colas y tablas en la misma cuenta estándar. ¿Qué opción admite esa combinación?",
         "options": [
-          "Uso general v2 estándar",
-          "Una cuenta premium especializada en archivos",
-          "Una cuenta premium de blobs de bloques"
+          "Cuenta de uso general v2",
+          "Cuenta premium de archivos",
+          "Cuenta premium de blobs en bloques"
         ],
         "answer": 0,
         "feedback": [
-          "Atiende múltiples servicios de almacenamiento.",
-          "Se orienta a Azure Files, no a combinar esos tres servicios.",
-          "Optimiza un tipo de almacenamiento concreto y no proporciona la combinación pedida."
-        ]
+          "Admite esos servicios de almacenamiento.",
+          "Está especializada en recursos compartidos de archivos.",
+          "Esa especialización no proporciona colas y tablas."
+        ],
+        "id": "exam-900.06.04-v2"
       }
     },
     {
@@ -205,18 +210,19 @@
         ]
       },
       "exam": {
-        "prompt": "¿Qué opción mantiene un Windows Server local sincronizado con un recurso compartido de Azure?",
+        "prompt": "Windows Server debe seguir sirviendo archivos locales y mantenerlos sincronizados con un recurso compartido de Azure. ¿Qué mecanismo usarías?",
         "options": [
-          "Storage Explorer por sí solo",
-          "Data Box",
-          "Azure File Sync"
+          "AzCopy",
+          "Azure File Sync",
+          "Azure Storage Explorer"
         ],
-        "answer": 2,
+        "answer": 1,
         "feedback": [
-          "La interfaz de exploración no establece sincronización continua.",
-          "Realiza transferencias físicas por lotes.",
-          "Integra endpoints de servidor con Azure Files."
-        ]
+          "Sirve para transferencias sin sustituir ese servicio de sincronización continua.",
+          "Mantiene sincronizados los extremos del servicio.",
+          "Permite administrar contenido mediante una interfaz gráfica."
+        ],
+        "id": "exam-900.06.05-v2"
       }
     },
     {
@@ -241,18 +247,19 @@
         ]
       },
       "exam": {
-        "prompt": "El plazo del proyecto es menor que el tiempo estimado de subida del archivo por Internet. ¿Qué alternativa evaluarías?",
+        "prompt": "Una sede tiene 80 TB pendientes y la estimación de transferencia por Internet supera el plazo. Hay servicio de transporte físico disponible. ¿Qué opción evaluarías?",
         "options": [
-          "Elegir Archive antes de subir los datos",
-          "Envío físico con Azure Data Box",
-          "Usar Storage Explorer sobre el mismo enlace sin variar el volumen"
+          "Copiar con AzCopy por el enlace actual",
+          "Transferir con Azure Data Box",
+          "Sincronizar por el mismo enlace con File Sync"
         ],
         "answer": 1,
         "feedback": [
-          "Cambia el nivel de almacenamiento de destino, no el tiempo de subida inicial.",
-          "Evita depender de toda la transferencia por el enlace.",
-          "Cambiar de cliente no elimina el límite físico de ancho de banda."
-        ]
+          "La herramienta sigue sujeta al ancho de banda disponible.",
+          "Usa un dispositivo físico para superar la limitación del enlace.",
+          "La sincronización sigue necesitando transferir los datos por esa red."
+        ],
+        "id": "exam-900.06.06-v2"
       }
     }
   ]

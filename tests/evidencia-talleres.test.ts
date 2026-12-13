@@ -31,10 +31,11 @@ test("el diagnóstico distingue omisiones, selecciones parciales y respuestas co
   assert.equal(sum("hits"), exam.results.filter((r) => r.hit).length);
 });
 
-test("un taller nuevo mantiene orden, selecciones y orientación tras reabrirse", (t) => {
+for (const track of ["AZ-900", "AZ-104"] as const)
+test(track + " · un taller nuevo mantiene orden, selecciones y orientación tras reabrirse", (t) => {
   t.mock.method(Math, "random", () => 0);
   const p = emptyProfile();
-  const w = courses["AZ-900"].workshops[5];
+  const w = courses[track].workshops[5];
   const id = w.lesson;
   change(p, { type: "open", id });
   const draft = p.workshopDrafts![id];

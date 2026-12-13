@@ -219,6 +219,9 @@ export function LabView({
                     >
                       Agregar miembro
                     </button>
+                    <button onClick={() => op({ kind: "members", name: selected })}>
+                      Comprobar miembros del grupo
+                    </button>
                   </fieldset>
                 </>
               ) : panel === "Control de acceso" ? (

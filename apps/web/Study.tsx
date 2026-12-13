@@ -51,6 +51,8 @@ export function ExamView({
     ? Math.max(0, Math.ceil((exam.deadline - now) / 1000))
     : 0;
   const total = exam.results.filter((r) => r.hit).length;
+  const newItems = exam.firstSeen && new Set(exam.firstSeen);
+  const newHits = exam.results.filter((r) => r.hit && newItems?.has(r.id)).length;
   return (
     <>
       <div className="kicker">
@@ -80,9 +82,31 @@ export function ExamView({
             : "A tu ritmo"}{" "}
         · {answered} de {exam.ids.length} respondidas
       </div>
+      {exam.finished && exam.mode === "diagnostico" && (
+        <section className="panel">
+          <h2>Tu punto de partida</h2>
+          <p>{total === exam.ids.length
+            ? "Reconociste los cinco fundamentos. Empezá con identidades y comprobá tus decisiones en el laboratorio."
+            : "Repasá los fundamentos pendientes en las clases de AZ-900 enlazadas a cada respuesta. Después retomá el primer módulo de administración."}</p>
+          <button onClick={() => go("clase/az104-01")}>Ir al primer módulo de AZ-104</button>
+        </section>
+      )}
+      {!exam.finished && exam.mode === "validacion" && (
+        <p>Tenés una sola entrega en este perfil. Podés salir y retomar antes de entregar. Es una muestra breve de cada dominio.</p>
+      )}
       {exam.finished && exam.mode === "integral" && (
         <section className="panel">
           <h2>Resultado por dominio</h2>
+          {newItems && (
+            <p>
+              <b>Primera vez en este perfil</b> · {newItems.size
+                ? newHits + " aciertos de " + newItems.size
+                : "Ya habías recibido todos estos casos."}
+              {newItems.size < exam.ids.length && (
+                <> · <b>Casos repetidos</b> · {total - newHits} aciertos de {exam.ids.length - newItems.size}</>
+              )}
+            </p>
+          )}
           {domainScores(exam, catalog).map((s) => (
             <p key={s.title}>
               <b>{s.title}</b> · {s.hits}/{s.count} aciertos ·{" "}
@@ -286,7 +310,7 @@ export function recommendation(p: Profile, c: Catalog) {
         page: "evaluaciones",
       };
 }
-export function Progress({ p, c }: { p: Profile; c: Catalog }) {
+export function Progress({ p, c, children }: { p: Profile; c: Catalog; children?: React.ReactNode }) {
   const next = recommendation(p, c);
   const evidence = lessonEvidence(p.exams, c.questions);
   return (
@@ -294,6 +318,7 @@ export function Progress({ p, c }: { p: Profile; c: Catalog }) {
       <div className="kicker">Estudiante local</div>
       <h1>Mi progreso</h1>
       <p className="lead">Tu historial de lectura, práctica y evaluación.</p>
+      {children}
       <div className="metrics">
         {[
           [p.read.length + "/" + c.lessons.length, "Clases completadas"],
@@ -445,7 +470,8 @@ export function Assessments({
             <>
               <p>
                 Simulacro integral de 40 preguntas en {courseInfo[t].minutes}{" "}
-                minutos. Cada módulo tiene además una evaluación por objetivos.
+                minutos. Se priorizan las preguntas que todavía no recibiste,
+                manteniendo la proporción de cada dominio.
               </p>
               <div className="actions">
                 <button onClick={() => go("ruta/" + t)}>Elegir módulo</button>

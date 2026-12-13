@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un laboratorio crea veinte entornos idénticos mediante una API y los elimina al terminar. ¿Qué capacidad está aprovechando?",
+        "prompt": "Una escuela pide 30 VM por API a las 9 y las elimina a las 12. La cantidad se fijó ayer. ¿Qué propiedad demuestra la prueba?",
         "options": [
-          "Elasticidad automática basada en CPU",
-          "Conmutación por error automática",
-          "Aprovisionamiento programable"
+          "Autoescalado por una métrica",
+          "Recuperación entre regiones",
+          "Aprovisionamiento bajo demanda"
         ],
         "answer": 2,
         "feedback": [
-          "El caso describe un despliegue solicitado por API. El caso no menciona una regla que responda a métricas.",
-          "Los entornos se retiran intencionadamente al terminar, no por la caída de una ubicación.",
-          "Puede pedir y liberar recursos del proveedor por software."
-        ]
+          "La cantidad estaba prevista y no respondía a una métrica.",
+          "La retirada programada no responde a un fallo regional.",
+          "Se solicita y libera capacidad sin adquirir servidores."
+        ],
+        "id": "exam-900.01.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un auditor detecta cuentas con privilegios innecesarios en una VM de Azure. ¿Quién debe corregirlas?",
+        "prompt": "Una auditoría de IaaS detecta una cuenta local de administrador que ya nadie necesita. ¿Quién debe retirarla?",
         "options": [
-          "Microsoft, porque opera el host de la VM",
-          "El cliente que administra las cuentas y permisos",
-          "El proveedor del sistema operativo al publicar un parche"
+          "El equipo que administra el invitado",
+          "El operador del hipervisor",
+          "El responsable del centro de datos físico"
         ],
-        "answer": 1,
+        "answer": 0,
         "feedback": [
-          "Operar el host y el hipervisor no implica administrar las cuentas del invitado.",
-          "El control de identidades sigue siendo una responsabilidad del cliente.",
-          "Un parche no decide qué privilegios necesita cada cuenta."
-        ]
+          "El cliente controla las cuentas del sistema invitado.",
+          "Microsoft mantiene el host, pero esa cuenta pertenece al invitado.",
+          "La instalación física está en otra capa de responsabilidad."
+        ],
+        "id": "exam-900.01.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una cadena conecta su datacenter privado con análisis en Azure para procesar el mismo inventario. ¿Qué modelo describe la solución?",
+        "prompt": "Una tienda conecta su nube privada a Azure y reparte entre ambos la misma carga de inventario. ¿Qué modelo utiliza?",
         "options": [
-          "Privado exclusivamente",
-          "SaaS como modelo de despliegue",
-          "Híbrido"
+          "Nube pública",
+          "Nube híbrida",
+          "Nube privada"
         ],
-        "answer": 2,
+        "answer": 1,
         "feedback": [
-          "Parte de la carga se ejecuta en la nube pública.",
-          "SaaS clasifica el servicio ofrecido, no la integración de entornos.",
-          "Integra procesos entre la infraestructura privada y la pública."
-        ]
+          "Describe el componente Azure y deja fuera la nube privada.",
+          "Integra recursos privados y públicos para la carga.",
+          "Describe el entorno de la tienda y deja fuera el componente público."
+        ],
+        "id": "exam-900.01.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una empresa nueva quiere iniciar un servicio mundial sin comprar infraestructura propia. ¿Qué despliegue facilita empezar?",
+        "prompt": "Un equipo quiere alquilar capacidad de un proveedor compartido y carece de un entorno privado que deba integrar. ¿Qué despliegue encaja?",
         "options": [
-          "Nube pública",
-          "Nube privada construida en sus propias instalaciones",
-          "Nube híbrida que dependa de un nuevo centro propio"
+          "Nube privada dedicada",
+          "Nube pública del proveedor",
+          "Nube híbrida conectada"
         ],
-        "answer": 0,
+        "answer": 1,
         "feedback": [
-          "Permite aprovisionar capacidad del proveedor en las regiones elegidas.",
-          "Requiere adquirir y preparar capacidad física.",
-          "Añade un entorno privado que el negocio no necesita para empezar."
-        ]
+          "Reservaría la infraestructura para una organización.",
+          "El equipo consume capacidad ofrecida a varios clientes con aislamiento lógico.",
+          "Exigiría integrar un entorno privado con el público."
+        ],
+        "id": "exam-900.01.04-v2"
       }
     },
     {
@@ -205,18 +209,19 @@
         ]
       },
       "exam": {
-        "prompt": "En una prueba, 3 instancias consumen 4 horas cada una. A una tarifa ficticia de 2 unidades por hora de instancia, ¿cuánto cómputo se estima?",
+        "prompt": "Una prueba mantiene cuatro instancias durante tres horas a 2 unidades por hora de instancia. El disco conservado añade 5 unidades al total. ¿Qué importe estimás?",
         "options": [
-          "12 unidades",
+          "29 unidades",
           "24 unidades",
-          "8 unidades"
+          "17 unidades"
         ],
-        "answer": 1,
+        "answer": 0,
         "feedback": [
-          "Cuenta las horas de instancia, pero falta aplicar la tarifa.",
-          "Se multiplican 3 instancias por 4 horas y por 2.",
-          "Solo contempla una instancia."
-        ]
+          "Cuatro por tres por dos, más cinco por el disco.",
+          "Solo incluye el cómputo.",
+          "Cuenta horas y disco, pero omite la tarifa de 2 por hora de instancia."
+        ],
+        "id": "exam-900.01.05-v2"
       }
     },
     {
@@ -241,18 +246,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una carga estable funciona todo el año y el equipo puede comprometer consumo. ¿Qué conviene comparar con el pago por uso?",
+        "prompt": "Un servicio estable no admite interrupciones y un lote experimental puede reintentarse. ¿Para qué carga evaluarías primero un compromiso de consumo a plazo?",
         "options": [
-          "Reservas y planes de ahorro elegibles",
-          "Mayor tamaño de VM sin revisar utilización",
-          "Usar únicamente Spot para cualquier carga constante"
+          "Para el lote de duración incierta",
+          "Para ambos por su consumo de ayer",
+          "Para la base estable y elegible"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Un compromiso adecuado puede reducir el precio efectivo.",
-          "Aumentar capacidad puede incrementar coste; el caso busca comparar condiciones comerciales para demanda conocida.",
-          "La estabilidad de la demanda no asegura tolerancia a desalojos."
-        ]
+          "Podría quedar parte del compromiso sin aprovechar.",
+          "Un único día no establece una demanda sostenida.",
+          "El uso previsible permite comparar el ahorro con el compromiso."
+        ],
+        "id": "exam-900.01.06-v2"
       }
     },
     {
@@ -277,18 +283,19 @@
         ]
       },
       "exam": {
-        "prompt": "Se ejecutan unos segundos de código cuando llega un mensaje. ¿Qué sigue configurando el equipo con Azure Functions?",
+        "prompt": "Una función debe procesar cada mensaje nuevo. Ya existe la cola y el proveedor administra los hosts. ¿Qué configura el equipo para iniciar el código?",
         "options": [
-          "El calendario de parches del sistema operativo de cada host",
-          "El número fijo de servidores físicos para cada mensaje",
-          "El desencadenador y los permisos del código"
+          "El desencadenador de cola",
+          "La versión del hipervisor",
+          "Los parches del sistema del host"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "El proveedor mantiene los hosts de la plataforma.",
-          "La abstracción del servicio separa la función de los hosts físicos.",
-          "El proveedor opera los servidores y el equipo define la función."
-        ]
+          "Vincula la llegada del mensaje con la ejecución del código.",
+          "El proveedor administra esa capa.",
+          "Ese mantenimiento no conecta el evento con la función."
+        ],
+        "id": "exam-900.01.07-v2"
       }
     }
   ]

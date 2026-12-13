@@ -6,40 +6,124 @@ import identityArchive from "../content/es/historico/identidad-gobernanza-v4.jso
 import computeArchive from "../content/es/historico/computo-v5.json" with { type: "json" };
 import storageArchive from "../content/es/historico/almacenamiento-v6.json" with { type: "json" };
 import monitoringArchive from "../content/es/historico/supervision-v6.json" with { type: "json" };
+import fundamentalsArchive from "../content/es/historico/az900-v8.json" with { type: "json" };
 import { courseInfo } from "../packages/courses.ts";
 import { catalog, change, expire } from "../packages/learning/learning.ts";
 import { courses } from "../packages/learning/courses.ts";
 import { emptyProfile, type Exam } from "../packages/model.ts";
 
-test("la longitud y las posiciones extremas no resuelven la mayoría en ningún dominio del simulacro AZ-104", () => {
-  const course = courses["AZ-104"];
-  const bank = new Map(
-    [...course.questions, ...course.multiple].map((q) => [q.id, q]),
-  );
-  function hits(ids: string[], strategy: "largas" | "cortas" | "primeras" | "últimas") {
-    return ids.filter((id) => {
-      const q = bank.get(id)!;
-      const correct =
-        "correctOptions" in q && q.correctOptions
-          ? q.correctOptions
-          : [q.answer];
-      const order = q.options.map((_, index) => index);
-      if (strategy === "largas") order.sort((a, b) => q.options[b].length - q.options[a].length);
-      if (strategy === "cortas") order.sort((a, b) => q.options[a].length - q.options[b].length);
-      if (strategy === "últimas") order.reverse();
-      const chosen = order.slice(0, correct.length);
-      return correct.every((i) => chosen.includes(i));
-    }).length;
-  }
-  for (const [domain, pool] of course.finalPools.entries()) {
-    const count = courseInfo["AZ-104"].distribution[domain];
-    for (const strategy of ["largas", "cortas", "primeras", "últimas"] as const) {
-      const expected =
-        ((count - 2) * hits(pool.single, strategy)) / pool.single.length +
-        (2 * hits(pool.multiple, strategy)) / pool.multiple.length;
-      assert.ok(expected < count / 2, `Revisar opciones ${strategy} del dominio ${domain + 1}`);
+for (const track of ["AZ-900", "AZ-104"] as const) {
+  test(track + " · el simulacro corrige omisiones, selecciones parciales y cada combinación", (t) => {
+    const course = courses[track];
+    const bank = [...course.questions, ...course.multiple];
+    let combinations = 0;
+    for (const { single, multiple } of course.finalPools) {
+      for (const id of [...single, ...multiple]) {
+        const q = bank.find((item) => item.id === id)!;
+        const correct = "correctOptions" in q && q.correctOptions ? q.correctOptions : [q.answer];
+        const combinationsForItem: number[][] = [[]];
+        for (let i = 0; i < q.options.length; i++) {
+          combinationsForItem.push([i]);
+          if (multiple.includes(id)) {
+            for (let j = 0; j < i; j++) combinationsForItem.push([i, j]);
+          }
+        }
+        let accepted = 0;
+        for (const chosen of combinationsForItem) {
+          const p = emptyProfile();
+          const e: Exam = {
+            id: "control", mode: "integral", track, contentVersion: catalog.version,
+            ids: [id], answers: {}, results: [], finished: false, deadline: null,
+          };
+          p.exams.push(e);
+          for (const index of chosen) {
+            change(p, { type: "answer", id: e.id, value: id, index, selected: true });
+          }
+          change(p, { type: "submit", id: e.id });
+          const [result] = e.results;
+          assert.equal(result.hit, chosen.length === correct.length && chosen.every((i) => correct.includes(i)), id);
+          assert.deepEqual(result.feedback, q.feedback);
+          if (result.hit) accepted++;
+          combinations++;
+        }
+        assert.equal(accepted, 1, id);
+      }
+    }
+    t.diagnostic(combinations + " combinaciones comprobadas");
+  });
+
+  test(track + " · longitud y posiciones extremas no resuelven la mayoría en ningún dominio", () => {
+    const course = courses[track];
+    const bank = new Map(
+      [...course.questions, ...course.multiple].map((q) => [q.id, q]),
+    );
+    function hits(ids: string[], strategy: "largas" | "cortas" | "primeras" | "últimas") {
+      return ids.filter((id) => {
+        const q = bank.get(id)!;
+        const correct =
+          "correctOptions" in q && q.correctOptions
+            ? q.correctOptions
+            : [q.answer];
+        const order = q.options.map((_, index) => index);
+        if (strategy === "largas") order.sort((a, b) => q.options[b].length - q.options[a].length);
+        if (strategy === "cortas") order.sort((a, b) => q.options[a].length - q.options[b].length);
+        if (strategy === "últimas") order.reverse();
+        const chosen = order.slice(0, correct.length);
+        return correct.every((i) => chosen.includes(i));
+      }).length;
+    }
+    for (const [domain, pool] of course.finalPools.entries()) {
+      const count = courseInfo[track].distribution[domain];
+      for (const strategy of ["largas", "cortas", "primeras", "últimas"] as const) {
+        const expected =
+          ((count - 2) * hits(pool.single, strategy)) / pool.single.length +
+          (2 * hits(pool.multiple, strategy)) / pool.multiple.length;
+        assert.ok(expected < count / 2, `Revisar opciones ${strategy} del dominio ${domain + 1}`);
+      }
+    }
+  });
+
+  test(track + " · cada tipo y dominio agota los inéditos antes de repetir", () => {
+    const p = emptyProfile();
+    const seen = new Set<string>();
+    for (let i = 0; i < 4; i++) {
+      change(p, { type: "exam", value: track, mode: "integral" });
+      const e = p.exams.at(-1)!;
+      assert.deepEqual(e.firstSeen, e.ids.filter((id) => !seen.has(id)));
+      for (const [index, pool] of courses[track].finalPools.entries()) {
+        for (const group of [pool.multiple, pool.single]) {
+          const quota = group === pool.multiple ? 2 : courseInfo[track].distribution[index] - 2;
+          assert.equal(e.firstSeen!.filter((id) => group.includes(id)).length,
+            Math.min(quota, group.filter((id) => !seen.has(id)).length));
+        }
+      }
+      e.ids.forEach((id) => seen.add(id));
+      change(p, { type: "submit", id: e.id });
+    }
+  });
+}
+
+test("AZ-900 conserva las 69 preguntas de la revisión 8 para intentos abiertos", () => {
+  assert.equal(createHash("sha256").update(JSON.stringify(fundamentalsArchive)).digest("hex"),
+    "077d9c92af106d954189186b86d738a68a55c2907de17dccce014b7799f7a91f");
+  const p = emptyProfile();
+  const ids = fundamentalsArchive.map((q) => q.id);
+  p.exams.push({ id: "v8", track: "AZ-900", mode: "integral", contentVersion: 8,
+    ids, deadline: 2000, finished: false, answers: {}, results: [] });
+  change(p, { type: "exam", mode: "integral", value: "AZ-900" }, 1000);
+  assert.equal(p.exams.length, 1);
+  for (const old of fundamentalsArchive) {
+    const item = catalog.questions.find((q) => q.id === old.id)!;
+    assert.equal(item.prompt, old.prompt);
+    assert.deepEqual(item.options, old.options);
+    for (const index of old.correctOptions ?? [old.answer]) {
+      change(p, { type: "answer", id: "v8", value: old.id, index, selected: true }, 1500);
     }
   }
+  assert.ok(expire(p, 2000));
+  assert.ok(p.exams[0].results.every((r) => r.hit));
+  change(p, { type: "exam", mode: "integral", value: "AZ-900" }, 2100);
+  assert.ok(p.exams[1].ids.every((id) => !ids.includes(id)));
 });
 
 for (const [version, historical, domain, singles, hash] of [

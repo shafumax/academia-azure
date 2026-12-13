@@ -117,7 +117,7 @@
       "id": "104.14.03",
       "title": "Análisis de registros",
       "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-overview",
-      "theory": "Log Analytics consulta tablas mediante KQL. Comenzá por identificar tabla, ámbito temporal y columnas. where filtra, project selecciona columnas y summarize agrupa o agrega. En Heartbeat, max(TimeGenerated) por Computer permite comparar el último latido observado entre los equipos que enviaron registros. Ausencia de filas puede significar falta de datos, filtro incorrecto o ausencia del evento. Contrastá con un inventario conocido.",
+      "theory": "Log Analytics consulta tablas mediante KQL. Comenzá por identificar tabla, ámbito temporal y columnas. where filtra, project selecciona columnas y summarize agrupa o agrega. En Heartbeat, max(TimeGenerated) por Computer permite comparar el último latido observado entre los equipos que enviaron registros. Ausencia de filas puede significar falta de datos, filtro incorrecto o ausencia del evento. Contrastá con un inventario conocido. En el incidente de pedidos, filtrá las descargas con estado HTTP 403 y compará identidad, origen y operación. El código por sí solo no distingue una denegación de red de un permiso insuficiente. Probá una condición por vez, repetí la lectura y verificá que la escritura siga denegada.",
       "task": "Consultás Heartbeat de la última hora y una VM del inventario no aparece. ¿Prueba eso que fue eliminada?",
       "solution": "No. Revisaría ámbito del workspace, ventana, agente y configuración de recopilación. Una consulta de los registros existentes no enumera máquinas que nunca enviaron datos.",
       "quiz": {

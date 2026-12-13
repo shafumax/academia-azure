@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un equipo desarrolla una aplicación con inicio de sesión corporativo moderno y necesita su directorio de usuarios. ¿Qué servicio corresponde?",
+        "prompt": "Una aplicación nueva usa autenticación moderna con las identidades corporativas. ¿Qué servicio proporciona ese directorio?",
         "options": [
           "Microsoft Entra ID",
-          "Microsoft Entra Domain Services como requisito previo obligatorio",
-          "Azure RBAC como directorio de usuarios"
+          "Azure RBAC",
+          "Azure Policy"
         ],
         "answer": 0,
         "feedback": [
-          "Proporciona identidad y autenticación de aplicaciones.",
-          "Una aplicación moderna puede autenticarse con Entra ID sin implementar un dominio administrado.",
-          "Autoriza acciones sobre recursos usando identidades existentes."
-        ]
+          "Administra las identidades y admite autenticación moderna.",
+          "Evalúa autorizaciones de recursos y no funciona como directorio de inicio de sesión.",
+          "Evalúa reglas sobre recursos y no autentica a los usuarios."
+        ],
+        "id": "exam-900.07.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una política exige usar un factor distinto de la contraseña. ¿Qué alternativa aporta posesión?",
+        "prompt": "Un sistema ya comprueba una contraseña. ¿Qué elemento añade un factor de posesión?",
         "options": [
-          "El nombre del usuario",
-          "Una llave de seguridad registrada",
-          "Otra contraseña más larga"
+          "Un segundo secreto memorizado",
+          "Una pregunta de seguridad",
+          "Una llave física registrada"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Identifica una cuenta pero no prueba posesión.",
-          "Se requiere el dispositivo físico.",
-          "Sigue siendo conocimiento."
-        ]
+          "Continúa siendo un factor de conocimiento.",
+          "También depende de conocimiento.",
+          "Prueba posesión de un dispositivo registrado."
+        ],
+        "id": "exam-900.07.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una tienda necesita registro e inicio de sesión de sus compradores en una aplicación. ¿Qué capacidad analizarías?",
+        "prompt": "Una tienda quiere que sus compradores se registren con sus propias identidades en el sitio de ventas. ¿Qué capacidad analizarías?",
         "options": [
-          "Un rol Lector de suscripción para cada comprador",
-          "Un conjunto de disponibilidad",
-          "Identidad de clientes en Microsoft Entra External ID"
+          "Identidad de clientes en Entra External ID",
+          "Colaboración B2B de proveedores invitados",
+          "Asignaciones Azure RBAC en la suscripción"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Daría acceso innecesario al plano de administración.",
-          "Trata continuidad de VM.",
-          "Atiende experiencias de usuarios externos de aplicaciones."
-        ]
+          "Es un caso de acceso de clientes a una aplicación.",
+          "Se orienta a colaboración con socios, un contexto diferente del registro de clientes.",
+          "Conceden acceso administrativo a recursos y no definen el registro de compradores."
+        ],
+        "id": "exam-900.07.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un usuario supera el requisito de MFA y sigue sin poder crear una VM. ¿Qué revisarías?",
+        "prompt": "Debés exigir un control adicional cuando un usuario inicia sesión desde una ubicación de riesgo. ¿Qué herramienta relaciona señal y decisión?",
         "options": [
-          "La existencia de SSO entre aplicaciones",
-          "Autorización RBAC en el ámbito de destino",
-          "Exigir un factor adicional distinto"
+          "Asignaciones de roles en Azure RBAC",
+          "Directivas de recursos de Azure Policy",
+          "Acceso condicional de Microsoft Entra"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Simplifica el inicio de sesión, sin conceder acciones de creación.",
-          "Autenticarse no concede permiso para crear recursos.",
-          "Aumentar la seguridad de entrada no amplía los permisos de administración."
-        ]
+          "Determinan qué operaciones autoriza un ámbito.",
+          "Evalúan condiciones sobre recursos, no señales interactivas de inicio de sesión.",
+          "Evalúa señales y puede exigir controles al iniciar sesión."
+        ],
+        "id": "exam-900.07.04-v2"
       }
     },
     {
@@ -205,18 +209,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un auditor solo lee configuración de las VM del grupo Ventas. ¿Cuál es el menor ámbito suficiente de estas alternativas?",
+        "prompt": "Un auditor debe leer la configuración de todos los recursos del grupo Ventas sin modificarla. ¿Qué asignación cumple con mínimo privilegio?",
         "options": [
-          "Colaborador en todos los grupos",
-          "Lector sobre el grupo Ventas",
-          "Propietario en la suscripción"
+          "Reader en la suscripción",
+          "Reader en el grupo Ventas",
+          "Contributor en el grupo Ventas"
         ],
         "answer": 1,
         "feedback": [
-          "Añade escritura y acceso innecesario.",
-          "Incluye sus VM sin extenderse a otras ramas.",
-          "Amplía ámbito y permisos."
-        ]
+          "Concede lectura fuera de Ventas.",
+          "Limita tanto las operaciones como el ámbito.",
+          "Permite modificaciones sobre los recursos."
+        ],
+        "id": "exam-900.07.05-v2"
       }
     },
     {
@@ -241,18 +246,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un técnico necesita privilegios durante veinte minutos para una tarea concreta. ¿Qué principio respalda limitar duración y ámbito?",
+        "prompt": "Un operador necesita un permiso durante una guardia de veinte minutos. ¿Qué decisión aplica privilegio mínimo?",
         "options": [
-          "Defensa en profundidad como único criterio",
-          "Privilegio mínimo",
-          "Alta disponibilidad"
+          "Conceder un rol más amplio protegido con MFA",
+          "Mantener el rol al terminar y revisar el registro",
+          "Acotar el rol a la tarea, al recurso y a la guardia"
         ],
-        "answer": 1,
+        "answer": 2,
         "feedback": [
-          "Distribuir defensas por capas no define cuánto privilegio necesita temporalmente ese técnico.",
-          "Otorga solo lo requerido para la tarea.",
-          "Se refiere a continuidad del servicio frente a fallos."
-        ]
+          "MFA refuerza la autenticación sin reducir las acciones autorizadas.",
+          "La auditoría posterior no limita el tiempo de acceso.",
+          "Limita las acciones, el ámbito y la duración."
+        ],
+        "id": "exam-900.07.06-v2"
       }
     },
     {
@@ -277,18 +283,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una regla de perímetro se configura mal. ¿Por qué importa mantener controles de identidad y datos?",
+        "prompt": "Un cambio de firewall expuso una aplicación por error. ¿Qué diseño reduce el impacto sobre datos protegidos?",
         "options": [
-          "Porque duplican la facturación",
-          "Pueden limitar el impacto si falla la primera barrera",
-          "Porque sustituyen cualquier revisión de red"
+          "Confiar en cualquier conexión que pase el firewall",
+          "Validar identidad y autorización en la aplicación",
+          "Replicar la misma regla en un segundo firewall"
         ],
         "answer": 1,
         "feedback": [
-          "El objetivo es reducir el riesgo.",
-          "Las capas tienen funciones complementarias.",
-          "También debe corregirse la configuración."
-        ]
+          "Deja la autorización supeditada a la barrera que falló.",
+          "Son barreras independientes aunque falle el perímetro.",
+          "La copia reproduce el mismo error de configuración."
+        ],
+        "id": "exam-900.07.07-v2"
       }
     },
     {
@@ -313,18 +320,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un administrador busca detecciones de amenazas en un servicio compatible. ¿Qué debe comprobar en Defender for Cloud?",
+        "prompt": "Defender for Cloud muestra recomendaciones de postura, pero el equipo espera detecciones para una carga compatible. ¿Qué verificarías?",
         "options": [
-          "Únicamente que el inventario incluya el recurso",
-          "El plan de protección de cargas habilitado y su alcance",
-          "Un presupuesto para el servicio sin habilitar protección"
+          "El plan de protección habilitado y su ámbito",
+          "El estado de una recomendación de coste",
+          "El inventario de recursos de la suscripción"
         ],
-        "answer": 1,
+        "answer": 0,
         "feedback": [
-          "Que se vea el recurso no acredita que el plan requerido esté activo.",
-          "Las capacidades dependen del servicio y plan.",
-          "Controlar gasto no activa detecciones."
-        ]
+          "Las detecciones dependen de la protección aplicable a esa carga.",
+          "Una recomendación financiera no habilita protección de amenazas.",
+          "La mera inclusión en el inventario no demuestra cobertura del plan."
+        ],
+        "id": "exam-900.07.08-v2"
       }
     }
   ]

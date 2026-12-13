@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un contrato exige operar en una nube aislada para organismos elegibles. ¿Qué analizarías primero?",
+        "prompt": "Un organismo exige operar en una nube aislada para entidades elegibles. ¿Qué validarías antes de elegir ubicación?",
         "options": [
-          "Un entorno de Azure público en una región cercana sin verificar elegibilidad",
-          "Un endpoint privado en una región pública cualquiera",
-          "Una nube soberana con requisitos aplicables"
+          "El emparejamiento de dos regiones públicas",
+          "El aislamiento de una subred privada",
+          "Elegibilidad para la nube soberana"
         ],
         "answer": 2,
         "feedback": [
-          "Cercanía y baja latencia no acreditan el requisito de aislamiento contractual.",
-          "Limita una ruta de red, pero no cambia el entorno soberano del servicio.",
-          "Ofrece un entorno separado con condiciones específicas."
-        ]
+          "Un par regional trata continuidad y no acredita soberanía.",
+          "Aísla conectividad, pero no cambia el entorno de nube.",
+          "La separación exigida abarca el entorno de nube y sus condiciones de admisión."
+        ],
+        "id": "exam-900.04.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un servicio zonal tiene una única instancia en la zona 1. ¿Qué cambio ayuda ante la pérdida de esa zona?",
+        "prompt": "Un frontend tiene una sola instancia en la zona 1. ¿Qué diseño permite atender solicitudes si esa zona deja de funcionar?",
         "options": [
-          "Añadir una segunda instancia dentro de la misma zona",
-          "Aumentar el tamaño de la instancia original",
-          "Desplegar una instancia en otra zona y dirigir tráfico sano"
+          "Otra instancia en zona 2 y tráfico al backend sano",
+          "Dos instancias en zona 1 detrás de un balanceador",
+          "Más capacidad en la instancia de zona 1"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Ambas pueden quedar afectadas por la pérdida de esa zona.",
-          "Añade capacidad en la ubicación que fallaría.",
-          "La distribución ofrece una alternativa accesible."
-        ]
+          "Se necesita capacidad fuera de la zona afectada y encaminamiento hacia ella.",
+          "Ambas se pierden bajo el fallo descrito.",
+          "El escalado vertical no cambia el dominio de fallo."
+        ],
+        "id": "exam-900.04.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Se mueven dos recursos a grupos lógicos distintos. ¿Qué podés concluir sobre sus edificios físicos?",
+        "prompt": "Una aplicación usa dos grupos de recursos en una región. ¿Qué demuestra ese dato sobre sus centros de datos?",
         "options": [
-          "La agrupación por sí sola no permite deducirlos",
-          "Siempre quedan en centros distintos",
-          "Quedan automáticamente en regiones distintas"
+          "Demuestra que ocupan dos centros distintos",
+          "Solo demuestra separación administrativa",
+          "Demuestra que comparten el mismo edificio"
         ],
-        "answer": 0,
+        "answer": 1,
         "feedback": [
-          "Los límites de administración y ubicación son independientes.",
-          "Un grupo no asigna edificios.",
-          "La región es otra decisión."
-        ]
+          "La creación de dos grupos no fija el centro de datos.",
+          "El grupo es lógico y no garantiza separación física.",
+          "La ubicación administrativa tampoco prueba que compartan edificio."
+        ],
+        "id": "exam-900.04.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "El grupo de recursos tiene metadatos en Europa y contiene una VM desplegada en otra región. ¿Qué determina dónde se ejecuta la VM?",
+        "prompt": "Se creó un grupo en Europa y una VM del grupo en Canadá. ¿Dónde se ejecuta la VM?",
         "options": [
-          "La región elegida para la VM",
-          "La ubicación donde se almacenan los metadatos del grupo",
-          "La ubicación de otra VM del mismo grupo"
+          "En la región de los metadatos del grupo",
+          "En la región seleccionada para la VM",
+          "En la región de facturación de la cuenta"
         ],
-        "answer": 0,
+        "answer": 1,
         "feedback": [
-          "La ubicación del grupo conserva sus propios metadatos.",
-          "Esa ubicación describe el grupo, no fija la de cada recurso.",
-          "Los miembros del grupo se pueden desplegar en regiones distintas."
-        ]
+          "Es la ubicación del grupo como objeto administrativo.",
+          "La región del recurso determina el lugar de despliegue.",
+          "La facturación no fija la región de cómputo elegida."
+        ],
+        "id": "exam-900.04.04-v2"
       }
     },
     {
@@ -205,18 +209,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una persona ve una suscripción pero carece de acceso a otra del mismo directorio. ¿Es coherente?",
+        "prompt": "Una usuaria del mismo directorio entra al portal y solo puede consultar una de dos suscripciones. ¿Qué inspeccionarías?",
         "options": [
-          "Solo si las suscripciones pertenecen a inquilinos separados",
-          "Sí, sus roles pueden estar asignados solo a la primera",
-          "No, un inicio de sesión único concede lectura en todas las suscripciones"
+          "Sus asignaciones de acceso y ámbitos",
+          "Las ubicaciones de los grupos",
+          "El método de inicio de sesión único"
         ],
-        "answer": 1,
+        "answer": 0,
         "feedback": [
-          "Un mismo inquilino puede asociarse a varias suscripciones con asignaciones distintas.",
-          "El directorio común no concede acceso a todas las suscripciones.",
-          "SSO autentica al usuario y no asigna permisos de recursos."
-        ]
+          "La autenticación común no concede lectura de ambas suscripciones.",
+          "La ubicación no asigna acceso a una identidad.",
+          "Autenticarse una vez no implica autorización sobre la segunda suscripción."
+        ],
+        "id": "exam-900.04.05-v2"
       }
     },
     {
@@ -241,18 +246,19 @@
         ]
       },
       "exam": {
-        "prompt": "Se quiere una jerarquía corporativa por encima de los entornos de desarrollo y producción. ¿Qué contenedor admite suscripciones como hijos?",
+        "prompt": "Vas a aplicar gobierno a suscripciones de una división, incluidas las que se incorporen más tarde. ¿Qué las reúne bajo un mismo ámbito?",
         "options": [
-          "Grupo de administración",
           "Grupo de recursos",
-          "Red virtual compartida"
+          "Grupo de seguridad de Entra",
+          "Grupo de administración"
         ],
-        "answer": 0,
+        "answer": 2,
         "feedback": [
-          "Está diseñado para organizarlas.",
-          "Pertenece a una suscripción y agrupa sus recursos.",
-          "Puede conectar cargas, pero no crea una jerarquía de gobierno sobre suscripciones."
-        ]
+          "Pertenece a una única suscripción.",
+          "Agrupa identidades y no organiza la jerarquía de suscripciones.",
+          "Puede contener suscripciones y transmitir asignaciones a sus descendientes."
+        ],
+        "id": "exam-900.04.06-v2"
       }
     },
     {
@@ -277,18 +283,19 @@
         ]
       },
       "exam": {
-        "prompt": "Para auditar todas las VM de una suscripción con un rol de lectura, ¿qué ámbito las incluye aunque estén en grupos distintos?",
+        "prompt": "Una persona audita todos los recursos actuales y futuros de una suscripción con varios grupos. ¿Qué ámbito de Reader cubre exactamente el encargo?",
         "options": [
-          "Un solo grupo arbitrario",
-          "Una VM de muestra",
-          "La suscripción"
+          "La suscripción auditada",
+          "El grupo de una aplicación",
+          "El grupo de administración superior"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Deja fuera los otros grupos.",
-          "El rol no se extiende a sus hermanas.",
-          "Es ancestro de los grupos de recursos."
-        ]
+          "Incluye los grupos y sus recursos mediante herencia.",
+          "Deja fuera los recursos de otros grupos.",
+          "Puede incluir otras suscripciones y exceder el alcance."
+        ],
+        "id": "exam-900.04.07-v2"
       }
     }
   ]

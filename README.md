@@ -1,6 +1,6 @@
 # Academia Azure
 
-Aprendé a administrar Microsoft Azure en español, con dos rutas: fundamentos (AZ-900) y administración (AZ-104). La academia propone un entorno local donde podés cambiar un permiso, comprobar a quién afecta y explicar por qué. Los laboratorios están pensados para funcionar sin suscripción de Azure.
+**Cualquier persona puede estudiar y practicar gratis, sin registrarse ni contratar Azure.** Aprendé en español con dos rutas, fundamentos (AZ-900) y administración (AZ-104). En el simulador podés cambiar un permiso, comprobar a quién afecta y explicar por qué.
 
 AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos clases introductorias. Cada módulo incorpora casos resueltos, un taller autocorregido, un reto autónomo y una evaluación. AZ-104 cubre **82 objetivos en 15 módulos**. Podés delegar acceso, investigar un bloqueo de red o comprobar una recuperación antes de rendir un simulacro que abarca los cinco dominios. [Ruta y lecturas de AZ-900](docs/teoria/AZ-900.md) · [Ruta y lecturas de AZ-104](docs/teoria/AZ-104.md)
 
@@ -14,7 +14,17 @@ Para empezar **AZ-900** alcanza con saber usar un navegador. La primera clase in
 
 ## Estudiar desde el navegador
 
-El aula pública incluye las dos rutas, los laboratorios y los simulacros. Tu progreso se guarda en este navegador. Para retomar una actividad, abrí el mismo enlace en el mismo dispositivo y perfil. Borrar los datos del sitio elimina ese historial. La instalación Docker guarda su propio progreso en PostgreSQL.
+Si ya conocés Azure, probá el [diagnóstico de entrada de AZ-104](https://shafumax.github.io/academia-azure/#ruta/AZ-104). Sus cinco preguntas te orientan hacia las clases de fundamentos que te conviene repasar.
+
+El aula pública guarda tu historial en el navegador. Para pasar de la computadora al celular, abrí **Mi progreso → Continuar en otro dispositivo**, exportá el archivo y abrilo con **Importar progreso** en el destino. Guardá una copia del progreso anterior antes de reemplazarlo. El archivo incluye tus respuestas y la terminal simulada. Mantenelo privado.
+
+El traslado es manual. Los plazos de examen siguen corriendo. Borrar los datos del sitio elimina la copia local. Docker mantiene un historial independiente en PostgreSQL.
+
+### Probalo en cinco minutos
+
+1. Abrí [Alta de un equipo](https://shafumax.github.io/academia-azure/#lab/alta). Creá el grupo `Equipo-Soporte` y agregá a Ana.
+2. Pulsá **Comprobar miembros del grupo** o ejecutá `az ad group member list --group Equipo-Soporte` en la CLI simulada. Verificá que aparezca Ana y elegí **Evaluar mi trabajo**. La tarea solo pide membresía, así que no asignes roles de Azure.
+3. Para practicar diagnóstico, probá [La aplicación dejó de leer pedidos](https://shafumax.github.io/academia-azure/#clase/az104-14/diagnostico). Reproducí el error 403 y recuperá la lectura sin permitir escrituras ni dar acceso al operador.
 
 ## Arranque local
 
@@ -59,6 +69,8 @@ Al terminar cada apartado de teoría, abrí **Comprobá lo aprendido** y respond
 
 La selección es aleatoria por perfil. Entre dos alumnos pueden coincidir preguntas. Dentro de cada perfil, lectura y final mantienen casos separados aunque se abra primero el final. Con las dos variantes actuales por objetivo, un reintento del final conserva los mismos casos de ese perfil y puede cambiar su orden. El simulacro integral utiliza su propio banco.
 
+Los simulacros priorizan los casos que menos veces te tocaron dentro de cada dominio y tipo de pregunta. Al entregar, podés comparar tu desempeño en casos nuevos y repetidos. La **comprobación final de la ruta** reserva un caso adicional por dominio, tres en AZ-900 y cinco en AZ-104. Tiene una entrega por perfil y podés revisar las soluciones después. Es una muestra breve para orientar el repaso.
+
 | Momento | Qué hace el estudiante |
 |---|---|
 | Clase teórica ilustrada | Interpreta un diagrama, una secuencia visual o una captura anotada en español y predice el resultado de una decisión. Cada clase incluye una figura explicativa. |
@@ -73,7 +85,7 @@ La selección es aleatoria por perfil. Entre dos alumnos pueden coincidir pregun
 | Ruta en español | AZ-900 cuenta con sus once módulos y dos clases introductorias. AZ-104 ofrece quince módulos y dos clases introductorias. |
 | Entorno de práctica | Un inquilino, una suscripción, dos grupos de recursos, usuarios, grupos de seguridad, membresías y asignaciones de roles. Un estado compartido entre portal, CLI y PowerShell. |
 | Laboratorios de acceso | Alta guiada de un equipo, delegación independiente con alcance mínimo y diagnóstico de un acceso denegado. Cada intento arranca con datos reproducibles. |
-| Diagnósticos de administración | Cuatro ensayos de configuración con pruebas de lectura y escritura de blobs, intercambio de ranuras, reglas de entrada y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
+| Diagnósticos de administración | Seis ensayos sobre permisos heredados, acceso a blobs, intercambio de ranuras, reglas de entrada, diagnóstico de un error 403 y recuperación de pedidos. Cada intento conserva el estado y las observaciones. |
 | Evaluación | AZ-900 reúne 114 preguntas para la lectura y los finales de sus 57 objetivos. AZ-104 reúne 164 para sus 82 objetivos. Sus simulacros usan bancos independientes de 69 y 97 preguntas, respectivamente. |
 | Seguimiento | Perfil local, reanudación, historial de intentos, evidencia por habilidad y recomendación de repaso explicada. |
 | Experiencia | Tema claro y oscuro, uso por teclado, lectura en móvil y terminal accesible. Entorno local con Docker Compose, datos en volumen y acceso desde el navegador de Windows. |
@@ -86,6 +98,8 @@ Microsoft Learn MCP sirve para consultar documentación oficial durante la autor
 
 ## Documentos de decisión
 
+- [Cómo colaborar y probar los cambios](CONTRIBUTING.md)
+- [Cómo revisamos el simulacro AZ-900](docs/teoria/SIMULACRO-AZ-900.md) · [Revisión de AZ-104](docs/teoria/SIMULACRO-AZ-104.md)
 - [Qué materiales de los cinco repositorios adaptaremos y qué contenidos corregiremos](docs/REUTILIZACION.md)
 - [Plan teórico-práctico de AZ-900 y AZ-104, por dominio de examen](docs/PLAN-CURRICULAR.md)
 - [Arquitectura, auditoría de los proyectos y reutilización](ARCHITECTURE.md)

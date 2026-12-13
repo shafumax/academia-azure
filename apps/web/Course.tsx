@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+import { ConceptFigure } from "./ConceptFigure";
 import {
   ArrowRight,
   BookOpen,
@@ -18,9 +19,16 @@ import { go, type Send } from "./ui";
 import { courseInfo } from "../../packages/courses";
 import { answerState } from "../../packages/learning/evidence";
 export function examTitle(e: Exam) {
+  if (e.mode === "diagnostico") return "Diagnóstico de entrada a AZ-104";
+  if (e.mode === "validacion") return "Comprobación final de la ruta";
   if (e.mode === "integral") return "Simulacro integral " + e.track;
   if (e.mode === "unidad") return "Evaluación final del tema";
   return e.mode === "ensayo" ? "Miniensayo" : "Prueba de módulo inicial";
+}
+async function openControl(send: Send, track: Track, mode: "diagnostico" | "validacion") {
+  const state = await send({ type: "exam", value: track, mode });
+  const exam = state?.exams.find((e) => e.track === track && e.mode === mode);
+  if (exam) go("intento/" + exam.id);
 }
 export async function startCourse(send: Send, track: Track, lesson?: string) {
   const mode = lesson ? "unidad" : "integral";
@@ -63,6 +71,8 @@ export function CourseRoute({
   send: Send;
 }) {
   const info = courseInfo[track];
+  const diagnostic = p.exams.find((e) => e.mode === "diagnostico");
+  const validation = p.exams.find((e) => e.track === track && e.mode === "validacion");
   const { domains, weights } = info;
   const modules = c.lessons.filter((l) => l.track === track && l.unit);
   const objectives = modules.reduce((n, l) => n + l.unit!.sections.length, 0);
@@ -117,6 +127,9 @@ export function CourseRoute({
               Practicar permisos en el simulador
             </button>
           )}
+          {track === "AZ-104" && <button onClick={() => openControl(send, track, "diagnostico")}>
+            {diagnostic?.finished ? "Revisar diagnóstico de entrada" : "Diagnóstico de entrada · 5 preguntas"}
+          </button>}
         </div>
       </div>
       {track === "AZ-104" && (
@@ -219,6 +232,10 @@ export function CourseRoute({
             Ya completaste los módulos y sus prácticas. Hacé el simulacro para
             medir cómo integrás los dominios bajo tiempo.
           </p>
+        ) : !validation?.finished ? (
+          <p>Completaste la práctica por dominio. Resolvé la comprobación final con casos reservados para esta etapa.</p>
+        ) : validation.results.some((result) => !result.hit) ? (
+          <p>Revisá los casos pendientes de tu comprobación final y practicá esas habilidades en el aula.</p>
         ) : (
           <p>
             <b>Objetivo de preparación de la academia alcanzado.</b> Completaste
@@ -238,6 +255,11 @@ export function CourseRoute({
             </button>
           )}
         </div>
+        <h3>Comprobación final de la ruta</h3>
+        <p>Reservá estos {domains.length} casos para cuando termines de estudiar. Hay uno por dominio, con una sola entrega por perfil y revisión posterior.</p>
+        <button onClick={() => openControl(send, track, "validacion")}>
+          {validation?.finished ? "Revisar comprobación final" : validation ? "Retomar comprobación final" : "Abrir comprobación final"}
+        </button>
         <p>
           <a
             href={
@@ -325,6 +347,7 @@ export function UnitReading({
           <small>{s.id}</small>
           <h2>{s.title}</h2>
           <p>{s.theory}</p>
+          {s.figure && <ConceptFigure kind={s.figure} />}
           {s.example && (
             <figure>
               <figcaption>{s.example.title}</figcaption>
@@ -451,19 +474,14 @@ export function UnitWorkshop({
 }) {
   const w = l.unit!.workshop,
     previous = p.workshops?.[l.id];
-  const [localValues, setValues] = useState<number[]>(
-    previous?.values ?? w.fields.map(() => -1),
-  );
-  const [localGuided, setGuided] = useState(previous?.guided ?? false);
   const draft = p.workshopDrafts?.[l.id];
-  if (l.track === "AZ-900" && !draft) return (
+  if (!draft) return (
     <section className="panel curriculum-domain">
       <h2>{w.title}</h2>
       <button onClick={() => send({ type: "open", id: l.id })}>Abrir taller</button>
     </section>
   );
-  const values = draft?.values ?? localValues;
-  const guided = draft?.guided ?? localGuided;
+  const { values, guided } = draft;
   const same = previous && values.every((v, i) => v === previous.values[i]);
   return (
     <section className="panel curriculum-domain">
@@ -472,7 +490,7 @@ export function UnitWorkshop({
       <p>{w.brief}</p>
       <button
         aria-expanded={guided}
-        onClick={() => draft ? send({ type: "workshopEdit", id: l.id, guided: true }) : setGuided(true)}
+        onClick={() => send({ type: "workshopEdit", id: l.id, guided: true })}
         disabled={guided}
       >
         Consultar orientación
@@ -486,12 +504,11 @@ export function UnitWorkshop({
               value={values[i]}
               onChange={(e) => {
                 const optionIndex = Number(e.target.value);
-                if (draft) void send({ type: "workshopEdit", id: l.id, index: i, optionIndex });
-                else setValues((old) => old.map((v, j) => j === i ? optionIndex : v));
+                void send({ type: "workshopEdit", id: l.id, index: i, optionIndex });
               }}
             >
               <option value={-1}>Elegí una configuración</option>
-              {(draft?.order[i] ?? f.options.map((_, j) => j)).map((j) => (
+              {draft.order[i].map((j) => (
                 <option key={j} value={j}>
                   {f.options[j]}
                 </option>
@@ -503,7 +520,7 @@ export function UnitWorkshop({
       <button
         className="primary"
         disabled={values.includes(-1)}
-        onClick={() => send({ type: "workshop", id: l.id, values: draft ? undefined : values, guided })}
+        onClick={() => send({ type: "workshop", id: l.id, guided })}
       >
         Validar configuración
       </button>

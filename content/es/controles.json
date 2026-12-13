@@ -1,0 +1,80 @@
+[
+  {
+    "id": "entrada-1", "lesson": "az900-04", "objective": "900.04.07",
+    "prompt": "Un recurso hereda una asignación de la suscripción. ¿Cuál de estos ámbitos también está dentro de esa suscripción?",
+    "options": ["El directorio de Entra", "El grupo de recursos de la aplicación", "El grupo de administración superior"],
+    "answer": 1, "feedback": ["El directorio aporta las identidades.", "El grupo es descendiente de la suscripción.", "Ese ámbito es un ancestro de la suscripción."]
+  },
+  {
+    "id": "entrada-2", "lesson": "az900-05", "objective": "900.05.03",
+    "prompt": "La VM necesita una dirección privada en la red de desarrollo. ¿Dónde se configura la conexión a la subred?",
+    "options": ["En la interfaz de red", "En el disco del sistema", "En la imagen de la VM"],
+    "answer": 0, "feedback": ["La interfaz conecta la VM a la subred.", "El disco conserva datos del sistema.", "La imagen determina el sistema de partida."]
+  },
+  {
+    "id": "entrada-3", "lesson": "az900-06", "objective": "900.06.01",
+    "prompt": "Una aplicación necesita montar un volumen de bloques persistente como disco de una VM. ¿Qué elegirías?",
+    "options": ["Un contenedor de blobs", "Una cola de Storage", "Un disco administrado"],
+    "answer": 2, "feedback": ["Los blobs se consumen como objetos en este caso.", "Las colas se usan para mensajes.", "Un disco administrado proporciona bloques a la VM."]
+  },
+  {
+    "id": "entrada-4", "lesson": "az900-07", "objective": "900.07.05",
+    "prompt": "La identidad de Luis ya se verificó. ¿Qué combinación determina qué acciones le concede una asignación de Azure RBAC y dónde?",
+    "options": ["Contraseña y segundo factor", "Definición de rol y ámbito", "Cuenta y método de inicio"],
+    "answer": 1, "feedback": ["Son controles de autenticación.", "El rol expresa las operaciones y el ámbito delimita dónde se aplican.", "Identifican al usuario pero no expresan las acciones concedidas."]
+  },
+  {
+    "id": "entrada-5", "lesson": "az900-10", "objective": "900.10.02",
+    "prompt": "En Cloud Shell se usa az group list. ¿Cómo se clasifica esta instrucción?",
+    "options": ["Un comando de Azure CLI", "Un cmdlet del módulo Az", "Una declaración de plantilla ARM"],
+    "answer": 0, "feedback": ["Azure CLI interpreta la sintaxis az.", "El cmdlet equivalente es Get-AzResourceGroup.", "La plantilla describe un estado deseado."]
+  },
+  {
+    "id": "cierre-900-1", "lesson": "az900-02", "objective": "900.02.01",
+    "prompt": "Un restaurante agrega réplicas durante el almuerzo y las retira por la tarde. Todas usan la misma zona. ¿Qué demostró?",
+    "options": ["Recuperación regional", "Tolerancia a la pérdida de zona", "Elasticidad horizontal"],
+    "answer": 2, "feedback": ["No hubo conmutación regional.", "Todas las réplicas comparten la misma zona.", "La cantidad de instancias se ajusta en ambas direcciones."]
+  },
+  {
+    "id": "cierre-900-2", "lesson": "az900-06", "objective": "900.06.03",
+    "prompt": "Los registros deben permanecer en una sola región y sobrevivir al fallo de una zona completa. ¿Qué opción compatible cumple las dos condiciones?",
+    "options": ["GRS", "ZRS", "LRS"],
+    "answer": 1, "feedback": ["GRS usa también otra región.", "Las copias síncronas ocupan zonas distintas de la misma región.", "Una sola ubicación puede verse afectada por el fallo zonal."]
+  },
+  {
+    "id": "cierre-900-3", "lesson": "az900-11", "objective": "900.11.02",
+    "prompt": "Tres aplicaciones en una región fallan a la vez. ¿Dónde buscarías un aviso de Azure dirigido a los servicios de tu suscripción?",
+    "options": ["Service Health", "Resource Health de una VM", "Azure Status público"],
+    "answer": 0, "feedback": ["Personaliza los avisos según las suscripciones afectadas.", "Describe un recurso individual.", "La vista global carece de ese filtro personalizado."]
+  },
+  {
+    "id": "cierre-104-1", "lesson": "az104-02", "objective": "104.02.03",
+    "prompt": "Una persona hereda Contributor del grupo de recursos y recibe Reader directamente sobre una VM. Sin otras restricciones, ¿puede modificar la VM?",
+    "options": ["Solo si el rol directo se quita", "Sí, conserva Contributor heredado", "Solo si se convierte en Owner"],
+    "answer": 1, "feedback": ["Reader adicional no recorta una asignación heredada.", "Los permisos se acumulan en los ámbitos aplicables.", "Contributor ya concede modificaciones de la VM."]
+  },
+  {
+    "id": "cierre-104-2", "lesson": "az104-04", "objective": "104.04.01",
+    "prompt": "La misma aplicación lee un blob desde una subred autorizada. Desde una segunda subred con endpoint de servicio, la descarga falla. ¿Qué compararías antes de cambiar su identidad?",
+    "options": ["Las reglas de red de la cuenta", "El nivel de acceso del mismo blob", "La pertenencia de la aplicación al directorio"],
+    "answer": 0, "feedback": ["Cada subred debe estar permitida por el firewall configurado.", "El blob es el mismo en ambas pruebas.", "La misma identidad ya consiguió leer desde la primera red."]
+  },
+  {
+    "id": "cierre-104-3", "lesson": "az104-10", "objective": "104.10.08",
+    "prompt": "Tras intercambiar las ranuras de una aplicación, pruebas empezó a usar la base de producción. ¿Qué cambio previene que el valor viaje durante el próximo intercambio?",
+    "options": ["Escalar el plan antes del cambio", "Crear una copia del sitio actual", "Fijar la conexión a su ranura"],
+    "answer": 2, "feedback": ["El escalado cambia capacidad.", "Una copia facilita recuperación, pero no cambia el intercambio.", "Un valor específico de la ranura permanece asociado a ese entorno."]
+  },
+  {
+    "id": "cierre-104-4", "lesson": "az104-11", "objective": "104.11.01",
+    "prompt": "El espacio 10.9.0.0/24 ya usa 10.9.0.0/25. Se necesitan 50 IP asignables en la siguiente subred convencional. ¿Qué bloque sirve sin solaparse?",
+    "options": ["10.9.0.64/26", "10.9.0.128/26", "10.9.0.128/27"],
+    "answer": 1, "feedback": ["Ocupa parte del primer /25.", "Empieza fuera del bloque ocupado y ofrece 64 menos 5, es decir 59 IP.", "Solo quedan 27 IP utilizables."]
+  },
+  {
+    "id": "cierre-104-5", "lesson": "az104-15", "objective": "104.15.04",
+    "prompt": "Una actualización dañó datos a las 14. Hay puntos de restauración a las 11, 13 y 15. Se busca minimizar pérdida y verificar la integridad antes de sustituir producción. ¿Qué harías primero?",
+    "options": ["Restaurar las 13 en un destino aislado", "Restaurar las 15 sobre producción", "Restaurar las 11 sobre producción"],
+    "answer": 0, "feedback": ["Es el último punto previo y permite validar el contenido en aislamiento.", "El daño puede estar incluido y se sobrescribiría producción.", "Sacrifica dos horas adicionales e impide la validación previa."]
+  }
+]

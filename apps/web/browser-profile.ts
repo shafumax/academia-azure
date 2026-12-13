@@ -9,6 +9,7 @@ import {
 function transact(
   action?: Action,
   version?: number,
+  replacement?: Profile,
 ): Promise<{ profile: Profile; error?: string }> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("academia-azure", 1);
@@ -28,9 +29,13 @@ function transact(
           profile = entry.result ?? emptyProfile();
           const now = Date.now();
           let changed = expire(profile, now);
-          if (action && profile.version !== version) {
+          if ((action || replacement) && profile.version !== version) {
             error =
               "Otra pestaña actualizó el progreso. Revisá el estado y repetí la acción.";
+          } else if (replacement) {
+            profile = { ...replacement, version: profile.version };
+            expire(profile, now);
+            changed = true;
           } else if (action) {
             change(profile, action, now);
             changed = true;
@@ -64,4 +69,10 @@ export async function openAula() {
 }
 export function saveAction(action: Action, version: number) {
   return transact(action, version);
+}
+
+export async function prepareImport(input: string, version: number) {
+  const { readBackup } = await import("../../packages/learning/backup");
+  const replacement = readBackup(input, catalog);
+  return () => transact(undefined, version, replacement);
 }

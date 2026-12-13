@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "lessons": [
     {
       "id": "nube",
@@ -64,11 +64,11 @@
       "kind": "Guiado",
       "title": "Dar de alta al equipo",
       "minutes": 10,
-      "brief": "Creá el grupo de seguridad Equipo-Soporte y agregá únicamente a Ana. Verificá la membresía antes de evaluar.",
+      "brief": "Creá el grupo de seguridad Equipo-Soporte y agregá únicamente a Ana. Verificá la membresía antes de evaluar y dejá a Ana sin permisos sobre recursos.",
       "steps": [
         "En Directorio, creá Equipo-Soporte.",
         "Agregá a Ana al grupo. Luis debe permanecer fuera.",
-        "Comprobá los miembros con el portal o la consola."
+        "Elegí Comprobar miembros del grupo en el portal o consultalos desde la consola. La asignación de roles se practica en la siguiente actividad."
       ],
       "objective": "104.01.01"
     },

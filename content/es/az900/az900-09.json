@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un equipo necesita rastrear qué fuente alimenta una tabla analítica. ¿Qué capacidad es más pertinente?",
+        "prompt": "Un analista sigue la transformación desde la fuente hasta una tabla de ventas. ¿Qué capacidad de Purview consultaría?",
         "options": [
-          "Bloqueo ReadOnly",
-          "Presupuesto por suscripción",
-          "Linaje de datos"
+          "Linaje de datos",
+          "Clasificación por sensibilidad",
+          "Inventario de activos"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Restringe cambios de administración.",
-          "Vigila gasto.",
-          "Describe relaciones entre origen, transformaciones y destino."
-        ]
+          "Representa orígenes, transformaciones y destinos.",
+          "Indica la naturaleza del dato sin explicar su recorrido.",
+          "Localiza activos, pero su listado no reconstruye la transformación."
+        ],
+        "id": "exam-900.09.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un Colaborador tiene permiso para crear una VM y la solicitud falla por región prohibida. ¿Qué explica mejor el resultado?",
+        "prompt": "Un Contributor intenta crear un recurso en una región excluida y la solicitud es rechazada por una directiva. ¿Qué efecto explica el rechazo?",
         "options": [
-          "Una asignación de Azure Policy con efecto Deny",
-          "El rol Colaborador debe superar automáticamente cualquier política",
-          "Un efecto Audit explica por sí solo el rechazo del despliegue por ubicación"
+          "Audit",
+          "Deny",
+          "Modify"
         ],
-        "answer": 0,
+        "answer": 1,
         "feedback": [
-          "El permiso del rol no exime del requisito de configuración.",
-          "Una identidad autorizada también está sujeta a las reglas aplicables.",
-          "Audit registra el incumplimiento; Deny puede impedir la operación."
-        ]
+          "Registra incumplimiento sin bloquear esa solicitud.",
+          "Bloquea una solicitud que incumple la condición.",
+          "Modifica las propiedades compatibles según la regla, en lugar de ser el efecto de denegación solicitado."
+        ],
+        "id": "exam-900.09.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un grupo tiene un bloqueo heredado por una cuenta. ¿Qué acción puede seguir permitida según sus permisos de datos?",
+        "prompt": "Una cuenta de almacenamiento tiene bloqueo CanNotDelete. Una identidad autorizada borra un blob por el endpoint de datos. ¿Qué explica el resultado?",
         "options": [
-          "Ignorar el bloqueo por ser Colaborador",
-          "Una operación sobre contenidos mediante el endpoint de datos",
-          "Eliminar la cuenta protegida sin retirar el bloqueo"
+          "El rol Contributor siempre anula los bloqueos",
+          "El bloqueo protege el plano de administración",
+          "Cada blob hereda el bloqueo administrativo"
         ],
         "answer": 1,
         "feedback": [
-          "Un rol de recurso no anula el bloqueo.",
-          "El bloqueo de administración no cubre automáticamente el plano de datos.",
-          "La eliminación administrativa se bloquea."
-        ]
+          "Los permisos administrativos no anulan automáticamente un bloqueo.",
+          "Las operaciones de datos requieren controles de acceso y protección propios.",
+          "El bloqueo del recurso no protege esa operación de datos."
+        ],
+        "id": "exam-900.09.03-v2"
       }
     }
   ]

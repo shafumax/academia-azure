@@ -1,5 +1,62 @@
 [
   {
+    "lesson": "az104-02",
+    "title": "Retirar el acceso heredado de una consultora",
+    "brief": "El equipo externo recibió Reader sobre la suscripción. Debe poder consultar todos los recursos de Ventas y ninguno de Compras. Hay dos grupos de recursos y el equipo carece de otras asignaciones. Conservá la lectura y evitá la escritura. Probá el acceso a Compras antes de cambiar los permisos.",
+    "diagnosis": 1,
+    "fields": [
+      { "label": "Asignación heredada de la suscripción", "options": ["Conservar Reader", "Retirar Reader"] },
+      { "label": "Asignación en Ventas", "options": ["Sin asignación", "Reader", "Contributor"] }
+    ],
+    "probes": [
+      {
+        "label": "Consultar las VM de Ventas", "yes": "Se listan las VM de Ventas", "no": "Acceso denegado en Ventas",
+        "expected": true, "when": [[[0], null], [null, [1, 2]]]
+      },
+      {
+        "label": "Consultar los recursos de Compras", "yes": "Se listan recursos de Compras", "no": "Acceso denegado en Compras",
+        "expected": false, "when": [[[0], null]]
+      },
+      {
+        "label": "Intentar editar una VM de Ventas", "yes": "Modificación autorizada", "no": "Modificación denegada",
+        "expected": false, "when": [[null, [2]]]
+      }
+    ]
+  },
+  {
+    "lesson": "az104-14",
+    "title": "Incidente integrador · La aplicación dejó de leer pedidos",
+    "brief": "El servicio de pedidos registra HTTP 403 después de una migración. La aplicación usa su identidad administrada en la subred Aplicaciones. Solo debe leer blobs del contenedor pedidos desde esa subred. El acceso anónimo está desactivado y ambas subredes tienen endpoint de servicio. Reproducí el error de descarga, revisá la red y el permiso de datos y comprobá también los accesos que deben seguir denegados.",
+    "diagnosis": 0,
+    "fields": [
+      { "label": "Firewall de Storage", "options": ["Solo subred Pruebas", "Solo subred Aplicaciones", "Ambas subredes"] },
+      { "label": "Rol de la identidad en pedidos", "options": ["Reader", "Storage Blob Data Reader", "Storage Blob Data Contributor"] },
+      { "label": "Identidad a la que se otorga el rol", "options": ["Cuenta del operador", "Identidad de la aplicación", "Aplicación y operador"] }
+    ],
+    "probes": [
+      {
+        "label": "Descargar un pedido desde Aplicaciones como la aplicación",
+        "yes": "HTTP 200 · pedido recuperado", "no": "HTTP 403 · descarga rechazada",
+        "expected": true, "when": [[[1, 2], [1, 2], [1, 2]]]
+      },
+      {
+        "label": "Sobrescribir un pedido desde Aplicaciones como la aplicación",
+        "yes": "HTTP 201 · escritura permitida", "no": "HTTP 403 · escritura denegada",
+        "expected": false, "when": [[[1, 2], [2], [1, 2]]]
+      },
+      {
+        "label": "Leer desde Pruebas con la misma identidad de aplicación",
+        "yes": "HTTP 200 · lectura desde Pruebas", "no": "HTTP 403 · lectura denegada desde Pruebas",
+        "expected": false, "when": [[[0, 2], [1, 2], [1, 2]]]
+      },
+      {
+        "label": "Leer desde Aplicaciones con la cuenta del operador",
+        "yes": "HTTP 200 · el operador obtuvo el pedido", "no": "HTTP 403 · lectura denegada",
+        "expected": false, "when": [[[1, 2], [1, 2], [0, 2]]]
+      }
+    ]
+  },
+  {
     "lesson": "az104-04",
     "title": "Recuperar la lectura privada de facturas",
     "brief": "Una misma identidad lectora prueba el endpoint público de Blob desde las subredes de nómina y visitas, ambas con endpoint de servicio configurado. Permití leer solo desde nómina. La identidad debe seguir sin poder escribir. El modelo utiliza un firewall de redes seleccionadas y RBAC de datos.",

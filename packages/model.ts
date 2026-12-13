@@ -2,6 +2,7 @@ import type { Actor, Check, Cloud, Scenario } from "./simulation.ts";
 import type { Shell } from "./commands.ts";
 export type Track = "AZ-900" | "AZ-104";
 export type UnitSection = {
+  figure?: "cidr" | "scope" | "replication";
   example?: { title: string; code: string; interpretation: string };
   id: string;
   title: string;
@@ -69,6 +70,7 @@ export type Question = {
   options: string[];
 };
 export type Exercise = {
+  diagnosis?: number;
   lesson: string;
   title: string;
   brief: string;
@@ -76,6 +78,7 @@ export type Exercise = {
   probes: string[];
 };
 export type ExerciseAttempt = {
+  diagnosed?: boolean;
   id: string;
   lesson: string;
   contentVersion: number;
@@ -116,8 +119,9 @@ export type Exam = {
   contentVersion: number;
   id: string;
   track: Track;
-  mode: "modulo" | "ensayo" | "unidad" | "integral";
+  mode: "modulo" | "ensayo" | "unidad" | "integral" | "diagnostico" | "validacion";
   ids: string[];
+  firstSeen?: string[];
   answers: Record<string, number | number[]>;
   deadline: number | null;
   finished: boolean;

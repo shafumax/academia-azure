@@ -61,18 +61,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un programa heredado exige una versión concreta del SO y acceso administrativo. ¿Qué alojamiento elegirías?",
+        "prompt": "Un agente de respaldo necesita instalar un controlador propio en el sistema operativo invitado. ¿Qué servicio concede ese control?",
         "options": [
-          "Un buzón de Microsoft 365",
-          "Un runtime PaaS que impide modificar el SO",
-          "Azure Virtual Machines"
+          "Azure Virtual Machines",
+          "Azure App Service",
+          "Azure Container Apps"
         ],
-        "answer": 2,
+        "answer": 0,
         "feedback": [
-          "Entrega correo terminado.",
-          "No satisface la dependencia.",
-          "Permite controlar el invitado."
-        ]
+          "En IaaS el cliente administra el sistema invitado.",
+          "El entorno administrado restringe cambios en el sistema anfitrión.",
+          "Publicar un contenedor no permite instalar controladores en el host."
+        ],
+        "id": "exam-900.03.01-v2"
       }
     },
     {
@@ -97,18 +98,19 @@
         ]
       },
       "exam": {
-        "prompt": "Una base SQL administrada requiere limitar el acceso a ciertas cuentas. ¿Quién define los permisos de los datos?",
+        "prompt": "En una base PaaS el proveedor parchea el motor. Un exempleado aún puede consultar datos. ¿A quién le corresponde corregir el acceso?",
         "options": [
-          "Microsoft, porque aplica parches al motor de base de datos",
-          "La organización responsable de sus datos",
-          "Todo usuario autenticado en el mismo directorio"
+          "Al equipo que parchea el motor",
+          "Al cliente que concede permisos",
+          "Al operador de la infraestructura"
         ],
         "answer": 1,
         "feedback": [
-          "Mantener el motor no incluye decidir quién debe acceder a los datos del cliente.",
-          "El proveedor opera la plataforma y el cliente decide el acceso.",
-          "La autenticación corporativa por sí sola no concede permisos de datos."
-        ]
+          "Parchear software no determina quién debe consultar los datos del cliente.",
+          "El cliente administra las autorizaciones sobre sus datos.",
+          "La infraestructura física no gestiona las autorizaciones de negocio."
+        ],
+        "id": "exam-900.03.02-v2"
       }
     },
     {
@@ -133,18 +135,19 @@
         ]
       },
       "exam": {
-        "prompt": "Un equipo quiere usar una herramienta de colaboración terminada y solo configurar usuarios. ¿Qué modelo ofrece esa experiencia?",
+        "prompt": "Una empresa contrata correo ya operativo y configura buzones y acceso. ¿Qué consume?",
         "options": [
-          "IaaS con una imagen de servidor preconfigurada",
-          "PaaS con un runtime web compatible",
-          "SaaS"
+          "Plataforma como servicio",
+          "Infraestructura como servicio",
+          "Software como servicio"
         ],
         "answer": 2,
         "feedback": [
-          "Aunque se facilite el arranque, el cliente todavía opera el servidor y la aplicación.",
-          "El equipo aún debe entregar y mantener su aplicación.",
-          "El servicio ya incluye la aplicación."
-        ]
+          "El cliente tendría que desplegar su aplicación sobre el entorno administrado.",
+          "El cliente tendría que administrar además el invitado.",
+          "El proveedor entrega la aplicación completa."
+        ],
+        "id": "exam-900.03.03-v2"
       }
     },
     {
@@ -169,18 +172,19 @@
         ]
       },
       "exam": {
-        "prompt": "¿Cuál de estas decisiones favorece IaaS sobre una plataforma web administrada?",
+        "prompt": "Una aplicación podría desplegarse en VM o en una plataforma web administrada. ¿Qué requisito inclina la decisión hacia una VM?",
         "options": [
-          "Instalar un módulo de kernel propio",
-          "Elegir un nombre de dominio web",
-          "Mantener información de clientes"
+          "Cargar un módulo propio del kernel",
+          "Asociar un dominio personalizado",
+          "Configurar autenticación de usuarios"
         ],
         "answer": 0,
         "feedback": [
-          "Exige control del invitado.",
-          "Ambos alojamientos pueden admitirlo.",
-          "Los datos existen en los distintos modelos."
-        ]
+          "Requiere control del sistema invitado.",
+          "Un entorno web administrado también puede admitirlo.",
+          "La autenticación también se puede implementar en PaaS."
+        ],
+        "id": "exam-900.03.04-v2"
       }
     }
   ]

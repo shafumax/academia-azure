@@ -14,6 +14,8 @@ export function OperationsLab({
   const [draft, setDraft] = useState(attempt?.values ?? []);
   const [busy, setBusy] = useState(false);
   const dirty = attempt && draft.some((v, i) => attempt.values[i] !== v);
+  const diagnosis = exercise.diagnosis;
+  const needsDiagnosis = diagnosis !== undefined && !attempt?.diagnosed;
   const perform = async (
     type: "exerciseApply" | "exerciseProbe" | "exerciseStart",
     index?: number,
@@ -38,12 +40,20 @@ export function OperationsLab({
       <p>{exercise.brief}</p>
       {attempt ? (
         <>
+          {needsDiagnosis && (
+            <div className="actions">
+              <button className="primary" disabled={busy} onClick={() => perform("exerciseProbe", diagnosis)}>
+                Diagnóstico inicial · {exercise.probes[diagnosis]}
+              </button>
+            </div>
+          )}
+          {attempt.diagnosed && !attempt.done && <p role="status">Incidente reproducido. Aplicá la corrección y repetí todas las pruebas.</p>}
           <div className="workshop-fields">
             {exercise.fields.map((f, i) => (
               <label key={f.label}>
                 {f.label}
                 <select
-                  disabled={busy || attempt.done}
+                  disabled={busy || attempt.done || needsDiagnosis}
                   value={draft[i]}
                   onChange={(e) =>
                     setDraft(
@@ -64,7 +74,7 @@ export function OperationsLab({
           </div>
           {!attempt.done && (
             <button
-              disabled={busy || !dirty}
+              disabled={busy || !dirty || needsDiagnosis}
               onClick={() => perform("exerciseApply")}
             >
               Aplicar configuración
@@ -89,7 +99,7 @@ export function OperationsLab({
               </span>
               <button
                 aria-label={"Probar: " + label}
-                disabled={busy || dirty || attempt.done}
+                disabled={busy || dirty || attempt.done || needsDiagnosis}
                 onClick={() => perform("exerciseProbe", i)}
               >
                 Probar
