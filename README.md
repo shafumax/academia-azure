@@ -65,6 +65,8 @@ Si la misma asignación se trasladara a la suscripción, alcanzaría los dos gru
 
 ## Cómo se estudia cada módulo
 
+Cada uno de los 139 objetivos incluye un criterio para distinguir alternativas y un caso resuelto. Probá [cuánto se sigue pagando con las VM desasignadas](https://shafumax.github.io/academia-azure/#clase/az900-01/900.01.05) o [cómo se decide qué tráfico llega al backend](https://shafumax.github.io/academia-azure/#clase/az104-12/104.12.01). La [auditoría pedagógica](docs/teoria/AUDITORIA-PEDAGOGICA.md) documenta las correcciones y sus fuentes.
+
 Al terminar cada apartado de teoría, abrí **Comprobá lo aprendido** y respondé la pregunta de lectura. Verás la explicación de cada opción. Al pie de la clase, **Evaluación final del tema** reúne un caso distinto por objetivo. Las cuatro clases introductorias también incluyen una comprobación breve y su final.
 
 La selección es aleatoria por perfil. Entre dos alumnos pueden coincidir preguntas. Dentro de cada perfil, lectura y final mantienen casos separados aunque se abra primero el final. Con las dos variantes actuales por objetivo, un reintento del final conserva los mismos casos de ese perfil y puede cambiar su orden. El simulacro integral utiliza su propio banco.

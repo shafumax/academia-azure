@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import { AxeBuilder } from "@axe-core/playwright";
+import { courses } from "../packages/learning/courses.ts";
 
 const local = process.env.AULA_TEST_URL;
 const server = local ? null : await preview({
@@ -36,7 +37,46 @@ async function checkLayout(page) {
 }
 
 try {
+  const audit = await openPage(360);
+  for (const course of Object.values(courses)) {
+    for (const lesson of course.units) {
+      const sections = lesson.unit.sections;
+      await room(audit, "clase/" + lesson.id + "/" + sections[0].id);
+      await audit.locator('[id="tema-' + sections[0].id + '"] .criterion').waitFor();
+      assert.deepEqual(await audit.locator(".criterion h3").allTextContents(), sections.map((s) => s.criterion.title));
+      assert.equal(await audit.locator(".criterion").evaluateAll((nodes) =>
+        nodes.some((node) => node.scrollWidth > node.clientWidth)), false, lesson.id);
+    }
+  }
+  await audit.context().close();
+  console.log("Criterios de los 26 módulos visibles en la clase correspondiente a 360 px.");
   const page = await openPage(360);
+  await room(page, "clase/az900-01/900.01.05");
+  const price = page.locator(".cost-model");
+  await price.getByText(/24 de cómputo.*32 unidades/).waitFor();
+  const hours = price.getByRole("slider", { name: "Horas asignadas por VM" });
+  await hours.press("Home");
+  await price.getByText(/0 de cómputo.*8 unidades/).waitFor();
+  await checkLayout(page);
+  await button(page, "Activar tema oscuro").click();
+  await page.locator('html[data-theme="dark"]').waitFor();
+  await hours.press("ArrowRight");
+  await price.getByText(/6 de cómputo.*14 unidades/).waitFor();
+  await checkLayout(page);
+  await button(page, "Activar tema claro").click();
+  await idle(page);
+  for (const label of ["Pago por uso", "Desasignar VM", "Conservar datos y presupuestar almacenamiento"]) {
+    const select = page.locator(".workshop-fields select").filter({ has: page.getByText(label, { exact: true }) });
+    await select.selectOption({ label });
+    await idle(page);
+  }
+  await button(page, "Validar configuración").click();
+  await page.getByRole("heading", { name: "Configuración resuelta" }).waitFor();
+  await button(page, "Integrar la planta privada con una aplicación en nube pública").click();
+  await page.getByText(/Decisión correcta/).first().waitFor();
+  await room(page, "clase/az900-09/900.09.01");
+  await page.locator(".criterion").filter({ hasText: "Microsoft está trasladando" }).waitFor();
+  console.log("Costos, teclado, taller, reto y actualización de Purview.");
   await room(page, "clase/az104-11/104.11.01");
   const subnet = page.locator(".concept");
   await button(subnet, "/26").press("Enter");

@@ -154,7 +154,7 @@
       "id": "104.01.04",
       "title": "Invitados",
       "source": "https://learn.microsoft.com/es-es/training/modules/create-configure-manage-identities/",
-      "theory": "En colaboración B2B invitás a una persona externa a usar su identidad para acceder a recursos de tu organización. La invitación crea una representación en el inquilino anfitrión. Canjear la invitación establece la relación de acceso, mientras los permisos dependen de asignaciones posteriores. Revisá restricciones de colaboración, estado de canje, grupo, ámbito y retirada al concluir el trabajo.",
+      "theory": "En colaboración B2B invitás a una persona externa a usar su identidad para acceder a recursos de tu organización. La invitación crea una representación en el inquilino anfitrión. El canje permite completar la incorporación con la identidad invitada. El acceso a los recursos depende de asignaciones que se pueden configurar antes o después del canje. Revisá restricciones de colaboración, estado de canje, grupo, ámbito y retirada al concluir el trabajo.",
       "task": "Una invitada ya canjeó la invitación pero no ve el proyecto. ¿Qué dos etapas separarías?",
       "solution": "Confirmaría el inquilino activo y el objeto invitado. Después comprobaría la asignación sobre la aplicación o recurso concreto y los controles de entrada aplicables.",
       "quiz": {

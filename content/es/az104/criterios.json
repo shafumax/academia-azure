@@ -1,0 +1,387 @@
+{
+  "104.01.01": {
+    "title": "¿La regla puede distinguir a las personas?",
+    "text": "Si quienes deben entrar y quienes deben quedar fuera comparten todos los atributos de la regla, la selección dinámica incluirá a ambos. Para una lista aprobada por nombre elegí pertenencia asignada.",
+    "source": "https://learn.microsoft.com/es-es/entra/identity/users/groups-create-rule"
+  },
+  "104.01.02": {
+    "title": "Seguí el cambio desde el origen",
+    "text": "Compará el departamento en el directorio de origen y en Entra. Si ya difieren, revisá la sincronización. Si coinciden, comprobá la regla y el procesamiento de la pertenencia dinámica."
+  },
+  "104.01.03": {
+    "title": "¿De dónde viene el producto?",
+    "text": "Una misma licencia puede llegar por dos vías. Antes de retirar la directa, verificá que la grupal esté activa y que incluya los planes que necesita la persona. Conservar el grupo también conserva sus demás asignaciones.",
+    "source": "https://learn.microsoft.com/es-es/entra/identity/users/licensing-groups-resolve-problems"
+  },
+  "104.01.04": {
+    "title": "Invitación, canje y rol",
+    "text": "Podés encontrar una identidad invitada con un rol ya asignado y una invitación pendiente. Revisá primero su estado de canje. Después probá el acceso con esa misma identidad en el recurso exacto.",
+    "source": "https://learn.microsoft.com/es-es/entra/external-id/redemption-experience"
+  },
+  "104.01.05": {
+    "title": "Contá los métodos válidos",
+    "text": "Poder iniciar sesión demuestra que funciona al menos un mecanismo de acceso. Compará los métodos registrados con los admitidos para restablecer la contraseña y con la cantidad que exige la directiva."
+  },
+  "104.02.01": {
+    "title": "Leer la cuenta o leer un objeto",
+    "text": "Si la aplicación ya conoce la URL del blob y usa Entra, examiná las acciones de datos. Storage Blob Data Reader permite descargarlo. Storage Blob Data Contributor añade operaciones de escritura y eliminación que podrían exceder el encargo.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/assign-azure-role-data-access"
+  },
+  "104.02.02": {
+    "title": "Comprobá el resultado fuera del proyecto",
+    "text": "Para conceder lectura general y edición en un proyecto, asigná Reader en el ámbito superior y Contributor en el proyecto. Retirá cualquier Contributor superior que siga permitiendo ediciones fuera del proyecto.",
+    "source": "https://learn.microsoft.com/es-es/azure/role-based-access-control/scope-overview"
+  },
+  "104.02.03": {
+    "title": "Reconstruí la concesión completa",
+    "text": "En Control de acceso (IAM), consultá el acceso del usuario sobre el recurso y anotá el ámbito de origen. Contrastalo con sus grupos en Entra. Quitar una asignación directa deja activas las demás vías de acceso.",
+    "source": "https://learn.microsoft.com/es-es/azure/role-based-access-control/check-access"
+  },
+  "104.03.01": {
+    "title": "¿Se evalúa una solicitud o un recurso existente?",
+    "text": "Deny puede rechazar la próxima creación. Para cambiar una propiedad de recursos existentes, evaluá un efecto compatible con remediación, concedé los permisos necesarios a la identidad y comprobá el resultado de la tarea.",
+    "source": "https://learn.microsoft.com/es-es/azure/governance/policy/how-to/remediate-resources"
+  },
+  "104.03.02": {
+    "title": "Localizá el bloqueo antes de cambiar roles",
+    "text": "Si podés editar pero no eliminar, buscá CanNotDelete en el recurso y en sus antecesores. Un rol más amplio por sí solo deja vigente esa restricción. Verificá aparte qué operaciones siguen posibles sobre los datos."
+  },
+  "104.03.03": {
+    "title": "¿Dónde debe quedar escrito el valor?",
+    "text": "Si el inventario consulta etiquetas del recurso, una clasificación contable resulta insuficiente. Para recursos existentes, probá Modify con una tarea de remediación y volvé a leer las etiquetas del propio recurso.",
+    "source": "https://learn.microsoft.com/es-es/azure/governance/policy/tutorials/govern-tags"
+  },
+  "104.03.04": {
+    "title": "¿Qué referencia quedó desactualizada?",
+    "text": "Al cambiar de grupo cambia el tramo resourceGroups del identificador ARM. Una cuenta puede seguir atendiendo solicitudes por su nombre de servicio mientras fallan los inventarios que conservan la ruta administrativa anterior.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/move-resource-group-and-subscription"
+  },
+  "104.03.05": {
+    "title": "Confirmá el destino antes de desplegar",
+    "text": "Dos suscripciones del mismo directorio pueden tener grupos con idéntico nombre. Compará el ID autorizado con el activo, seleccioná el destino y volvé a consultar el contexto antes de ejecutar el despliegue.",
+    "source": "https://learn.microsoft.com/es-es/cli/azure/manage-azure-subscriptions-azure-cli"
+  },
+  "104.03.06": {
+    "title": "Proyección o consumo acumulado",
+    "text": "Si llevás 65 unidades y se proyectan 110 para un presupuesto de 100, una alerta prevista al 100 % puede avisar antes de alcanzar el límite. Una alerta de gasto real al 100 % todavía no corresponde.",
+    "source": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+  },
+  "104.03.07": {
+    "title": "¿De qué rama venía la regla?",
+    "text": "Compará los antecesores de la suscripción antes y después del traslado. Las asignaciones de un antecesor común pueden seguir vigentes aunque desaparezcan las exclusivas de la rama anterior."
+  },
+  "104.04.01": {
+    "title": "Identificá el origen que recibe Storage",
+    "text": "Desde una sede con traducción de direcciones, la IP pública de salida representa al cliente. La IP obtenida al resolver el nombre de la cuenta identifica el destino. Para una subred con endpoint de servicio, revisá la regla de red virtual."
+  },
+  "104.04.02": {
+    "title": "¿Puede leer otro archivo si conoce su nombre?",
+    "text": "Una SAS de contenedor con lectura y sin listado todavía puede permitir descargar otros blobs por su URL. Para entregar uno solo, delimitá el recurso al blob concreto y comprobá la hora de expiración en UTC.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-sas-overview"
+  },
+  "104.04.03": {
+    "title": "Calculá el alcance de la revocación",
+    "text": "Identificá las SAS que referencian la directiva antes de retirarla. Regenerar la clave de la cuenta también afectaría a otras firmas que dependen de ella. Volvé a probar tras la propagación."
+  },
+  "104.04.04": {
+    "title": "¿El cliente dejó de depender de la clave?",
+    "text": "Pasar a una SAS firmada con la misma clave conserva la dependencia. Verificá primero una solicitud desde cada cliente con la clave alternativa y después regenerá la clave retirada."
+  },
+  "104.04.05": {
+    "title": "¿El problema se limita a una carpeta?",
+    "text": "Si la persona abre otras carpetas de la misma compartición por SMB, ya hay conectividad y acceso al recurso compartido. Compará la lista de control de acceso (ACL) efectiva de cada carpeta con esa identidad."
+  },
+  "104.05.01": {
+    "title": "El nombre forma parte del destino",
+    "text": "El nombre de la cuenta se usa en los nombres de los servicios de almacenamiento. Otra región o grupo de recursos no libera un nombre ya ocupado. Tras elegir uno disponible verificá que el tipo admita todos los servicios requeridos.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-account-overview"
+  },
+  "104.05.02": {
+    "title": "Separá las letras del requisito",
+    "text": "ZRS aporta distribución entre zonas. GZRS suma la región secundaria. RA añade la posibilidad de leer la réplica secundaria antes de conmutar. Esa lectura puede devolver una versión anterior."
+  },
+  "104.05.03": {
+    "title": "¿Qué debe seleccionar la regla?",
+    "text": "Si se escriben objetos de varios proyectos el mismo día, una fecha mínima admitiría a todos. Probá el prefijo con dos nombres de la misma fecha, uno incluido y otro que deba quedar fuera."
+  },
+  "104.05.04": {
+    "title": "¿Qué identidad realiza cada operación?",
+    "text": "Una aplicación se autoriza para descargar blobs. Storage usa su propia identidad configurada para las operaciones de cifrado con la clave. Revisá esta segunda relación si el incidente empezó al cambiar permisos del almacén de claves.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/customer-managed-keys-overview"
+  },
+  "104.05.05": {
+    "title": "Localizá la operación fallida",
+    "text": "Separá enumeración y lectura de origen de creación y escritura en destino. Si el registro confirma la lectura y falla al crear el objeto, revisá el alcance, los permisos y la vigencia de la credencial del destino."
+  },
+  "104.06.01": {
+    "title": "¿Se llegó a autenticar el cliente?",
+    "text": "Si el nombre resuelve a la IP correcta pero TCP 445 agota el tiempo de espera, revisá rutas y filtros antes de cambiar credenciales. Compará la conexión desde un segundo cliente de la misma red.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/files/storage-troubleshoot-windows-file-connection-problems"
+  },
+  "104.06.02": {
+    "title": "Dos decisiones sobre acceso anónimo",
+    "text": "Permitirlo en la cuenta deja la decisión al nivel de acceso de cada contenedor. Un contenedor privado sigue exigiendo autorización. Prohibirlo en la cuenta afectaría también a los catálogos públicos.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/anonymous-read-access-configure"
+  },
+  "104.06.03": {
+    "title": "¿El nivel viene de la cuenta o del blob?",
+    "text": "Cambiar el nivel predeterminado de la cuenta deja intacto un blob archivado explícitamente. Iniciá la rehidratación con antelación y comprobá que el objeto ya esté en línea antes de iniciar el proceso lector.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/archive-rehydrate-overview"
+  },
+  "104.06.04": {
+    "title": "Conservá el nombre para la recuperación",
+    "text": "Si desapareció el contenedor, buscá su entrada eliminada y comprobá la retención. Crear otro con el mismo nombre puede impedir la restauración hasta resolver el conflicto."
+  },
+  "104.06.05": {
+    "title": "¿Cuánto hay que recuperar?",
+    "text": "Si un archivo quedó mal y los demás cambiaron correctamente, abrí la instantánea, verificá su contenido y recuperá solo ese archivo. Compará después un archivo actualizado hoy para confirmar que conservó los cambios.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/files/storage-snapshots-files"
+  },
+  "104.06.06": {
+    "title": "Elegí el reloj de la regla",
+    "text": "Un archivo creado en enero y editado ayer lleva un día sin cambios. Usá la última modificación para ese requisito. Si querés conservar el nivel de las versiones históricas, acotá la acción al blob base.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/lifecycle-management-policy-structure"
+  },
+  "104.06.07": {
+    "title": "¿Qué versión debe quedar activa?",
+    "text": "Identificá la versión buena, verificá su contenido y copiala sobre el nombre operativo. Volvé a leer ese nombre sin indicar una versión para comprobar lo que recibirá la aplicación."
+  },
+  "104.07.01": {
+    "title": "¿Hay una dependencia real?",
+    "text": "Un módulo que usa la propiedad id de una cuenta creada en el mismo despliegue depende de esa cuenta. Mover el bloque del módulo al principio del archivo mantiene la relación. Los recursos independientes pueden desplegarse en paralelo.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/resource-dependencies"
+  },
+  "104.07.02": {
+    "title": "¿Qué valor gana en este entorno?",
+    "text": "Seguí la propiedad desde la referencia al parámetro hasta el archivo de valores enviado. Si ese archivo proporciona la ubicación, editar el valor predeterminado de la plantilla no cambia esa entrada.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/parameter-files"
+  },
+  "104.07.03": {
+    "title": "Nombre correcto, ámbito equivocado",
+    "text": "Para consultar una red de otro grupo usá existing y especificá el grupo propietario como ámbito. Comprobá el identificador resuelto antes de usarlo en una interfaz. Dos redes homónimas pueden pertenecer a entornos distintos.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/existing-resource"
+  },
+  "104.07.04": {
+    "title": "¿Qué demuestra compilar?",
+    "text": "La compilación comprueba el archivo. Para contrastarlo con los recursos del destino ejecutá what-if en la suscripción y el grupo previstos con los parámetros reales. Revisá cada eliminación prevista antes de autorizar cambios.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/deploy-what-if"
+  },
+  "104.07.05": {
+    "title": "¿De cuándo es la definición?",
+    "text": "Una plantilla recuperada del historial refleja lo que se intentó desplegar entonces. Una exportación actual puede incorporar cambios posteriores. En ambas buscá identificadores fijos de producción, incluso si la descompilación terminó sin errores.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/export-template-portal"
+  },
+  "104.08.01": {
+    "title": "Calculá los dos márgenes",
+    "text": "Si quedan 20 vCPU regionales pero solo 6 de la familia elegida, una VM de 10 vCPU necesita al menos 4 adicionales en esa familia y región. Ampliar solo el total regional mantiene el límite de 6.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/quotas"
+  },
+  "104.08.02": {
+    "title": "¿Dónde se encuentran los datos?",
+    "text": "El cifrado del disco administrado protege lo almacenado en el servicio. Si la exigencia incluye el disco temporal del host, comprobá compatibilidad y programá la desasignación. Antes, mové cualquier dato temporal que necesites conservar.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/disks-enable-host-based-encryption-cli"
+  },
+  "104.08.03": {
+    "title": "¿Cambia el administrador o la ubicación?",
+    "text": "Para pasar una VM a otra suscripción, compará los ID de inquilino y validá las dependencias. Para reducir la distancia a los usuarios necesitás evaluar un traslado regional, aunque el grupo de destino ya esté en la región deseada."
+  },
+  "104.08.04": {
+    "title": "¿Qué incluye la copia?",
+    "text": "Una instantánea del disco del sistema solo recoge ese disco. Si el archivo necesario está en el disco temporal, copialo primero a almacenamiento persistente y abrilo allí antes de desasignar la VM.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/sizes/resize-vm"
+  },
+  "104.08.05": {
+    "title": "Seguí la capacidad hasta el volumen",
+    "text": "Si Windows ya muestra espacio sin asignar junto al volumen de la aplicación, el disco creció. Extendé ese volumen para que la aplicación vea el espacio en su ruta habitual. Crear otra letra deja intacto el volumen original.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/windows/expand-disks"
+  },
+  "104.08.06": {
+    "title": "Fallo, mantenimiento o pérdida de zona",
+    "text": "Un dominio de error agrupa hardware que comparte riesgos físicos. Un dominio de actualización agrupa VM que pueden reiniciarse juntas durante mantenimiento planificado. Para tolerar la pérdida de una zona completa, distribuí las réplicas entre zonas.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/availability-set-overview"
+  },
+  "104.08.07": {
+    "title": "¿La regla puede agregar otra instancia?",
+    "text": "Compará el recuento actual con el máximo del perfil activo. Si coinciden, bajar el umbral de CPU o acortar el enfriamiento deja intacto el límite. Después de ajustarlo comprobá el recuento y la salud de las instancias nuevas.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/autoscale/autoscale-understanding-settings"
+  },
+  "104.09.01": {
+    "title": "¿Cuál de las dos publicaciones arranca?",
+    "text": "Si la etiqueta estable apuntaba a una imagen ayer y hoy se reasignó a otra, volver a usarla puede cambiar el contenido. Registrá el digest del manifiesto aprobado y comparalo con la referencia desplegada.",
+    "source": "https://learn.microsoft.com/es-es/azure/container-registry/container-registry-concepts"
+  },
+  "104.09.02": {
+    "title": "Probá dos salidas del mismo lote",
+    "text": "Si el lote finaliza con éxito, Always lo repite. Si falla, Never lo deja detenido. Para reintentar solo errores, verificá que el proceso devuelva un código de salida distinto de cero al fallar y usá OnFailure.",
+    "source": "https://learn.microsoft.com/es-es/azure/container-instances/container-instances-restart-policy"
+  },
+  "104.09.03": {
+    "title": "Porcentaje de tráfico o cantidad de réplicas",
+    "text": "Para un despliegue gradual asigná peso a cada revisión activa y lista. Con pesos 80 y 20 esperás aproximadamente un quinto del tráfico nuevo en la candidata. Contar réplicas o cambiar CPU no establece ese reparto.",
+    "source": "https://learn.microsoft.com/es-es/azure/container-apps/traffic-splitting"
+  },
+  "104.09.04": {
+    "title": "¿Qué límite cambia en reposo?",
+    "text": "El mínimo fija cuántas réplicas mantener aunque no lleguen solicitudes. El máximo limita el crecimiento durante un pico. Para comprobar disponibilidad, verificá además que la réplica esté sana y pueda atender una solicitud."
+  },
+  "104.10.01": {
+    "title": "¿Quién comparte los recursos?",
+    "text": "Otra aplicación o ranura dentro del mismo plan dedicado puede competir por las mismas instancias. Si dos cargas deben escalar por separado y quedar aisladas en cómputo, evaluá planes dedicados distintos.",
+    "source": "https://learn.microsoft.com/es-es/azure/app-service/overview-hosting-plans"
+  },
+  "104.10.02": {
+    "title": "¿Dónde falta memoria?",
+    "text": "Un proceso indivisible que supera la memoria de una instancia necesita más capacidad por instancia. Si cada solicitud cabe y hay demasiadas solicitudes independientes, repartilas entre más instancias.",
+    "source": "https://learn.microsoft.com/es-es/azure/app-service/manage-scale-up"
+  },
+  "104.10.03": {
+    "title": "Una respuesta correcta de la versión equivocada",
+    "text": "Un HTTP 200 también puede venir de la versión antigua. Consultá un identificador de compilación que publique la aplicación en la URL del entorno solicitado y comparalo con el artefacto aprobado.",
+    "source": "https://learn.microsoft.com/es-es/azure/app-service/troubleshoot-diagnostic-logs"
+  },
+  "104.10.04": {
+    "title": "¿Se está presentando el certificado renovado?",
+    "text": "Importar un certificado lo deja disponible. Revisá cuál está vinculado al nombre exacto y comprobá desde un cliente su huella y vencimiento. Redirigir HTTP a HTTPS conserva la vinculación existente."
+  },
+  "104.10.05": {
+    "title": "Verificar propiedad y dirigir visitas",
+    "text": "Un TXT correcto puede coexistir con un alias antiguo. Si un subdominio sigue llegando al servidor anterior, consultá el CNAME y su destino. Tené en cuenta el tiempo de vida de las respuestas almacenadas."
+  },
+  "104.10.06": {
+    "title": "¿Falló el horario o la autorización?",
+    "text": "Si hay un trabajo iniciado y el registro indica que venció la SAS, el programador se ejecutó. Renovar la autorización del destino y probar una copia permite aislar ese fallo antes de ensayar la restauración."
+  },
+  "104.10.07": {
+    "title": "Dibujá la flecha desde quien inicia",
+    "text": "Cliente → aplicación es tráfico de entrada a la aplicación. Aplicación → base de datos es salida. Una web puede seguir siendo pública y usar integración con VNet para llamar a una base privada."
+  },
+  "104.10.08": {
+    "title": "¿Qué debe viajar con el código?",
+    "text": "Probá la compilación mediante la URL de la ranura candidata. Comprobá que cada conexión sea específica de su ranura. Tras el intercambio verificá por separado la versión y el destino de datos al que apunta cada entorno."
+  },
+  "104.11.01": {
+    "title": "Capacidad, alineación y solapamiento",
+    "text": "En un /24, los bloques /26 empiezan en .0, .64, .128 y .192. Si el primero ya está ocupado, descartá también cualquier bloque mayor que lo incluya. Después restá las cinco direcciones reservadas al tamaño del candidato.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/virtual-networks-faq"
+  },
+  "104.11.02": {
+    "title": "Dibujá quién reenvía el paquete",
+    "text": "Si dos redes solo tienen enlaces con una central, permitir tráfico reenviado no crea un dispositivo que lo reenvíe. Para comunicarlas directamente, comprobá los rangos y los dos extremos del nuevo emparejamiento.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/virtual-network-manage-peering"
+  },
+  "104.11.03": {
+    "title": "¿Qué recurso conserva la dirección?",
+    "text": "Registrá el identificador del recurso de IP pública estática antes de reemplazar una interfaz. Confirmá que la nueva asociación sea compatible, conservá ese recurso y comprobá el valor público después del cambio."
+  },
+  "104.11.04": {
+    "title": "Calculá qué prefijo coincide",
+    "text": "Para 10.2.7.9 coinciden 10.2.0.0/16 y 10.2.7.0/24. Entre esas dos rutas activas, la segunda fija más bits del destino. El siguiente salto de la ruta elegida indica adónde enviar el paquete, no una segunda etapa de la otra ruta.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/virtual-networks-udr-overview"
+  },
+  "104.11.05": {
+    "title": "Reproducí la solicitud original",
+    "text": "Si falla una API por TCP 8443, probá ese puerto desde la misma VM cliente. Un ping correcto prueba una respuesta ICMP. El siguiente salto identifica el camino seleccionado. Ninguno demuestra que la API acepte conexiones.",
+    "source": "https://learn.microsoft.com/es-es/azure/network-watcher/network-watcher-overview"
+  },
+  "104.12.01": {
+    "title": "¿La excepción abarca más equipos de los debidos?",
+    "text": "Si dos equipos comparten subred, permitir la subred incorpora a ambos. Usá el ASG con las interfaces autorizadas. La regla predeterminada AllowVnetInBound permite tráfico dentro de VirtualNetwork con prioridad 65000. Para limitarlo, revisá que tras la excepción específica se deniegue el resto del tráfico al puerto protegido antes de llegar a esa regla.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/network-security-groups-overview"
+  },
+  "104.12.02": {
+    "title": "Las prioridades se comparan dentro de cada NSG",
+    "text": "Una regla 100 de la NIC y una regla 200 de la subred pertenecen a listas distintas. Buscá qué lista bloquea el flujo y limitá la excepción al origen y puerto pedidos. Repetí con una conexión nueva.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/network-security-group-how-it-works"
+  },
+  "104.12.03": {
+    "title": "Dos tramos, dos puertos",
+    "text": "Distinguí el acceso del navegador a Bastion por HTTPS del tramo desde Bastion a la IP privada de la VM. Para SSH convencional, la VM recibe TCP 22 desde la subred de Bastion.",
+    "source": "https://learn.microsoft.com/es-es/azure/bastion/bastion-nsg"
+  },
+  "104.12.04": {
+    "title": "¿Qué dirección espera el diseño?",
+    "text": "Con un endpoint de servicio es normal resolver el nombre a una IP pública del servicio. Si ya existe el endpoint en la subred, verificá que la cuenta admita esa subred antes de cambiar registros DNS."
+  },
+  "104.12.05": {
+    "title": "Revisá el subrecurso exacto",
+    "text": "La conexión privada de Blob cubre su propio destino. Para montar archivos, comprobá la conexión de file, su aprobación y la IP que devuelve el nombre de Files desde el cliente. Verificá la ruta por separado.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-private-endpoints"
+  },
+  "104.13.01": {
+    "title": "¿Quién responde por el dominio?",
+    "text": "Una consulta directa al servidor de Azure puede devolver la nueva IP aunque la zona padre todavía delegue en otro proveedor. Corregí la delegación NS y comprobá la respuesta externa después de expirar las cachés.",
+    "source": "https://learn.microsoft.com/es-es/azure/dns/dns-delegate-domain-azure-dns"
+  },
+  "104.13.02": {
+    "title": "¿Qué une la entrada con los destinos?",
+    "text": "La regla de balanceo conecta el puerto del frontend con el grupo de servidores y su puerto de servicio. La sonda decide qué destinos están sanos. Una regla NAT de entrada hacia una VM no reparte los flujos entre todas.",
+    "source": "https://learn.microsoft.com/es-es/azure/load-balancer/load-balancer-overview"
+  },
+  "104.13.03": {
+    "title": "Separá la sonda del servicio",
+    "text": "Anotá dos filas con origen, puerto y protocolo. Una para la sonda y otra para el cliente. Si la sonda está sana pero falla el usuario, seguí la regla del frontend hasta el puerto real del proceso y revisá sus filtros.",
+    "source": "https://learn.microsoft.com/es-es/azure/load-balancer/load-balancer-custom-probe-overview"
+  },
+  "104.14.01": {
+    "title": "¿En qué dimensión se pierde el pico?",
+    "text": "Un máximo por minuto conserva los peores valores registrados en cada minuto. Si solo falla una instancia, separá también las series por instancia. Un intervalo más corto no recupera muestras que nunca se recopilaron."
+  },
+  "104.14.02": {
+    "title": "Elegí el origen del registro",
+    "text": "Para saber quién cambió la cuenta buscá la operación de administración. Para saber quién leyó objetos, recopilá StorageRead en el servicio Blob, generá una lectura de prueba y verificá su llegada al área de trabajo.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/reference/supported-logs/microsoft-storage-storageaccounts-blobservices-logs"
+  },
+  "104.14.03": {
+    "title": "¿Una fila global o una por equipo?",
+    "text": "Sin by Computer, el máximo de TimeGenerated devuelve una hora para todo el conjunto. Al agrupar obtenés una hora por equipo observado. Contar filas por equipo indica frecuencia, no la hora del último latido.",
+    "source": "https://learn.microsoft.com/es-es/kusto/query/summarize-operator?view=microsoft-fabric"
+  },
+  "104.14.04": {
+    "title": "¿Debe silenciarse la alerta o el aviso?",
+    "text": "Si el mantenimiento exige conservar el historial, mantené la evaluación activa y suprimí las acciones solo durante la ventana prevista. Revisá una activación dentro del horario y otra posterior con entrega al destinatario.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-processing-rules"
+  },
+  "104.14.05": {
+    "title": "Elegí la vista según la pregunta",
+    "text": "Para comparar latencia y transacciones entre cuentas empezá en Storage insights. Para investigar procesos y rendimiento de los clientes usá VM insights. Si falta una máquina, revisá primero su incorporación y recopilación.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-insights-overview"
+  },
+  "104.14.06": {
+    "title": "Una prueba o una serie temporal",
+    "text": "Una ruta válida ahora puede coexistir con fallos intermitentes. Configurá Connection Monitor con los mismos extremos, protocolo y puerto de la aplicación y compará las horas de error con la latencia observada. Usá la experiencia actual de Connection Monitor. La versión clásica dejó de estar disponible."
+  },
+  "104.15.01": {
+    "title": "Elegí el almacén en dos pasos",
+    "text": "Para proteger una VM completa verificá primero que sea un almacén de Recovery Services y después que comparta región con la VM. La existencia de un almacén local para discos individuales no cumple el primer requisito.",
+    "source": "https://learn.microsoft.com/es-es/azure/backup/backup-create-recovery-services-vault"
+  },
+  "104.15.02": {
+    "title": "Identificá el objeto protegido",
+    "text": "Un disco administrado independiente se puede proteger mediante Azure Disk Backup con un Backup vault. Buscá la instancia de copia de ese disco y su punto recuperable antes de declarar protegido el origen.",
+    "source": "https://learn.microsoft.com/es-es/azure/backup/disk-backup-overview"
+  },
+  "104.15.03": {
+    "title": "Frecuencia y retención en números",
+    "text": "Una copia diaria conservada 60 días ofrece historial largo, pero una avería puede costar casi un día de cambios. Para un objetivo de cuatro horas en una VM compatible, evaluá la directiva mejorada con intervalos de cuatro horas y medí la separación entre puntos válidos.",
+    "source": "https://learn.microsoft.com/es-es/azure/backup/backup-azure-vms-enhanced-policy"
+  },
+  "104.15.04": {
+    "title": "El último punto sano",
+    "text": "Si la corrupción empezó a las 16 y hay copias de las 12, 15 y 17, empezá por la de las 15 en un destino separado. Validá registros conocidos antes de decidir si puede volver a producción.",
+    "source": "https://learn.microsoft.com/es-es/azure/backup/backup-azure-arm-restore-vms"
+  },
+  "104.15.05": {
+    "title": "¿Qué demuestra la prueba de continuidad?",
+    "text": "Una réplica saludable confirma el estado del proceso de replicación. Para verificar el arranque, elegí un punto con la coherencia requerida, iniciá la prueba aislada y comprobá la aplicación antes de limpiar el ensayo.",
+    "source": "https://learn.microsoft.com/es-es/azure/site-recovery/azure-to-azure-tutorial-dr-drill"
+  },
+  "104.15.06": {
+    "title": "¿En qué dirección viajan los cambios?",
+    "text": "Tras la conmutación confirmada, la región secundaria recibe las escrituras nuevas. Reprotegé desde allí hacia la primaria y comprobá la sincronización antes de planificar el regreso."
+  },
+  "104.15.07": {
+    "title": "¿Quién quedó fuera del informe?",
+    "text": "Si se ejecutaron 20 trabajos y los 20 terminaron bien, aún puede existir una VM sin política. Empezá por el inventario esperado y buscá para cada origen su protección y la hora del último punto válido. Para notificar fallos nuevos, configurá alertas de Azure Backup basadas en Azure Monitor y comprobá la entrega al grupo de acciones.",
+    "source": "https://learn.microsoft.com/es-es/azure/backup/backup-azure-monitoring-alerts"
+  }
+}

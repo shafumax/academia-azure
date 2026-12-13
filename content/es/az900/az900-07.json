@@ -192,8 +192,8 @@
       "title": "Autorización con Azure RBAC",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/6-role-based-access-control",
       "theory": "Azure RBAC responde quién puede realizar qué acciones en qué ámbito. Una asignación vincula una entidad de seguridad con una definición de rol y un ámbito. Lector consulta configuración, Colaborador puede administrar recursos pero normalmente no asignar roles, y Propietario también administra acceso. Leer la configuración de una cuenta de almacenamiento no equivale a poder leer todos sus blobs. Los roles de directorio y de recursos atienden ámbitos distintos.",
-      "task": "Ana necesita ver una VM en Soporte y nada en Finanzas. ¿Qué tres elementos describen la asignación?",
-      "solution": "Identidad de Ana o de su grupo, rol Lector y ámbito en la VM o en Soporte según la necesidad. La asignación se hereda hacia abajo.",
+      "task": "Ana necesita consultar la configuración de una sola VM de Soporte. Hay otras VM en Soporte y en Finanzas. ¿Qué tres elementos describen la asignación mínima?",
+      "solution": "Elegiría la identidad de Ana, el rol Reader (Lector) y el ámbito de esa VM. Asignar Reader a todo Soporte incluiría las otras VM del grupo. Verificaría también que Ana no reciba más acceso por otras asignaciones.",
       "quiz": {
         "prompt": "¿Qué describe una asignación RBAC completa?",
         "options": [

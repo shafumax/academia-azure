@@ -80,7 +80,7 @@
       "id": "900.05.02",
       "title": "Opciones de máquinas virtuales",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/2-virtual-machines",
-      "theory": "Una VM individual permite control específico. Virtual Machine Scale Sets administra conjuntos de VM similares con reglas de escalado. Los conjuntos de disponibilidad distribuyen VM entre dominios de fallo y actualización para reducir interrupciones correlacionadas dentro del datacenter. No equivalen a zonas. Azure Virtual Desktop ofrece escritorios o aplicaciones Windows remotos, con recursos de sesión que también necesitan administración.",
+      "theory": "Una VM individual permite control específico. Virtual Machine Scale Sets administra conjuntos de VM similares con reglas de escalado. Los conjuntos de disponibilidad distribuyen VM entre dominios de fallo y actualización para reducir interrupciones correlacionadas en la infraestructura del conjunto. No equivalen a zonas. Azure Virtual Desktop ofrece escritorios o aplicaciones Windows remotos, con recursos de sesión que también necesitan administración.",
       "task": "Una fábrica quiere escritorios Windows desde terminales ligeros y un área web que escale con los pedidos.",
       "solution": "Asignaría los escritorios a Azure Virtual Desktop y consideraría un conjunto de escalado para una capa web basada en VM equivalentes.",
       "quiz": {

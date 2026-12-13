@@ -60,7 +60,7 @@ Antes de publicar cualquiera de las dos rutas completas, se cotejará su matriz 
 
 ## Próxima validación con estudiantes
 
-- Comprobar, objetivo por objetivo, si la teoría permite justificar cada respuesta y descartar las alternativas. Registrar lagunas con el identificador de la pregunta y la lectura que requiere ajuste.
+- La [revisión editorial de los 139 objetivos](docs/teoria/AUDITORIA-PEDAGOGICA.md) relaciona teoría, caso y preguntas con una decisión concreta. El próximo paso es contrastar con docentes y estudiantes cuáles de esas explicaciones permiten descartar las alternativas sin pistas.
 - Observar una primera sesión de principiantes de AZ-900 y otra de estudiantes de AZ-104. Registrar bloqueos, uso de pistas y si pueden justificar la solución de un caso reservado. Separar las respuestas a casos nuevos de los aciertos por repetición.
 - Probar el recorrido de lectura, terminal, evaluación y traslado de historial en un celular físico y con lector de pantalla. Los controles automáticos de accesibilidad cubren una parte del recorrido.
 - Ampliar los casos de cierre y estudiar su dificultad con datos voluntarios y anónimos. Una pregunta por dominio es una señal de repaso demasiado limitada para acreditar dominio profesional.

@@ -166,7 +166,7 @@
       "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/deploy-cli",
       "theory": "Seleccioná el comando de despliegue acorde al ámbito. Para un grupo de recursos, az deployment group what-if permite inspeccionar cambios y az deployment group create aplica la plantilla. Indicá grupo, archivo y parámetros. La identidad necesita permisos de despliegue y de las operaciones sobre recursos. What-if es una previsión y puede contener cambios no resueltos. Revisá operaciones del despliegue si falla una dependencia.",
       "task": "La vista previa muestra un cambio de nombre inesperado en producción. ¿Cómo procederías?",
-      "solution": "Detendría la aplicación, confirmaría suscripción y archivo de parámetros y revisaría la identidad lógica del recurso. Volvería a ejecutar la vista previa antes de aplicar.",
+      "solution": "Dejaría el despliegue en espera y mantendría la aplicación en servicio. Confirmaría la suscripción, el grupo y el archivo de parámetros. Revisaría el nombre y el identificador del recurso y repetiría what-if antes de autorizar el cambio.",
       "quiz": {
         "prompt": "¿Qué operación permite inspeccionar cambios previstos sin aplicar el despliegue?",
         "options": [

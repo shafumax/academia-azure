@@ -20,7 +20,7 @@ type Item = {
 type UnitSource = Pick<Lesson, "id" | "title" | "summary"> &
   Pick<Unit, "prereq" | "diagram" | "domain"> & {
     challenge: Item;
-    sections: (UnitSection & { quiz: Item; exam: Item })[];
+    sections: (Omit<UnitSection, "criterion"> & { quiz: Item; exam: Item })[];
   };
 type WorkshopSource = Omit<Workshop, "fields"> & {
   fields: (Workshop["fields"][number] & { answer: number; reason: string })[];
@@ -40,6 +40,7 @@ function loadCourse(track: Track) {
   })[];
   const multiple = read("seleccion-multiple.json") as BankItem[];
   const variants = read("variantes.json") as BankItem[];
+  const criteria = read("criterios.json") as Record<string, UnitSection["criterion"]>;
   const sources: UnitSource[] = Object.keys(files)
     .filter((name) => /^az(?:900|104)-\d\d\.json$/.test(name))
     .sort()
@@ -59,7 +60,10 @@ function loadCourse(track: Track) {
         prereq: s.prereq,
         diagram: s.diagram,
         notebook: notebooks.find((b) => b.lesson === s.id)!,
-        sections: s.sections.map(({ quiz, exam, ...section }) => section),
+        sections: s.sections.map(({ quiz, exam, ...section }) => ({
+          ...section,
+          criterion: criteria[section.id],
+        })),
         workshop: {
           ...w,
           fields: w.fields.map(({ label, options }) => ({ label, options })),

@@ -618,6 +618,19 @@ main {
 .reading a {
   font-weight: 650;
 }
+.criterion {
+  margin-block: 20px;
+  padding: 16px 20px;
+  border-inline-start: 4px solid var(--green);
+  background: var(--mint);
+  border-radius: 0 12px 12px 0;
+}
+.criterion h3 { margin: 0; color: var(--green); }
+.criterion p { margin: 6px 0 0; }
+.criterion a { display: inline-block; margin-top: 10px; }
+.cost-model label { display: grid; gap: 6px; margin-block: 14px; }
+.cost-model input[type="range"] { width: 100%; accent-color: var(--blue); }
+.cost-model output { display: block; font-weight: 700; }
 .figure {
   margin: 24px 0;
   padding: 22px;

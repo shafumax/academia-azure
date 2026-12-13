@@ -65,7 +65,35 @@ function ReplicationMap() {
   );
 }
 
+function CostModel() {
+  const [machines, setMachines] = useState(2);
+  const [hours, setHours] = useState(4);
+  const compute = machines * hours * 3;
+  return (
+    <figure className="concept cost-model">
+      <figcaption>¿Qué seguís pagando al desasignar las VM?</figcaption>
+      <p>Tarifas ficticias. Cada VM cuesta 3 unidades por hora asignada. Conservás un único disco de datos de 8 unidades por todo el período. Omitimos otros cargos.</p>
+      <label>
+        Máquinas virtuales · {machines}
+        <input type="range" min="1" max="6" value={machines} aria-label="Máquinas virtuales"
+          onChange={(e) => setMachines(Number(e.target.value))} />
+      </label>
+      <label>
+        Horas asignadas por VM · {hours}
+        <input type="range" min="0" max="24" value={hours} aria-label="Horas asignadas por VM"
+          onChange={(e) => setHours(Number(e.target.value))} />
+      </label>
+      <output aria-live="polite">
+        {machines} × {hours} × 3 = {compute} de cómputo. Con el disco, {compute} + 8 = {compute + 8} unidades.
+      </output>
+      <p>{hours ? "Probá dejar las VM desasignadas durante todo el período llevando las horas a cero."
+        : "El disco sigue aprovisionado. Las horas a cero solo eliminan el cargo de cómputo del ejemplo."}</p>
+    </figure>
+  );
+}
+
 export function ConceptFigure({ kind }: { kind: NonNullable<UnitSection["figure"]> }) {
+  if (kind === "cost") return <CostModel />;
   if (kind === "cidr") return <SubnetMap />;
   if (kind === "replication") return <ReplicationMap />;
   return (

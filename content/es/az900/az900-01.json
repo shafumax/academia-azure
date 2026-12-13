@@ -189,6 +189,7 @@
     },
     {
       "id": "900.01.05",
+      "figure": "cost",
       "title": "Consumo medido",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model",
       "theory": "En un centro propio, comprar servidores suele ser inversión de capital (CapEx). En el pago por uso se contrata capacidad como gasto operativo (OpEx). Se mide según el servicio, por ejemplo horas de cómputo, GB almacenados u operaciones. Apagar un sistema invitado puede dejar la VM asignada. Desasignar la VM evita su cargo de cómputo bajo demanda mientras está desasignada, pero los discos conservados siguen generando cargos.",

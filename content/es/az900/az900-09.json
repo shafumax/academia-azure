@@ -44,7 +44,7 @@
       "title": "Microsoft Purview",
       "source": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview",
       "theory": "Microsoft Purview reúne capacidades de gobierno, seguridad y cumplimiento de datos. Según la solución y las fuentes conectadas, permite descubrir activos, clasificarlos, documentar su procedencia y entender el linaje desde origen hasta consumo. La clasificación facilita localizar información sensible. Un catálogo describe el patrimonio de datos; la posibilidad de leer los datos depende de los permisos aplicables.",
-      "task": "Cumplimiento necesita saber de qué origen procede una columna de un informe. ¿Qué relación buscarías?",
+      "task": "Cumplimiento dispone de un catálogo de Purview existente y necesita saber de qué origen procede una columna de un informe. ¿Qué relación buscarías?",
       "solution": "Buscaría el linaje del activo en el catálogo, si la fuente y el proceso están integrados. Clasificar indica qué tipo de información contiene.",
       "quiz": {
         "prompt": "¿Qué servicio ayuda a descubrir y clasificar el patrimonio de datos?",

@@ -1,0 +1,260 @@
+{
+  "900.01.01": {
+    "title": "¿Quién pidió la capacidad?",
+    "text": "Si una operadora solicita ocho máquinas virtuales (VM) por una interfaz de programación (API), usa capacidad bajo demanda. Si una regla agrega dos al superar un umbral de CPU, también hay escalado automático.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/autoscale/autoscale-overview"
+  },
+  "900.01.02": {
+    "title": "¿En qué máquina está la cuenta?",
+    "text": "El hipervisor permite ejecutar varias máquinas virtuales sobre un host físico. Microsoft administra ese hipervisor. Dentro de una VM IaaS, la empresa debe retirar las cuentas locales que ya no usa.",
+    "source": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+  },
+  "900.01.03": {
+    "title": "Red privada y nube privada",
+    "text": "Una tienda puede impedir el acceso desde Internet a su aplicación en Azure. Eso cambia quién puede conectarse. Para clasificar la nube, averiguá si la infraestructura de nube es de uso exclusivo de la organización."
+  },
+  "900.01.04": {
+    "title": "¿Qué debe quedar en planta?",
+    "text": "Si una máquina debe seguir funcionando durante un corte del enlace, mantené local ese proceso. Identificá qué información puede enviarse después a la nube pública y cómo se sincronizará."
+  },
+  "900.01.05": {
+    "title": "¿Cómo sumo los cargos?",
+    "text": "Multiplicá la cantidad de instancias por las horas de cada una y por la tarifa por hora. Después sumá los cargos independientes. Si el precio de un disco ya cubre todo el período, sumalo una vez por disco.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/states-billing"
+  },
+  "900.01.06": {
+    "title": "Precio y continuidad",
+    "text": "Una reserva de precio descuenta uso elegible. Para un lote con VM Spot, preguntá qué pasaría si Azure recuperara la capacidad a mitad del trabajo. Guardar avances y poder reintentar cambia la decisión.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/spot-vms"
+  },
+  "900.01.07": {
+    "title": "¿Qué inicia la ejecución?",
+    "text": "En una tienda, un mensaje de pedido puede activar el cálculo del envío. Un temporizador sirve para emitir el resumen diario. En ambos casos, revisá aparte los permisos del código para acceder a los datos."
+  },
+  "900.02.01": {
+    "title": "¿Se puede dividir el trabajo?",
+    "text": "Si un programa necesita 12 GB de RAM en un solo proceso, dos equipos de 8 GB no le ofrecen 16 GB compartidos. Buscá primero una instancia con suficiente memoria.",
+    "source": "https://learn.microsoft.com/es-es/azure/architecture/best-practices/auto-scaling"
+  },
+  "900.02.02": {
+    "title": "¿Qué demuestra la prueba?",
+    "text": "Medir la demora de cada compra al duplicar los clientes permite anticipar rendimiento. Para medir recuperación, provocá un fallo controlado y registrá la última operación recuperada y el tiempo hasta volver a operar."
+  },
+  "900.02.03": {
+    "title": "Cumplimiento e historial",
+    "text": "Una configuración que cumple la norma hoy pudo haber cambiado ayer. Buscá el evento de escritura y su autor en el registro de actividad. Una evaluación de cumplimiento describe el resultado de aplicar la norma.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/fundamentals/activity-log"
+  },
+  "900.02.04": {
+    "title": "¿Qué parte se puede repetir?",
+    "text": "Una captura muestra el aspecto final. Un script permite ejecutar pasos de nuevo y una plantilla declara la configuración esperada. Antes de repetirlos, revisá el destino y los permisos."
+  },
+  "900.03.01": {
+    "title": "¿Dónde se instala el controlador?",
+    "text": "Un controlador del sistema necesita acceso al núcleo del sistema operativo. Publicar código en App Service o una imagen en Container Apps permite controlar la aplicación. Para administrar el sistema invitado elegí una VM.",
+    "source": "https://learn.microsoft.com/es-es/azure/container-apps/overview"
+  },
+  "900.03.02": {
+    "title": "Plataforma y paquete",
+    "text": "Si el proveedor actualiza el servidor, todavía puede vencer una credencial de tu aplicación. Revisá la renovación de secretos, las bibliotecas incluidas en el paquete y las cuentas autorizadas a consultar la base.",
+    "source": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+  },
+  "900.03.03": {
+    "title": "¿Qué recibe el usuario?",
+    "text": "Comprar buzones listos para usar es consumir software. Contratar un entorno donde tu equipo programa el correo implica mantener el código de esa aplicación."
+  },
+  "900.03.04": {
+    "title": "¿Qué requisito descarta la plataforma?",
+    "text": "Una aplicación web administrada admite un dominio propio. Ese requisito por sí solo permite considerar varias opciones. La necesidad de cargar un módulo del núcleo sí exige controlar el sistema operativo.",
+    "source": "https://learn.microsoft.com/es-es/azure/app-service/app-service-web-tutorial-custom-domain"
+  },
+  "900.04.01": {
+    "title": "¿Adónde van las copias?",
+    "text": "Comprobá qué servicio replica, qué ubicación utiliza como destino y si esa ubicación está autorizada. Un par regional por sí solo deja esas tres preguntas abiertas.",
+    "source": "https://learn.microsoft.com/es-es/azure/reliability/regions-paired"
+  },
+  "900.04.02": {
+    "title": "¿Qué pasa con el tráfico?",
+    "text": "Si la zona de una instancia deja de responder, hace falta otra instancia sana en una zona distinta y un mecanismo que le envíe las solicitudes. Comprobá también las dependencias.",
+    "source": "https://learn.microsoft.com/es-es/azure/reliability/availability-zones-overview"
+  },
+  "900.04.03": {
+    "title": "¿Hay separación física?",
+    "text": "Dos grupos de recursos demuestran separación administrativa. Para demostrar tolerancia ante la pérdida de una instalación necesitás conocer la distribución física que garantiza el servicio."
+  },
+  "900.04.04": {
+    "title": "Metadatos y ejecución",
+    "text": "Un grupo ubicado en una región puede contener una VM en otra. Para calcular la latencia hacia esa VM, usá la ubicación de la máquina. Para planificar su retiro, revisá los recursos que comparten el grupo.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/overview"
+  },
+  "900.04.05": {
+    "title": "Inicio de sesión y permisos",
+    "text": "Entrar al mismo directorio con una cuenta válida no demuestra que pueda consultar dos suscripciones. Compará las asignaciones de rol que recibe en cada una, incluidas las heredadas.",
+    "source": "https://learn.microsoft.com/es-es/azure/role-based-access-control/overview"
+  },
+  "900.04.06": {
+    "title": "¿Qué agrupa cada uno?",
+    "text": "Un grupo de seguridad de Entra reúne identidades. Un grupo de recursos reúne recursos dentro de una suscripción. Un grupo de administración permite gobernar varias suscripciones, incluidas las que se agreguen a su rama."
+  },
+  "900.04.07": {
+    "title": "Buscá el ámbito común más pequeño",
+    "text": "Si la tarea abarca todas las aplicaciones de una única suscripción, una asignación en un solo grupo deja aplicaciones fuera. Subir hasta el grupo de administración puede incluir suscripciones ajenas.",
+    "source": "https://learn.microsoft.com/es-es/azure/role-based-access-control/scope-overview"
+  },
+  "900.05.01": {
+    "title": "¿Qué se publica?",
+    "text": "Para una tarea por evento podés entregar una función y definir el disparador. Para distribuir un entorno empaquetado entregás una imagen de contenedor. Una VM añade el mantenimiento del sistema invitado."
+  },
+  "900.05.02": {
+    "title": "Cantidad, distribución o sesión",
+    "text": "Para absorber más tráfico revisá el escalado. Para repartir el impacto de mantenimiento revisá los dominios de actualización. Si el usuario necesita una sesión remota de Windows, investigá Azure Virtual Desktop. El dominio de actualización agrupa máquinas que pueden reiniciarse juntas durante mantenimiento planificado.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/availability-set-overview"
+  },
+  "900.05.03": {
+    "title": "¿Dónde está el límite?",
+    "text": "La memoria RAM depende del tamaño de la VM. Un disco de mayor capacidad permite guardar más datos y una interfaz de red (NIC) conecta la máquina a una subred. Ninguno aumenta la memoria disponible para el proceso."
+  },
+  "900.05.04": {
+    "title": "Imagen o API de Kubernetes",
+    "text": "Ejecutar un contenedor y administrar objetos de Kubernetes son requisitos distintos. Si el equipo usa manifiestos y necesita la API de Kubernetes, evaluá Azure Kubernetes Service (AKS).",
+    "source": "https://learn.microsoft.com/es-es/azure/aks/what-is-aks"
+  },
+  "900.05.05": {
+    "title": "¿Hay camino de extremo a extremo?",
+    "text": "Dibujá cada emparejamiento por separado. Si A y C solo tienen enlaces con B, falta un camino explícito entre A y C. Un emparejamiento directo requiere espacios de direcciones sin solapamiento.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-network/virtual-network-manage-peering"
+  },
+  "900.05.06": {
+    "title": "Probá desde el equipo afectado",
+    "text": "Consultá el nombre habitual del servicio desde la sede. Si devuelve una IP pública, revisá DNS y el reenvío hacia la zona privada. Si devuelve la privada, verificá ruta, aprobación de la conexión y permisos de datos.",
+    "source": "https://learn.microsoft.com/es-es/azure/private-link/private-endpoint-dns-integration"
+  },
+  "900.06.01": {
+    "title": "¿Qué consume la aplicación?",
+    "text": "Un proceso puede guardar una imagen en Blob Storage y poner en Queue Storage un mensaje con su ubicación. El consumidor retira el trabajo y descarga el objeto por separado."
+  },
+  "900.06.02": {
+    "title": "¿Cuánto puede esperar la lectura?",
+    "text": "Un archivo consultado una vez al año puede exigir acceso inmediato. Descartá Archive en ese caso y compará los niveles en línea según costo de lectura y permanencia prevista."
+  },
+  "900.06.03": {
+    "title": "¿Una réplica sirve para deshacer?",
+    "text": "Una eliminación válida también puede replicarse. Para volver al estado de ayer necesitás conservar una versión o una copia recuperable. Para resistir una interrupción regional necesitás otra ubicación.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/common/storage-redundancy"
+  },
+  "900.06.04": {
+    "title": "Empezá por la lista de servicios",
+    "text": "Si una solución necesita tablas y colas además de blobs en una sola cuenta, comprobá compatibilidad antes de comparar rendimiento. Una cuenta premium especializada en archivos no reúne esos servicios."
+  },
+  "900.06.05": {
+    "title": "¿Es una copia puntual o continua?",
+    "text": "Una tarea programada con AzCopy repite una transferencia. Para mantener un recurso compartido de Windows Server sincronizado con Azure Files, evaluá Azure File Sync y sus puntos de conexión."
+  },
+  "900.06.06": {
+    "title": "¿Cuál es el cuello de botella?",
+    "text": "Dividí el volumen por el caudal efectivo para estimar el tiempo de red. Si excede el plazo, cambiar de interfaz conserva el mismo límite. Compará ese tiempo con la preparación, el envío y la ingestión de Data Box.",
+    "source": "https://learn.microsoft.com/es-es/azure/databox/data-box-overview"
+  },
+  "900.07.01": {
+    "title": "Directorio o dominio administrado",
+    "text": "Preguntá qué protocolo necesita la aplicación. Una aplicación moderna puede iniciar sesión con Entra ID. Si exige unión a dominio y LDAP, revisá las capacidades de Entra Domain Services."
+  },
+  "900.07.02": {
+    "title": "Contá categorías de factores",
+    "text": "Una contraseña y una respuesta secreta son dos datos que sabés. Una llave física registrada añade algo que tenés. SSO describe la reutilización de la sesión, independientemente de los factores usados.",
+    "source": "https://learn.microsoft.com/es-es/entra/identity/authentication/concept-authentication-methods"
+  },
+  "900.07.03": {
+    "title": "¿Colabora o compra?",
+    "text": "Para que una auditora de un proveedor trabaje en tu proyecto, invitala como colaboradora y limitá sus permisos. Para miles de compradores que crean su propia cuenta en una tienda, evaluá identidad de clientes."
+  },
+  "900.07.04": {
+    "title": "Señal, decisión y acción",
+    "text": "Un inicio desde otra ubicación puede activar una exigencia de MFA. Una vez cumplida, el rol asignado determina si la persona puede modificar una VM. Azure Policy puede limitar la configuración solicitada."
+  },
+  "900.07.05": {
+    "title": "¿Qué significa leer?",
+    "text": "Reader permite inspeccionar configuración en el ámbito asignado. Storage Blob Data Reader permite leer datos de blobs. Para una auditoría de configuración, comprobá además que el ámbito excluya proyectos ajenos.",
+    "source": "https://learn.microsoft.com/es-es/azure/storage/blobs/assign-azure-role-data-access"
+  },
+  "900.07.06": {
+    "title": "Privilegio mínimo en tres dimensiones",
+    "text": "Preguntá qué operación está autorizada, sobre qué recursos y durante cuánto tiempo. Pedir otro factor de autenticación sigue dejando intactos los permisos de un rol demasiado amplio."
+  },
+  "900.07.07": {
+    "title": "¿Las barreras fallan juntas?",
+    "text": "Duplicar una regla errónea puede dejar pasar la misma solicitud dos veces. Exigir autorización en la aplicación agrega una comprobación independiente aunque falle el filtro de red."
+  },
+  "900.07.08": {
+    "title": "Recomendación o detección",
+    "text": "Una recomendación señala una configuración que conviene corregir. Para saber si una carga concreta dispone de detección de amenazas, verificá su cobertura en el plan de protección correspondiente."
+  },
+  "900.08.01": {
+    "title": "¿Se está midiendo uso o capacidad?",
+    "text": "Una VM asignada puede facturar horas aunque nadie haya iniciado sesión. Buscá primero el estado y el tiempo de asignación. El porcentaje de CPU explica carga de trabajo y ayuda a decidir si conviene cambiar el tamaño.",
+    "source": "https://learn.microsoft.com/es-es/azure/virtual-machines/states-billing"
+  },
+  "900.08.02": {
+    "title": "Compará unidades equivalentes",
+    "text": "Si la estimación incluía una sola VM durante 100 horas y se ejecutaron tres durante ese tiempo, hubo 300 horas de instancia. Compará luego discos y transferencia por separado. Para esta comparación usá la calculadora de precios de Azure. Microsoft retiró la antigua calculadora de costo total de propiedad (TCO)."
+  },
+  "900.08.03": {
+    "title": "¿Qué pasa al alcanzar un umbral?",
+    "text": "El aviso puede llegar cuando el gasto ya superó el porcentaje indicado. Confirmá el período y el ámbito, agrupá por servicio y revisá qué recurso explica el cambio antes de decidir si lo detenés."
+  },
+  "900.08.04": {
+    "title": "¿Dónde aparece la etiqueta?",
+    "text": "Contrastá los metadatos de la VM con el detalle de costos. La herencia configurada para facturación puede clasificar el cargo aunque la VM siga sin esa etiqueta en su configuración.",
+    "source": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/enable-tag-inheritance"
+  },
+  "900.09.01": {
+    "title": "Tres preguntas sobre una tabla",
+    "text": "El inventario indica que existe. La clasificación ayuda a reconocer información sensible. El linaje permite seguir las fuentes y transformaciones que llevaron a producirla. Los casos de la academia suponen un catálogo existente. Microsoft está trasladando el gobierno de datos a Fabric. Ya no admite cuentas nuevas de gobierno de Purview y mantiene las capacidades existentes hasta el 12 de noviembre de 2027. El anuncio excluye las funciones de seguridad y cumplimiento de Purview.",
+    "source": "https://learn.microsoft.com/es-es/purview/unified-catalog"
+  },
+  "900.09.02": {
+    "title": "¿Qué hace cada efecto?",
+    "text": "Para observar usá Audit. Para rechazar explícitamente una creación fuera de norma usá Deny. Modify intenta cambiar propiedades compatibles, por ejemplo una etiqueta. Los conflictos y las operaciones incompatibles tienen reglas propias.",
+    "source": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/effect-modify"
+  },
+  "900.09.03": {
+    "title": "¿Qué se intenta eliminar?",
+    "text": "Borrar la cuenta de almacenamiento es una operación de administración. Borrar un objeto mediante la API de blobs es una operación sobre datos. Para el segundo riesgo revisá permisos de datos y opciones de recuperación.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+  },
+  "900.10.01": {
+    "title": "¿Cómo distinguís dos nombres iguales?",
+    "text": "Leé la ruta del identificador de izquierda a derecha. Confirmá suscripción y grupo antes de comparar proveedor, tipo y nombre. Un favorito puede llevarte al entorno equivocado aunque el nombre coincida.",
+    "source": "https://learn.microsoft.com/es-es/azure/role-based-access-control/scope-overview"
+  },
+  "900.10.02": {
+    "title": "¿Dónde y con qué herramienta?",
+    "text": "Cloud Shell es el entorno. El prefijo az identifica Azure CLI incluso si escribís el comando en PowerShell. Get-AzResourceGroup es un cmdlet del módulo Az."
+  },
+  "900.10.03": {
+    "title": "¿Dónde se ejecuta la carga?",
+    "text": "Si se corta la corriente en el edificio de un servidor conectado a Arc, su registro en Azure sigue representando el equipo local. Para continuar en otro sitio hace falta un diseño de recuperación."
+  },
+  "900.10.04": {
+    "title": "Estado deseado o pasos ejecutados",
+    "text": "Una plantilla que declara una red y dos subredes describe qué debe existir. El historial de la consola registra acciones pasadas, incluso las que pudieron fallar."
+  },
+  "900.10.05": {
+    "title": "Entrada, orden y resultado",
+    "text": "El nombre elegido para un entorno entra como parámetro. La referencia a una red puede establecer que debe existir antes de crear la interfaz. El identificador resultante se puede devolver como salida.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/outputs"
+  },
+  "900.11.01": {
+    "title": "Elegí una ventana representativa",
+    "text": "Si una aplicación procesa cierres trimestrales, una semana tranquila oculta su mayor demanda. Compará CPU, memoria disponible y tiempos de respuesta durante el cierre antes de reducir capacidad."
+  },
+  "900.11.02": {
+    "title": "¿A quién afecta el aviso?",
+    "text": "Para un panorama general consultá Azure Status. Para saber si tu suscripción recibió un aviso, abrí Service Health. Para investigar el estado de plataforma de una VM concreta, abrí Resource Health."
+  },
+  "900.11.03": {
+    "title": "Del síntoma al aviso",
+    "text": "Seguí una petición lenta hasta sus dependencias con Application Insights. Para detectar una repetición, definí la señal, la condición y la ventana de evaluación. El grupo de acciones indica a quién avisar o qué ejecutar.",
+    "source": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/action-groups"
+  }
+}

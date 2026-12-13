@@ -2,7 +2,8 @@ import type { Actor, Check, Cloud, Scenario } from "./simulation.ts";
 import type { Shell } from "./commands.ts";
 export type Track = "AZ-900" | "AZ-104";
 export type UnitSection = {
-  figure?: "cidr" | "scope" | "replication";
+  figure?: "cidr" | "scope" | "replication" | "cost";
+  criterion: { title: string; text: string; source?: string };
   example?: { title: string; code: string; interpretation: string };
   id: string;
   title: string;

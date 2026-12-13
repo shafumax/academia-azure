@@ -347,6 +347,15 @@ export function UnitReading({
           <small>{s.id}</small>
           <h2>{s.title}</h2>
           <p>{s.theory}</p>
+            <div className="criterion">
+              <h3>{s.criterion.title}</h3>
+              <p>{s.criterion.text}</p>
+              {s.criterion.source && (
+                <a href={s.criterion.source} target="_blank" rel="noreferrer">
+                  Consultar el detalle técnico en Microsoft Learn ↗
+                </a>
+              )}
+            </div>
           {s.figure && <ConceptFigure kind={s.figure} />}
           {s.example && (
             <figure>

@@ -45,7 +45,7 @@
       "source": "https://learn.microsoft.com/es-es/training/modules/configure-network-security-groups/",
       "theory": "Los grupos de seguridad de red (NSG) filtran flujos con reglas de dirección, prioridad, origen, destino, protocolo y puerto. Una prioridad numérica menor se evalúa antes. Un grupo de seguridad de aplicaciones (ASG) representa conjuntos de interfaces compatibles para usar en origen o destino de reglas. La pertenencia a un ASG no permite tráfico por sí sola. Probá reglas para tráfico nuevo y con identidades de red realistas.",
       "task": "Solo el frontend debe llegar al backend por HTTPS. ¿Qué representarían los ASG?",
-      "solution": "Asociaría las interfaces a sus ASG y aplicaría una regla de entrada con origen frontend, destino backend y TCP 443. Comprobaría también desde una interfaz fuera del frontend.",
+      "solution": "Asociaría las interfaces a sus ASG. En el NSG del backend permitiría TCP 443 desde el ASG frontend al ASG backend con prioridad 200. Si no hay una denegación equivalente, agregaría después una regla 300 que deniegue ese puerto al ASG backend desde cualquier otro origen. Revisaría las reglas anteriores y probaría conexiones nuevas desde dentro y fuera del frontend.",
       "quiz": {
         "prompt": "¿Qué papel cumple un ASG en una regla?",
         "options": [
