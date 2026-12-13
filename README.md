@@ -1,4 +1,11 @@
+![Academia Azure · Aprendé Azure practicando. 14 escenarios simulados en español.](public/portada.png)
+
 # Academia Azure
+
+[![Pruebas y publicación](https://github.com/shafumax/academia-azure/actions/workflows/pages.yml/badge.svg)](https://github.com/shafumax/academia-azure/actions/workflows/pages.yml)
+[Versión candidata 1.0.0-rc.1](CHANGELOG.md)
+
+**[Abrir la primera clase](https://shafumax.github.io/academia-azure/#clase/nube)** · [Probar un incidente](https://shafumax.github.io/academia-azure/#lab/restauracion) · [Informar un problema](https://github.com/shafumax/academia-azure/issues/new/choose)
 
 **Cualquier persona puede estudiar y practicar gratis, sin registrarse ni contratar Azure.** Aprendé en español con dos rutas, fundamentos (AZ-900) y administración (AZ-104). En el simulador podés cambiar un permiso, comprobar a quién afecta y explicar por qué.
 
@@ -6,7 +13,18 @@ AZ-900 cubre los **57 objetivos** en once módulos ilustrados, además de dos cl
 
 [Abrir el aula pública](https://shafumax.github.io/academia-azure/) · [Instalar con Docker](#arranque-local) · [Ver el plan de estudios](ROADMAP.md) · [Consultar la arquitectura y las fuentes](ARCHITECTURE.md)
 
-![Pantalla inicial del aula local con las rutas AZ-900 y AZ-104 y el acceso a los laboratorios](docs/imagenes/aula-inicial.png)
+Proyecto educativo independiente de Microsoft. Las preguntas son originales. Los simulacros orientan el repaso y no predicen la calificación oficial. El código es público y todavía no se eligió una licencia general de reutilización.
+
+![Pantalla inicial del aula pública con las rutas AZ-900 y AZ-104](docs/imagenes/aula-inicial.png)
+
+<details>
+<summary>Ver demostración animada de un incidente de Azure Storage</summary>
+
+![Se localiza un informe eliminado, se restaura el original y se comprueba la lectura de Ana antes de evaluar el trabajo.](docs/imagenes/recuperacion.gif)
+
+[Seguir los pasos en texto](docs/SIMULADOR-STORAGE.md)
+
+</details>
 
 ## Qué experiencia necesitás
 
@@ -116,6 +134,7 @@ Microsoft Learn MCP sirve para consultar documentación oficial durante la autor
 
 ## Documentos de decisión
 
+- [Auditoría de la versión candidata](docs/AUDITORIA-R12.md) · [Prueba piloto](docs/PILOTO.md) · [Historial de cambios](CHANGELOG.md)
 - [Cómo colaborar y probar los cambios](CONTRIBUTING.md)
 - [Cómo revisamos el simulacro AZ-900](docs/teoria/SIMULACRO-AZ-900.md) · [Revisión de AZ-104](docs/teoria/SIMULACRO-AZ-104.md)
 - [Qué materiales de los cinco repositorios adaptaremos y qué contenidos corregiremos](docs/REUTILIZACION.md)
@@ -124,4 +143,4 @@ Microsoft Learn MCP sirve para consultar documentación oficial durante la autor
 - [Roadmap, cobertura de AZ-900 y AZ-104 y criterios de entrega](ROADMAP.md)
 - [Instrucciones para trabajar en el proyecto](AGENTS.md)
 
-Si esta muestra te sirvió y querés volver para seguir el desarrollo, podés guardar el proyecto con **Star** en GitHub.
+Si el aula te sirvió, podés guardar el proyecto con **Star** en GitHub.

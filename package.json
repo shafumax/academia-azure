@@ -1,6 +1,6 @@
 {
   "name": "academia-azure",
-  "version": "0.3.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "start": "node apps/api/server.ts",
     "test": "node --test tests/*.test.ts",
     "test:aula": "node scripts/recorrido.mjs",
+    "audit:aula": "node scripts/auditar-lanzamiento.mjs",
     "build:pages": "tsc --noEmit && vite build --mode pages --base=/academia-azure/ --outDir dist-pages"
   },
   "dependencies": {

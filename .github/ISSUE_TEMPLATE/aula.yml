@@ -1,0 +1,23 @@
+name: Problema en el aula o el simulador
+description: Contanos qué paso te impidió seguir.
+body:
+  - type: markdown
+    attributes:
+      value: Este informe es público. Omití nombres, credenciales, cookies, perfiles y datos privados.
+  - type: input
+    id: entorno
+    attributes:
+      label: Dispositivo, navegador y entorno
+      placeholder: Celular con Chrome en GitHub Pages
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿En qué pantalla ocurrió? ¿Cómo podemos repetirlo?
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: ¿Qué pasó y qué esperabas que ocurriera?
+    validations:
+      required: true

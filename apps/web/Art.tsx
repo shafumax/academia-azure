@@ -4,18 +4,7 @@ import treeFigure from "../../content/es/imagenes/jerarquia.svg";
 import identityFigure from "../../content/es/imagenes/identidad.svg";
 import scopeFigure from "../../docs/imagenes/alcance-rol-lector.png";
 export function Mark() {
-  return (
-    <svg
-      width="35"
-      height="35"
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="m4 31 14-25h7L11 31z" fill="#8ce9fc" />
-      <path d="m21 18 8-1 8 14H14l4-7h9z" fill="#fff" />
-    </svg>
-  );
+  return <img src={import.meta.env.BASE_URL + "academia.svg"} width="35" height="35" alt="" />;
 }
 function Tile({
   x,

@@ -38,11 +38,27 @@ async function checkLayout(page) {
 
 try {
   const audit = await openPage(360);
+  await room(audit, "aula");
+  assert.ok(await audit.locator(".brand img").evaluate((el) => el.naturalWidth > 0));
+  await audit.getByText("Saltar al contenido").focus();
+  await audit.keyboard.press("Tab");
+  assert.equal(await button(audit, "Menú de navegación").evaluate((el) => el === document.activeElement), true);
+  await audit.keyboard.press("Enter");
+  await audit.locator(".sidebar nav button:focus").waitFor();
+  await audit.keyboard.press("Escape");
+  await audit.locator(".mobile-toggle:focus").waitFor();
+  await checkLayout(audit);
   for (const course of Object.values(courses)) {
     for (const lesson of course.units) {
       const sections = lesson.unit.sections;
-      await room(audit, "clase/" + lesson.id + "/" + sections[0].id);
+      for (const topic of sections) {
+        await room(audit, "clase/" + lesson.id + "/" + topic.id);
+        await audit.locator('[id="tema-' + topic.id + '"]:focus').waitFor();
+        assert.equal(await audit.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, topic.id);
+      }
       await audit.locator('[id="tema-' + sections[0].id + '"] .criterion').waitFor();
+      const issue = new URL(await audit.locator(".report-link").getAttribute("href"));
+      assert.equal(issue.searchParams.get("clase"), lesson.id + "/" + sections.at(-1).id);
       assert.deepEqual(await audit.locator(".criterion h3").allTextContents(), sections.map((s) => s.criterion.title));
       assert.equal(await audit.locator(".criterion").evaluateAll((nodes) =>
         nodes.some((node) => node.scrollWidth > node.clientWidth)), false, lesson.id);
@@ -175,6 +191,39 @@ try {
   await completeStorage();
   await storage.context().close();
   console.log("Azure Storage · Blob, Files, roles, vencimiento de SAS y recuperación verificados.");
+  const access = await openPage(360);
+  const identity = async (user) => {
+    await access.getByLabel("Identidad activa").selectOption(user);
+    await idle(access);
+  };
+  const enter = async (cmd) => {
+    const input = access.getByLabel("Comando", { exact: true });
+    await input.fill(cmd);
+    await input.press("Enter");
+    await idle(access);
+    await access.locator(".terminal pre").filter({ hasText: cmd }).last().waitFor();
+  };
+  for (const scenario of ["delegacion", "incidente"]) {
+    await room(access, "lab/" + scenario);
+    await button(access, "Azure CLI").click();
+    await idle(access);
+    if (scenario === "incidente") {
+      await identity("ana");
+      await enter("az group show --name rg-soporte");
+      await identity("admin");
+      await enter("az role assignment delete --assignee Equipo-Soporte --role Reader --scope /subscriptions/academia/resourceGroups/rg-finanzas");
+    }
+    await enter("az role assignment create --assignee Equipo-Soporte --role Reader --scope /subscriptions/academia/resourceGroups/rg-soporte");
+    await identity("ana");
+    await button(access, "PowerShell").click();
+    await idle(access);
+    await enter("Get-AzResourceGroup -Name rg-soporte");
+    await enter("Get-AzResourceGroup -Name rg-finanzas");
+    await button(access, "Evaluar mi trabajo").click();
+    await button(access, "Laboratorio resuelto").waitFor();
+  }
+  await access.context().close();
+  console.log("Delegación e incidente resueltos desde ambas terminales.");
   const page = await openPage(360);
   await room(page, "clase/az900-01/900.01.05");
   const price = page.locator(".cost-model");
@@ -265,19 +314,27 @@ try {
   await button(page, "Laboratorio resuelto").waitFor();
   console.log("Alta verificada en portal, CLI y PowerShell.");
 
-  await room(page, "clase/az104-14/diagnostico");
-  await button(page, "Iniciar diagnóstico").click();
-  await page.getByRole("button", { name: /^Diagnóstico inicial/ }).click();
-  const incident = page.locator("#tema-diagnostico");
-  for (const field of await incident.locator("select").all()) await field.selectOption("1");
-  await button(incident, "Aplicar configuración").click();
-  await idle(page);
-  for (const probe of await incident.getByRole("button", { name: /^Probar:/ }).all()) {
-    await probe.click();
+  for (const [moduleId, values] of [["02","11"], ["04","11"], ["10","11"], ["12","211"], ["14","111"], ["15","12"]]) {
+    await room(page, "clase/az104-" + moduleId + "/diagnostico");
+    const incident = page.locator("#tema-diagnostico");
+    await button(incident, "Iniciar diagnóstico").click();
     await idle(page);
+    const diagnose = incident.getByRole("button", { name: /^Diagnóstico inicial/ });
+    if (await diagnose.isVisible()) {
+      await diagnose.click();
+      await idle(page);
+    }
+    for (const [index, field] of (await incident.locator("select").all()).entries())
+      await field.selectOption(values[index]);
+    await button(incident, "Aplicar configuración").click();
+    await idle(page);
+    for (const probe of await incident.getByRole("button", { name: /^Probar:/ }).all()) {
+      await probe.click();
+      await idle(page);
+    }
+    await incident.getByText("Servicio validado con todas las sondas.").waitFor();
   }
-  await incident.getByText("Servicio validado con todas las sondas.").waitFor();
-  console.log("Incidente integrador diagnosticado, reparado y verificado.");
+  console.log("Los seis diagnósticos se resolvieron con todas sus sondas.");
   await room(page, "ruta/AZ-104");
   await button(page, "Diagnóstico de entrada · 5 preguntas").click();
   await items.first().waitFor();

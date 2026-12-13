@@ -1,5 +1,7 @@
 # Colaborar con Academia Azure
 
+[Informá un error en una clase o en el simulador](https://github.com/shafumax/academia-azure/issues/new/choose). El informe es público. Para participar en la validación podés seguir el [guion de la prueba piloto](docs/PILOTO.md).
+
 Para informar de un problema, indicá la ruta, el módulo, los pasos, el resultado esperado y el observado. Si afecta al móvil, agregá el navegador, el ancho aproximado y el tema. Evitá adjuntar perfiles exportados, credenciales o capturas con información privada.
 
 ## Cambios educativos

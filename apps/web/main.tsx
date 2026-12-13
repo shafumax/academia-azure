@@ -21,6 +21,8 @@ import {
   Compass,
   CheckCircle2,
   GraduationCap,
+  MessageSquareWarning,
+  Star,
 } from "lucide-react";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
@@ -43,6 +45,7 @@ const nav = [
   ["progreso", "Mi progreso", ChartNoAxesColumnIncreasing],
 ] as const;
 const tracks = ["AZ-900", "AZ-104"] as const;
+const project = "https://github.com/shafumax/academia-azure";
 const titles = {
   "AZ-900": "Fundamentos de Azure",
   "AZ-104": "Administración de Azure",
@@ -59,17 +62,24 @@ function App() {
     pendingWrites = useRef(Promise.resolve()),
     pendingCount = useRef(0);
   const menuButton = useRef<HTMLButtonElement>(null);
+  function dismissMenu() {
+    setMenu(false);
+    requestAnimationFrame(() => menuButton.current?.focus());
+  }
   useEffect(() => {
     if (!menu) return;
+    const mobile = matchMedia("(max-width: 740px)");
+    const close = () => setMenu(false);
+    mobile.addEventListener("change", close);
     document.querySelector<HTMLButtonElement>(".sidebar nav button")?.focus();
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenu(false);
-        menuButton.current?.focus();
-      }
+      if (event.key === "Escape") dismissMenu();
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mobile.removeEventListener("change", close);
+    };
   }, [menu]);
   function update(profile: Profile) {
     current.current = profile;
@@ -125,6 +135,21 @@ function App() {
     }
   }
   const [section, id, objective] = page.split("/");
+  useEffect(() => {
+    if (!catalog) return;
+    const main = document.getElementById("main");
+    const title = main?.querySelector("h1")?.textContent;
+    document.title = (title ?? "Aula") + " · Academia Azure";
+    if (objective && section === "clase") {
+      const topic = document.getElementById("tema-" + objective);
+      if (topic) {
+        topic.tabIndex = -1;
+        topic.focus({ preventScroll: true });
+        return;
+      }
+    }
+    main?.focus({ preventScroll: true });
+  }, [page, catalog, !!p?.attempts.some((a) => a.scenario === id)]);
   useEffect(() => {
     if (
       section === "lab" &&
@@ -274,8 +299,9 @@ function App() {
             className={k === active ? "active" : ""}
             aria-current={k === active ? "page" : undefined}
             onClick={() => {
+              if (menu && page === k) dismissMenu();
+              else setMenu(false);
               go(k);
-              setMenu(false);
             }}
           >
             <Icon size={19} />
@@ -326,7 +352,7 @@ function App() {
               {prof.read.length === c.lessons.length
                 ? "Aplicá lo aprendido en un entorno de administración local."
                 : !prof.lastLesson
-                  ? "En 6 minutos, descubrí quién administra cada capa de la nube y comprobá tu primera decisión."
+                  ? "Aprendé gratis y sin suscripción. En 6 minutos, descubrí quién administra cada capa de la nube y resolvé tu primer caso."
                   : next.summary}
             </p>
             <button onClick={startNext}>
@@ -389,6 +415,14 @@ function App() {
         </div>
         <h1>{lesson.title}</h1>
         <p className="lead">{lesson.summary}</p>
+        <a className="report-link" target="_blank" rel="noreferrer"
+          href={project + "/issues/new?" + new URLSearchParams({
+            template: "clase.yml",
+            title: "[" + lesson.track + "] " + lesson.title + " · ",
+            clase: lesson.id + (lesson.unit?.sections.some((s) => s.id === objective) ? "/" + objective : ""),
+          })}>
+          <MessageSquareWarning size={15} /> Informar un error en esta clase en GitHub ↗
+        </a>
         {lesson.unit ? (
           <>
             <UnitReading
@@ -550,14 +584,11 @@ function App() {
         <button
           aria-label="Cerrar menú"
           className="scrim"
-          onClick={() => {
-            setMenu(false);
-            menuButton.current?.focus();
-          }}
+          onClick={dismissMenu}
         />
       )}
       <aside className={"sidebar " + (menu ? "visible" : "")}>{side}</aside>
-      <div className="workspace">
+      <div className="workspace" inert={menu}>
         <header>
           <button
             className="mobile-toggle"
@@ -597,6 +628,15 @@ function App() {
             </div>
           )}
           {content}
+          <footer className="project-info">
+            <div>
+              <b>Academia Azure · Proyecto independiente</b>
+              <p>Sin afiliación con Microsoft. Las preguntas son originales y los laboratorios son simulaciones.
+                {" "}{onPages ? "El progreso se guarda en este navegador." : "El progreso se guarda en tu servidor local."}
+                {" "}{import.meta.env.PROD && <a href={import.meta.env.BASE_URL + "avisos.txt"} target="_blank" rel="noreferrer">Licencias de terceros ↗</a>}</p>
+            </div>
+            <a href={project} target="_blank" rel="noreferrer"><Star size={16} /> Ver proyecto en GitHub ↗</a>
+          </footer>
         </main>
       </div>
     </div>

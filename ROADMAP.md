@@ -64,6 +64,8 @@ La [práctica guiada de AZ-900 y los dos casos de AZ-104](docs/SIMULADOR-STORAGE
 
 ## Próxima validación con estudiantes
 
+La [auditoría de la versión candidata](docs/AUDITORIA-R12.md) reúne las comprobaciones técnicas. Antes de declarar estable la versión 1.0.0, realizar la [prueba piloto de cinco sesiones](docs/PILOTO.md), corregir los bloqueos reproducibles y repetir los recorridos afectados.
+
 - La [revisión editorial de los 139 objetivos](docs/teoria/AUDITORIA-PEDAGOGICA.md) relaciona teoría, caso y preguntas con una decisión concreta. El próximo paso es contrastar con docentes y estudiantes cuáles de esas explicaciones permiten descartar las alternativas sin pistas.
 - Observar una primera sesión de principiantes de AZ-900 y otra de estudiantes de AZ-104. Registrar bloqueos, uso de pistas y si pueden justificar la solución de un caso reservado. Separar las respuestas a casos nuevos de los aciertos por repetición.
 - Probar el recorrido de lectura, terminal, evaluación y traslado de historial en un celular físico y con lector de pantalla. Los controles automáticos de accesibilidad cubren una parte del recorrido.

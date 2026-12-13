@@ -1,0 +1,20 @@
+name: Error o duda en una clase
+description: Avisá si hay algo confuso, desactualizado o incorrecto en AZ-900 o AZ-104.
+body:
+  - type: markdown
+    attributes:
+      value: Este informe será público. No compartas credenciales, perfiles exportados, datos personales ni preguntas de exámenes reales.
+  - type: input
+    id: clase
+    attributes:
+      label: Módulo u objetivo
+      placeholder: az104-04/104.04.02
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué encontraste y qué esperabas?
+      description: Incluí los pasos, la opción o el fragmento que genera la duda. Si tenés un enlace de Microsoft Learn, agregalo.
+    validations:
+      required: true
